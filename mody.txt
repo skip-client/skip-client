@@ -1,0 +1,13 @@
+total 40452
+drwxr-xr-x  2 runner runner     4096 Dec 26 14:05 .
+drwxr-xr-x 13 runner runner     4096 Dec 26 14:08 ..
+-rw-r--r--  1 runner runner   310833 Dec 26 14:05 ImmediatelyFast-Fabric-1.14.4+1.21.11.jar
+-rw-r--r--  1 runner runner 27015009 Dec 26 14:05 ViaFabricPlus-4.4.15.jar
+-rw-r--r--  1 runner runner  1546562 Dec 26 14:05 entityculling-fabric-1.12.3-mc1.21.11.jar
+-rw-r--r--  1 runner runner    80138 Dec 26 14:05 ferritecore-8.2.0-fabric.jar
+-rw-r--r--  1 runner runner  2807718 Dec 26 14:05 iris-fabric-1.10.8+mc1.21.11.jar
+-rw-r--r--  1 runner runner   900462 Dec 26 14:05 lithium-fabric-0.21.4+mc1.21.11.jar
+-rw-r--r--  1 runner runner   960882 Dec 26 14:05 modmenu-17.0.1.jar
+-rw-r--r--  1 runner runner   268662 Dec 26 14:05 placeholder-api-2.8.2+1.21.10.jar
+-rw-r--r--  1 runner runner  1915377 Dec 26 14:05 sodium-fabric-0.8.15+mc1.21.11.jar
+-rw-r--r--  1 runner runner  5591115 Dec 26 14:05 voicechat-fabric-1.21.11-2.6.22.jar
