@@ -54,9 +54,9 @@ public class HudEditScreen extends Screen {
             g.fill(x + bw - 1, y, x + bw, y + bh, c);
         }
         String help = hot == null ? "Drag = move   Scroll = size   Esc = save" : hot.name + "  " + hot.scale.display();
-        int w = this.font.width(help) + 20, x = (width - w) / 2, y = height / 2 - 34;
+        int w = Fonts.width(help) + 20, x = (width - w) / 2, y = height / 2 - 34;
         Draw.card(g, x, y, w, 20, 8, a, 0xF012121C);
-        g.drawString(this.font, help, x + 10, y + 6, 0xFFFFFFFF, false);
+        Fonts.draw(g, help, x + 10, y + 6, 0xFFFFFFFF, false);
     }
 
     @Override

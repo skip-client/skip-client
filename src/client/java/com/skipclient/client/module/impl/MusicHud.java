@@ -2,6 +2,7 @@ package com.skipclient.client.module.impl;
 
 import com.skipclient.client.Theme;
 import com.skipclient.client.gui.Draw;
+import com.skipclient.client.gui.Fonts;
 import com.skipclient.client.module.HudWidget;
 import com.skipclient.client.module.Module;
 import com.skipclient.client.module.Notifier;
@@ -37,16 +38,16 @@ public class MusicHud {
 
     /** Za dlugi tekst jezdzi w lewo i zaczyna od nowa. */
     static void marquee(GuiGraphics g, String s, int x, int y, int w, int color, boolean move) {
-        int full = MC.font.width(s);
+        int full = Fonts.width(s);
         if (full <= w || !move) {
-            g.drawString(MC.font, Draw.fit(s, w), x, y, color, true);
+            Fonts.draw(g, Draw.fit(s, w), x, y, color, true);
             return;
         }
         int loop = full + 24, off = (int) (System.currentTimeMillis() / 40 % (loop + 50)) - 50; // na starcie 2 s przerwy
         off = Math.max(0, off);
         g.enableScissor(x, y - 1, x + w, y + 10);
-        g.drawString(MC.font, s, x - off, y, color, true);
-        g.drawString(MC.font, s, x - off + loop, y, color, true);
+        Fonts.draw(g, s, x - off, y, color, true);
+        Fonts.draw(g, s, x - off + loop, y, color, true);
         g.disableScissor();
     }
 
@@ -132,22 +133,22 @@ public class MusicHud {
                     equalizer(g, 55, 12, w - 57, 25, a, b, 0.24f);
                     cover(g, 0, 0, 48, a);
                     marquee(g, title(), 55, 3, w - 57, WHITE, mv);
-                    g.drawString(MC.font, Draw.fit(artist(), w - 57), 55, 14, DIM, true);
-                    g.drawString(MC.font, time(Media.positionMs()), 55, 28, DIM, true);
+                    Fonts.draw(g, Draw.fit(artist(), w - 57), 55, 14, DIM, true);
+                    Fonts.draw(g, time(Media.positionMs()), 55, 28, DIM, true);
                     String d = Media.durationMs() <= 0 ? "LIVE" : time(Media.durationMs());
-                    g.drawString(MC.font, d, w - 2 - MC.font.width(d), 28, DIM, true);
+                    Fonts.draw(g, d, w - 2 - Fonts.width(d), 28, DIM, true);
                     bar(g, 55, 40, w - 57, 4, f, b);
                 }
                 case "Vinyl" -> {
                     Draw.glow(g, 35, 30, Math.round(40 * (1 + Media.bass() * 0.35f)), a, 0.6f);
                     Draw.disc(g, 35, 30, 30, spin, Cover.get());
-                    g.drawString(MC.font, Draw.fit(title(), 70), 35 - MC.font.width(Draw.fit(title(), 70)) / 2, 64, WHITE, true);
+                    Fonts.draw(g, Draw.fit(title(), 70), 35 - Fonts.width(Draw.fit(title(), 70)) / 2, 64, WHITE, true);
                     bar(g, 5, 76, 60, 3, f, b);
                 }
                 case "Cover" -> {
                     cover(g, 0, 0, 70, a);
                     marquee(g, title(), 0, 74, 70, WHITE, mv);
-                    g.drawString(MC.font, Draw.fit(artist(), 70), 0, 84, DIM, true);
+                    Fonts.draw(g, Draw.fit(artist(), 70), 0, 84, DIM, true);
                     bar(g, 0, 94, 70, 2, f, b);
                 }
                 case "Compact" -> {
@@ -171,7 +172,7 @@ public class MusicHud {
                     Draw.round(g, -4, -3, w + 8, h + 6, 6, 0x8C0B0B12);
                     Draw.disc(g, 15, 15, 15, spin, Cover.get());
                     marquee(g, title(), 36, 0, w - 38, WHITE, mv);
-                    g.drawString(MC.font, Draw.fit(artist(), w - 38), 36, 11, DIM, true);
+                    Fonts.draw(g, Draw.fit(artist(), w - 38), 36, 11, DIM, true);
                     bar(g, 36, 25, w - 38, 3, f, b);
                 }
             }
@@ -198,9 +199,9 @@ public class MusicHud {
             Draw.round(g, 0, 0, w, 12, 4, 0x900B0B12);
             for (int i = 0; i < fw; i += 4) g.fill(i, 10, Math.min(fw, i + 4), 12, 0xFF000000 | Theme.mix(i / (float) w));
             String t = time(Media.positionMs()) + (Media.durationMs() <= 0 ? "" : " / " + time(Media.durationMs()));
-            int tw = MC.font.width(t);
+            int tw = Fonts.width(t);
             marquee(g, title() + (Media.artist().isEmpty() ? "" : "  -  " + Media.artist()), 5, 1, w - tw - 16, WHITE, true);
-            g.drawString(MC.font, t, w - tw - 4, 1, DIM, true);
+            Fonts.draw(g, t, w - tw - 4, 1, DIM, true);
         }
     }
 
@@ -223,7 +224,7 @@ public class MusicHud {
             var l = Lyrics.get();
             int w = width(), i = Lyrics.index(l, Media.positionMs() - Math.round(shift.value * 1000));
             if (l.isEmpty()) {
-                g.drawString(MC.font, "Lyrics", (w - MC.font.width("Lyrics")) / 2, 14, WHITE, true);
+                Fonts.draw(g, "Lyrics", (w - Fonts.width("Lyrics")) / 2, 14, WHITE, true);
                 return;
             }
             pos = Math.abs(pos - i) > 3 ? i : Draw.ease(pos, i, 9);
@@ -231,7 +232,7 @@ public class MusicHud {
             for (int k = Math.max(0, i - 2); k <= Math.min(l.size() - 1, i + 2); k++) {
                 float d = k - pos, near = Math.max(0, 1 - Math.abs(d));
                 String s = Draw.fit(l.get(k).text(), w);
-                g.drawString(MC.font, s, (w - MC.font.width(s)) / 2, 14 + Math.round(d * 13), Draw.alpha(Theme.lerp(0xB8B8C8, Theme.b(), near), 0.35f + 0.65f * near), true);
+                Fonts.draw(g, s, (w - Fonts.width(s)) / 2, 14 + Math.round(d * 13), Draw.alpha(Theme.lerp(0xB8B8C8, Theme.b(), near), 0.35f + 0.65f * near), true);
             }
             g.disableScissor();
         }

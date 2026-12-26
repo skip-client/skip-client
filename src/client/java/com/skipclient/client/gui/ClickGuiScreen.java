@@ -115,13 +115,13 @@ public class ClickGuiScreen extends Screen {
 
     private double frac(double mouse) { return Math.max(0, Math.min(1, (mouse - dragX) / dragW)); }
 
-    private void text(GuiGraphics g, String s, int x, int y, int color) { g.drawString(this.font, s, x, y, color, false); }
+    private void text(GuiGraphics g, String s, int x, int y, int color) { Fonts.draw(g, s, x, y, color, false); }
 
     private void button(GuiGraphics g, String label, int x, int y, int w, int h, Runnable run) {
         label = Draw.fit(t(label), w - 6);
         float hv = anim("btn" + label + x + "," + (y + Math.round(clipped ? scroll : 0)), hover(x, y, w, h), 14);
         Draw.card(g, x, y, w, h, 6, Draw.alpha(Theme.a(), 0.25f + 0.6f * hv), 0xFF000000 | Theme.lerp(0x1A1A26, Theme.a(), 0.12f + 0.2f * hv));
-        text(g, label, x + (w - this.font.width(label)) / 2, y + (h - 8) / 2, TEXT);
+        text(g, label, x + (w - Fonts.width(label)) / 2, y + (h - 8) / 2, TEXT);
         hit(x, y, w, h, b -> run.run());
     }
 
@@ -234,7 +234,7 @@ public class ClickGuiScreen extends Screen {
     private void sidebar(GuiGraphics g) {
         int sx = x + 6;
         text(g, "SKIP", sx + 12, y + 18, 0xFF000000 | Theme.a());
-        text(g, "CLIENT", sx + 15 + this.font.width("SKIP"), y + 18, TEXT);
+        text(g, "CLIENT", sx + 15 + Fonts.width("SKIP"), y + 18, TEXT);
         boolean mini = Media.exists() && (h - 106) / PAGES.length >= 11; // na malym ekranie wazniejsze sa zakladki
         int step = Math.min(20, (h - (mini ? 106 : 76)) / PAGES.length), ty = y + 34;
         float target = page * step;
@@ -377,7 +377,7 @@ public class ClickGuiScreen extends Screen {
             } else if (s instanceof Setting.Slider sl) {
                 String v = sl.shown(t(sl.suffix.trim()));
                 text(g, t(s.name), cx + 10, ry + 6, TEXT);
-                text(g, v, cx + cw - 10 - this.font.width(v), ry + 6, 0xFF000000 | Theme.b());
+                text(g, v, cx + cw - 10 - Fonts.width(v), ry + 6, 0xFF000000 | Theme.b());
                 float f = (float) ((sl.value - sl.min) / (sl.max - sl.min));
                 track(g, cx + 10, ry + 21, cw - 20, f);
                 slider(cx + 10, ry + 15, cw - 20, 15, d -> {
@@ -391,7 +391,7 @@ public class ClickGuiScreen extends Screen {
                 text(g, "<", bx + 7, ry + 11, DIM);
                 text(g, ">", bx + bw - 12, ry + 11, DIM);
                 String shown = Draw.fit(t(mode.get()), bw - 34);
-                text(g, shown, bx + (bw - this.font.width(shown)) / 2, ry + 11, 0xFF000000 | Theme.b());
+                text(g, shown, bx + (bw - Fonts.width(shown)) / 2, ry + 11, 0xFF000000 | Theme.b());
                 hit(bx, ry + 6, bw, 18, n -> {
                     mode.cycle(n == 1 || mx < bx + 20 ? -1 : 1);
                     m.onSettingChanged();
@@ -403,7 +403,7 @@ public class ClickGuiScreen extends Screen {
                 Draw.round(g, bx, ry + 6, bw, 18, 6, 0xFF20202E);
                 text(g, "<", bx + 7, ry + 11, DIM);
                 text(g, ">", bx + bw - 12, ry + 11, DIM);
-                text(g, v, bx + (bw - this.font.width(v)) / 2, ry + 11, 0xFF000000 | Theme.b());
+                text(g, v, bx + (bw - Fonts.width(v)) / 2, ry + 11, 0xFF000000 | Theme.b());
                 hit(bx, ry + 6, bw, 18, n -> {
                     c.cycle(n == 1 || mx < bx + 20 ? -1 : 1);
                     m.onSettingChanged();
@@ -415,7 +415,7 @@ public class ClickGuiScreen extends Screen {
                 int bw = Math.min(200, cw - 90), bx = cx + cw - bw - 8;
                 Draw.card(g, bx, ry + 6, bw, 18, 6, now ? 0xFF000000 | Theme.a() : 0xFF20202E, 0xFF20202E);
                 String v = t.value;
-                while (this.font.width(v) > bw - 20) v = v.substring(1); // widac koniec, bo tam piszesz
+                while (Fonts.width(v) > bw - 20) v = v.substring(1); // widac koniec, bo tam piszesz
                 text(g, v.isEmpty() && !now ? t("Click to type") : v + (now && blink ? "_" : ""), bx + 7, ry + 11, v.isEmpty() && !now ? FAINT : 0xFF000000 | Theme.b());
                 hit(bx, ry + 6, bw, 18, n -> typing = now ? null : t);
             } else if (s instanceof Setting.Action a) {
@@ -429,7 +429,7 @@ public class ClickGuiScreen extends Screen {
         String key = binding ? t("Press a key...") : m.key == 0 ? t("None") : InputConstants.Type.KEYSYM.getOrCreate(m.key).getDisplayName().getString();
         int bx = cx + cw - 118;
         Draw.card(g, bx, ry + 6, 110, 18, 6, binding ? 0xFF000000 | Theme.a() : 0xFF20202E, 0xFF20202E);
-        text(g, key, bx + (110 - this.font.width(key)) / 2, ry + 11, 0xFF000000 | Theme.b());
+        text(g, key, bx + (110 - Fonts.width(key)) / 2, ry + 11, 0xFF000000 | Theme.b());
         hit(bx, ry + 6, 110, 18, b -> {
             binding = b == 0;
             if (b == 1) m.key = 0;
@@ -557,10 +557,10 @@ public class ClickGuiScreen extends Screen {
 
     private void tabs(GuiGraphics g, int cx, int cw) {
         int text = 0;
-        for (String s : TABS) text += this.font.width(s);
+        for (String s : TABS) text += Fonts.width(s);
         int pad = Math.max(6, Math.min(18, (cw - 88 - 15 - text) / TABS.length)); // zeby nie wjechac na przycisk z prawej
         for (int i = 0, tx = cx; i < TABS.length; i++) {
-            int w = this.font.width(TABS[i]) + pad, id = i;
+            int w = Fonts.width(TABS[i]) + pad, id = i;
             float a = Math.max(anim("tab" + i, hover(tx, y + 16, w, 18), 14) * 0.5f, tab == i ? 1 : 0);
             Draw.round(g, tx, y + 16, w, 18, 7, Draw.alpha(Theme.lerp(0x1C1C28, Theme.a(), a * 0.6f), 0.95f));
             text(g, TABS[i], tx + pad / 2, y + 21, 0xFF000000 | Theme.lerp(0x9A9AB0, 0xFFFFFF, a));
@@ -580,7 +580,7 @@ public class ClickGuiScreen extends Screen {
         boolean blink = System.currentTimeMillis() / 500 % 2 == 0;
         Draw.card(g, ix, iy, iw, 20, 7, field.isEmpty() ? 0x30FFFFFF : Draw.alpha(Theme.a(), 0.8f), 0xFF12121C);
         String v = field;
-        while (this.font.width(v) > iw - 24) v = v.substring(1);
+        while (Fonts.width(v) > iw - 24) v = v.substring(1);
         text(g, field.isEmpty() ? Draw.fit(t(hint), iw - 18) : v + (blink ? "_" : ""), ix + 9, iy + 6, field.isEmpty() ? FAINT : TEXT);
     }
 
@@ -664,7 +664,7 @@ public class ClickGuiScreen extends Screen {
         if (dur > 0) slider(ix, py + 67, iw, 13, d -> seekTo = d);
         String left = time(seekTo >= 0 ? (long) (seekTo * dur) : pos), right = live ? "LIVE" : time(dur);
         text(g, left, ix, py + 80, FAINT);
-        text(g, right, ix + iw - this.font.width(right), py + 80, live ? 0xFFFF6B7A : FAINT);
+        text(g, right, ix + iw - Fonts.width(right), py + 80, live ? 0xFFFF6B7A : FAINT);
 
         int by = py + 96, mid = s ? ix + iw / 2 : ix + iw / 2 - 20;
         iconButton(g, "previous", mid - 30, by, 12, false, s ? sp::previous : p::previous);
@@ -716,7 +716,7 @@ public class ClickGuiScreen extends Screen {
             text(g, String.valueOf(i + 1), cx + 8, ry + 5, cur ? 0xFF000000 | Theme.b() : FAINT);
             text(g, Draw.fit(tr.label(), cw - 76), cx + 28, ry + 5, cur ? TEXT : 0xFFC8C8D6);
             String d = tr.scanned ? time(tr.durationMs) : "...";
-            text(g, d, cx + cw - 8 - this.font.width(d), ry + 5, FAINT);
+            text(g, d, cx + cw - 8 - Fonts.width(d), ry + 5, FAINT);
         }
         if (!p.error.isEmpty()) text(g, Draw.fit(p.error, cw - 20), cx + 8, top + p.tracks.size() * rh + 4 - Math.round(scroll), 0xFFFF6B7A);
         endClip(g, cx + cw + 4, p.tracks.size() * rh + (p.error.isEmpty() ? -2 : 16));
@@ -765,7 +765,7 @@ public class ClickGuiScreen extends Screen {
         button(g, "Search", cx + cw - 60, top, 60, 20, this::submit);
         int gx = cx, gy = top + 25;
         for (String s : Radio.GENRES) {
-            int gw = this.font.width(s) + 12;
+            int gw = Fonts.width(s) + 12;
             if (gx + gw > cx + cw) break;
             float hv = anim("genre" + s, hover(gx, gy, gw, 14), 14);
             Draw.round(g, gx, gy, gw, 14, 6, Draw.alpha(Theme.lerp(0x1C1C28, Theme.a(), 0.15f + 0.5f * hv), 0.95f));
@@ -790,7 +790,7 @@ public class ClickGuiScreen extends Screen {
                 p.play(t, 0);
             })) continue;
             text(g, Draw.fit(t.station, cw - 130), cx + 10, ry + 5, cur ? TEXT : 0xFFC8C8D6);
-            text(g, t.info, cx + cw - 26 - this.font.width(t.info), ry + 5, FAINT);
+            text(g, t.info, cx + cw - 26 - Fonts.width(t.info), ry + 5, FAINT);
             iconButton(g, "star", cx + cw - 12, ry + 9, 9, fav, () -> Radio.toggleFavorite(t));
         }
         String state = !p.error.isEmpty() ? p.error : Radio.status;
@@ -825,7 +825,7 @@ public class ClickGuiScreen extends Screen {
             });
             text(g, Draw.fit(w.label(), cw - 220), cx + 26, ry + 5, w.shown ? TEXT : FAINT);
             String s = w.x + " " + w.y + " " + w.z + "   " + Math.round(w.distance()) + " m";
-            text(g, s, cx + cw - 64 - this.font.width(s), ry + 5, FAINT);
+            text(g, s, cx + cw - 64 - Fonts.width(s), ry + 5, FAINT);
             Draw.toggle(g, cx + cw - 48, ry + 3, anim("wp" + System.identityHashCode(w), w.shown, 12));
             iconButton(g, "trash", cx + cw - 12, ry + 9, 9, false, () -> Waypoints.remove(w));
         }
@@ -848,7 +848,7 @@ public class ClickGuiScreen extends Screen {
             float a = Math.max(anim("lang" + i, hover(bx, by, bw, 20), 14) * 0.5f, Lang.index == i ? 1 : 0);
             Draw.card(g, bx, by, bw, 20, 6, Draw.alpha(Theme.a(), 0.2f + 0.8f * a), 0xFF000000 | Theme.lerp(0x14141F, Theme.a(), 0.3f * a));
             String s = Draw.fit(Lang.NAMES[i], bw - 8);
-            text(g, s, bx + (bw - this.font.width(s)) / 2, by + 6, TEXT);
+            text(g, s, bx + (bw - Fonts.width(s)) / 2, by + 6, TEXT);
             hit(bx, by, bw, 20, b -> Lang.index = id);
         }
         at += (n + cols - 1) / cols * 26 + 10;

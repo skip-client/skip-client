@@ -73,7 +73,7 @@ public class MainMenuScreen extends Screen {
         int fill = main ? Theme.lerp(Theme.a(), 0xFFFFFF, 0.12f * v) : Theme.lerp(0x12121C, Theme.a(), 0.10f + 0.28f * v);
         Draw.card(g, x, y, w, h, 8, Draw.alpha(main ? Theme.b() : Theme.a(), (0.35f + 0.55f * v) * open), Draw.alpha(fill, (main ? 0.95f : 0.80f) * open));
         String s = Draw.fit(label, w - 12);
-        g.drawString(this.font, s, x + (w - this.font.width(s)) / 2, y + (h - 8) / 2, Draw.alpha(0xFFFFFF, Math.max(0.05f, open)), false);
+        Fonts.draw(g, s, x + (w - Fonts.width(s)) / 2, y + (h - 8) / 2, Draw.alpha(0xFFFFFF, Math.max(0.05f, open)), false);
         hits.add(new Hit(x, y, w, h, run));
     }
 
@@ -110,12 +110,7 @@ public class MainMenuScreen extends Screen {
         g.pose().pushMatrix();
         g.pose().translate(w / 2f, y - 46 - (1 - open) * 12);
         g.pose().scale(s, s);
-        int lx = -this.font.width(name) / 2;
-        for (int i = 0; i < name.length(); i++) {
-            String c = name.substring(i, i + 1);
-            g.drawString(this.font, c, lx, 0, Draw.alpha(Theme.mix((float) (0.5 + 0.5 * Math.sin(time * 1.6 - i * 0.45))), Math.max(0.05f, open)), true);
-            lx += this.font.width(c);
-        }
+        Fonts.logo(g, name, s, i -> Theme.mix((float) (0.5 + 0.5 * Math.sin(time * 1.6 - i * 0.45))), Math.max(0.05f, open));
         g.pose().popMatrix();
 
         button(g, t("Singleplayer"), x, y, bw, bh, false, () -> this.minecraft.setScreen(make(SelectWorldScreen.class, this)));
@@ -134,21 +129,21 @@ public class MainMenuScreen extends Screen {
 
         // rogi
         String lang = Lang.index == 0 ? "Auto" : Lang.NAMES[Lang.index], via = Via.installed() ? t("Version") + ": " + Via.version() : t("Other versions");
-        int lw = this.font.width(lang) + 16, vw = this.font.width(via) + 16;
+        int lw = Fonts.width(lang) + 16, vw = Fonts.width(via) + 16;
         button(g, lang, w - lw - 8, 8, lw, 18, false, () -> Lang.index = (Lang.index + 1) % Lang.CODES.length);
         button(g, via, w - lw - vw - 14, 8, vw, 18, false, () -> Via.open(this));
         String info = "Skip Client 2.4  -  Minecraft 1.21.11";
-        g.drawString(this.font, info, w - this.font.width(info) - 8, h - 14, Draw.alpha(0xB8B8CC, 0.85f * open + 0.05f), false);
+        Fonts.draw(g, info, w - Fonts.width(info) - 8, h - 14, Draw.alpha(0xB8B8CC, 0.85f * open + 0.05f), false);
         if (Online.state() == Online.State.OK) {
             String on = t("%s playing on Skip Client", Online.count());
-            g.drawString(this.font, on, w - this.font.width(on) - 8, h - 26, Draw.alpha(0x7CFF9B, 0.9f * open + 0.05f), false);
+            Fonts.draw(g, on, w - Fonts.width(on) - 8, h - 26, Draw.alpha(0x7CFF9B, 0.9f * open + 0.05f), false);
         }
         if (Media.exists()) {
             if (Media.isPlaying()) spin += Math.min(0.1f, 1 / 60f);
             Draw.round(g, 8, h - 40, 176, 32, 8, 0x900B0B14);
             Draw.disc(g, 26, h - 24, 13, spin, Cover.get());
-            g.drawString(this.font, Draw.fit(Media.title(), 106), 46, h - 34, 0xFFFFFFFF, false);
-            g.drawString(this.font, Draw.fit(Media.artist(), 106), 46, h - 23, 0xFFA8A8BE, false);
+            Fonts.draw(g, Draw.fit(Media.title(), 106), 46, h - 34, 0xFFFFFFFF, false);
+            Fonts.draw(g, Draw.fit(Media.artist(), 106), 46, h - 23, 0xFFA8A8BE, false);
             Draw.icon(g, Media.isPlaying() ? "pause" : "play", 169, h - 24, 11, 0xFFFFFFFF);
             hits.add(new Hit(8, h - 40, 176, 32, Media::toggle));
         }

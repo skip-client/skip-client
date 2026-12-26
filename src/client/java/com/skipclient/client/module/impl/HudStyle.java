@@ -2,9 +2,9 @@ package com.skipclient.client.module.impl;
 
 import com.skipclient.client.Theme;
 import com.skipclient.client.gui.Draw;
+import com.skipclient.client.gui.Fonts;
 import com.skipclient.client.module.Module;
 import com.skipclient.client.module.Setting;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 
 /** Wspolny wyglad wszystkich elementow HUD-u. Wylaczony = domyslny. */
@@ -38,19 +38,13 @@ public class HudStyle extends Module {
     }
 
     public static void text(GuiGraphics g, String s, int x, int y) {
-        var font = Minecraft.getInstance().font;
         String mode = on() ? self.color.get() : "White";
         boolean sh = !on() || self.shadow.value;
         if (mode.equals("White") || mode.equals("Theme")) {
-            g.drawString(font, s, x, y, 0xFF000000 | (mode.equals("White") ? 0xFFFFFF : Theme.a()), sh);
+            Fonts.draw(g, s, x, y, 0xFF000000 | (mode.equals("White") ? 0xFFFFFF : Theme.a()), sh);
             return;
         }
         float t = (System.currentTimeMillis() % 100000L) / 1000f;
-        for (int i = 0; i < s.length(); i++) {
-            String c = s.substring(i, i + 1);
-            int col = mode.equals("Rainbow") ? Theme.hsv(t * 0.15f - i * 0.03f, 0.55f, 1) : Theme.mix((float) (0.5 + 0.5 * Math.sin(t * 2 - i * 0.35)));
-            g.drawString(font, c, x, y, 0xFF000000 | col, sh);
-            x += font.width(c);
-        }
+        Fonts.letters(g, s, x, y, i -> mode.equals("Rainbow") ? Theme.hsv(t * 0.15f - i * 0.03f, 0.55f, 1) : Theme.mix((float) (0.5 + 0.5 * Math.sin(t * 2 - i * 0.35))), 1, sh);
     }
 }

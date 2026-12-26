@@ -3,6 +3,7 @@ package com.skipclient.client.module.impl;
 import com.skipclient.client.SkipClientClient;
 import com.skipclient.client.Theme;
 import com.skipclient.client.gui.Draw;
+import com.skipclient.client.gui.Fonts;
 import com.skipclient.client.module.HudWidget;
 import com.skipclient.client.module.Module;
 import com.skipclient.client.module.Notifier;
@@ -139,7 +140,7 @@ public class HudWidgets {
             return cached;
         }
 
-        @Override public int width() { return MC.font.width(text()); }
+        @Override public int width() { return Fonts.width(text()); }
         @Override public int height() { return 8; }
         @Override protected void draw(GuiGraphics g) { HudStyle.text(g, text(), 0, 0); }
     }
@@ -191,7 +192,7 @@ public class HudWidgets {
             int r = round.geti();
             Draw.round(g, x, y, w, h, r, Draw.alpha(0x0B0B12, dark.getf() / 100));
             if (glow[i] > 0.01f) Draw.round(g, x, y, w, h, r, Draw.alpha(Theme.mix((y + x * 0.5f) / 90f), glow[i] * 0.85f));
-            g.drawString(MC.font, label, x + (w - MC.font.width(label)) / 2, y + (h - 7) / 2, WHITE, false);
+            Fonts.draw(g, label, x + (w - Fonts.width(label)) / 2, y + (h - 7) / 2, WHITE, false);
         }
 
         @Override
@@ -233,11 +234,11 @@ public class HudWidgets {
                 if (s.isDamageableItem()) {
                     int left = s.getMaxDamage() - s.getDamageValue();
                     int c = Theme.lerp(0xFF4D5E, 0x7CFF9B, (float) left / s.getMaxDamage());
-                    g.drawString(MC.font, String.valueOf(left), 20, y + 4, 0xFF000000 | c, true);
+                    Fonts.draw(g, String.valueOf(left), 20, y + 4, 0xFF000000 | c, true);
                 }
                 y += 17;
             }
-            if (y == 0) g.drawString(MC.font, "Armor", 0, 4, WHITE, true);
+            if (y == 0) Fonts.draw(g, "Armor", 0, 4, WHITE, true);
         }
     }
 
@@ -255,7 +256,7 @@ public class HudWidgets {
             return l;
         }
 
-        @Override public int width() { return lines().stream().mapToInt(MC.font::width).max().orElse(0); }
+        @Override public int width() { return lines().stream().mapToInt(Fonts::width).max().orElse(0); }
         @Override public int height() { return lines().size() * 11 - 3; }
 
         @Override
@@ -288,7 +289,7 @@ public class HudWidgets {
                 if (a % 45 == 0) {
                     String s = DIR[Math.floorMod(a / 45, 8)];
                     int c = a % 90 == 0 ? Theme.a() : 0xFFFFFF;
-                    g.drawString(MC.font, s, Math.round(x) - MC.font.width(s) / 2, 0, Draw.alpha(c, Math.max(0.1f, fade)), true);
+                    Fonts.draw(g, s, Math.round(x) - Fonts.width(s) / 2, 0, Draw.alpha(c, Math.max(0.1f, fade)), true);
                 } else g.fill(Math.round(x), 2, Math.round(x) + 1, 6, Draw.alpha(0xFFFFFF, fade * 0.6f));
             }
             for (float[] p : Waypoints.compass()) {
@@ -369,7 +370,7 @@ public class HudWidgets {
                 g.fill(x, 28 - h, x + 1, 28, Draw.alpha(c, 0.3f));
                 g.fill(x, 27 - h, x + 1, 29 - h, 0xFF000000 | c);
             }
-            g.drawString(MC.font, String.valueOf(max), 1, 1, 0xB0FFFFFF, true);
+            Fonts.draw(g, String.valueOf(max), 1, 1, 0xB0FFFFFF, true);
         }
     }
 
@@ -420,11 +421,11 @@ public class HudWidgets {
             for (Module m : SkipClientClient.MODULES.getModules()) {
                 if ((m.listed || all.value && !(m instanceof HudWidget) && !(m instanceof HudStyle) && !(m instanceof MotionBlurModule)) && (m.isEnabled() || anim.getOrDefault(m, 0f) > 0.02f)) l.add(m);
             }
-            l.sort((a, b) -> sort.index == 1 ? a.name.compareTo(b.name) : MC.font.width(b.name) - MC.font.width(a.name));
+            l.sort((a, b) -> sort.index == 1 ? a.name.compareTo(b.name) : Fonts.width(b.name) - Fonts.width(a.name));
             return l;
         }
 
-        @Override public int width() { return Math.max(mods().stream().mapToInt(m -> MC.font.width(m.name) + 6).max().orElse(0), editing() ? 60 : 0); }
+        @Override public int width() { return Math.max(mods().stream().mapToInt(m -> Fonts.width(m.name) + 6).max().orElse(0), editing() ? 60 : 0); }
         @Override public int height() { return Math.max(1, mods().size()) * 11; }
 
         @Override
@@ -435,12 +436,12 @@ public class HudWidgets {
             for (Module m : mods()) {
                 float a = Draw.ease(anim.getOrDefault(m, 0f), m.isEnabled() ? 1 : 0, 12);
                 anim.put(m, a);
-                int w = MC.font.width(m.name) + 6, yy = Math.round(y);
+                int w = Fonts.width(m.name) + 6, yy = Math.round(y);
                 int x = right ? full - Math.round(w * a) : Math.round(w * (a - 1));
                 int c = Theme.mix((float) (0.5 + 0.5 * Math.sin(System.currentTimeMillis() % 10000000L / 600.0 * wave.value - i * 0.5)));
                 g.fill(x, yy, x + w, yy + 11, Draw.alpha(0x0B0B12, 0.55f * a));
                 if (bar.value) g.fill(right ? x + w - 2 : x, yy, right ? x + w : x + 2, yy + 11, Draw.alpha(c, a));
-                g.drawString(MC.font, m.name, x + (right ? 1 : 4), yy + 2, Draw.alpha(c, Math.max(0.05f, a)), true);
+                Fonts.draw(g, m.name, x + (right ? 1 : 4), yy + 2, Draw.alpha(c, Math.max(0.05f, a)), true);
                 y += 11 * a;
                 i++;
             }
@@ -465,7 +466,7 @@ public class HudWidgets {
         protected void draw(GuiGraphics g) {
             long now = System.currentTimeMillis();
             Notifier.ENTRIES.removeIf(e -> now - e.born() > LIFE);
-            if (editing() && Notifier.ENTRIES.isEmpty()) g.drawString(MC.font, "Notifications", 4, 80, WHITE, true);
+            if (editing() && Notifier.ENTRIES.isEmpty()) Fonts.draw(g, "Notifications", 4, 80, WHITE, true);
             boolean right = posX.value > 50;
             int y = height() - 16;
             for (int i = Notifier.ENTRIES.size() - 1; i >= 0; i--, y -= 18) {
@@ -477,7 +478,7 @@ public class HudWidgets {
                 int c = e.on() ? Theme.a() : 0xFF4D5E;
                 Draw.round(g, x, y, W, 16, 5, Draw.alpha(0x0B0B12, 0.85f * p));
                 Draw.round(g, x + 3, y + 4, 2, 8, 1, Draw.alpha(c, p));
-                g.drawString(MC.font, Draw.fit(e.text(), W - 14), x + 9, y + 4, Draw.alpha(0xFFFFFF, Math.max(0.05f, p)), false);
+                Fonts.draw(g, Draw.fit(e.text(), W - 14), x + 9, y + 4, Draw.alpha(0xFFFFFF, Math.max(0.05f, p)), false);
                 int w = Math.round((W - 8) * (1 - age / (float) LIFE));
                 if (w > 0) g.fill(x + 4, y + 15, x + 4 + w, y + 16, Draw.alpha(c, p * 0.8f));
             }

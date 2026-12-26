@@ -4,6 +4,7 @@ import com.skipclient.client.Config;
 import com.skipclient.client.Lang;
 import com.skipclient.client.Theme;
 import com.skipclient.client.gui.Draw;
+import com.skipclient.client.gui.Fonts;
 import com.skipclient.client.module.Module;
 import com.skipclient.client.module.Notifier;
 import com.skipclient.client.module.Setting;
@@ -178,10 +179,11 @@ public class Waypoints extends Module {
         float s = scale.getf() * (out ? 0.8f : 1);
         String text = d < 1000 ? Math.round(d) + " m" : String.format(java.util.Locale.ROOT, "%.1f km", d / 1000);
         String label = p.label();
-        int nw = MC.font.width(label), tw = MC.font.width(text), bw = Math.max(nw, tw) + 8;
+        int nw = Fonts.width(label), tw = Fonts.width(text), bw = Math.max(nw, tw) + 8;
         g.pose().pushMatrix();
         g.pose().translate(x, y);
         g.pose().scale(s, s);
+        Fonts.zoom(s);
         Draw.glow(g, 0, 0, 11, c, 0.6f);
         g.pose().pushMatrix();
         g.pose().rotate((float) Math.PI / 4);
@@ -190,9 +192,10 @@ public class Waypoints extends Module {
         g.pose().popMatrix();
         if (!out) {
             Draw.round(g, -bw / 2, -34, bw, 23, 5, 0x960B0B12);
-            g.drawString(MC.font, label, -nw / 2, -31, 0xFFFFFFFF, true);
-            g.drawString(MC.font, text, -tw / 2, -21, 0xFF000000 | Theme.lerp(c, 0xFFFFFF, 0.35f), true);
+            Fonts.draw(g, label, -nw / 2, -31, 0xFFFFFFFF, true);
+            Fonts.draw(g, text, -tw / 2, -21, 0xFF000000 | Theme.lerp(c, 0xFFFFFF, 0.35f), true);
         }
+        Fonts.zoom(1);
         g.pose().popMatrix();
     }
 

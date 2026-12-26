@@ -1,6 +1,7 @@
 package com.skipclient.client.module;
 
 import com.skipclient.client.SkipClientClient;
+import com.skipclient.client.gui.Fonts;
 import com.skipclient.client.gui.HudEditScreen;
 import net.minecraft.client.Minecraft;
 import com.skipclient.client.module.impl.HudStyle;
@@ -91,9 +92,14 @@ public abstract class HudWidget extends Module {
         g.pose().pushMatrix();
         g.pose().translate(boxX(), boxY());
         g.pose().scale(scale.getf(), scale.getf());
+        Fonts.zoom(scale.getf());
         if (background.value) HudStyle.box(g, w + 8, h + 6);
         g.pose().translate(4, 3);
-        draw(g);
+        try {
+            draw(g);
+        } finally {
+            Fonts.zoom(1);
+        }
         g.pose().popMatrix();
     }
 }

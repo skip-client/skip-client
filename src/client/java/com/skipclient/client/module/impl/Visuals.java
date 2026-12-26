@@ -216,15 +216,21 @@ public class Visuals {
     public static class MenuStyle extends Module {
         public static float aura = 1, opacity = 0.95f, speed = 1;
         public static boolean beat = true;
+        private static MenuStyle self;
+        private final Setting.Mode font = add(new Setting.Mode("Font", 0, "Smooth", "Minecraft"));
         private final Setting.Slider power = add(new Setting.Slider("Aura", 0, 2, 0.1, 1.3, "x"));
         private final Setting.Slider fast = add(new Setting.Slider("Aura Speed", 0.2, 4, 0.1, 1, "x"));
         private final Setting.Slider panel = add(new Setting.Slider("Panel Opacity", 40, 100, 5, 85, "%"));
         private final Setting.Bool music = add(new Setting.Bool("React To Music", true));
 
         MenuStyle() {
-            super("Menu Style", Category.VISUAL, "Siła aury i przezroczystość menu");
+            super("Menu Style", Category.VISUAL, "Czcionka, siła aury i przezroczystość menu");
             listed = false;
+            self = this;
         }
+
+        /** Dziala tez przy wylaczonym module. */
+        public static boolean smoothFont() { return self == null || self.font.index == 0; }
 
         @Override protected void onEnable() { onSettingChanged(); }
 

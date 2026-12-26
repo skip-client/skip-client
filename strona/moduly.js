@@ -124,7 +124,7 @@ window.MODULY = [
 	[3, "Hit Marker", "Krzyżyk na celowniku po trafieniu", "Cross on the crosshair after a hit"],
 	[3, "Low Health", "Czerwone krawędzie, gdy masz mało HP", "Red edges when your HP is low"],
 	[3, "Cinematic Camera", "Płynny ruch kamery jak na filmach", "Smooth camera like in films"],
-	[3, "Menu Style", "Siła aury i przezroczystość menu", "Aura strength and menu opacity"],
+	[3, "Menu Style", "Czcionka, siła aury i przezroczystość menu", "Font, aura strength and menu opacity"],
 	[3, "Hand Animations", "Pozycja, rozmiar i ruch itemu w ręce", "Position, size and motion of the held item"],
 	[3, "Fullbright", "Jasno w jaskiniach i w nocy", "Bright caves and nights"],
 	[3, "Custom Crosshair", "Własny celownik zamiast zwykłego", "Your own crosshair"],

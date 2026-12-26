@@ -101,9 +101,8 @@ public class Draw {
     }
 
     public static String fit(String s, int w) {
-        var font = Minecraft.getInstance().font;
-        if (font.width(s) <= w) return s;
-        while (!s.isEmpty() && font.width(s + "...") > w) s = s.substring(0, s.length() - 1);
+        if (Fonts.width(s) <= w) return s;
+        while (!s.isEmpty() && Fonts.width(s + "...") > w) s = s.substring(0, s.length() - 1);
         return s + "...";
     }
 

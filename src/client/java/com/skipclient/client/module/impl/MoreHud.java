@@ -3,6 +3,7 @@ package com.skipclient.client.module.impl;
 import com.skipclient.client.SkipClientClient;
 import com.skipclient.client.Theme;
 import com.skipclient.client.gui.Draw;
+import com.skipclient.client.gui.Fonts;
 import com.skipclient.client.module.HudWidget;
 import com.skipclient.client.module.Module;
 import com.skipclient.client.module.Setting;
@@ -192,7 +193,7 @@ public class MoreHud {
                 Draw.bar(g, x + 1, 17, 16, 3, MC.player.getCooldowns().getCooldownPercent(s, 0));
                 x += 18;
             }
-            if (x == 0) g.drawString(MC.font, "Cooldowns", 4, 6, WHITE, true);
+            if (x == 0) Fonts.draw(g, "Cooldowns", 4, 6, WHITE, true);
         }
     }
 
@@ -207,7 +208,7 @@ public class MoreHud {
 
         Lows() { super("1% Low FPS", "Najgorsze klatki, czyli przycięcia", 14, 8); }
 
-        @Override public int width() { return MC.font.width(text); }
+        @Override public int width() { return Fonts.width(text); }
         @Override public int height() { return 8; }
 
         @Override
@@ -376,19 +377,14 @@ public class MoreHud {
 
         private String rest() { return info.value ? "  " + MC.getFps() + " fps  " + HudWidgets.ping() + " ms" : ""; }
 
-        @Override public int width() { return MC.font.width(name.value) + MC.font.width(rest()) + 2; }
+        @Override public int width() { return Fonts.width(name.value) + Fonts.width(rest()) + 2; }
         @Override public int height() { return 10; }
 
         @Override
         protected void draw(GuiGraphics g) {
-            int x = 0;
             float t = System.currentTimeMillis() % 100000L / 1000f;
-            for (int i = 0; i < name.value.length(); i++) {
-                String c = name.value.substring(i, i + 1);
-                g.drawString(MC.font, c, x, 1, 0xFF000000 | Theme.mix((float) (0.5 + 0.5 * Math.sin(t * 2 - i * 0.4))), true);
-                x += MC.font.width(c);
-            }
-            g.drawString(MC.font, rest(), x, 1, 0xFFD0D0DC, true);
+            Fonts.letters(g, name.value, 0, 1, i -> Theme.mix((float) (0.5 + 0.5 * Math.sin(t * 2 - i * 0.4))), 1, true);
+            Fonts.draw(g, rest(), Fonts.width(name.value), 1, 0xFFD0D0DC, true);
         }
     }
 
@@ -438,7 +434,7 @@ public class MoreHud {
 
         @Override
         protected void draw(GuiGraphics g) {
-            if (ratio == 0) g.drawString(MC.font, "Custom Image", 0, 6, WHITE, true);
+            if (ratio == 0) Fonts.draw(g, "Custom Image", 0, 6, WHITE, true);
             else Draw.tex(g, ID, 0, 0, width(), height(), Draw.alpha(0xFFFFFF, opacity.getf() / 100));
         }
     }
