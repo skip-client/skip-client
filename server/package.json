@@ -1,0 +1,7 @@
+{
+  "name": "skip-client-online",
+  "private": true,
+  "type": "module",
+  "scripts": { "deploy": "wrangler deploy", "dev": "wrangler dev", "start": "node node.js" },
+  "devDependencies": { "wrangler": "^4.0.0" }
+}

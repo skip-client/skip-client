@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Robi wydanie na GitHubie: jar + paczka mods (zip). Strona sama bierze pliki z najnowszego wydania. Odpala to build.yml.
+set -euo pipefail
+wersja=$(sed -n 's/^version=//p' gradle.properties | tr -d '\r'); tag="v$wersja"
+jar="build/libs/skip-client-$wersja.jar"; zip="skip-client-$wersja-mods.zip"
+[ -f "$jar" ] || { echo "::error::Nie ma pliku $jar"; exit 1; }
+rm -rf _wydanie _paczka; mkdir _wydanie _paczka
+
+cp build/libs/mods/*.jar _paczka/ 2>/dev/null || cp "$jar" _paczka/
+cat > _paczka/CZYTAJ.txt <<TXT
+Skip Client $wersja, Minecraft 1.21.11 (Fabric)
+
+Przenieś wszystkie pliki .jar z tej paczki do folderu mods w grze.
+Menu otwiera prawy Shift.
+
+Skip Client:   https://github.com/$GITHUB_REPOSITORY
+Fabric API:    https://github.com/FabricMC/fabric-api (licencja Apache 2.0)
+ViaFabricPlus: https://github.com/ViaVersion/ViaFabricPlus (licencja GPL 3.0, tam jest kod źródłowy)
+TXT
+(cd _paczka && zip -q -X "../_wydanie/$zip" ./*)
+cp "$jar" _wydanie/
+
+online=false; grep -qE '^[[:space:]]*https?://' src/main/resources/assets/skip-client/online.txt && online=true
+dane=$(jq -cn --argjson online "$online" --arg sha256 "$(sha256sum "$jar" | cut -d' ' -f1)" \
+  --argjson mody "$(ls _paczka/*.jar | sed 's|.*/||; s|\.jar$||' | jq -R . | jq -s .)" '$ARGS.named')
+cat > _notatki.md <<TXT
+Minecraft 1.21.11, Fabric. Najprościej: pobierz \`$zip\`, rozpakuj i wrzuć pliki do folderu \`mods\`.
+
+<!--skip $dane -->
+TXT
+rm -rf _paczka
+
+if gh release view "$tag" > /dev/null 2>&1; then
+  gh release upload "$tag" _wydanie/* --clobber
+  gh release edit "$tag" --notes-file _notatki.md --latest
+else
+  gh release create "$tag" _wydanie/* --title "Skip Client $wersja" --notes-file _notatki.md --target "$GITHUB_SHA" --latest
+fi

@@ -1,0 +1,2 @@
+# Adres Twojego serwera kosmetykow, np. https://skip-client-online.TWOJA-NAZWA.workers.dev
+# Dopoki nie ma tu adresu, nic nie jest nigdzie wysylane. Jak go postawic: README, "Kosmetyki online".

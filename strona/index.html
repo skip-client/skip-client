@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Skip Client</title>
+<meta name="claude:search" content="Download page for Skip Client, a free Minecraft PvP client mod for Fabric 1.21.11. Visitors download the jar, dress a rotating 3D blocky character in wings, capes, weapons and pets, look at the in-game menu, follow three install steps and search a list of 181 modules. Pixel sunset look, Polish and English. Similar to a Lunar Client style landing page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Darmowy mod do PvP na Minecraft 1.21.11: 181 modułów, własne menu, muzyka w grze i kosmetyki.">
+<meta property="og:title" content="Skip Client">
+<meta property="og:description" content="Darmowy mod do PvP na Minecraft 1.21.11: 181 modułów, własne menu, muzyka w grze i kosmetyki.">
+<meta property="og:image" content="__ADRES__img/podglad.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1b1440">
+<link rel="icon" href="img/ikona.png">
+<style>
+@font-face{font-family:Jersey;src:url(font/jersey-15-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:Jersey;src:url(font/jersey-15-latin-ext-400-normal.woff2);font-display:swap;unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:Rubik;src:url(font/rubik-latin-wght-normal.woff2);font-weight:300 900;font-display:swap}
+@font-face{font-family:Rubik;src:url(font/rubik-latin-ext-wght-normal.woff2);font-weight:300 900;font-display:swap;unicode-range:U+0100-02FF,U+1E00-1EFF}
+:root{color-scheme:dark;--noc:#1b1440;--noc2:#2a1d5c;--sliwka:#45226b;--roz:#c74a70;--slonce:#ffcf5c;--zar:#e88a2f;--jasny:#fff3e2;--cichy:#cdbfe0;--lod:#5fdcff;--n:6px;
+--naroza:polygon(0 var(--n),var(--n) var(--n),var(--n) 0,calc(100% - var(--n)) 0,calc(100% - var(--n)) var(--n),100% var(--n),100% calc(100% - var(--n)),calc(100% - var(--n)) calc(100% - var(--n)),calc(100% - var(--n)) 100%,var(--n) 100%,var(--n) calc(100% - var(--n)),0 calc(100% - var(--n)))}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;font-synthesis:none}
+body{margin:0;background:var(--noc);color:var(--jasny);font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Jersey,Rubik,sans-serif;font-weight:400;line-height:1;margin:0;text-wrap:balance}
+h2{font-size:clamp(38px,5vw,60px)}p{margin:0;max-width:62ch;text-wrap:pretty}a{color:inherit}img{display:block;max-width:100%}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--lod);outline-offset:3px}
+.w{width:min(1240px,100% - 40px);margin-inline:auto}
+.guzik{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:10px 26px 15px;background:var(--slonce);color:var(--noc);font:400 25px/1.1 Jersey,sans-serif;text-decoration:none;clip-path:var(--naroza);box-shadow:inset 0 -6px 0 var(--zar)}
+.guzik:hover{background:#ffe08d}.guzik:active{box-shadow:inset 0 0 0 var(--zar);padding-block:13px 12px}
+.guzik:focus-visible,.chip:focus-visible,.co button:focus-visible{outline:3px solid var(--noc);outline-offset:-9px}
+.guzik.drugi{background:var(--noc2);color:var(--jasny);box-shadow:inset 0 -6px 0 #150f33}.guzik.drugi:hover{background:#3a2a78}
+.guzik.drugi:focus-visible{outline-color:var(--lod)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;isolation:isolate;background:linear-gradient(#1b1440,#45226b 45%,#c74a70 80%,#1b1440)}
+#niebo{position:absolute;inset:0;width:100%;height:100%;z-index:-1;image-rendering:pixelated}
+nav{display:flex;align-items:center;gap:8px 28px;padding-block:18px}
+nav .znak{display:flex;align-items:center;gap:12px;font:400 27px Jersey,sans-serif;text-decoration:none;margin-right:auto}
+nav a:not(.znak){padding:10px 0;text-decoration:none}nav a:not(.znak):hover{text-decoration:underline;text-underline-offset:6px}
+nav button{min-width:48px;min-height:44px;background:rgba(27,20,64,.65);clip-path:var(--naroza);font:400 21px Jersey,sans-serif}nav button:focus-visible{outline-offset:-7px}
+.dwa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);align-items:center;gap:24px 40px;min-height:min(760px,calc(100vh - 80px));padding-bottom:110px}
+h1{font-size:clamp(76px,10.4vw,150px);line-height:.8}
+.dwa .opis{font-size:clamp(17px,1.5vw,20px);margin:22px 0 28px;max-width:44ch}
+.rzad{display:flex;flex-wrap:wrap;gap:14px}
+#stan{margin-top:20px;font-weight:500}#stan+p{color:var(--cichy);font-size:15px;max-width:54ch}
+@media(max-width:640px){nav a:not(.znak){display:none}.guzik{flex:1 1 220px}}
+@media(max-width:820px){.dwa{grid-template-columns:minmax(0,1fr);padding:22px 0 90px;min-height:0}}
+
+.szafa{--u:10px;display:grid;justify-items:center;gap:14px}
+.scena{width:100%;height:calc(var(--u)*46);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.scena:active{cursor:grabbing}.scena:focus-visible{outline-offset:-4px}
+#postac{display:block;width:100%;height:100%}img#postac{object-fit:contain}
+.co,.wybor{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.co button,.chip{min-height:44px;padding:8px 16px;background:rgba(27,20,64,.82);clip-path:var(--naroza);font:400 20px Jersey,sans-serif}
+.co button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--lod);color:var(--noc)}
+.co button:not([aria-pressed=true]):focus-visible,.chip:not([aria-pressed=true]):focus-visible{outline-color:var(--lod);outline-offset:-7px}
+.wybor{min-height:58px}
+.wybor button{width:58px;height:58px;padding:9px;background:rgba(27,20,64,.82);clip-path:var(--naroza);display:grid;place-items:center}
+.wybor button:hover{background:var(--noc2)}.wybor button:focus-visible{outline-offset:-6px}
+.wybor button[aria-pressed=true]{background:var(--lod)}.wybor img{width:40px;height:40px;object-fit:contain}.wybor .pix{image-rendering:pixelated}
+.wybor svg{width:26px;height:26px}.wybor button[aria-pressed=true] svg{color:var(--noc)}
+@media(max-width:1100px){.szafa{--u:8px}.wybor button{width:50px;height:50px;padding:7px}.wybor img{width:36px;height:36px}}
+</style>
+<header class="hero" id="gora">
+	<canvas id="niebo" aria-hidden="true"></canvas>
+	<nav class="w">
+		<a class="znak" href="#gora"><img src="img/ikona.png" width="40" height="40" alt="">Skip Client</a>
+		<a href="#instalacja" data-en="Install">Instalacja</a>
+		<a href="#moduly" data-en="Modules">Moduły</a>
+		<a href="#pytania" data-en="Questions">Pytania</a>
+		<button id="jezyk" aria-label="Switch to English">EN</button>
+	</nav>
+	<div class="w dwa">
+		<div id="napis">
+			<h1>Skip Client</h1>
+			<p class="opis" data-en="A free PvP mod for Minecraft 1.21.11 with 181 modules, its own menu, music in game and cosmetics. Try a few on right here.">Darmowy mod do PvP na Minecraft 1.21.11: 181 modułów, własne menu, muzyka w grze i kosmetyki. Kilka przymierzysz od razu tutaj.</p>
+			<div class="rzad">
+				<a class="guzik" data-plik="jar" href="#gora" data-en="Download the jar">Pobierz jara</a>
+				<a class="guzik drugi" data-plik="zip" href="#gora" data-en="Pack with Fabric API">Paczka z Fabric API</a>
+			</div>
+			<p id="stan" role="status"></p>
+			<p id="dopisek" data-en="The jar on its own also needs Fabric API. The pack already has it.">Do samego jara potrzebujesz jeszcze Fabric API. W paczce już jest.</p>
+		</div>
+		<div class="szafa">
+			<div class="scena" id="scena" tabindex="0" role="img" aria-label="Postać w kosmetykach Skip Client. Obracasz strzałkami w lewo i w prawo."><canvas id="postac"></canvas></div>
+			<div class="co" id="co"></div>
+			<div class="wybor" id="wybor"></div>
+		</div>
+	</div>
+</header>
+
+<style>
+.menu{padding:70px 0 120px}
+.menu .w>p{margin:16px 0 34px;font-size:19px;color:var(--cichy)}
+.okna{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:start}
+.okna [role=tablist]{display:grid;gap:8px}
+.okna [role=tab]{text-align:left;padding:16px 20px;clip-path:var(--naroza)}
+.okna [role=tab] strong{display:block;font:400 27px/1.1 Jersey,sans-serif}.okna [role=tab] span{display:block;margin-top:6px;font-size:16px;line-height:1.45;color:var(--cichy)}
+.okna [role=tab]:hover{background:var(--noc2)}.okna [role=tab]:focus-visible{outline-offset:-8px}
+.okna [aria-selected=true]{background:var(--sliwka)!important}
+.rama{--n:10px;clip-path:var(--naroza);background:var(--sliwka);padding:10px}.rama img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.klawisze{display:flex;flex-wrap:wrap;gap:18px 40px;margin:44px 0 0;padding:0;list-style:none}.klawisze li{display:flex;align-items:center;gap:14px}
+kbd{display:inline-block;min-width:44px;text-align:center;padding:9px 14px 14px;background:var(--jasny);color:var(--noc);font:400 21px/1 Jersey,sans-serif;clip-path:var(--naroza);box-shadow:inset 0 -6px 0 #cbb6c9}
+@media(max-width:820px){.okna{grid-template-columns:minmax(0,1fr)}.rama{order:-1}.okna [role=tablist]{grid-template-columns:repeat(2,minmax(0,1fr))}.okna [role=tab]{padding:12px 14px}.okna [role=tab] span{font-size:15px}}
+@media(max-width:480px){.okna [role=tablist]{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="menu"><div class="w">
+	<h2 data-en="Everything sits under Right Shift">Wszystko jest pod prawym Shiftem</h2>
+	<p data-en="Turn modules on, move the HUD around, change the theme and save it all as a config.">Włączasz moduły, przesuwasz HUD, zmieniasz motyw i zapisujesz to jako swój config.</p>
+	<div class="okna">
+		<div role="tablist" id="karty">
+			<button role="tab" data-img="menu"><strong>Menu</strong><span data-en="Search, 17 themes and an animated aura behind it.">Wyszukiwarka, 17 motywów i ruszająca się aura w tle.</span></button>
+			<button role="tab" data-img="hud"><strong>HUD</strong><span data-en="FPS, CPS, keystrokes, compass, armor and dozens more, each where you want it.">FPS, CPS, klawisze, kompas, zbroja i dziesiątki innych, każdy tam, gdzie chcesz.</span></button>
+			<button role="tab" data-img="muzyka"><strong data-en="Music">Muzyka</strong><span data-en="Your MP3s, radio, Spotify and YouTube, controlled from the game.">Twoje MP3, radio, Spotify i YouTube, sterowane z gry.</span></button>
+			<button role="tab" data-img="start"><strong data-en="Main screen">Ekran startowy</strong><span data-en="Its own sky and a button to your last server.">Własne niebo i przycisk do ostatniego serwera.</span></button>
+		</div>
+		<div class="rama" role="tabpanel"><img id="okno" src="img/menu-pl.webp" width="1600" height="900" alt="Menu Skip Client"></div>
+	</div>
+	<ul class="klawisze">
+		<li><kbd data-en="Right Shift">Prawy Shift</kbd><span>menu</span></li>
+		<li><kbd data-en="Right Ctrl">Prawy Ctrl</kbd><span data-en="move the HUD">układanie HUD-u</span></li>
+		<li><kbd>C</kbd><span>zoom</span></li>
+		<li><span style="white-space:nowrap"><kbd>[</kbd> <kbd>]</kbd> <kbd>\</kbd></span><span data-en="previous, next, pause">poprzedni, następny, pauza</span></li>
+	</ul>
+</div></section>
+
+<style>
+.schodki{height:32px;-webkit-mask:var(--s) 0 0/320px 32px repeat-x;mask:var(--s) 0 0/320px 32px repeat-x;margin-bottom:-1px;
+--s:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 32' shape-rendering='crispEdges'%3E%3Cpath d='M0 32V16h24V8h32v8h24v8h40v-8h16V0h40v8h24v16h32v-8h24V8h24v8h16v16z'/%3E%3C/svg%3E")}
+.instal{background:var(--slonce);color:var(--noc);padding:44px 0 84px}
+.kroki{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.kroki li{display:grid;grid-template-rows:auto auto 1fr;gap:12px;align-content:start}
+.kroki .nr{font:400 131px/.8 Jersey,sans-serif;color:#d4691c}.kroki h3{font-size:33px}
+.kroki .guzik{background:var(--noc);color:var(--jasny);box-shadow:inset 0 -6px 0 #0c0824;font-size:19px;margin-top:18px}.kroki .guzik:hover{background:var(--sliwka)}.kroki .guzik:focus-visible{outline-color:var(--lod)}
+.kroki kbd{background:var(--noc);color:var(--jasny);box-shadow:inset 0 -6px 0 #0c0824}.sciezka{margin-top:22px;display:grid;gap:8px}.sciezka .chip{background:rgba(27,20,64,.14);color:var(--noc)}.sciezka .chip[aria-pressed=true]{background:var(--noc);color:var(--jasny)}
+.sciezka .chip:focus-visible{outline-color:var(--roz)!important}
+.sciezka code{display:block;padding:14px 16px;background:var(--noc);color:var(--jasny);clip-path:var(--naroza);font:15px/1.45 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.instal :focus-visible{outline-color:var(--roz)}
+@media(max-width:900px){.kroki{grid-template-columns:minmax(0,1fr)}.kroki li{grid-template-columns:84px minmax(0,1fr);grid-template-rows:auto auto;column-gap:16px}.kroki .nr{grid-row:1/3;font-size:92px}.kroki li>*:not(.nr){grid-column:2}}
+@media(max-width:480px){.kroki li{grid-template-columns:52px minmax(0,1fr)}.kroki .nr{font-size:64px}}
+</style>
+<div class="schodki" style="background:var(--slonce)"></div>
+<section class="instal" id="instalacja"><div class="w">
+	<h2 data-en="Three steps to install">Instalacja w trzech krokach</h2>
+	<ol class="kroki">
+		<li><span class="nr" aria-hidden="true">1</span><h3 data-en="Install Fabric">Zainstaluj Fabric</h3>
+			<div><p data-en="Open the installer, choose version 1.21.11 and click Install. Run the plain game once before that if you never played this version.">Odpal instalator, wybierz wersję 1.21.11 i kliknij Install. Jeśli nie grałeś jeszcze na tej wersji, włącz ją najpierw raz bez modów.</p>
+			<a class="guzik" href="https://fabricmc.net/use/installer/" data-en="Go to fabricmc.net">Otwórz fabricmc.net</a></div></li>
+		<li><span class="nr" aria-hidden="true">2</span><h3 data-en="Drop the files into mods">Wrzuć pliki do folderu mods</h3>
+			<div><p data-en="Unzip the pack and move the files inside to this folder. Create the folder if it is missing.">Rozpakuj paczkę i przenieś pliki ze środka do tego folderu. Jak go nie ma, utwórz go.</p>
+			<a class="guzik" data-plik="zip" href="#gora" data-en="Download the pack">Pobierz paczkę</a>
+			<div class="sciezka"><div class="rzad" id="systemy" style="gap:8px"></div><code id="sciezka"></code><button class="chip" id="kopiuj" style="justify-self:start" data-en="Copy the path">Kopiuj ścieżkę</button></div></div></li>
+		<li><span class="nr" aria-hidden="true">3</span><h3 data-en="Play">Graj</h3>
+			<div><p data-en="Choose the Fabric 1.21.11 profile in the launcher and press Play. In game, press this key:">W launcherze wybierz profil Fabric 1.21.11 i kliknij Graj. W grze wciśnij ten klawisz:</p>
+			<p style="margin-top:20px"><kbd data-en="Right Shift">Prawy Shift</kbd></p></div></li>
+	</ol>
+</div></section>
+<div style="background:var(--slonce)"><div class="schodki" style="background:var(--noc)"></div></div>
+
+<style>
+.lista{padding:60px 0 110px}
+.szukaj{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 26px;align-items:center}
+.szukaj input{flex:1 1 260px;min-height:50px;padding:8px 18px;border:0;background:var(--jasny);color:var(--noc);clip-path:var(--naroza);font-size:17px}.szukaj input::placeholder{color:#6d5d80;opacity:1}
+.szukaj input:focus-visible{outline:3px solid var(--roz);outline-offset:-7px}
+.szukaj .chip{background:var(--noc2)}.szukaj .chip[aria-pressed=true]{background:var(--lod)}
+.mody{list-style:none;margin:0;padding:0;columns:3 300px;column-gap:40px}
+.mody li{break-inside:avoid;padding:11px 0;border-bottom:2px solid var(--noc2)}
+.mody strong{font-weight:600;font-size:18px;display:block}.mody span{color:var(--cichy);font-size:16px;display:block;line-height:1.4}
+#wiecej{margin-top:30px}#nic{font-size:19px}
+</style>
+<section class="lista" id="moduly"><div class="w">
+	<h2 data-en="Find a module">Znajdź moduł</h2>
+	<div class="szukaj"><input id="szukaj" type="search" placeholder="Zoom, totem, FPS" aria-label="Szukaj modułu" autocomplete="off"><span class="rzad" id="grupy" style="gap:8px"></span></div>
+	<ul class="mody" id="mody"></ul>
+	<p id="nic" hidden></p>
+	<button class="guzik drugi" id="wiecej"></button>
+</div></section>
+
+<style>
+.pyt{background:var(--sliwka);padding:44px 0 90px}
+.pyt .w{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px 60px}
+details{border-bottom:3px solid #6a3d94}summary{display:flex;justify-content:space-between;gap:20px;align-items:center;min-height:64px;padding:12px 0;cursor:pointer;list-style:none;font:400 26px/1.2 Jersey,sans-serif}
+summary::-webkit-details-marker{display:none}summary::after{content:"";flex:none;width:18px;height:18px;background:linear-gradient(var(--slonce) 0 0) 50%/100% 6px no-repeat,linear-gradient(var(--slonce) 0 0) 50%/6px 100% no-repeat}
+details[open] summary::after{background:linear-gradient(var(--slonce) 0 0) 50%/100% 6px no-repeat}
+details p{padding:0 0 22px}details code{font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+footer{background:#120c2e;padding:44px 0 60px;color:var(--cichy);font-size:15px}footer .w{display:flex;flex-wrap:wrap;gap:20px 60px;justify-content:space-between;align-items:center}footer strong{color:var(--jasny);font:400 28px Jersey,sans-serif;display:block}
+@media(max-width:820px){.pyt .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="schodki" style="background:var(--sliwka)"></div>
+<section class="pyt" id="pytania"><div class="w">
+	<h2 data-en="Before you download">Zanim pobierzesz</h2>
+	<div>
+		<details open><summary data-en="Is this a cheat?">Czy to cheat?</summary><p data-en="No. There is no killaura, triggerbot or ESP here, and the Reach module only shows the distance of your own hit. Skip Client changes what you see and hear, and helps with FPS.">Nie. Nie ma tu killaury, triggerbota ani ESP, a moduł Reach tylko pokazuje dystans Twojego trafienia. Skip Client zmienia to, co widzisz i słyszysz, i pomaga z FPS.</p></details>
+		<details><summary data-en="Can I get banned?">Czy mogę dostać bana?</summary><p data-en="The mod does not play for you, but every server has its own rules. Check the list of allowed mods before you join, and turn off what a server does not accept.">Mod nie gra za Ciebie, ale każdy serwer ma swoje zasady. Zanim wejdziesz, sprawdź listę dozwolonych modów i wyłącz to, czego serwer nie akceptuje.</p></details>
+		<details><summary data-en="Will other players see my cosmetics?">Czy inni zobaczą moje kosmetyki?</summary><p id="online" data-en="For now only you see them. Once the Skip Online server is up, other Skip Client players will see them too.">Na razie widzisz je tylko Ty. Gdy ruszy serwer Skip Online, zobaczą je też inni gracze ze Skip Client.</p></details>
+		<details><summary data-en="My server runs another version">Mój serwer jest na innej wersji</summary><p data-en="Use ViaFabricPlus, which comes in the pack. You pick the server version in Skip Client, under Settings.">Użyj ViaFabricPlus, jest w paczce. Wersję serwera wybierasz w Skip Client, w Ustawieniach.</p></details>
+		<details><summary data-en="How do I know the file is safe?">Skąd mam wiedzieć, że plik jest bezpieczny?</summary><p data-en="GitHub builds the jar straight from the code and puts it here, nobody uploads it by hand.">Jar buduje GitHub prosto z kodu i sam go tu wstawia, nikt nie wrzuca go ręcznie.</p><p id="suma" hidden></p></details>
+		<details><summary data-en="The game does not start">Gra się nie włącza</summary><p data-en="Check three things: the launcher runs the Fabric 1.21.11 profile, Fabric API is in the mods folder, and there is only one Skip Client jar in it. If it still fails, report it and attach latest.log from the logs folder.">Sprawdź trzy rzeczy: czy launcher odpala profil Fabric 1.21.11, czy w folderze mods jest Fabric API i czy leży tam tylko jeden jar Skip Client. Jak dalej nic, zgłoś błąd i dołącz plik latest.log z folderu logs.</p><p id="zglos" hidden></p></details>
+	</div>
+</div></section>
+<footer><div class="w">
+	<p><strong>Skip Client</strong><span data-en="A fan-made mod. Not an official Minecraft product, not approved by or associated with Mojang or Microsoft.">Fanowski mod. To nie jest oficjalny produkt Minecrafta i nie jest zatwierdzony ani powiązany z Mojang czy Microsoftem.</span></p>
+	<a id="kod" hidden data-en="Code on GitHub">Kod na GitHubie</a>
+</div></footer>
+
+<script src="moduly.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),spokoj=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const el=(t,o={},...k)=>{const e=document.createElement(t);for(const a in o)a in e&&a!=='list'?e[a]=o[a]:e.setAttribute(a,o[a]);e.append(...k);return e};
+let en=false,wersja=null,repo='',zapas='';const T=(p,e)=>en?e:p;
+try{const z=localStorage.getItem('jezyk');en=z?z==='en':!/^pl/i.test(navigator.language)}catch{en=!/^pl/i.test(navigator.language)}
+
+/* ---------- niebo: aura z kwadracikow ---------- */
+const niebo=$('niebo'),g2=niebo.getContext('2d');
+const hex=c=>{const n=parseInt(c,16);return(255<<24|(n&255)<<16|(n>>8&255)<<8|n>>16)>>>0};
+const PAL=['1b1442','281850','3a1f62','52256f','732e78','9b3a78','c74a70','e8655f','ff8a57','ffb060','ffd27a'].map(hex);
+const BAY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>v/16-.5);
+let K,R,baza,maska,obraz,piks,gwiazdy=[],kom=8;
+const los=n=>{const s=Math.sin(n*127.1)*43758.5453;return s-Math.floor(s)};
+function rozmiar(){
+	const r=niebo.getBoundingClientRect(),s=$('scena').getBoundingClientRect();if(!r.width)return;
+	kom=r.width<700?6:8;K=Math.ceil(r.width/kom);R=Math.ceil(r.height/kom);niebo.width=K;niebo.height=R;
+	obraz=g2.createImageData(K,R);piks=new Uint32Array(obraz.data.buffer);baza=new Float32Array(K*R);maska=new Uint32Array(K*R);gwiazdy=[];
+	const sx=(s.left+s.width/2-r.left)/kom,sy=(s.top+s.height*.4-r.top)/kom,zas=Math.max(50,Math.min(K*.62,110)),b=Math.round(s.height*.3/kom);
+	const e=$('napis').getBoundingClientRect(),n=[(e.left-r.left)/kom-1,(e.top-r.top)/kom,(e.right-r.left)/kom,(e.bottom-r.top)/kom+1];
+	const gora=(x,a,h,k)=>{const q=Math.floor(x/4);return Math.round((h+Math.sin(q*a)*k+Math.sin(q*a*2.7+1)*k*.5+los(q+k)*1.6)/2)*2};
+	for(let x=0;x<K;x++){
+		const h1=gora(x,.21,17,5),h2=gora(x+90,.33,11,4),h3=gora(x+30,.5,5,2);
+		for(let y=0;y<R;y++){const i=y*K+x,d=Math.hypot(x-sx,(y-sy)*1.15)/zas,dol=R-y;
+			baza[i]=9.4-d*9+Math.max(0,y/R-.45)*3.2;
+			const ax=Math.abs(x-sx),ay=Math.abs(y-sy);
+			if(ax<b&&ay<b&&!(ax>b-3&&ay>b-3))maska[i]=ax<b-3&&ay<b-3?hex('fff0b8'):hex('ffe08a');
+			if(dol<=h1)maska[i]=hex(dol>h1-2?'9b3f7c':'82336f');
+			if(dol<=h2)maska[i]=hex(dol>h2-2?'5e2b72':'4b2264');
+			if(dol<=h3)maska[i]=hex('1b1440');
+			if(!maska[i]&&baza[i]<2.6&&y<R*.7&&los(i)>.993&&(x<n[0]||x>n[2]||y<n[1]||y>n[3]))gwiazdy.push(i)}}
+	maluj(performance.now())}
+const chmury=[[.02,.2,22],[.3,.11,16],[.5,.47,26],[.78,.08,20],[.9,.42,24],[.18,.56,20]];
+function maluj(t){t/=1000;
+	for(let y=0,i=0;y<R;y++){const w=Math.sin(y*.09+t*.35)*2.2,b4=(y&3)*4;
+		for(let x=0;x<K;x++,i++){if(maska[i]){piks[i]=maska[i];continue}
+			const v=baza[i]+Math.sin(x*.07+w+t*.5)*.75+Math.sin((x+y)*.045-t*.4)*.6+BAY[b4+(x&3)]*.9;
+			piks[i]=PAL[v<0?0:v>10?10:v|0]}}
+	for(const s of gwiazdy)if(Math.sin(t*1.4+s)>-.5)piks[s]=los(s+1)>.6?0xffe2f3ff:0xffc39ab8;
+	for(const[cx,cy,dl]of chmury){const X=Math.floor((cx*K+t*(1+cy*2))%(K+dl*2))-dl,Y=Math.floor(cy*R);
+		for(let r=0;r<4;r++){const a=[4,0,2,7][r],o=dl-[9,3,0,5][r];for(let c=a;c<o;c++){const x=X+c,i=(Y+r)*K+x;if(x>=0&&x<K&&!maska[i]&&baza[i]>5.2){const v=baza[i]+(r<2?2.3:1.5);piks[i]=PAL[v<1?1:v>10?10:v|0]}}}}
+	g2.putImageData(obraz,0,0)}
+let widac=true,ost=0;const oko=new IntersectionObserver(e=>widac=e[0].isIntersecting);oko.observe(niebo);
+const roz=new ResizeObserver(rozmiar);roz.observe(niebo);
+
+/* ---------- postac: maly renderer WebGL, 1 jednostka = 1 piksel skina ---------- */
+const mul=(a,b)=>{const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)for(let k=0;k<4;k++)o[c*4+r]+=a[k*4+r]*b[c*4+k];return o};
+const obrot=(os,st)=>{const a=st*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return os==='x'?[1,0,0,0,0,c,s,0,0,-s,c,0,0,0,0,1]:os==='y'?[c,0,-s,0,0,1,0,0,s,0,c,0,0,0,0,1]:[c,s,0,0,-s,c,0,0,0,0,1,0,0,0,0,1]};
+const przes=(x,y,z)=>[1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1],M=(...l)=>l.reduce(mul);
+const CIEN=[0,.3,.24,.12,-.12,.5];
+function klocek(w,h,d,x,y,z,uv){const o=[],X=[x-w/2,x+w/2],Y=[y-h/2,y+h/2],Z=[z-d/2,z+d/2];
+	[[[0,0,1],[1,0,1],[1,1,1],[0,1,1]],[[1,0,0],[0,0,0],[0,1,0],[1,1,0]],[[0,0,0],[0,0,1],[0,1,1],[0,1,0]],[[1,0,1],[1,0,0],[1,1,0],[1,1,1]],[[0,0,0],[1,0,0],[1,0,1],[0,0,1]],[[0,1,1],[1,1,1],[1,1,0],[0,1,0]]].forEach((q,n)=>{const t=uv(n);if(!t)return;
+		const[u,v,a,b]=t,k=[[u,v],[u+a,v],[u+a,v+b],[u,v+b]],p=q.map(([i,j,l],m)=>[X[i],Y[j],Z[l],...k[m],CIEN[n]]);o.push(...p[0],...p[1],...p[2],...p[0],...p[2],...p[3])});return o}
+const plaski=(x,y,w,h,z=0,c=0)=>{const p=[[x,y,z,0,0,c],[x+w,y,z,1,0,c],[x+w,y+h,z,1,1,c],[x,y+h,z,0,1,c]];return[...p[0],...p[1],...p[2],...p[0],...p[2],...p[3]]};
+const skin=(u,v,w,h,d)=>n=>[[u+d,v+d,w,h],[u+2*d+w,v+d,w,h],[u,v+d,d,h],[u+d+w,v+d,d,h],[u+d,v,w,d],[u+d+w,v,w,d]][n].map(q=>q/64);
+const czlon=(x,y,z,...o)=>M(przes(x,y,z),...o),reka=czlon(-6,-6,0,obrot('x',24),obrot('z',3));
+const CZESCI=[
+	['klocek-bok.png',klocek(24,7,24,0,19.5,0,n=>n<4&&[0,0,1.5,.875]),przes(0,0,0)],['klocek-gora.png',klocek(24,7,24,0,19.5,0,n=>n>3&&[0,0,1.5,1.5]),przes(0,0,0)],
+	['skin.png',klocek(8,12,4,0,-2,0,skin(16,16,8,12,4)),przes(0,0,0)],['skin.png',klocek(8,8,8,0,-4,0,skin(0,0,8,8,8)),czlon(0,-8,0,obrot('x',3))],
+	['skin.png',klocek(4,12,4,0,6,0,skin(0,16,4,12,4)),czlon(-2,4,0,obrot('x',9))],['skin.png',klocek(4,12,4,0,6,0,skin(16,48,4,12,4)),czlon(2,4,0,obrot('x',-9))],
+	['skin.png',klocek(4,12,4,0,4,0,skin(40,16,4,12,4)),reka],['skin.png',klocek(4,12,4,0,4,0,skin(32,48,4,12,4)),czlon(6,-6,0,obrot('x',-14),obrot('z',-3))]];
+const SKRZ=[1,-1].map(k=>plaski(0,-9,17*k,17)),PEL=klocek(10,16,.5,0,8,0,n=>n<2?[0,0,1,1]:[.5,0,.02,1]),PET=plaski(-4,-4,8,8),SLAD=plaski(-7,-5,14,10);
+// bron jak w grze: przod, tyl i bok przy kazdym pikselu na krawedzi
+const BRON={},GRUB=.53;function bryla(i){const N=i.width,c=el('canvas',{width:N,height:N}),g=c.getContext('2d'),s=17/N,o=[...plaski(-3,-14,17,17,GRUB),...plaski(-3,-14,17,17,-GRUB,.15)];
+	try{g.drawImage(i,0,0,N,N);const d=g.getImageData(0,0,N,N).data,a=(x,y)=>x>=0&&y>=0&&x<N&&y<N&&d[(y*N+x)*4+3]>40;
+		for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(a(x,y))for(const[X,Y,k]of[[1,0,.25],[-1,0,.25],[0,-1,-.1],[0,1,.45]])if(!a(x+X,y+Y)){
+			const u=(x+.5)/N,v=(y+.5)/N,x0=-3+(x+(X>0))*s,y0=-14+(y+(Y>0))*s,x1=x0+(Y?s:0),y1=y0+(X?s:0),q=[[x0,y0,GRUB],[x1,y1,GRUB],[x1,y1,-GRUB],[x0,y0,-GRUB]].map(e=>[...e,u,v,k]);o.push(...q[0],...q[1],...q[2],...q[0],...q[2],...q[3])}}catch{}return o}
+const mBron=M(reka,przes(0,9,0),obrot('y',-90),obrot('z',14));
+const gl0=$('postac');let gl,pr,un,bufory,tekst;
+function gotuj(){
+	gl=gl0.getContext('webgl2',{antialias:true,alpha:true});if(!gl)return false;bufory=new Map;tekst={};pr=gl.createProgram();
+	const sh=(t,k)=>{const s=gl.createShader(t);gl.shaderSource(s,'#version 300 es\nprecision highp float;'+k);gl.compileShader(s);gl.attachShader(pr,s)};
+	sh(gl.VERTEX_SHADER,'layout(location=0)in vec3 p;layout(location=1)in vec3 t;uniform mat4 m;uniform vec2 r;out vec3 w;void main(){vec4 q=m*vec4(p,1.);w=t;gl_Position=vec4(q.x*110./r.x,-(q.y-3.2)*110./r.y,-q.z,110.-q.z);}');
+	sh(gl.FRAGMENT_SHADER,'in vec3 w;uniform sampler2D s;uniform float a;out vec4 o;void main(){vec4 c=a<0.?vec4(.06,.02,.14,1.)*-a:texture(s,w.xy);if(c.a<.06)discard;vec3 k=w.z>0.?vec3(.09,.04,.19):vec3(1.,.84,.59);o=vec4(mix(c.rgb,k*c.a,a<0.?0.:abs(w.z)),c.a);}');
+	gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return false;gl.useProgram(pr);
+	un={};for(const n of['m','r','a'])un[n]=gl.getUniformLocation(pr,n);
+	gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);return true}
+function obrazek(n){if(n in tekst)return tekst[n];tekst[n]=null;const i=new Image;i.onload=()=>{const t=gl.createTexture(),g=/^(wing|cape)/.test(n),W=/^kl/.test(n)?gl.REPEAT:gl.CLAMP_TO_EDGE;gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,i);
+	gl.generateMipmap(gl.TEXTURE_2D);for(const[a,b]of[[gl.TEXTURE_WRAP_S,W],[gl.TEXTURE_WRAP_T,W],[gl.TEXTURE_MAG_FILTER,g?gl.LINEAR:gl.NEAREST],[gl.TEXTURE_MIN_FILTER,g?gl.LINEAR_MIPMAP_LINEAR:gl.NEAREST]])gl.texParameteri(gl.TEXTURE_2D,a,b);tekst[n]=t;if(n[0]==='w'&&n[1]==='_')BRON[n]=bryla(i)};i.src='img/'+n;return null}
+function daj(n,v,m,a=1){const t=n?obrazek(n):true;if(!t)return;if(n)gl.bindTexture(gl.TEXTURE_2D,t);
+	let b=bufory.get(v);if(!b){b=gl.createVertexArray();gl.bindVertexArray(b);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);for(const l of[0,1]){gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,3,gl.FLOAT,false,24,l*12)}bufory.set(v,b)}
+	gl.bindVertexArray(b);gl.uniformMatrix4fv(un.m,false,m);gl.uniform1f(un.a,a);gl.drawArrays(gl.TRIANGLES,0,v.length/6)}
+function rysuj(t){
+	if(!gl||gl.isContextLost())return;const w=gl0.clientWidth,h=gl0.clientHeight,d=Math.min(devicePixelRatio||1,2),u=h/46;if(!w)return;
+	if(gl0.width!==Math.round(w*d)||gl0.height!==Math.round(h*d)){gl0.width=Math.round(w*d);gl0.height=Math.round(h*d)}
+	gl.viewport(0,0,gl0.width,gl0.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform2f(un.r,w/u/2,23);
+	const V=M(obrot('x',-13),obrot('y',kat)),D=(n,v,m,a)=>daj(n,v,mul(V,m),a);
+	for(const c of CZESCI)D(...c);D('',SLAD,czlon(0,15.96,0,obrot('x',90)),-.45);
+	if(mam.pel)D(`cape_${mam.pel}.webp`,PEL,czlon(0,-7.8,-2.3,obrot('x',-10.5+4.5*Math.sin(t*1.5))));
+	if(mam.bron){const n=`w_${mam.bron}.png`;D(n,BRON[n]||SLAD,mBron)}
+	if(mam.pet)D(`pet_${mam.pet}.png`,PET,czlon(9.5,11-.8*(1+Math.sin(t*2.8)),7,obrot('y',-kat)));
+	if(mam.skrz){const f=27+13*Math.sin(t*2.1),k=Math.sin(kat*Math.PI/180)>0?[0,1]:[1,0];gl.depthMask(false);for(const i of k)D(`wing_${mam.skrz}.png`,SKRZ[i],czlon(0,-4,-2.7,obrot('y',i?-f:f)));gl.depthMask(true)}}
+
+const RZECZY={
+	skrz:{n:['Skrzydła','Wings'],kat:155,l:[['frost','Frost'],['phoenix','Phoenix'],['dragon','Dragon'],['angel','Angel'],['butterfly','Butterfly'],['monarch','Monarch'],['void','Void'],['energy','Energy']],s:k=>`wing_${k}.png`},
+	pel:{n:['Peleryna','Cape'],kat:160,l:[['sunset','Sunset'],['galaxy','Galaxy'],['aurora','Aurora'],['royal','Royal'],['skip','Skip']],s:k=>`cape_${k}.webp`},
+	bron:{n:['Broń','Weapon'],kat:-52,pix:1,l:[['energy','Energy'],['katana','Katana'],['inferno','Inferno'],['frost','Frost'],['void','Void'],['royal','Royal'],['scythe','Scythe'],['trident','Trident'],['battle_axe','Battle Axe'],['mace','Mace'],['karambit','Karambit'],['candy_cane','Candy Cane']],s:k=>`w_${k}.png`},
+	pet:{n:['Zwierzak','Pet'],kat:-28,pix:1,l:[['ghost','Ghost'],['cat','Cat'],['duck','Duck'],['robot','Robot'],['slime','Slime'],['bat','Bat']],s:k=>`pet_${k}.png`}};
+const mam={skrz:'frost',pel:'',bron:'energy',pet:'ghost'};let co='skrz',kat=-32,cel=null,pauza=0;
+function szafa(){
+	$('co').replaceChildren(...Object.keys(RZECZY).map(k=>el('button',{textContent:RZECZY[k].n[+en],'aria-pressed':k===co,onclick(){co=k;szafa();$('co').children[Object.keys(RZECZY).indexOf(k)].focus()}})),
+		el('button',{textContent:T('Losuj','Shuffle'),onclick(){for(const k in RZECZY){const l=RZECZY[k].l;mam[k]=l[Math.random()*l.length|0][0]}szafa();$('co').lastChild.focus()}}));
+	const c=RZECZY[co],brak=T('Bez niczego','None');
+	const kafel=(k,n,d,i)=>el('button',{title:n,'aria-label':n,'aria-pressed':mam[co]===k,onclick(){mam[co]=k;cel=c.kat;pauza=performance.now()+4500;szafa();$('wybor').children[i].focus()}},d);
+	const x=document.createElementNS('http://www.w3.org/2000/svg','svg');x.setAttribute('viewBox','0 0 9 9');x.setAttribute('shape-rendering','crispEdges');x.innerHTML='<path fill="currentColor" d="M0 0h2v1h1v1h1v1h1V2h1V1h1V0h2v2H8v1H7v1H6v1h1v1h1v1h1v2H7V8H6V7H5V6H4v1H3v1H2v1H0V7h1V6h1V5h1V4H2V3H1V2H0z"/>';
+	$('wybor').replaceChildren(kafel('',brak,x,0),...c.l.map(([k,n],i)=>kafel(k,n,el('img',{src:'img/'+c.s(k),alt:'',className:c.pix?'pix':''}),i+1)))}
+const scena=$('scena');let ciagne=null;
+scena.addEventListener('pointerdown',e=>{ciagne=[e.clientX,kat];cel=null;scena.setPointerCapture(e.pointerId)});
+scena.addEventListener('pointermove',e=>{if(ciagne){kat=ciagne[1]+(e.clientX-ciagne[0])*.6}});
+for(const n of['pointerup','pointercancel'])scena.addEventListener(n,()=>{ciagne=null;pauza=performance.now()+3000});
+scena.addEventListener('keydown',e=>{const d={ArrowLeft:-15,ArrowRight:15}[e.key];if(d){e.preventDefault();cel=(cel??kat)+d;pauza=performance.now()+4000}});
+let poprz=0;function klatka(t){
+	const dt=Math.min(.05,(t-poprz)/1000);poprz=t;
+	if(widac){
+		if(cel!==null){const r=((cel-kat+540)%360+360)%360-180;kat+=r*(spokoj?1:1-Math.exp(-dt*6));if(Math.abs(r)<.3)cel=null}
+		else if(!ciagne&&!spokoj&&t>pauza){kat+=dt*14}
+		rysuj(spokoj?0:t/1000);if(!spokoj&&t-ost>83&&K){ost=t;maluj(t)}}
+	requestAnimationFrame(klatka)}
+if(!gotuj())gl0.replaceWith(el('img',{id:'postac',src:'img/postac.webp',alt:''}));
+gl0.addEventListener('webglcontextlost',e=>e.preventDefault());gl0.addEventListener('webglcontextrestored',gotuj);
+requestAnimationFrame(klatka);
+
+/* ---------- pobieranie: jar i paczka z najnowszego wydania na GitHubie, repo.json robi vercel.sh ---------- */
+function stan(){
+	const s=$('stan');s.textContent=wersja?T(`Wersja ${wersja.wersja}, ${mb(wersja.jarB)}, z ${data()}.`,`Version ${wersja.wersja}, ${mb(wersja.jarB)}, from ${data()}.`):T('Wersja 2.4.0','Version 2.4.0');
+	if(repo){const git='https://github.com/'+repo;$('kod').hidden=false;$('kod').href=git;$('zglos').hidden=false;$('zglos').replaceChildren(el('a',{href:git+'/issues',textContent:T('Zgłoś błąd na GitHubie','Report it on GitHub')}))}
+	if(!wersja){if(zapas)document.querySelectorAll('[data-plik]').forEach(a=>a.href=zapas);return}
+	document.querySelectorAll('[data-plik]').forEach(a=>a.href=wersja[a.dataset.plik]);
+	if(!wersja.mody.includes('fabric-api'))document.querySelectorAll('[data-plik=zip]').forEach(a=>{a.href='https://modrinth.com/mod/fabric-api';a.textContent=T('Fabric API z Modrinth','Fabric API on Modrinth');$('dopisek').textContent=T('Do jara potrzebujesz jeszcze Fabric API.','The jar also needs Fabric API.')});
+	$('suma').hidden=!wersja.sha256;$('suma').replaceChildren('SHA-256: ',el('code',{textContent:wersja.sha256}));
+	if(wersja.online)$('online').textContent=T('Tak, ci, którzy też grają na Skip Client. Wyłączysz to modułem Skip Online.','Yes, those who also play on Skip Client. The Skip Online module turns it off.')}
+const mb=b=>(b/1048576).toLocaleString(en?'en-US':'pl-PL',{maximumFractionDigits:1})+' MB';
+const data=()=>new Date(wersja.data).toLocaleDateString(en?'en-US':'pl-PL',{day:'numeric',month:'long',year:'numeric'});
+document.querySelectorAll('[data-plik]').forEach(a=>a.addEventListener('click',e=>{if(wersja||zapas)return;e.preventDefault();$('stan').textContent=T('Pliku jeszcze tu nie ma. Pojawi się sam po pierwszym udanym buildzie na GitHubie.','The file is not here yet. It appears by itself after the first successful build on GitHub.');$('stan').scrollIntoView({block:'center'})}));
+(async()=>{
+	const o=await fetch('repo.json',{cache:'no-cache'});if(!o.ok)return;const n=(await o.json()).repo;if(!/^[\w.-]+\/[\w.-]+$/.test(n))return;repo=n;
+	try{const w=await fetch(`https://api.github.com/repos/${repo}/releases/latest`);
+		if(w.ok){const j=await w.json(),plik=k=>j.assets.find(a=>k.test(a.name)&&a.browser_download_url.startsWith('https://github.com/')),jar=plik(/^skip-client-.*\.jar$/),zip=plik(/-mods\.zip$/);let d={};
+			try{d=JSON.parse(j.body.match(/<!--skip (\{.*\}) -->/)[1])}catch{}
+			if(jar)wersja={wersja:j.tag_name.replace(/^v/,''),jar:jar.browser_download_url,jarB:jar.size,zip:zip?zip.browser_download_url:'',data:jar.updated_at,sha256:d.sha256||'',mody:zip?d.mody||['fabric-api']:[],online:!!d.online}}
+		else if(w.status!==404)zapas=`https://github.com/${repo}/releases/latest`}
+	catch{zapas=`https://github.com/${repo}/releases/latest`}
+	stan()})().catch(()=>{});
+
+/* ---------- zrzuty menu ---------- */
+const karty=[...$('karty').children];let karta=0;
+function pokaz(n,f){karta=n;karty.forEach((k,i)=>{k.setAttribute('aria-selected',i===n);k.tabIndex=i===n?0:-1});const o=karty[n].dataset.img;$('okno').src=`img/${o==='menu'?'menu-'+T('pl','en'):o}.webp`;$('okno').alt='Skip Client: '+karty[n].querySelector('strong').textContent;if(f)karty[n].focus()}
+karty.forEach((k,i)=>{k.onclick=()=>pokaz(i);k.onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();pokaz((i+d+karty.length)%karty.length,1)}}});
+
+/* ---------- folder mods ---------- */
+const SCIEZKI={Windows:'%appdata%\\.minecraft\\mods',Linux:'~/.minecraft/mods',macOS:'~/Library/Application Support/minecraft/mods'};
+let sys=/Mac/.test(navigator.userAgent)?'macOS':/Linux/.test(navigator.userAgent)&&!/Android/.test(navigator.userAgent)?'Linux':'Windows';
+function systemy(){$('systemy').replaceChildren(...Object.keys(SCIEZKI).map((s,i)=>el('button',{className:'chip',textContent:s,'aria-pressed':s===sys,onclick(){sys=s;systemy();$('systemy').children[i].focus()}})));$('sciezka').textContent=SCIEZKI[sys]}
+$('kopiuj').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(SCIEZKI[sys])}catch{ok=false;getSelection().selectAllChildren($('sciezka'))}
+	$('kopiuj').textContent=ok?T('Skopiowano','Copied'):T('Zaznaczone, wciśnij Ctrl+C','Selected, press Ctrl+C');setTimeout(()=>$('kopiuj').textContent=T('Kopiuj ścieżkę','Copy the path'),2200)};
+
+/* ---------- lista modulow ---------- */
+const GR=[['HUD','HUD'],['FPS','FPS'],['Rozgrywka','Gameplay'],['Wygląd','Visuals'],['Kosmetyki','Cosmetics'],['Dźwięki','Sounds']];let gr=-1,calosc=false;
+const bez=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l');
+function mody(){
+	const q=bez($('szukaj').value.trim()),l=MODULY.filter(m=>(gr<0||m[0]===gr)&&(!q||bez(m[1]+' '+m[2]+' '+m[3]).includes(q))),ile=calosc||q?l.length:24;
+	$('grupy').replaceChildren(...[[T('Wszystkie','All'),-1],...GR.map((g,i)=>[g[+en],i])].map(([n,i],p)=>el('button',{className:'chip',textContent:`${n} ${i<0?MODULY.length:MODULY.filter(m=>m[0]===i).length}`,'aria-pressed':i===gr,onclick(){gr=i;calosc=false;mody();$('grupy').children[p].focus()}})));
+	$('mody').replaceChildren(...l.slice(0,ile).map(m=>el('li',{},el('strong',{textContent:m[1]}),el('span',{textContent:en?m[3]:m[2]}))));
+	$('nic').hidden=l.length>0;$('nic').textContent=T('Nie ma takiego modułu. Spróbuj krócej, na przykład „hit” albo „menu”.','No such module. Try something shorter, like “hit” or “menu”.');
+	$('wiecej').hidden=l.length<=ile;$('wiecej').textContent=T(`Pokaż wszystkie ${l.length}`,`Show all ${l.length}`)}
+$('szukaj').oninput=mody;$('wiecej').onclick=()=>{calosc=true;mody()};
+
+/* ---------- jezyk ---------- */
+function jezyk(){
+	document.documentElement.lang=T('pl','en');
+	document.querySelectorAll('[data-en]').forEach(e=>{e.dataset.pl??=e.textContent;e.textContent=en?e.dataset.en:e.dataset.pl});
+	$('jezyk').textContent=T('EN','PL');$('jezyk').setAttribute('aria-label',T('Switch to English','Przełącz na polski'));
+	$('szukaj').setAttribute('aria-label',T('Szukaj modułu','Search modules'));
+	scena.setAttribute('aria-label',T('Postać w kosmetykach Skip Client. Obracasz strzałkami w lewo i w prawo.','A character wearing Skip Client cosmetics. Turn it with the left and right arrow keys.'));
+	szafa();systemy();mody();pokaz(karta);stan()}
+$('jezyk').onclick=()=>{en=!en;try{localStorage.setItem('jezyk',en?'en':'pl')}catch{}jezyk()};
+jezyk();
+}
+</script>
+</body>
+</html>

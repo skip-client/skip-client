@@ -1,0 +1,67 @@
+# Automatically build the project and run any configured tests for every push
+# and submitted pull request. This can help catch issues that only occur on
+# certain platforms or Java versions, and provides a first line of defence
+# against bad commits.
+
+name: build
+on: [pull_request, push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
+      - name: validate gradle wrapper
+        uses: gradle/actions/wrapper-validation@v6
+      - name: setup jdk
+        uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - name: make gradle wrapper executable
+        run: chmod +x ./gradlew
+      - name: build
+        run: ./gradlew build
+      # Dorzuca gotowe mody, zeby wszystko do folderu mods bylo w jednym miejscu. Gdy sie nie uda, jar i tak powstaje.
+      - name: add fabric api and viafabricplus
+        continue-on-error: true
+        run: |
+          mkdir -p build/libs/mods
+          cp build/libs/skip-client-*.jar build/libs/mods/ && rm -f build/libs/mods/*-sources.jar
+          for mod in fabric-api viafabricplus; do
+            curl -sfG "https://api.modrinth.com/v2/project/$mod/version" -A "skip-client build" \
+              --data-urlencode 'loaders=["fabric"]' --data-urlencode 'game_versions=["1.21.11"]' > v.json
+            url=$(jq -r '[.[] | select(.version_type == "release")][0].files | (map(select(.primary))[0] // .[0]).url' v.json)
+            sum=$(jq -r '[.[] | select(.version_type == "release")][0].files | (map(select(.primary))[0] // .[0]).hashes.sha512' v.json)
+            curl -sfL "$url" -o "build/libs/mods/$mod.jar"
+            echo "$sum  build/libs/mods/$mod.jar" | sha512sum -c - || rm -f "build/libs/mods/$mod.jar"
+          done
+      - name: capture build artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: Artifacts
+          path: build/libs/
+
+  # Wrzuca jara i paczke mods do Releases. Stamtad bierze je strona.
+  wydanie:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    concurrency:
+      group: wydanie
+      cancel-in-progress: false
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
+      - name: get the jar
+        uses: actions/download-artifact@v8
+        with:
+          name: Artifacts
+          path: build/libs
+      - name: publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/wydanie.sh
