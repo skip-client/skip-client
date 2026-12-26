@@ -1,0 +1,521 @@
+[22:01:11] [main/INFO]: Loading Minecraft 1.8.9 with Fabric Loader 0.20.1
+[22:01:11] [main/INFO]: Fabric is preparing JARs on first launch, this may take a few seconds...
+[22:01:11] [main/INFO]: Loading 9 mods:
+	- fabricloader 0.20.1
+	   \-- mixinextras 0.5.5
+	- java 8
+	- minecraft 1.8.9
+	- phosphor-legacy 0.1.5+1.8.9
+	- skip-client 2.7.1
+	   |-- com_googlecode_soundlibs_jlayer 1.0.1.4
+	   \-- org_joml_joml 1.10.8
+	- skip-client-proba 1.0.0
+[22:01:11] [main/INFO]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/C:/Users/runneradmin/AppData/Roaming/.minecraft/libraries/net/fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=Knot/Fabric Env=CLIENT
+[22:01:12] [main/INFO]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+Completely ignored arguments: [--versionType, Fabric]
+[22:01:12] [Client thread/INFO]: Setting user: Proba
+[22:01:12] [Client thread/INFO]: (Session ID is token:0:00000000000000000000000000000000)
+[22:01:13] [Client thread/INFO]: LWJGL Version: 2.9.4
+[22:01:14] [Client thread/INFO]: Reloading ResourceManager: Default
+[22:01:14] [Sound Library Loader/INFO]: Starting up SoundSystem...
+[22:01:14] [Thread-6/INFO]: Initializing LWJGL OpenAL
+[22:01:14] [Thread-6/INFO]: (The LWJGL binding of OpenAL.  For more information, see http://www.lwjgl.org)
+AL lib: (EE) MMDevApiOpenPlayback: Device init failed: 0x80070490
+AL lib: (EE) MMDevApiOpenPlayback: Device init failed: 0x80070490
+[22:01:15] [Thread-6/ERROR]: Error in class 'LibraryLWJGLOpenAL'
+[22:01:15] [Thread-6/ERROR]: Unable to initialize OpenAL.  Probable cause: OpenAL not supported.
+[22:01:15] [Thread-6/WARN]: ERROR MESSAGE:
+[22:01:15] [Thread-6/INFO]: Could not locate OpenAL library.
+[22:01:15] [Thread-6/WARN]: STACK TRACE:
+[22:01:15] [Thread-6/INFO]: org.lwjgl.openal.AL.create(AL.java:156)
+[22:01:15] [Thread-6/INFO]: org.lwjgl.openal.AL.create(AL.java:102)
+[22:01:15] [Thread-6/INFO]: org.lwjgl.openal.AL.create(AL.java:206)
+[22:01:15] [Thread-6/INFO]: paulscode.sound.libraries.LibraryLWJGLOpenAL.init(LibraryLWJGLOpenAL.java:164)
+[22:01:15] [Thread-6/INFO]: paulscode.sound.SoundSystem.CommandNewLibrary(SoundSystem.java:1576)
+[22:01:15] [Thread-6/INFO]: paulscode.sound.SoundSystem.CommandQueue(SoundSystem.java:2572)
+[22:01:15] [Thread-6/INFO]: paulscode.sound.CommandThread.run(CommandThread.java:121)
+[22:01:15] [Sound Library Loader/WARN]: ERROR MESSAGE:
+[22:01:15] [Sound Library Loader/INFO]: Could not locate OpenAL library.
+[22:01:15] [Sound Library Loader/INFO]: Starting up SoundSystem...
+[22:01:15] [Thread-8/INFO]: Switching to No Sound
+[22:01:15] [Thread-8/INFO]: (Silent Mode)
+[22:01:15] [Sound Library Loader/INFO]: Sound engine started
+[22:01:15] [Client thread/INFO]: Created: 512x512 textures-atlas
+[proba] == mysz i klawiatura
+[Skip Client] Brak wyjscia dzwieku: java.lang.IllegalArgumentException: No line matching interface SourceDataLine supporting format PCM_SIGNED 44100.0 Hz, 16 bit, stereo, 4 bytes/frame, little-endian is supported.
+[proba] == serwer
+[22:01:30] [Client thread/INFO]: Connecting to 127.0.0.1, 25565
+[22:01:35] [Client thread/INFO]: [CHAT] <Proba> siema z proby
+[proba] serwer 127.0.0.1, gracze [Game$Player[id=3ebab884-083f-33f2-9f72-00840ca30bc4, name=Proba]], ping 0, czat [<Proba> siema z proby]
+[proba] == ekran startowy
+[proba] ekran: com.skipclient.client.gui.MainMenuScreen@65dff28b
+[proba] == konta
+[proba] konto z gry: Proba
+[proba] po zmianie: Proba_123 0057c895-1890-3fae-9f1d-79f7fa2363ac Proba_123
+[22:01:42] [Server thread/INFO]: Starting integrated minecraft server version 1.8.9
+[22:01:42] [Server thread/INFO]: Generating keypair
+[22:01:42] [Server thread/INFO]: Converting map!
+[22:01:42] [Server thread/INFO]: Scanning folders...
+[22:01:42] [Server thread/INFO]: Total conversion count is 0
+[22:01:43] [Server thread/INFO]: Preparing start region for level 0
+[22:01:43] [Server thread/INFO]: Changing view distance to 12, from 10
+[22:01:43] [Server thread/INFO]: Proba_123[local:E:925608ad] logged in with entity id 18 at (971.5, 4.0, -601.5)
+[22:01:43] [Server thread/INFO]: Proba_123 joined the game
+[22:01:46] [Server thread/INFO]: Game rule has been updated
+[22:01:47] [Client thread/INFO]: [CHAT] [Server: Game rule has been updated]
+[22:01:47] [Server thread/INFO]: Game rule has been updated
+[22:01:47] [Client thread/INFO]: [CHAT] [Server: Game rule has been updated]
+[proba] w swiecie: Proba_123 0057c895-1890-3fae-9f1d-79f7fa2363ac
+[22:01:50] [Client thread/FATAL]: Error executing task
+java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at java.util.concurrent.FutureTask.report(FutureTask.java:122) ~[?:1.8.0_51]
+	at java.util.concurrent.FutureTask.get(FutureTask.java:192) ~[?:1.8.0_51]
+	at net.minecraft.class_1723.method_10652(class_1723.java:45) [client-intermediary.jar:?]
+	at net.minecraft.class_1600.method_2916(class_1600.java:881) [client-intermediary.jar:?]
+	at net.minecraft.class_1600.method_5580(class_1600.java:325) [client-intermediary.jar:?]
+	at net.minecraft.client.main.Main.main(Main.java:124) [client-intermediary.jar:?]
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517) [fabric-loader-0.20.1.jar:?]
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72) [fabric-loader-0.20.1.jar:?]
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23) [fabric-loader-0.20.1.jar:?]
+Caused by: java.lang.NullPointerException
+	at net.minecraft.class_1845.method_7603(class_1845.java:600) ~[client-intermediary.jar:?]
+	at net.minecraft.class_2045.method_7902(class_2045.java:41) ~[client-intermediary.jar:?]
+	at net.minecraft.class_2045.method_1831(class_2045.java:8) ~[client-intermediary.jar:?]
+	at net.minecraft.class_2570$1.run(class_2570.java:13) ~[client-intermediary.jar:?]
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:511) ~[?:1.8.0_51]
+	at java.util.concurrent.FutureTask.run(FutureTask.java:266) ~[?:1.8.0_51]
+	at net.minecraft.class_1723.method_10652(class_1723.java:44) ~[client-intermediary.jar:?]
+	... 6 more
+[22:01:50] [Server thread/INFO]: Proba_123 lost connection: TextComponent{text='Disconnected', siblings=[], style=Style{hasParent=false, color=null, bold=null, italic=null, underlined=null, obfuscated=null, clickEvent=null, hoverEvent=null, insertion=null}}
+[22:01:50] [Server thread/INFO]: Proba_123 left the game
+[22:01:50] [Server thread/INFO]: Stopping singleplayer server as player logged out
+[22:01:50] [Server thread/INFO]: Stopping server
+[22:01:50] [Server thread/INFO]: Saving players
+[22:01:50] [Server thread/INFO]: Saving worlds
+[22:01:50] [Server thread/INFO]: Saving chunks for level 'Proba'/Overworld
+[22:01:51] [Server thread/INFO]: Saving chunks for level 'Proba'/Nether
+[22:01:51] [Server thread/INFO]: Saving chunks for level 'Proba'/The End
+[proba] Microsoft: Microsoft sign-in is not turned on yet
+[22:01:52] [Server thread/INFO]: Starting integrated minecraft server version 1.8.9
+[22:01:52] [Server thread/INFO]: Generating keypair
+[22:01:52] [Server thread/INFO]: Converting map!
+[22:01:52] [Server thread/INFO]: Scanning folders...
+[22:01:52] [Server thread/INFO]: Total conversion count is 0
+[22:01:53] [Server thread/INFO]: Preparing start region for level 0
+[22:01:53] [Server thread/INFO]: Changing view distance to 12, from 10
+[22:01:53] [Server thread/INFO]: Proba[local:E:51fb0356] logged in with entity id 21555 at (967.5, 4.0, -605.5)
+[22:01:53] [Server thread/INFO]: Proba joined the game
+[22:01:56] [Server thread/INFO]: Game rule has been updated
+[22:01:56] [Client thread/INFO]: [CHAT] [Server: Game rule has been updated]
+[22:01:56] [Server thread/INFO]: Game rule has been updated
+[22:01:56] [Client thread/INFO]: [CHAT] [Server: Game rule has been updated]
+[22:02:00] [Server thread/INFO]: Set Proba's game mode to Creative Mode
+[22:02:00] [Client thread/INFO]: [CHAT] Your game mode has been updated
+[22:02:00] [Client thread/INFO]: [CHAT] [Server: Set Proba's game mode to Creative Mode]
+[22:02:00] [Server thread/INFO]: Set the time to 6000
+[22:02:00] [Client thread/INFO]: [CHAT] [Server: Set the time to 6000]
+[proba] == hud
+[proba] == prawy shift
+[proba] == strona menu 0
+[proba] == strona menu 1
+[proba] == strona menu 2
+[proba] == strona menu 3
+[proba] == strona menu 4
+[proba] == strona menu 5
+[proba] == strona menu 6
+[proba] == strona menu 7
+[proba] == strona menu 8
+[proba] == strona menu 9
+[proba] == strona menu 10
+[proba] == strona menu 11
+[proba] == strona menu 12
+[proba] == strona menu 13
+[proba] == zakladki muzyki
+[proba] == edycja hudu
+[proba] == kazdy modul po kolei
+[proba] modul HUD Style
+[proba] modul FPS
+[proba] modul Coordinates
+[proba] modul CPS
+[proba] modul Ping
+[proba] modul Direction
+[proba] modul Speed
+[proba] modul Combo
+[proba] modul Reach
+[proba] modul Clock
+[proba] modul Memory
+[proba] modul Session Time
+[proba] modul Angle
+[proba] modul Sprint Status
+[proba] modul Date
+[proba] modul Server IP
+[proba] modul Keystrokes
+[proba] modul Compass
+[proba] modul Item Counter
+[proba] modul FPS Graph
+[proba] modul Music Visualizer
+[proba] modul Armor
+[proba] modul Potions
+[proba] modul Active Modules
+[proba] modul Notifications
+[proba] modul Nether Coords
+[proba] modul Dimension
+[proba] modul Chunk
+[proba] modul Biome
+[proba] modul Light Level
+[proba] modul Day Counter
+[proba] modul World Clock
+[proba] modul Weather
+[proba] modul Block Info
+[proba] modul Entities
+[proba] modul Players Online
+[proba] modul Last Death
+[proba] modul Odometer
+[proba] modul Health
+[proba] modul Saturation
+[proba] modul XP Level
+[proba] modul Held Item
+[proba] modul Air
+[proba] modul Fall Distance
+[proba] modul Skip Users
+[proba] modul Nearest Waypoint
+[proba] modul TNT Timer
+[proba] modul Hit Stats
+[proba] modul Kill Counter
+[proba] modul 1% Low FPS
+[proba] modul CPU Usage
+[proba] modul Frame Time
+[proba] modul Ping Graph
+[proba] modul CPS Graph
+[proba] modul Speed Graph
+[proba] modul Mouse Movement
+[proba] modul Inventory
+[proba] modul Stopwatch
+[proba] modul Timer
+[proba] modul Custom Text
+[proba] modul Watermark
+[proba] modul Custom Image
+[proba] modul Now Playing
+[proba] modul Music Bar
+[proba] modul Lyrics
+[proba] modul Player Link
+[proba] modul Track Toast
+[proba] modul Music Glow
+[proba] modul Beat FOV
+[proba] modul Music Notes
+[proba] modul Render Distance
+[22:02:35] [Server thread/INFO]: Changing view distance to 8, from 12
+[proba] modul FPS Limit
+[22:02:35] [Server thread/INFO]: Changing view distance to 12, from 8
+[proba] modul Background Limiter
+[proba] modul Smart FPS
+[proba] modul Weather Radius
+[proba] modul Fast Leaves
+[proba] modul Vignette Off
+[proba] modul VSync Off
+[proba] modul Min Particles
+[proba] modul Entity Distance
+[proba] modul No Entity Shadows
+[proba] modul Clouds Off
+[proba] modul No Biome Blend
+[proba] modul Smooth Light Off
+[proba] modul No Mipmaps
+[22:02:38] [Client thread/INFO]: Reloading ResourceManager: Default
+[22:02:38] [Client thread/INFO]: SoundSystem shutting down...
+[22:02:38] [Client thread/WARN]: Author: Paul Lamb, www.paulscode.com
+[22:02:38] [Sound Library Loader/INFO]: Starting up SoundSystem...
+[22:02:38] [Thread-15/INFO]: Initializing LWJGL OpenAL
+[22:02:38] [Thread-15/INFO]: (The LWJGL binding of OpenAL.  For more information, see http://www.lwjgl.org)
+AL lib: (EE) MMDevApiOpenPlayback: Device init failed: 0x80070490
+AL lib: (EE) MMDevApiOpenPlayback: Device init failed: 0x80070490
+[22:02:38] [Thread-15/ERROR]: Error in class 'LibraryLWJGLOpenAL'
+[22:02:38] [Thread-15/ERROR]: Unable to initialize OpenAL.  Probable cause: OpenAL not supported.
+[22:02:38] [Thread-15/WARN]: ERROR MESSAGE:
+[22:02:38] [Thread-15/INFO]: Could not locate OpenAL library.
+[22:02:38] [Thread-15/WARN]: STACK TRACE:
+[22:02:38] [Thread-15/INFO]: org.lwjgl.openal.AL.create(AL.java:156)
+[22:02:38] [Thread-15/INFO]: org.lwjgl.openal.AL.create(AL.java:102)
+[22:02:38] [Thread-15/INFO]: org.lwjgl.openal.AL.create(AL.java:206)
+[22:02:38] [Thread-15/INFO]: paulscode.sound.libraries.LibraryLWJGLOpenAL.init(LibraryLWJGLOpenAL.java:164)
+[22:02:38] [Thread-15/INFO]: paulscode.sound.SoundSystem.CommandNewLibrary(SoundSystem.java:1576)
+[22:02:38] [Thread-15/INFO]: paulscode.sound.SoundSystem.CommandQueue(SoundSystem.java:2572)
+[22:02:38] [Thread-15/INFO]: paulscode.sound.CommandThread.run(CommandThread.java:121)
+[22:02:39] [Client thread/INFO]: Created: 512x512 textures-atlas
+[22:02:39] [Sound Library Loader/WARN]: ERROR MESSAGE:
+[22:02:39] [Sound Library Loader/INFO]: Could not locate OpenAL library.
+[22:02:39] [Sound Library Loader/INFO]: Starting up SoundSystem...
+[22:02:39] [Client thread/INFO]: Reloading ResourceManager: Default
+[22:02:39] [Thread-17/INFO]: Switching to No Sound
+[22:02:39] [Thread-17/INFO]: (Silent Mode)
+[22:02:39] [Sound Library Loader/INFO]: Starting up SoundSystem...
+[22:02:39] [Sound Library Loader/INFO]: Sound engine started
+[22:02:39] [Thread-19/INFO]: Initializing LWJGL OpenAL
+[22:02:39] [Thread-19/INFO]: (The LWJGL binding of OpenAL.  For more information, see http://www.lwjgl.org)
+AL lib: (EE) MMDevApiOpenPlayback: Device init failed: 0x80070490
+AL lib: (EE) MMDevApiOpenPlayback: Device init failed: 0x80070490
+[22:02:39] [Thread-19/ERROR]: Error in class 'LibraryLWJGLOpenAL'
+[22:02:39] [Thread-19/ERROR]: Unable to initialize OpenAL.  Probable cause: OpenAL not supported.
+[22:02:39] [Thread-19/WARN]: ERROR MESSAGE:
+[22:02:39] [Thread-19/INFO]: Could not locate OpenAL library.
+[22:02:39] [Thread-19/WARN]: STACK TRACE:
+[22:02:39] [Thread-19/INFO]: org.lwjgl.openal.AL.create(AL.java:156)
+[22:02:39] [Thread-19/INFO]: org.lwjgl.openal.AL.create(AL.java:102)
+[22:02:39] [Thread-19/INFO]: org.lwjgl.openal.AL.create(AL.java:206)
+[22:02:39] [Thread-19/INFO]: paulscode.sound.libraries.LibraryLWJGLOpenAL.init(LibraryLWJGLOpenAL.java:164)
+[22:02:39] [Thread-19/INFO]: paulscode.sound.SoundSystem.CommandNewLibrary(SoundSystem.java:1576)
+[22:02:39] [Thread-19/INFO]: paulscode.sound.SoundSystem.CommandQueue(SoundSystem.java:2572)
+[22:02:39] [Thread-19/INFO]: paulscode.sound.CommandThread.run(CommandThread.java:121)
+[22:02:40] [Sound Library Loader/WARN]: ERROR MESSAGE:
+[22:02:40] [Sound Library Loader/INFO]: Could not locate OpenAL library.
+[22:02:40] [Sound Library Loader/INFO]: Starting up SoundSystem...
+[22:02:40] [Client thread/INFO]: Created: 512x512 textures-atlas
+[proba] modul No View Bobbing
+[proba] modul No Hurt Tilt
+[22:02:40] [Thread-21/INFO]: Switching to No Sound
+[22:02:40] [Thread-21/INFO]: (Silent Mode)
+[proba] modul No FOV Effects
+[proba] modul No Screen Effects
+[22:02:40] [Sound Library Loader/INFO]: Sound engine started
+[proba] modul No Lightning Flash
+[proba] modul Toggle Sprint
+[proba] modul Zoom
+[proba] modul Toggle Sneak
+[proba] modul Quick Chat 1
+[proba] modul Quick Chat 2
+[proba] modul Quick Chat 3
+[proba] modul Copy Coords
+[proba] modul Next Config
+[proba] modul Durability Alert
+[proba] modul Potion Alert
+[proba] modul Food Alert
+[proba] modul Break Reminder
+[proba] modul Auto GG
+[proba] modul Chat Time
+[proba] modul Own Nametag
+[proba] modul Motion Blur
+[proba] modul Custom Skybox
+[proba] modul World Time
+[proba] modul Ambient
+[proba] modul Ambient Particles
+[proba] modul Hit Particles
+[proba] modul Hit Marker
+[proba] modul Low Health
+[proba] modul Cinematic Camera
+[proba] modul Menu Style
+[proba] modul Hand Animations
+[proba] modul Fullbright
+[proba] modul Custom Crosshair
+[proba] modul Kill Effect
+[proba] modul Jump Circles
+[proba] modul Hurt Flash
+[proba] modul Speed Lines
+[proba] modul Vignette
+[proba] modul Screen Frame
+[proba] modul Cinema Bars
+[proba] modul Attack Animation
+[proba] modul Low Fire
+[proba] modul Weather Changer
+[proba] modul Custom FOV
+[proba] modul Block Outline
+[proba] modul Custom Theme
+[proba] modul Waypoints
+[proba] modul Main Menu
+[proba] modul Clean HUD
+[proba] modul Attack Sounds
+[proba] modul Hit Sound
+[proba] modul Combo Sound
+[proba] modul Kill Sound
+[proba] modul Hurt Sound
+[proba] modul Miss Sound
+[proba] modul Heartbeat
+[proba] modul Mention Sound
+[proba] modul UI Sounds
+[proba] modul Sound Mixer
+[proba] modul Mute In Background
+[proba] modul No Game Music
+[proba] modul Wings
+[proba] modul Halo
+[proba] modul Magic Circle
+[proba] modul Crystals
+[proba] modul Cape
+[proba] modul Hat
+[proba] modul Glasses
+[proba] modul Headphones
+[proba] modul Scarf
+[proba] modul Backpack
+[proba] modul Boots
+[proba] modul Tail
+[proba] modul Balloon
+[proba] modul Energy Rings
+[proba] modul Trail
+[proba] modul Weapon Skins
+[proba] modul Back Weapon
+[proba] modul Orbiting Blades
+[proba] modul Pet
+[proba] modul Nick Icon
+[proba] modul Skip Online
+[proba] == kosmetyki
+[22:03:13] [Server thread/INFO]: Replaced slot 0 with 1 * [Diamond Sword]
+[22:03:13] [Server thread/INFO]: Teleported Proba to 0.5, 4.0, 0.5
+[22:03:13] [Client thread/INFO]: [CHAT] [Server: Replaced slot 0 with 1 * [Diamond Sword]]
+[22:03:13] [Client thread/INFO]: [CHAT] [Server: Teleported Proba to 0.5, 4.0, 0.5]
+[proba] == niebo
+[22:03:16] [Server thread/INFO]: Teleported Proba to 0.5, 4.0, 0.5
+[22:03:16] [Client thread/INFO]: [CHAT] [Server: Teleported Proba to 0.5, 4.0, 0.5]
+[proba] == motion blur
+[proba] == walka
+[22:03:23] [Server thread/INFO]: Teleported Proba to 0.5, 4.0, 0.5
+[22:03:23] [Client thread/INFO]: [CHAT] [Server: Teleported Proba to 0.5, 4.0, 0.5]
+[22:03:23] [Server thread/INFO]: Object successfully summoned
+[22:03:23] [Client thread/INFO]: [CHAT] [Server: Object successfully summoned]
+[Skip Client] Brak wyjscia dzwieku: java.lang.IllegalArgumentException: No line matching interface SourceDataLine supporting format PCM_SIGNED 44100.0 Hz, 16 bit, stereo, 4 bytes/frame, little-endian is supported.
+[Skip Client] Brak wyjscia dzwieku: java.lang.IllegalArgumentException: No line matching interface SourceDataLine supporting format PCM_SIGNED 44100.0 Hz, 16 bit, stereo, 4 bytes/frame, little-endian is supported.
+[22:03:25] [Server thread/INFO]: Killed Zombie
+[22:03:25] [Client thread/INFO]: [CHAT] [Server: Killed Zombie]
+[22:03:25] [Server thread/INFO]: Set Proba's game mode to Survival Mode
+[22:03:25] [Client thread/INFO]: [CHAT] Your game mode has been updated
+[22:03:25] [Client thread/INFO]: [CHAT] [Server: Set Proba's game mode to Survival Mode]
+[22:03:26] [Server thread/INFO]: Set Proba's game mode to Creative Mode
+[proba] == zoom
+[22:03:26] [Client thread/INFO]: [CHAT] Your game mode has been updated
+[22:03:26] [Client thread/INFO]: [CHAT] [Server: Set Proba's game mode to Creative Mode]
+[proba] == preset PvP
+[proba] == preset Crystal PvP
+[proba] == preset UHC
+[proba] == preset BedWars
+[proba] == preset Practice
+[proba] == preset Max FPS
+[22:03:29] [Server thread/INFO]: Changing view distance to 6, from 12
+[proba] == preset Balanced FPS
+[22:03:30] [Server thread/INFO]: Changing view distance to 10, from 6
+[proba] == preset Cinematic
+[22:03:30] [Server thread/INFO]: Changing view distance to 12, from 10
+[proba] == preset Streamer
+[proba] == preset Aesthetic
+[proba] == preset Party
+[proba] == preset Clean
+[proba] == zrzuty na strone
+[22:03:33] [Server thread/INFO]: Cleared the inventory of Proba, removing 1 items
+[22:03:33] [Client thread/INFO]: [CHAT] [Server: Cleared the inventory of Proba, removing 1 items]
+[22:03:33] [Server thread/INFO]: Couldn't take any effects from Proba as they do not have any
+[proba] nie wyszlo: effect @a clear
+[proba] nie wyszlo: kill @e[type=!Player]
+[22:03:33] [Server thread/INFO]: Replaced slot 0 with 1 * [Diamond Sword]
+[22:03:33] [Client thread/INFO]: [CHAT] [Server: Replaced slot 0 with 1 * [Diamond Sword]]
+[22:03:33] [Server thread/INFO]: Replaced slot 103 with 1 * [Diamond Helmet]
+[22:03:33] [Client thread/INFO]: [CHAT] [Server: Replaced slot 103 with 1 * [Diamond Helmet]]
+[22:03:33] [Server thread/INFO]: Replaced slot 102 with 1 * [Diamond Chestplate]
+[22:03:33] [Client thread/INFO]: [CHAT] [Server: Replaced slot 102 with 1 * [Diamond Chestplate]]
+[22:03:33] [Server thread/INFO]: Replaced slot 101 with 1 * [Diamond Leggings]
+[22:03:33] [Client thread/INFO]: [CHAT] [Server: Replaced slot 101 with 1 * [Diamond Leggings]]
+[22:03:33] [Server thread/INFO]: Replaced slot 100 with 1 * [Diamond Boots]
+[22:03:33] [Client thread/INFO]: [CHAT] [Server: Replaced slot 100 with 1 * [Diamond Boots]]
+[22:03:33] [Server thread/INFO]: Replaced slot 1 with 16 * [Golden Apple]
+[22:03:33] [Client thread/INFO]: [CHAT] [Server: Replaced slot 1 with 16 * [Golden Apple]]
+[22:03:33] [Server thread/INFO]: Replaced slot 2 with 16 * [Ender Pearl]
+[22:03:33] [Client thread/INFO]: [CHAT] [Server: Replaced slot 2 with 16 * [Ender Pearl]]
+[22:03:33] [Server thread/INFO]: Given Speed (ID 1) * 1 to Proba for 600 seconds
+[22:03:34] [Client thread/INFO]: [CHAT] [Server: Given Speed (ID 1) * 1 to Proba for 600 seconds]
+[22:03:34] [Server thread/INFO]: Given Strength (ID 5) * 1 to Proba for 600 seconds
+[22:03:34] [Client thread/INFO]: [CHAT] [Server: Given Strength (ID 5) * 1 to Proba for 600 seconds]
+[22:03:34] [Server thread/INFO]: Set Proba's game mode to Survival Mode
+[22:03:34] [Client thread/INFO]: [CHAT] Your game mode has been updated
+[22:03:34] [Client thread/INFO]: [CHAT] [Server: Set Proba's game mode to Survival Mode]
+[22:03:34] [Server thread/INFO]: Teleported Proba to 0.5, 4.0, 0.5
+[22:03:34] [Client thread/INFO]: [CHAT] [Server: Teleported Proba to 0.5, 4.0, 0.5]
+[22:03:50] [Server thread/INFO]: Cleared the inventory of Proba, removing 37 items
+[22:03:50] [Client thread/INFO]: [CHAT] [Server: Cleared the inventory of Proba, removing 37 items]
+[22:03:50] [Server thread/INFO]: Teleported Proba to 0.5, 4.0, 0.5
+[22:03:50] [Client thread/INFO]: [CHAT] [Server: Teleported Proba to 0.5, 4.0, 0.5]
+[22:03:53] [Server thread/INFO]: Set Proba's game mode to Creative Mode
+[22:03:53] [Client thread/INFO]: [CHAT] Your game mode has been updated
+[proba] == wszystko naraz
+[22:03:53] [Client thread/INFO]: [CHAT] [Server: Set Proba's game mode to Creative Mode]
+[22:03:53] [Client thread/INFO]: Reloading ResourceManager: Default
+[22:03:53] [Server thread/INFO]: Changing view distance to 8, from 12
+[22:03:53] [Client thread/INFO]: SoundSystem shutting down...
+[22:03:53] [Client thread/WARN]: Author: Paul Lamb, www.paulscode.com
+[22:03:53] [Sound Library Loader/INFO]: Starting up SoundSystem...
+[22:03:53] [Thread-23/INFO]: Initializing LWJGL OpenAL
+[22:03:53] [Thread-23/INFO]: (The LWJGL binding of OpenAL.  For more information, see http://www.lwjgl.org)
+AL lib: (EE) MMDevApiOpenPlayback: Device init failed: 0x80070490
+AL lib: (EE) MMDevApiOpenPlayback: Device init failed: 0x80070490
+[22:03:53] [Thread-23/ERROR]: Error in class 'LibraryLWJGLOpenAL'
+[22:03:53] [Thread-23/ERROR]: Unable to initialize OpenAL.  Probable cause: OpenAL not supported.
+[22:03:53] [Thread-23/WARN]: ERROR MESSAGE:
+[22:03:53] [Thread-23/INFO]: Could not locate OpenAL library.
+[22:03:53] [Thread-23/WARN]: STACK TRACE:
+[22:03:53] [Thread-23/INFO]: org.lwjgl.openal.AL.create(AL.java:156)
+[22:03:53] [Thread-23/INFO]: org.lwjgl.openal.AL.create(AL.java:102)
+[22:03:53] [Thread-23/INFO]: org.lwjgl.openal.AL.create(AL.java:206)
+[22:03:53] [Thread-23/INFO]: paulscode.sound.libraries.LibraryLWJGLOpenAL.init(LibraryLWJGLOpenAL.java:164)
+[22:03:53] [Thread-23/INFO]: paulscode.sound.SoundSystem.CommandNewLibrary(SoundSystem.java:1576)
+[22:03:53] [Thread-23/INFO]: paulscode.sound.SoundSystem.CommandQueue(SoundSystem.java:2572)
+[22:03:53] [Thread-23/INFO]: paulscode.sound.CommandThread.run(CommandThread.java:121)
+[22:03:54] [Client thread/INFO]: Created: 512x512 textures-atlas
+[22:03:54] [Sound Library Loader/WARN]: ERROR MESSAGE:
+[22:03:54] [Sound Library Loader/INFO]: Could not locate OpenAL library.
+[22:03:54] [Sound Library Loader/INFO]: Starting up SoundSystem...
+[22:03:54] [Thread-25/INFO]: Switching to No Sound
+[22:03:54] [Thread-25/INFO]: (Silent Mode)
+[22:03:54] [Sound Library Loader/INFO]: Sound engine started
+[proba] == nether
+[proba] == jezyki
+[22:04:09] [Server thread/INFO]: Changing view distance to 12, from 8
+[22:04:09] [Client thread/INFO]: Reloading ResourceManager: Default
+[22:04:10] [Client thread/INFO]: SoundSystem shutting down...
+[22:04:10] [Client thread/WARN]: Author: Paul Lamb, www.paulscode.com
+[22:04:10] [Sound Library Loader/INFO]: Starting up SoundSystem...
+[22:04:10] [Thread-27/INFO]: Initializing LWJGL OpenAL
+[22:04:10] [Thread-27/INFO]: (The LWJGL binding of OpenAL.  For more information, see http://www.lwjgl.org)
+AL lib: (EE) MMDevApiOpenPlayback: Device init failed: 0x80070490
+AL lib: (EE) MMDevApiOpenPlayback: Device init failed: 0x80070490
+[22:04:10] [Thread-27/ERROR]: Error in class 'LibraryLWJGLOpenAL'
+[22:04:10] [Thread-27/ERROR]: Unable to initialize OpenAL.  Probable cause: OpenAL not supported.
+[22:04:10] [Thread-27/WARN]: ERROR MESSAGE:
+[22:04:10] [Thread-27/INFO]: Could not locate OpenAL library.
+[22:04:10] [Thread-27/WARN]: STACK TRACE:
+[22:04:10] [Thread-27/INFO]: org.lwjgl.openal.AL.create(AL.java:156)
+[22:04:10] [Thread-27/INFO]: org.lwjgl.openal.AL.create(AL.java:102)
+[22:04:10] [Thread-27/INFO]: org.lwjgl.openal.AL.create(AL.java:206)
+[22:04:10] [Thread-27/INFO]: paulscode.sound.libraries.LibraryLWJGLOpenAL.init(LibraryLWJGLOpenAL.java:164)
+[22:04:10] [Thread-27/INFO]: paulscode.sound.SoundSystem.CommandNewLibrary(SoundSystem.java:1576)
+[22:04:10] [Thread-27/INFO]: paulscode.sound.SoundSystem.CommandQueue(SoundSystem.java:2572)
+[22:04:10] [Thread-27/INFO]: paulscode.sound.CommandThread.run(CommandThread.java:121)
+[22:04:11] [Sound Library Loader/WARN]: ERROR MESSAGE:
+[22:04:11] [Sound Library Loader/INFO]: Could not locate OpenAL library.
+[22:04:11] [Sound Library Loader/INFO]: Starting up SoundSystem...
+[22:04:11] [Client thread/INFO]: Created: 512x512 textures-atlas
+[22:04:11] [Thread-29/INFO]: Switching to No Sound
+[22:04:11] [Thread-29/INFO]: (Silent Mode)
+[22:04:11] [Server thread/INFO]: Proba lost connection: TextComponent{text='Disconnected', siblings=[], style=Style{hasParent=false, color=null, bold=null, italic=null, underlined=null, obfuscated=null, clickEvent=null, hoverEvent=null, insertion=null}}
+[22:04:11] [Server thread/INFO]: Proba left the game
+[22:04:11] [Server thread/INFO]: Stopping singleplayer server as player logged out
+[22:04:12] [Server thread/INFO]: Stopping server
+[22:04:12] [Sound Library Loader/INFO]: Sound engine started
+[22:04:12] [Server thread/INFO]: Saving players
+[22:04:12] [Server thread/INFO]: Saving worlds
+[22:04:12] [Server thread/INFO]: Saving chunks for level 'Proba'/Overworld
+[22:04:12] [Server thread/INFO]: Saving chunks for level 'Proba'/Nether
+[22:04:12] [Server thread/INFO]: Saving chunks for level 'Proba'/The End
+[proba] == wejscie z launchera
+[22:04:12] [Client thread/INFO]: Connecting to 127.0.0.1, 1
+[22:04:14] [Server Connector #2/ERROR]: Couldn't connect to server
+java.net.ConnectException: Connection refused: no further information: 127.0.0.1/127.0.0.1:1
+	at sun.nio.ch.SocketChannelImpl.checkConnect(Native Method) ~[?:1.8.0_51]
+	at sun.nio.ch.SocketChannelImpl.finishConnect(SocketChannelImpl.java:717) ~[?:1.8.0_51]
+	at io.netty.channel.socket.nio.NioSocketChannel.doFinishConnect(NioSocketChannel.java:208) ~[netty-all-4.0.23.Final.jar:?]
+	at io.netty.channel.nio.AbstractNioChannel$AbstractNioUnsafe.finishConnect(AbstractNioChannel.java:287) ~[netty-all-4.0.23.Final.jar:?]
+	at io.netty.channel.nio.NioEventLoop.processSelectedKey(NioEventLoop.java:528) ~[netty-all-4.0.23.Final.jar:?]
+	at io.netty.channel.nio.NioEventLoop.processSelectedKeysOptimized(NioEventLoop.java:468) ~[netty-all-4.0.23.Final.jar:?]
+	at io.netty.channel.nio.NioEventLoop.processSelectedKeys(NioEventLoop.java:382) ~[netty-all-4.0.23.Final.jar:?]
+	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:354) ~[netty-all-4.0.23.Final.jar:?]
+	at io.netty.util.concurrent.SingleThreadEventExecutor$2.run(SingleThreadEventExecutor.java:116) ~[netty-all-4.0.23.Final.jar:?]
+	at java.lang.Thread.run(Thread.java:745) ~[?:1.8.0_51]
+[proba] po karteczce: class_475
+[proba] czas.txt: [sekundy=180, serwer=127.0.0.1]
+[proba] == powrot do menu
+[proba] KONIEC, bledow w fazach: 0
+[22:04:19] [Client thread/INFO]: Stopping!
+[22:04:19] [Client thread/INFO]: SoundSystem shutting down...
+[22:04:20] [Client thread/WARN]: Author: Paul Lamb, www.paulscode.com

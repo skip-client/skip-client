@@ -1,0 +1,211 @@
+wersja: {"ok":true}
+
+graj: true
+
+zlauncherem: true
+
+stan: {"etap": "odpalone", "co": "", "postep": 1, "jest": 0, "razem": 0, "blad": "", "szczegol": "", "uwagi": null, "skip": "2.7.0", "nowa": "2.7.0", "wersje": {"Phosphor": "0.1.5", "Skip Client": "2.7.0"}, "gra": "1.8.9", "zeSkipem": true, "fabric": true, "gotowa": true, "launcher": "2.3.0", "nowyLauncher": "", "minecraft": true, "ramCaly": 16, "ust": {"jezyk": "en", "ram": 4, "dodatki": {"entityculling": true, "ferrite-core": true, "immediatelyfast": true, "iris": false, "lithium": true, "modmenu": false, "phosphor-legacy": true, "simple-voice-chat": false, "sodium": true, "viafabricplus": true}, "motyw": "zachod", "zamykaj": false, "nick": "", "slim": false, "grane": 1798322450619, "wersja": "1.8.9", "fabric": true, "widziane": 0}, "dodatki": [{"id": "phosphor-legacy", "nazwa": "Phosphor", "opis": ["Szybsze liczenie światła w świecie.", "Faster world lighting."], "grupa": "fps"}], "pobrania": {}, "skin": 0, "naStale": false, "zmiany": [["Skip Client jest teraz także na Minecraft 26.4.1, 1.20.1 i 1.8.9: to samo menu, HUD, kosmetyki, skybox, muzyka i konta", "Skip Launcher sam dodaje go do wersji, którą wybierzesz, razem z Twoimi ustawieniami z 1.21.11", "Config przeniesiony z innej wersji gry nie myli już klawiszy"], ["Skip Client is now on Minecraft 26.4.1, 1.20.1 and 1.8.9 too: the same menu, HUD, cosmetics, skybox, music and accounts", "Skip Launcher adds it to the version you pick, together with your settings from 1.21.11", "A config moved from another game version no longer 
+profil: {'created': '2026-12-26T22:00:50.558Z', 'gameDir': 'C:\\Users\\runneradmin\\AppData\\Roaming\\.minecraft\\skip-launcher\\wersje\\1.8.9', 'javaArgs': '-Xmx4G -XX:+UnlockExperimentalVMOptions -XX:+UseG1GC -XX:G1NewSizePercent=20 -XX:G1ReservePercent=20 -XX:MaxGCPauseMillis=50 -XX:G1HeapRegionSize=32M -Dfabric.modsFolder=skip-launcher/mods -Dfabric.addMods=skip-launcher/moje', 'lastUsed': '2026-12-26T22:00:50.558Z', 'lastVersionId': 'skip-fabric-1.8.9', 'name': 'Skip Client 1.8.9', 'type': 'custom'}
+launcher nie pobral wczesniej: ['net.legacyfabric:intermediary:1.8.9', 'net.fabricmc:fabric-loader:0.20.1'] | klient: True | zasoby: 722
+java: jre-legacy 8u51-cacert462b08 java version "1.8.0_51" | Java(TM) SE Runtime Environment (build 1.8.0_51-b16) | Java HotSpot(TM) 64-Bit Server VM (build 25.51-b03, mixed mode)
+ustawienia gry od launchera: False
+gra dzialala 212 s, kod 0
+	- skip-client 2.7.1
+	- skip-client-proba 1.0.0
+[22:01:15] [Thread-6/ERROR]: Error in class 'LibraryLWJGLOpenAL'
+[22:01:15] [Thread-6/ERROR]: Unable to initialize OpenAL.  Probable cause: OpenAL not supported.
+[22:01:15] [Thread-6/WARN]: ERROR MESSAGE:
+[22:01:15] [Sound Library Loader/WARN]: ERROR MESSAGE:
+[proba] == mysz i klawiatura
+[Skip Client] Brak wyjscia dzwieku: java.lang.IllegalArgumentException: No line matching interface SourceDataLine supporting format PCM_SIGNED 44100.0 Hz, 16 bit, stereo, 4 bytes/frame, little-endian is supported.
+[proba] == serwer
+[proba] serwer 127.0.0.1, gracze [Game$Player[id=3ebab884-083f-33f2-9f72-00840ca30bc4, name=Proba]], ping 0, czat [<Proba> siema z proby]
+[proba] == ekran startowy
+[proba] ekran: com.skipclient.client.gui.MainMenuScreen@65dff28b
+[proba] == konta
+[proba] konto z gry: Proba
+[proba] po zmianie: Proba_123 0057c895-1890-3fae-9f1d-79f7fa2363ac Proba_123
+[proba] w swiecie: Proba_123 0057c895-1890-3fae-9f1d-79f7fa2363ac
+java.util.concurrent.ExecutionException: java.lang.NullPointerException
+Caused by: java.lang.NullPointerException
+[proba] Microsoft: Microsoft sign-in is not turned on yet
+[proba] == hud
+[proba] == prawy shift
+[proba] == strona menu 0
+[proba] == strona menu 1
+[proba] == strona menu 2
+[proba] == strona menu 3
+[proba] == strona menu 4
+[proba] == strona menu 5
+[proba] == strona menu 6
+[proba] == strona menu 7
+[proba] == strona menu 8
+[proba] == strona menu 9
+[proba] == strona menu 10
+[proba] == strona menu 11
+[proba] == strona menu 12
+[proba] == strona menu 13
+[proba] == zakladki muzyki
+[proba] == edycja hudu
+[proba] == kazdy modul po kolei
+[proba] modul HUD Style
+[proba] modul FPS
+[proba] modul Coordinates
+[proba] modul CPS
+[proba] modul Ping
+[proba] modul Direction
+[proba] modul Speed
+[proba] modul Combo
+[proba] modul Reach
+[proba] modul Clock
+[proba] modul Memory
+[proba] modul Session Time
+[proba] modul Angle
+[proba] modul Sprint Status
+[proba] modul Date
+[proba] modul Server IP
+[proba] modul Keystrokes
+[proba] modul Compass
+[proba] modul Item Counter
+[proba] modul FPS Graph
+[proba] modul Music Visualizer
+[proba] modul Armor
+[proba] modul Potions
+[proba] modul Active Modules
+[proba] modul Notifications
+[proba] modul Nether Coords
+[proba] modul Dimension
+[proba] modul Chunk
+[proba] modul Biome
+[proba] modul Light Level
+[proba] modul Day Counter
+[proba] modul World Clock
+[proba] modul Weather
+[proba] modul Block Info
+[proba] modul Entities
+[proba] modul Players Online
+[proba] modul Last Death
+[proba] modul Odometer
+[proba] modul Health
+[proba] modul Saturation
+[proba] modul XP Level
+[proba] modul Held Item
+[proba] modul Air
+[proba] modul Fall Distance
+[proba] modul Skip Users
+[proba] modul Nearest Waypoint
+[proba] modul TNT Timer
+[proba] modul Hit Stats
+[proba] modul Kill Counter
+[proba] modul 1% Low FPS
+[proba] modul CPU Usage
+[proba] modul Frame Time
+[proba] modul Ping Graph
+[proba] modul CPS Graph
+[proba] modul Speed Graph
+[proba] modul Mouse Movement
+[proba] modul Inventory
+[proba] modul Stopwatch
+[proba] modul Timer
+[proba] modul Custom Text
+[proba] modul Watermark
+[proba] modul Custom Image
+[proba] modul Now Playing
+[proba] modul Music Bar
+[proba] modul Lyrics
+[proba] modul Player Link
+[proba] modul Track Toast
+[proba] modul Music Glow
+[proba] modul Beat FOV
+[proba] modul Music Notes
+[proba] modul Render Distance
+[proba] modul FPS Limit
+[proba] modul Background Limiter
+[proba] modul Smart FPS
+[proba] modul Weather Radius
+[proba] modul Fast Leaves
+[proba] modul Vignette Off
+[proba] modul VSync Off
+[proba] modul Min Particles
+[proba] modul Entity Distance
+[proba] modul No Entity Shadows
+[proba] modul Clouds Off
+[proba] modul No Biome Blend
+[proba] modul Smooth Light Off
+[proba] modul No Mipmaps
+[22:02:38] [Thread-15/ERROR]: Error in class 'LibraryLWJGLOpenAL'
+[22:02:38] [Thread-15/ERROR]: Unable to initialize OpenAL.  Probable cause: OpenAL not supported.
+[22:02:38] [Thread-15/WARN]: ERROR MESSAGE:
+[22:02:39] [Sound Library Loader/WARN]: ERROR MESSAGE:
+[22:02:39] [Thread-19/ERROR]: Error in class 'LibraryLWJGLOpenAL'
+[22:02:39] [Thread-19/ERROR]: Unable to initialize OpenAL.  Probable cause: OpenAL not supported.
+[22:02:39] [Thread-19/WARN]: ERROR MESSAGE:
+[22:02:40] [Sound Library Loader/WARN]: ERROR MESSAGE:
+[proba] modul No View Bobbing
+[proba] modul No Hurt Tilt
+[proba] modul No FOV Effects
+[proba] modul No Screen Effects
+[proba] modul No Lightning Flash
+[proba] modul Toggle Sprint
+[proba] modul Zoom
+[proba] modul Toggle Sneak
+[proba] modul Quick Chat 1
+[proba] modul Quick Chat 2
+[proba] modul Quick Chat 3
+[proba] modul Copy Coords
+[proba] modul Next Config
+[proba] modul Durability Alert
+[proba] modul Potion Alert
+[proba] modul Food Alert
+[proba] modul Break Reminder
+[proba] modul Auto GG
+[proba] modul Chat Time
+[proba] modul Own Nametag
+[proba] modul Motion Blur
+[proba] modul Custom Skybox
+[proba] modul World Time
+[proba] modul Ambient
+[proba] modul Ambient Particles
+[proba] modul Hit Particles
+[proba] modul Hit Marker
+[proba] modul Low Health
+[proba] modul Cinematic Camera
+[proba] modul Menu Style
+[proba] modul Hand Animations
+[proba] modul Fullbright
+[proba] modul Custom Crosshair
+[proba] modul Kill Effect
+[proba] modul Jump Circles
+[proba] modul Hurt Flash
+[proba] modul Speed Lines
+[proba] modul Vignette
+[proba] modul Screen Frame
+[proba] modul Cinema Bars
+[proba] modul Attack Animation
+[proba] modul Low Fire
+[proba] modul Weather Changer
+[proba] modul Custom FOV
+[proba] modul Block Outline
+[proba] modul Custom Theme
+[proba] modul Waypoints
+[proba] modul Main Menu
+[proba] modul Clean HUD
+[proba] modul Attack Sounds
+[proba] modul Hit Sound
+[proba] modul Combo Sound
+[proba] modul Kill Sound
+[proba] modul Hurt Sound
+[proba] modul Miss Sound
+[proba] modul Heartbeat
+[proba] modul Mention Sound
+[proba] modul UI Sounds
+[proba] modul Sound Mixer
+[proba] modul Mute In Background
+[proba] modul No Game Music
+[proba] modul Wings
+[proba] modul Halo
+[proba] modul Magic Circle
+[proba] modul Crystals
+[proba] modul Cape
+[proba] 
+WYNIK: dobrze
