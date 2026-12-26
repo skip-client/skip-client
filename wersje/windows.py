@@ -45,19 +45,19 @@ def pobierz(url, gdzie, sha=None):
     return gdzie
 
 # 1. Skip Launcher przygotowuje gre
-# launchera Minecrafta tu nie ma, wiec plik profili, ktory on zaklada, robie sam
-os.makedirs(MC, exist_ok=True); open(MC + '\\launcher_profiles.json', 'w').write('{"profiles":{},"settings":{},"version":3}')
 p = subprocess.Popen([exe, '--serwer'])
 while not os.path.exists(dane + '\\adres.txt'): time.sleep(.3)
 time.sleep(1); u = open(dane + '\\adres.txt').read().strip()
 post = lambda co, d='': subprocess.run(['curl.exe', '-s', '-X', 'POST', u + 'api/' + co, '--data-binary', d], capture_output=True, text=True, encoding='utf-8').stdout
 if wer != '1.21.11': print('wersja:', post('wersja', json.dumps({'nazwa': wer})))
-print('graj:', post('graj')); s = {}
-for _ in range(400):
-    time.sleep(1)
-    l = [x for x in subprocess.run(['curl.exe', '-sN', '--max-time', '1', u + 'api/zdarzenia'], capture_output=True, text=True, encoding='utf-8').stdout.splitlines() if x.startswith('data: ')]
-    if l: s = json.loads(l[-1][6:])
-    if s.get('etap') in ('blad', 'odpalone', 'pobrane'): break
+for co in 'graj', 'zlauncherem': # drugie to osobny przycisk, ktory stawia launcher Minecrafta i dopisuje mu profil
+    print(co + ':', post(co)); s = {}; time.sleep(2)
+    for _ in range(400):
+        time.sleep(1)
+        l = [x for x in subprocess.run(['curl.exe', '-sN', '--max-time', '1', u + 'api/zdarzenia'], capture_output=True, text=True, encoding='utf-8').stdout.splitlines() if x.startswith('data: ')]
+        if l: s = json.loads(l[-1][6:])
+        if s.get('etap') in ('blad', 'odpalone', 'pobrane'): break
+time.sleep(10); subprocess.run('taskkill /f /t /im MinecraftLauncher.exe', capture_output=True)
 print('stan:', json.dumps(s, ensure_ascii=False)[:1500]); p.kill()
 if s.get('etap') == 'blad': sys.exit(1)
 
