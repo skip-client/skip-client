@@ -33,7 +33,7 @@ with sync_playwright() as w:
         raise SystemExit('okno nie odpowiada')
     g = b.contexts[0].pages[0]
     konsola = []
-    g.on('pageerror', lambda e: konsola.append(str(e))); g.on('console', lambda m: konsola.append(m.text) if m.type == 'error' else None)
+    g.on('pageerror', lambda e: konsola.append(str(e))); g.on('console', lambda m: konsola.append(m.text + ' ' + m.location.get('url', '')) if m.type == 'error' and 'api/ikona' not in m.location.get('url', '') else None) # ikona, ktorej nie ma, zamienia sie w zastepcza
     def czekaj(js, sek=30): # bez wait_for_function, bo strona nie pozwala na eval
         for _ in range(sek * 4):
             try:
