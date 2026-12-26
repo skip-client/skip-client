@@ -1,0 +1,10 @@
+iris 1.7.6+1.20.1 release iris-1.7.6+mc1.20.1.jar
+   Sodium 0.5.12 (Beta 2) for Fabric 1.20.1 sodium-fabric-0.5.12-beta.2+mc1.20.1.jar
+lithium mc1.20.1-0.11.4-fabric release lithium-fabric-mc1.20.1-0.11.4.jar
+ferrite-core 6.0.1 release ferritecore-6.0.1-fabric.jar
+entityculling 1.12.3 release entityculling-fabric-1.12.3-mc1.20.1.jar
+immediatelyfast 1.5.6+1.20.4-fabric release ImmediatelyFast-Fabric-1.5.6+1.20.4.jar
+viafabricplus 2.8.7 release viafabricplus-2.8.7.jar
+modmenu 7.2.2 release modmenu-7.2.2.jar
+simple-voice-chat fabric-1.20.1-2.6.22 release voicechat-fabric-1.20.1-2.6.22.jar
+P7dR8mSH 0.92.13+1.20.1 release fabric-api-0.92.13+1.20.1.jar
