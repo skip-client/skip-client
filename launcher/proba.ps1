@@ -32,3 +32,4 @@ Copy-Item "$dane\log.txt" wyniki/log-okno.txt; Get-Content wyniki/log-okno.txt
 $p.Refresh(); "tytul okna: $($p.MainWindowTitle)" | Tee-Object wyniki/okno.txt
 if ($p.HasExited -or $p.MainWindowTitle -ne 'Skip Launcher') { throw 'Okno sie nie otworzylo' }
 Stop-Process $p
+exit 0 # curl z limitem czasu zostawia kod bledu

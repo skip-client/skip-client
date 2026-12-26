@@ -65,9 +65,11 @@ func main() {
 	go posprzatajPoAktualizacji()
 
 	adres := fmt.Sprintf("http://%s/%s/", l.Addr(), klucz)
+	if tylkoSerwer || zapiszAdres {
+		_ = os.WriteFile(filepath.Join(dane, "adres.txt"), []byte(adres), 0o600)
+	}
 	if tylkoSerwer {
 		fmt.Println(adres)
-		_ = os.WriteFile(filepath.Join(dane, "adres.txt"), []byte(adres), 0o600)
 		select {}
 	}
 	if pokazOkno(adres, dane, !zapasowe) {

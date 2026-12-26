@@ -49,4 +49,5 @@ _notatki.md
 proba-mody/
 
 launcher/gotowe/
+__pycache__/
 launcher/*.syso

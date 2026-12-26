@@ -129,8 +129,11 @@ func (s *Silnik) Zaktualizuj() bool {
 	})
 }
 
-// argumentyRestartu: tylko w testach (--serwer).
-var argumentyRestartu []string
+// Tylko w testach: --serwer i adres zapisany do pliku mimo okna.
+var (
+	argumentyRestartu []string
+	zapiszAdres       bool
+)
 
 // posprzatajPoAktualizacji kasuje poprzednie exe, gdy tamten program juz sie zamknal.
 func posprzatajPoAktualizacji() {

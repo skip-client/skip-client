@@ -20,6 +20,14 @@ jobs:
         with:
           name: launcher
           path: launcher/gotowe/Skip-Launcher.exe
+      # Druga para tylko do proby aktualizacji, nigdzie nie jest wystawiana.
+      - run: |
+          cd launcher && sh zbuduj.sh -tags proba stary.exe
+          sed -i 's/\(WersjaLaunchera *= *\)".*"/\1"99.0.0"/' silnik.go && sh zbuduj.sh -tags proba nowy.exe
+      - uses: actions/upload-artifact@v7
+        with:
+          name: do-proby
+          path: launcher/gotowe/*y.exe
 
   proba:
     needs: build
@@ -33,9 +41,16 @@ jobs:
         with:
           name: launcher
           path: exe
+      - uses: actions/download-artifact@v8
+        with:
+          name: do-proby
+          path: proba
       - name: try it on Windows
         shell: pwsh
         run: ./launcher/proba.ps1
+      - name: update itself
+        shell: bash
+        run: PYTHONUTF8=1 python launcher/proba_aktualizacji.py proba/stary.exe proba/nowy.exe wyniki
       - name: save the results
         if: always()
         shell: bash

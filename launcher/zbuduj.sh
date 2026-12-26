@@ -1,5 +1,6 @@
 #!/bin/sh
-# Buduje "Skip Launcher.exe" (64-bit). Potrzebne: Go 1.24 i binutils-mingw-w64-x86-64.
+# Buduje gotowe/Skip-Launcher.exe (64-bit). Potrzebne: Go 1.24 i binutils-mingw-w64-x86-64.
+# Wersja do testow: sh zbuduj.sh -tags proba proba.exe
 set -eu
 cd "$(dirname "$0")"
 x86_64-w64-mingw32-windres --preprocessor=cat --preprocessor-arg=-- zasoby.rc -O coff -o zasoby_windows_amd64.syso
