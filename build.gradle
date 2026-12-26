@@ -114,6 +114,7 @@ if (providers.gradleProperty("proba").isPresent()) {
 	}
 	tasks.register("runProba", net.fabricmc.loom.task.prod.ClientProductionRunTask) {
 		mods.from remapProbaJar
+		mods.from fileTree(dir: "proba-mody", include: "*.jar") // Sodium, ViaFabricPlus itp., pobiera je proba.yml
 		useXVFB = true
 		runDir = layout.buildDirectory.dir("run/proba")
 		jvmArgs.addAll "-Dfabric.client.gametest", "-Dfabric.client.gametest.disableNetworkSynchronizer=true", "-Xmx3G"

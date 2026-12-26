@@ -27,13 +27,13 @@ jobs:
       - run: sudo apt-get update -q && sudo apt-get install -yq xvfb libgl1-mesa-dri libglx-mesa0 libegl1 > /dev/null
       - name: add other mods
         run: |
-          mkdir -p build/run/proba/mods
+          mkdir -p proba-mody
           for mod in ${{ matrix.mody }}; do
             curl -sfG "https://api.modrinth.com/v2/project/$mod/version" -A "skip-client proba" \
               --data-urlencode 'loaders=["fabric"]' --data-urlencode 'game_versions=["1.21.11"]' > v.json
             plik=$(jq -c '([.[] | select(.version_type == "release")] + .)[0].files | (map(select(.primary))[0] // .[0])' v.json)
-            curl -sfL "$(jq -r .url <<< "$plik")" -o "build/run/proba/mods/$(jq -r .filename <<< "$plik")"
-            echo "$(jq -r .hashes.sha512 <<< "$plik")  build/run/proba/mods/$(jq -r .filename <<< "$plik")" | sha512sum -c -
+            curl -sfL "$(jq -r .url <<< "$plik")" -o "proba-mody/$(jq -r .filename <<< "$plik")"
+            echo "$(jq -r .hashes.sha512 <<< "$plik")  proba-mody/$(jq -r .filename <<< "$plik")" | sha512sum -c -
           done
       - name: run the game
         run: |
@@ -43,7 +43,7 @@ jobs:
       - name: save the results
         if: always()
         run: |
-          mkdir -p wyniki && cp proba.log wyniki/ && ls -la build/run/proba/mods > wyniki/mody.txt
+          mkdir -p wyniki && cp proba.log wyniki/ && ls -la proba-mody > wyniki/mody.txt
           for d in screenshots crash-reports logs; do cp -r "build/run/proba/$d" wyniki/ 2>/dev/null || true; done
           cd wyniki && git init -q -b wyniki && git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
           git add -A && git commit -qm "Wyniki proby ${{ github.run_number }}, ${{ matrix.nazwa }}"
