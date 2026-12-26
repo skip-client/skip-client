@@ -212,7 +212,7 @@ public class Spotify {
             }
             String[] all = java.util.Arrays.copyOf(command, command.length + 1);
             all[command.length] = script.toString();
-            process = new ProcessBuilder(all).redirectError(ProcessBuilder.Redirect.DISCARD).start();
+            process = new ProcessBuilder(all).redirectError(new java.io.File("NUL")).start();
             in = process.getOutputStream();
             out = new BufferedReader(new InputStreamReader(process.getInputStream(), StandardCharsets.UTF_8));
             String first = out.readLine();

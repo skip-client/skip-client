@@ -2,6 +2,15 @@
 
 Kazda wersja ma tu swoj kawalek. Trafia do opisu wydania na GitHubie, a stamtad do okna "Co nowego" w Skip Launcherze.
 
+## 2.7.1
+### Co nowego
+- Skip Client jest teraz także na Minecraft 26.4.1, 1.20.1 i 1.8.9, a Skip Launcher sam dodaje go do wersji, którą wybierzesz
+- Na 1.8.9 pod Windowsem działa już połączenie ze Spotify
+
+### What's new
+- Skip Client is now on Minecraft 26.4.1, 1.20.1 and 1.8.9 too, and Skip Launcher adds it to the version you pick
+- On 1.8.9 the Spotify link now works on Windows
+
 ## 2.7.0
 ### Co nowego
 - Skip Client jest teraz także na Minecraft 26.4.1, 1.20.1 i 1.8.9: to samo menu, HUD, kosmetyki, skybox, muzyka i konta

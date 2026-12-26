@@ -22,9 +22,14 @@ public class Start implements ClientModInitializer {
                 ClientGameTestContext c = new ClientGameTestContext();
                 try {
                     wejscie(c);
-                    serwer(c);
                 } catch (Throwable e) {
                     System.out.println("[proba] BLAD w: mysz i klawiatura: " + e);
+                    e.printStackTrace();
+                }
+                try {
+                    serwer(c);
+                } catch (Throwable e) {
+                    System.out.println("[proba] BLAD w: serwer: " + e);
                     e.printStackTrace();
                 }
                 new Proba().runTest(c);
@@ -39,7 +44,9 @@ public class Start implements ClientModInitializer {
     }
 
     private static void x(String... polecenie) throws Exception {
-        new ProcessBuilder(polecenie).inheritIO().start().waitFor();
+        List<String> p = new java.util.ArrayList<>(List.of(polecenie));
+        if (System.getProperty("os.name").startsWith("Windows")) p.addAll(0, List.of("cmd", "/c")); // tam xdotool to maly skrypt z wersje/windows.py
+        new ProcessBuilder(p).inheritIO().start().waitFor();
         Thread.sleep(500);
     }
 
