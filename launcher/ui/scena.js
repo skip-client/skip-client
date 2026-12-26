@@ -39,7 +39,7 @@ function rozmiar(){
 			if(dol<=h1)maska[i]=GORY[dol>h1-2?0:1];
 			if(dol<=h2)maska[i]=GORY[dol>h2-2?2:3];
 			if(dol<=h3)maska[i]=GORY[4];
-			if(!maska[i]&&baza[i]<2.6&&y<R*.7&&los(i)>.993&&(x<n[0]||x>n[2]||y<n[1]||y>n[3]))gwiazdy.push(i)}}
+			if(!maska[i]&&baza[i]<2.6&&y*kom>88&&y<R*.7&&los(i)>.993&&(x<n[0]||x>n[2]||y<n[1]||y>n[3]))gwiazdy.push(i)}}
 	maluj(performance.now())}
 const chmury=[[.02,.2,22],[.3,.11,16],[.5,.47,26],[.78,.08,20],[.9,.42,24],[.18,.56,20]];
 function maluj(t){t/=1000;

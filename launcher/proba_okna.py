@@ -36,7 +36,9 @@ with sync_playwright() as w:
     g.on('pageerror', lambda e: konsola.append(str(e))); g.on('console', lambda m: konsola.append(m.text) if m.type == 'error' else None)
     def czekaj(js, sek=30): # bez wait_for_function, bo strona nie pozwala na eval
         for _ in range(sek * 4):
-            if g.evaluate(js): return
+            try:
+                if g.evaluate(js): return
+            except Exception: pass # strona sie jeszcze laduje
             g.wait_for_timeout(250)
         raise AssertionError('nie doczekalem sie: ' + js)
     zdj = lambda n: (g.wait_for_timeout(500), g.screenshot(path=f'{wyniki}/okno-{n}.png'))

@@ -56,13 +56,13 @@ input::placeholder{color:var(--cichy);opacity:1}input:not([type=range]):focus{ou
 .para b{font-weight:600}.para b:empty{display:none}
 .lupa{flex:1 1 210px;max-width:320px}
 #lista h3:first-child{margin-top:0}
-.siatka.szeroka{grid-template-columns:repeat(auto-fill,minmax(400px,1fr));margin-top:16px}
+.siatka.szeroka{grid-template-columns:repeat(auto-fill,minmax(410px,1fr));margin-top:16px}
 .traf{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px;border-radius:14px;background:var(--karta);min-height:104px}
 .ikona{width:56px;height:56px;border-radius:12px;object-fit:cover;background:var(--karta2);flex:none}.ikona.pix{padding:12px;color:var(--cichy)}
 .traf strong,.moj strong,.serw strong{display:block;font-weight:600;font-size:17px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tytul{display:block;max-width:100%;padding:0;text-align:left}.tytul:hover strong{text-decoration:underline;text-underline-offset:4px}
 .traf p{font-size:14.5px;line-height:1.4;color:var(--cichy);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.traf small{display:block;font-size:13.5px;color:var(--cichy);margin-top:3px}
+.traf strong{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.traf small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;font-size:13.5px;color:var(--cichy);margin-top:3px}
 .dodaj{position:relative;overflow:hidden;min-width:92px;min-height:42px;padding:0 16px;border-radius:12px;background:var(--slonce);color:var(--noc);font-weight:600}
 .dodaj:hover{filter:brightness(1.07)}.dodaj i{position:absolute;inset:0;width:0;background:rgba(255,255,255,.45)}.dodaj span{position:relative}
 .dodaj.jest{background:transparent;color:var(--lod);cursor:default;filter:none;padding:0 6px;min-width:0}.dodaj.trwa{cursor:default;filter:none;background:var(--zar)}
