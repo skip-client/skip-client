@@ -5,6 +5,8 @@ import com.skipclient.client.Lang;
 import com.skipclient.client.SkipClientClient;
 import com.skipclient.client.Theme;
 import com.skipclient.client.Via;
+import com.skipclient.client.account.Accounts;
+import com.skipclient.client.account.Microsoft;
 import com.skipclient.client.module.HudWidget;
 import com.skipclient.client.module.Module;
 import com.skipclient.client.module.Setting;
@@ -25,6 +27,7 @@ import com.skipclient.client.sky.SkyboxManager;
 import com.skipclient.client.util.Files2;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.PlayerFaceRenderer;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
@@ -44,8 +47,8 @@ import static com.skipclient.client.Lang.t;
 
 public class ClickGuiScreen extends Screen {
     private static final int SIDE = 104, TEXT = 0xFFFFFFFF, DIM = 0xFFAFAFC4, FAINT = 0xFF8E8EA6;
-    private static final String[] PAGES = {"All", "HUD", "FPS", "Gameplay", "Visuals", "Cosmetics", "Sounds", "Music", "Skybox", "Themes", "Waypoints", "Configs", "Settings"};
-    private static final int MUSIC = 7, SKYBOX = 8, THEMES = 9, WAYPOINTS = 10, CONFIGS = 11, SETTINGS = 12;
+    private static final String[] PAGES = {"All", "HUD", "FPS", "Gameplay", "Visuals", "Cosmetics", "Sounds", "Music", "Skybox", "Themes", "Waypoints", "Configs", "Accounts", "Settings"};
+    private static final int MUSIC = 7, SKYBOX = 8, THEMES = 9, WAYPOINTS = 10, CONFIGS = 11, ACCOUNTS = 12, SETTINGS = 13;
     private static int page = 0;
     private static float discAngle = 0;
 
@@ -67,6 +70,13 @@ public class ClickGuiScreen extends Screen {
     private final Screen parent;
 
     public ClickGuiScreen() { this(null); }
+
+    /** Od razu strona z kontami, dla przycisku na ekranie startowym. */
+    static ClickGuiScreen accounts(Screen parent) {
+        ClickGuiScreen s = new ClickGuiScreen(parent);
+        s.go(ACCOUNTS);
+        return s;
+    }
 
     /** parent = ekran, do ktorego wracamy, np. ekran startowy. */
     public ClickGuiScreen(Screen parent) {
@@ -186,6 +196,7 @@ public class ClickGuiScreen extends Screen {
             case THEMES -> themes(g, cx, cw);
             case WAYPOINTS -> waypoints(g, cx, cw);
             case CONFIGS -> configs(g, cx, cw);
+            case ACCOUNTS -> accounts(g, cx, cw);
             case SETTINGS -> general(g, cx, cw);
             default -> {
                 if (editing != null) settings(g, cx, cw); else modules(g, cx, cw);
@@ -587,7 +598,9 @@ public class ClickGuiScreen extends Screen {
     /** Enter albo przycisk obok pola. */
     private void submit() {
         String s = field.trim();
-        if (page == WAYPOINTS) {
+        if (page == ACCOUNTS) {
+            if (Accounts.addOffline(s)) field = "";
+        } else if (page == WAYPOINTS) {
             if (Waypoints.add(s) != null) {
                 widget("Waypoints").setEnabled(true);
                 field = "";
@@ -799,6 +812,39 @@ public class ClickGuiScreen extends Screen {
     }
 
     // ---------- waypointy ----------
+
+    private void accounts(GuiGraphics g, int cx, int cw) {
+        List<Accounts.Account> all = List.copyOf(Accounts.all());
+        header(g, cx, "Accounts", t("Playing as %s", Accounts.active().name));
+        boolean busy = Microsoft.busy();
+        button(g, busy ? "Cancel" : "Add Microsoft", cx + cw - 96, y + 16, 96, 18, busy ? Microsoft::cancel : Microsoft::login);
+        int top = y + 44;
+        input(g, "Nick for an offline account...", cx, top, cw - 102);
+        button(g, "Add offline", cx + cw - 96, top, 96, 20, this::submit);
+        String note = Accounts.note;
+        if (!note.isEmpty()) text(g, Draw.fit(t(note), cw - 8), cx + 4, top + 28, Microsoft.busy() ? 0xFF000000 | Theme.b() : DIM);
+        int list = top + (note.isEmpty() ? 30 : 44), bottom = y + h - 12, i = 0;
+        beginClip(g, cx - 2, list, cw + 4, bottom);
+        for (Accounts.Account a : all) {
+            int ry = list + i++ * 32 - Math.round(scroll);
+            if (ry + 28 <= list || ry >= bottom) continue;
+            boolean on = a == Accounts.active();
+            float hv = anim(a, hover(cx, ry, cw, 28), 14);
+            Draw.card(g, cx, ry, cw, 28, 8, Draw.alpha(Theme.a(), on ? 1 : 0.15f + 0.4f * hv), 0xFF000000 | Theme.lerp(0x14141F, Theme.a(), on ? 0.32f : 0.10f * hv));
+            hit(cx, ry, cw, 28, b -> Accounts.use(a));
+            PlayerFaceRenderer.draw(g, a.skin(), cx + 7, ry + 6, 16);
+            text(g, Draw.fit(a.name, cw - 150), cx + 31, ry + 5, TEXT);
+            text(g, Draw.fit(t(switch (a.kind) {
+                case LAUNCHER -> "From the launcher";
+                case OFFLINE -> "Offline";
+                case MICROSOFT -> a.ready() ? "Microsoft" : "Microsoft, sign in again";
+            }), cw - 150), cx + 31, ry + 16, FAINT);
+            String s = on ? t("In use") : hv > 0.3f ? t("Switch") : "";
+            text(g, s, cx + cw - (a.kind == Accounts.Kind.LAUNCHER ? 10 : 28) - Fonts.width(s), ry + 10, on ? 0xFF000000 | Theme.b() : DIM);
+            if (a.kind != Accounts.Kind.LAUNCHER) iconButton(g, "trash", cx + cw - 14, ry + 14, 10, false, () -> Accounts.remove(a));
+        }
+        endClip(g, cx + cw + 4, i * 32 - 4);
+    }
 
     private void waypoints(GuiGraphics g, int cx, int cw) {
         Module m = widget("Waypoints");
@@ -1016,7 +1062,7 @@ public class ClickGuiScreen extends Screen {
             if (e.codepoint() >= 32 && typing.value.length() < 100) typing.value += Character.toString(e.codepoint());
             return true;
         }
-        if (page == MUSIC || page == WAYPOINTS) {
+        if (page == MUSIC || page == WAYPOINTS || page == ACCOUNTS) {
             if (e.codepoint() >= 32 && field.length() < 300) field += Character.toString(e.codepoint());
             return true;
         }
@@ -1044,7 +1090,7 @@ public class ClickGuiScreen extends Screen {
             }
             return true;
         }
-        if (page == MUSIC && tab >= 2 || page == WAYPOINTS) {
+        if (page == MUSIC && tab >= 2 || page == WAYPOINTS || page == ACCOUNTS) {
             if (e.key() == GLFW.GLFW_KEY_BACKSPACE && !field.isEmpty()) {
                 field = field.substring(0, field.length() - 1);
                 return true;

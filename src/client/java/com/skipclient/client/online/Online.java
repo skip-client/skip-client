@@ -101,6 +101,9 @@ public class Online extends Module {
         return self != null && self.isEnabled() && self.others.value && !p.isInvisible() && p.distanceToSqr(MC.player) < d * d;
     }
 
+    /** Inne konto w grze to inny dowod dla serwera, wiec logujemy sie od nowa. */
+    public static void accountChanged() { if (self != null && self.isEnabled()) self.restart(); }
+
     // ---------- petla ----------
 
     /** Adres z ustawien albo wpisany na stale w pliku online.txt. */

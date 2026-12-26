@@ -12,6 +12,7 @@
 		"ItemInHandRendererMixin",
 		"LevelMixin",
 		"LivingEntityRendererMixin",
+		"MinecraftAccessor",
 		"PlayerTabOverlayMixin",
 		"ScreenEffectRendererMixin",
 		"SkyRendererMixin"

@@ -1,0 +1,2 @@
+# Numer aplikacji (Application ID) z portal.azure.com, potrzebny do przycisku "Add Microsoft" na stronie Accounts.
+# Jak go zdobyc: README, "Logowanie Microsoft". Bez niego dziala konto z launchera i konta offline.

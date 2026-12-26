@@ -4,6 +4,8 @@ import com.skipclient.client.Config;
 import com.skipclient.client.Lang;
 import com.skipclient.client.SkipClientClient;
 import com.skipclient.client.Via;
+import com.skipclient.client.account.Accounts;
+import com.skipclient.client.account.Microsoft;
 import com.skipclient.client.gui.ClickGuiScreen;
 import com.skipclient.client.gui.MainMenuScreen;
 import com.skipclient.client.module.HudWidget;
@@ -16,6 +18,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContex
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.core.UUIDUtil;
 import org.lwjgl.glfw.GLFW;
 
 import java.lang.reflect.Field;
@@ -84,7 +87,7 @@ public class Proba implements FabricClientGameTest {
             pisz("ekran: " + s);
             if (!s.contains("MainMenuScreen")) throw new AssertionError("zamiast wlasnego menu jest " + s);
             foto("start");
-            menu(12);
+            menu(13);
             foto("ustawienia-z-menu");
             if (FabricLoader.getInstance().isModLoaded("viafabricplus")) {
                 pisz("via: " + c.computeOnClient(mc -> Via.installed() + " " + Via.version()));
@@ -93,6 +96,32 @@ public class Proba implements FabricClientGameTest {
                 pisz("ekran via: " + c.computeOnClient(mc -> String.valueOf(mc.screen)));
                 foto("inne-wersje");
             }
+        });
+        faza("konta", () -> {
+            var ja = c.computeOnClient(mc -> mc.getUser());
+            pisz("konto z gry: " + ja.getName());
+            c.runOnClient(mc -> { if (!Accounts.addOffline("Proba_123")) throw new AssertionError(Accounts.note); });
+            c.waitTicks(3);
+            String nick = c.computeOnClient(mc -> mc.getUser().getName() + " " + mc.getUser().getProfileId() + " " + mc.getGameProfile().name());
+            pisz("po zmianie: " + nick);
+            if (!nick.equals("Proba_123 " + UUIDUtil.createOfflinePlayerUUID("Proba_123") + " Proba_123")) throw new AssertionError(nick);
+            menu(12);
+            foto("konta");
+            try (TestSingleplayerContext s = c.worldBuilder().create()) {
+                s.getClientWorld().waitForChunksRender();
+                String w = c.computeOnClient(mc -> mc.player.getGameProfile().name() + " " + mc.player.getUUID());
+                pisz("w swiecie: " + w);
+                if (!w.startsWith("Proba_123 ")) throw new AssertionError("w swiecie gra " + w);
+                c.runOnClient(mc -> Accounts.use(Accounts.all().get(0)));
+                if (c.computeOnClient(mc -> mc.getUser() == ja)) throw new AssertionError("przelaczylo konto w swiecie");
+                ustaw(false, "Main Menu");
+            }
+            c.runOnClient(mc -> Accounts.use(Accounts.all().get(0)));
+            if (!c.computeOnClient(mc -> mc.getUser() == ja)) throw new AssertionError("nie wrocilo konto z launchera");
+            c.runOnClient(mc -> Microsoft.login());
+            pisz("Microsoft: " + Accounts.note);
+            menu(12);
+            foto("konta-microsoft");
         });
         ustaw(false, "Main Menu");
         c.setScreen(TitleScreen::new);
@@ -111,7 +140,7 @@ public class Proba implements FabricClientGameTest {
                 String s = c.computeOnClient(mc -> String.valueOf(mc.screen));
                 if (!s.contains("ClickGuiScreen")) throw new AssertionError("prawy shift otworzyl " + s);
             });
-            for (int p = 0; p < 13; p++) {
+            for (int p = 0; p < 14; p++) {
                 int q = p;
                 faza("strona menu " + p, () -> { menu(q); foto("menu-" + q); });
             }

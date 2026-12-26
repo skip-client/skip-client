@@ -8,7 +8,7 @@ import java.nio.charset.StandardCharsets;
 
 /** Proste zapytania HTTP. Zawsze poza watkiem gry. */
 public class Net {
-    public static final String AGENT = "SkipClient/2.4";
+    public static final String AGENT = "SkipClient/2.5";
 
     /** Otwiera adres i idzie za przekierowaniami, takze z http na https. */
     public static HttpURLConnection open(String address, String... headers) throws IOException {
@@ -45,17 +45,22 @@ public class Net {
 
     public record Answer(int code, String body) {}
 
-    public static Answer post(String address, String body, String token) throws IOException {
+    public static Answer post(String address, String body, String token) throws IOException { return send("POST", address, body, token, "application/json"); }
+    public static Answer post(String address, String body, String token, String type) throws IOException { return send("POST", address, body, token, type); }
+    public static Answer get(String address, String token) throws IOException { return send("GET", address, null, token, null); }
+
+    private static Answer send(String method, String address, String body, String token, String type) throws IOException {
         HttpURLConnection c = (HttpURLConnection) URI.create(address).toURL().openConnection();
         try {
             c.setConnectTimeout(6000);
             c.setReadTimeout(10000);
-            c.setRequestMethod("POST");
-            c.setDoOutput(true);
+            c.setRequestMethod(method);
+            c.setDoOutput(body != null);
             c.setRequestProperty("User-Agent", AGENT);
-            c.setRequestProperty("Content-Type", "application/json");
+            c.setRequestProperty("Accept", "application/json");
+            if (type != null) c.setRequestProperty("Content-Type", type);
             if (token != null) c.setRequestProperty("Authorization", "Bearer " + token);
-            c.getOutputStream().write(body.getBytes(StandardCharsets.UTF_8));
+            if (body != null) c.getOutputStream().write(body.getBytes(StandardCharsets.UTF_8));
             int code = c.getResponseCode();
             try (InputStream in = code >= 400 ? c.getErrorStream() : c.getInputStream()) {
                 return new Answer(code, in == null ? "" : new String(in.readNBytes(4_000_000), StandardCharsets.UTF_8));
