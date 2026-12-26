@@ -2,7 +2,7 @@
 
 Pobieranie: **https://skip-client.vercel.app**
 
-- **Windows 10 i 11**: Skip Launcher. Klikasz Graj, a on instaluje Fabrica, moda i dodatki i otwiera zwykly launcher Minecrafta z gotowym profilem. Kod i opis sa w folderze `launcher`.
+- **Windows 10 i 11**: Skip Launcher. Klikasz Graj, a on instaluje Fabrica, moda i dodatki i otwiera zwykly launcher Minecrafta z gotowym profilem. Ma tez mody, paczki i shadery z Modrinth, serwery na zywo, screeny, motywy, kopie ustawien i pomoc po crashu. Kod i opis sa w folderze `launcher`.
 - **Linux, macOS albo recznie**: paczka `skip-client-...-mods.zip` z [Releases](../../releases), trzy jary do folderu `mods`.
 
 ## Strona z pobieraniem
@@ -13,6 +13,8 @@ Folder `strona` to gotowa strona. Po kazdym udanym buildzie GitHub wrzuca jara i
 3. Jara nie wrzucasz na Vercela. Pojawi sie na stronie sam, gdy build w zakladce **Actions** bedzie zielony.
 
 Launcher tez jest w **Releases**, pod nazwa `launcher-v...`. Nowe wydanie robi sie samo, gdy zmienisz numer wersji w `launcher/silnik.go`.
+
+Co nowego w wersji wpisujesz do `ZMIANY.md`. Trafi do opisu wydania i do okna "Co nowego" w launcherze.
 
 Teksty zmieniasz w `strona/index.html`: polski jest w srodku znacznika, angielski w `data-en`. Lista modulow jest w `strona/moduly.js`.
 
@@ -54,6 +56,7 @@ Foldery tworza sie same przy pierwszym starcie, w folderze gry (`.minecraft`, a 
 - `skip-client/skybox` - PNG albo JPG: panorama 2:1 albo skybox 3:2 z paczek OptiFine
 - `skip-client/cape` - obrazek na peleryne (styl Custom w ustawieniach Cape)
 - `skip-client/configs` - zapisane configi, mozna je tez wysylac znajomym jako plik
+- `skip-client/czas.txt` i `wejdz.txt` - umowa z launcherem: ile grasz i na jaki serwer wejsc po starcie
 - `config/skip-client.properties` - zapisane ustawienia
 
 Skybox, pogode i dzwieki widzisz i slyszysz tylko Ty. Kosmetyki widza tez inni gracze ze Skip Client, gdy postawisz serwer (nizej).
