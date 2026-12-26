@@ -81,6 +81,7 @@ with sync_playwright() as w:
     czekaj("['blad','odpalone'].includes(stan.etap)", 420); zdj('po-graj')
     ok('zainstalowane', g.evaluate('stan.etap') == 'odpalone' and len(os.listdir(mc + '\\skip-launcher\\mods')) > 8, g.evaluate('stan.blad+" "+stan.szczegol'), os.listdir(mc + '\\skip-launcher\\mods'))
     ok('karteczka dla gry', open(mc + '\\skip-client\\wejdz.txt').read().startswith('mc.hypixel.net\n'))
+    g.click('#wersja'); g.wait_for_timeout(2500); zdj('wersje'); g.locator('.wer', has_text='1.20.1').click(); czekaj("stan.gra==='1.20.1'", 20); zdj('1201'); ok('przelaczanie wersji', g.evaluate('!stan.zeSkipem&&stan.fabric') and not g.evaluate("$('wybor').open"))
     for m in ('aurora', 'nether'): g.evaluate(f"api('ustaw',{{motyw:'{m}'}})"); zdj('motyw-' + m)
     ok('bez bledow w oknie', not konsola, konsola)
     b.close()

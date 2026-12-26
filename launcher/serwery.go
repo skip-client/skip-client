@@ -48,7 +48,7 @@ func (s *Silnik) wlasneSerwery() (l []Serwer) {
 
 func (s *Silnik) Serwery() []Serwer {
 	l, sa := []Serwer{}, map[string]bool{}
-	b, _ := os.ReadFile(filepath.Join(s.mc, "servers.dat"))
+	b, _ := os.ReadFile(filepath.Join(s.gra(), "servers.dat"))
 	for _, x := range append(s.wlasneSerwery(), serweryZGry(b)...) {
 		k := strings.TrimSuffix(strings.ToLower(x.Adres), ":25565")
 		if k != "" && !sa[k] {
@@ -87,6 +87,9 @@ func (s *Silnik) UsunSerwer(adres string) error {
 
 // wejdz zostawia Skip Clientowi karteczke: po starcie gry wejdz na ten serwer. Mod czyta ja raz i kasuje.
 func (s *Silnik) wejdz(adres string) error {
+	if !zeSkipem() {
+		return nil // karteczke czyta Skip Client
+	}
 	p := filepath.Join(s.mc, "skip-client", "wejdz.txt")
 	if adres == "" {
 		os.Remove(p)

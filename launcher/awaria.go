@@ -65,15 +65,15 @@ func (s *Silnik) sprawdzAwarie(moje []Moj) *Awaria {
 	if od.UnixMilli() <= 0 {
 		return nil
 	}
-	p, kiedy := ostatniRaport(s.mc)
+	p, kiedy := ostatniRaport(s.gra())
 	t := ""
 	if kiedy.After(od) {
-		if t = czytajDo(p, 2<<20); !strings.Contains(t, "skip-client") {
+		if t = czytajDo(p, 2<<20); zeSkipem() && !strings.Contains(t, "skip-client") {
 			t = "" // to z innej wersji gry
 		}
 	}
 	if t == "" { // Fabric nie wystartowal: raportu nie ma, jest tylko log
-		p = filepath.Join(s.mc, "logs", "latest.log")
+		p = filepath.Join(s.gra(), "logs", "latest.log")
 		i, err := os.Stat(p)
 		if err != nil || !i.ModTime().After(od) {
 			return nil

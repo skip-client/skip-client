@@ -48,12 +48,14 @@ type wersjaGry struct {
 		File pobranie `json:"file"`
 	} `json:"logging"`
 	Libraries []struct {
-		Name      string `json:"name"`
-		URL       string `json:"url"` // tak podaje Fabric
-		Sha1      string `json:"sha1"`
-		Size      int64  `json:"size"`
+		Name      string            `json:"name"`
+		URL       string            `json:"url"` // tak podaje Fabric
+		Sha1      string            `json:"sha1"`
+		Size      int64             `json:"size"`
+		Natives   map[string]string `json:"natives"` // stare wersje: osobny jar z plikami dll
 		Downloads struct {
-			Artifact pobranie `json:"artifact"`
+			Artifact    pobranie            `json:"artifact"`
+			Classifiers map[string]pobranie `json:"classifiers"`
 		} `json:"downloads"`
 		Rules []struct {
 			Action string `json:"action"`
@@ -89,6 +91,11 @@ func (w wersjaGry) biblioteki() (l []PlikGry) {
 		if !wolno {
 			continue
 		}
+		if n := strings.ReplaceAll(b.Natives["windows"], "${arch}", "64"); n != "" {
+			if a := b.Downloads.Classifiers[n]; a.URL != "" {
+				l = append(l, PlikGry{"libraries/" + a.Path, a.URL, "sha1:" + a.Sha1, a.Size})
+			}
+		}
 		if a := b.Downloads.Artifact; a.URL != "" {
 			l = append(l, PlikGry{"libraries/" + a.Path, a.URL, "sha1:" + a.Sha1, a.Size})
 		} else if c := strings.Split(b.Name, ":"); b.Sha1 != "" && b.URL != "" && len(c) >= 3 { // grupa:nazwa:wersja[:dodatek]
@@ -112,7 +119,7 @@ func (s *Silnik) jestPlik(p PlikGry, dokladnie bool) bool {
 
 // opisGry daje JSON wersji: z dysku, a gdy go nie ma, z sieci.
 func (s *Silnik) opisGry(ctx context.Context, dokladnie bool) (w wersjaGry, err error) {
-	p := "versions/" + WersjaGry + "/" + WersjaGry + ".json"
+	p := "versions/" + Gra() + "/" + Gra() + ".json"
 	wczytaj := func() bool {
 		b, e := os.ReadFile(s.wGrze(p))
 		return e == nil && json.Unmarshal(b, &w) == nil && w.AssetIndex.URL != "" && w.Downloads["client"].URL != ""
@@ -127,7 +134,7 @@ func (s *Silnik) opisGry(ctx context.Context, dokladnie bool) (w wersjaGry, err 
 		return
 	}
 	for _, v := range m.Versions {
-		if v.ID != WersjaGry {
+		if v.ID != Gra() {
 			continue
 		}
 		if err = s.sciagnijGry(ctx, PlikGry{p, v.URL, "sha1:" + v.Sha1, 0}, func(int64) {}); err != nil {
@@ -138,7 +145,7 @@ func (s *Silnik) opisGry(ctx context.Context, dokladnie bool) (w wersjaGry, err 
 			return w, nil
 		}
 	}
-	return w, blad("brak", errors.New("Mojang nie ma wersji "+WersjaGry))
+	return w, blad("brak", errors.New("Mojang nie ma wersji "+Gra()))
 }
 
 func (s *Silnik) sciagnijGry(ctx context.Context, p PlikGry, postep func(int64)) (err error) {
@@ -174,13 +181,13 @@ func (s *Silnik) plikiGry(ctx context.Context, dokladnie bool) (l []PlikGry, err
 		return nil, err
 	}
 	k, a := w.Downloads["client"], w.AssetIndex
-	l = append(l, PlikGry{"versions/" + WersjaGry + "/" + WersjaGry + ".jar", k.URL, "sha1:" + k.Sha1, k.Size})
+	l = append(l, PlikGry{"versions/" + Gra() + "/" + Gra() + ".jar", k.URL, "sha1:" + k.Sha1, k.Size})
 	l = append(l, w.biblioteki()...)
 	if f := w.Logging["client"].File; f.URL != "" {
 		l = append(l, PlikGry{"assets/log_configs/" + f.ID, f.URL, "sha1:" + f.Sha1, f.Size})
 	}
 	var fabric wersjaGry
-	if b, e := os.ReadFile(filepath.Join(s.mc, "versions", idWersji, idWersji+".json")); e == nil && json.Unmarshal(b, &fabric) == nil {
+	if b, e := os.ReadFile(filepath.Join(s.mc, "versions", idWersji(), idWersji()+".json")); e == nil && json.Unmarshal(b, &fabric) == nil {
 		l = append(l, fabric.biblioteki()...)
 	}
 	spis := PlikGry{"assets/indexes/" + a.ID + ".json", a.URL, "sha1:" + a.Sha1, a.Size}
@@ -237,7 +244,7 @@ func (s *Silnik) pobierzMinecrafta(ctx context.Context, dokladnie bool) error {
 	if wolne := wolneMiejsce(s.mc); wolne >= 0 && wolne < razem+300<<20 {
 		return blad(fmt.Sprintf("miejsce:%d", (razem+300<<20)>>20), errors.New("za malo miejsca na dysku"))
 	}
-	log.Printf("Minecraft %s: do pobrania %d plikow, %d MB", WersjaGry, len(brak), razem>>20)
+	log.Printf("Minecraft %s: do pobrania %d plikow, %d MB", Gra(), len(brak), razem>>20)
 	ctx, stop := context.WithCancel(ctx)
 	defer stop()
 	var jest atomic.Int64

@@ -54,9 +54,9 @@ var loadery = map[string][]string{"mod": {"fabric"}, "resourcepack": {"minecraft
 func (b *Biblioteka) folder(typ string) string {
 	switch typ {
 	case "resourcepack":
-		return filepath.Join(b.s.mc, "resourcepacks")
+		return filepath.Join(b.s.gra(), "resourcepacks")
 	case "shader":
-		return filepath.Join(b.s.mc, "shaderpacks")
+		return filepath.Join(b.s.gra(), "shaderpacks")
 	}
 	return b.s.folder("moje")
 }
@@ -140,7 +140,7 @@ func (b *Biblioteka) Szukaj(ctx context.Context, typ, co string, od int) (any, e
 	if koncowki[typ] == "" {
 		return nil, blad("inny", errors.New("nieznany typ: "+typ))
 	}
-	f := [][]string{{"project_type:" + typ}, {"versions:" + WersjaGry}}
+	f := [][]string{{"project_type:" + typ}, {"versions:" + Gra()}}
 	if typ != "resourcepack" {
 		f = append(f, []string{"categories:" + loadery[typ][0]})
 	}
@@ -521,7 +521,7 @@ func (b *Biblioteka) Sprawdz(ctx context.Context) error {
 			continue
 		}
 		var o map[string]wersjaModrinth
-		if err := zapytajJSON(ctx, adresModrinth+"/v2/version_files/update", map[string]any{"hashes": l, "algorithm": "sha512", "loaders": loadery[typ], "game_versions": []string{WersjaGry}}, &o); err != nil {
+		if err := zapytajJSON(ctx, adresModrinth+"/v2/version_files/update", map[string]any{"hashes": l, "algorithm": "sha512", "loaders": loadery[typ], "game_versions": []string{Gra()}}, &o); err != nil {
 			return err
 		}
 		for suma, w := range o {
@@ -706,8 +706,8 @@ func (b *Biblioteka) aktywne() map[string]bool {
 	return m
 }
 
-func (b *Biblioteka) plikOpcji() string { return filepath.Join(b.s.mc, "options.txt") }
-func (b *Biblioteka) plikIris() string  { return filepath.Join(b.s.mc, "config", "iris.properties") }
+func (b *Biblioteka) plikOpcji() string { return filepath.Join(b.s.gra(), "options.txt") }
+func (b *Biblioteka) plikIris() string  { return filepath.Join(b.s.gra(), "config", "iris.properties") }
 
 func (b *Biblioteka) paczkiZOpcji() (l []string) {
 	d, _ := os.ReadFile(b.plikOpcji())

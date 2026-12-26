@@ -9,19 +9,22 @@ przyKarcie.mody=()=>{wezMoje()};
 
 /* ---------- polecane ---------- */
 const GRUPY=[['fps','Więcej FPS','More FPS'],['wyglad','Wygląd','Looks'],['gra','Granie','Playing']];let dodKlucz='';
-const ladnaWersja=w=>(w||'').replace(/^(mc|fabric-)?1\.21\.11-|^mc[\d.]+-|[+-]?(mc)?1\.21\.11|[+-]fabric/g,'').replace(/^[+-]|[+-]$/g,'');
+const ladnaWersja=w=>{const g=stan.gra.replace(/\./g,'\\.');return(w||'').replace(new RegExp(`^(mc|fabric-)?${g}-|^mc[\\d.]+-|[+-]?(mc)?${g}|[+-]fabric`,'g'),'').replace(/^[+-]|[+-]$/g,'')};
 function dodatki(){
-	const k=JSON.stringify([en,stan.ust.dodatki,stan.wersje]);if(k===dodKlucz)return;dodKlucz=k;
+	const k=JSON.stringify([en,stan.gra,stan.fabric,stan.ust.dodatki,stan.wersje]);if(k===dodKlucz)return;dodKlucz=k;
+	if(!stan.fabric)return $('lista').replaceChildren(bezFabrica());
 	const byl=document.activeElement&&document.activeElement.dataset.id;
 	$('lista').replaceChildren(...GRUPY.flatMap(([g,p,e])=>[el('h3',{textContent:T(p,e)}),el('div',{className:'siatka'},...stan.dodatki.filter(d=>d.grupa===g).map(d=>{const w=stan.wersje[d.nazwa],b=el('button',{className:'dod',role:'switch','aria-checked':!!stan.ust.dodatki[d.id],onclick(){api('ustaw',{dodatki:{[d.id]:!stan.ust.dodatki[d.id]}})}},el('span',{},el('strong',{textContent:d.nazwa}),...(w?[el('em',{textContent:ladnaWersja(w)})]:[])),el('i',{className:'suwak'}),el('small',{textContent:d.opis[+en]}));b.dataset.id=d.id;return b}))]));
 	if(byl){const b=document.querySelector(`[data-id="${byl}"]`);if(b)b.focus()}}
 przyStanie.push(dodatki);
 
+const bezFabrica=()=>el('div',{className:'pusto',style:'grid-column:1/-1'},el('strong',{textContent:T(`Na ${stan.gra} nie ma Fabrica`,`There is no Fabric for ${stan.gra}`)}),el('p',{textContent:T('Ta wersja działa jako zwykły Minecraft. Możesz do niej dodać paczki zasobów.','This version runs as plain Minecraft. You can still add resource packs to it.')}));
+
 /* ---------- szukanie ---------- */
 function teksty(){const w=widokMod;$('szukaj').placeholder=w==='shader'?T('Szukaj shaderów','Search shaders'):w==='resourcepack'?T('Szukaj paczek','Search packs'):T('Szukaj modów','Search mods');$('szukaj').setAttribute('aria-label',$('szukaj').placeholder);
-	$('opisWynikow').textContent=w==='shader'?T('Shadery z Modrinth. Wybrany włączy się sam razem z Irisem, daj wtedy grze więcej pamięci.','Shaders from Modrinth. The one you add turns on together with Iris, so give the game more memory.'):w==='resourcepack'?T('Paczki z Modrinth na 1.21.11. Włączą się same przy następnym graniu.','Packs from Modrinth for 1.21.11. They turn on by themselves the next time you play.'):T('Mody z Modrinth na 1.21.11. To, czego mod potrzebuje, dociągnie się samo.','Mods from Modrinth for 1.21.11. Anything a mod needs comes along with it.')}
+	$('opisWynikow').textContent=w==='shader'?T('Shadery z Modrinth. Wybrany włączy się sam razem z Irisem, daj wtedy grze więcej pamięci.','Shaders from Modrinth. The one you add turns on together with Iris, so give the game more memory.'):w==='resourcepack'?T(`Paczki z Modrinth na ${stan.gra}. Włączą się same przy następnym graniu.`,`Packs from Modrinth for ${stan.gra}. They turn on by themselves the next time you play.`):T(`Mody z Modrinth na ${stan.gra}. To, czego mod potrzebuje, dociągnie się samo.`,`Mods from Modrinth for ${stan.gra}. Anything a mod needs comes along with it.`)}
 async function szukaj(dalej){
-	const nr=++szukam,typ=widokMod,od=dalej?trafienia.length:0;if(!PO_TYPIE[typ])return;
+	const nr=++szukam,typ=widokMod,od=dalej?trafienia.length:0;if(!PO_TYPIE[typ]||!stan.fabric&&typ!=='resourcepack')return;
 	const o=await wez(`szukaj?typ=${typ}&q=${encodeURIComponent($('szukaj').value.trim())}&od=${od}`).catch(()=>({blad:'internet'}));if(nr!==szukam)return;
 	if(o.blad){bladSzukania=o.blad;if(!dalej)trafienia=[]}else{bladSzukania='';trafienia=dalej?trafienia.concat(o.trafienia):o.trafienia;razem=o.razem}
 	wyniki(1)}
@@ -29,8 +32,8 @@ $('szukaj').oninput=()=>{clearTimeout(szukCzas);szukCzas=setTimeout(()=>szukaj()
 const mamProjekt=t=>moje.some(m=>m.projekt===t.project_id)||t.slug==='fabric-api'||t.slug==='skip-client'||stan.dodatki.some(d=>d.id===t.slug&&stan.ust.dodatki[d.id]);
 const skrotLiczby=n=>new Intl.NumberFormat(en?'en':'pl',{notation:'compact',maximumFractionDigits:1}).format(n);
 function wyniki(gotowe){
-	const g=$('trafienia');
-	if(!trafienia.length)g.replaceChildren(el('div',{className:'pusto',style:'grid-column:1/-1'},...(bladSzukania?[el('p',{textContent:(KODY[bladSzukania]||KODY.inny)()}),maly(T('Spróbuj ponownie','Try again'),()=>szukaj())]:[gotowe?T('Nic takiego nie ma na 1.21.11. Spróbuj krócej albo po angielsku.','Nothing like that for 1.21.11. Try something shorter.'):T('Szukam','Searching')])));
+	const g=$('trafienia');if(!stan.fabric&&widokMod!=='resourcepack'){$('wiecej').hidden=true;$('opisWynikow').textContent='';return g.replaceChildren(bezFabrica())}
+	if(!trafienia.length)g.replaceChildren(el('div',{className:'pusto',style:'grid-column:1/-1'},...(bladSzukania?[el('p',{textContent:(KODY[bladSzukania]||KODY.inny)()}),maly(T('Spróbuj ponownie','Try again'),()=>szukaj())]:[gotowe?T(`Nic takiego nie ma na ${stan.gra}. Spróbuj krócej albo po angielsku.`,`Nothing like that for ${stan.gra}. Try something shorter.`):T('Szukam','Searching')])));
 	else g.replaceChildren(...trafienia.map(t=>el('article',{className:'traf'},ikona(t.icon_url,'klocek'),el('div',{},el('button',{className:'tytul',title:T('Otwórz stronę na Modrinth','Open the Modrinth page'),onclick:()=>api('otworz?co='+encodeURIComponent(`modrinth/${widokMod}/${t.slug}`))},el('strong',{textContent:t.title})),el('p',{textContent:t.description}),el('small',{textContent:T(`${t.author}, ${skrotLiczby(t.downloads)} pobrań`,`${t.author}, ${skrotLiczby(t.downloads)} downloads`)})),przyciskDodaj(t))));
 	$('wiecej').hidden=!trafienia.length||trafienia.length>=razem}
 function przyciskDodaj(t){const b=el('button',{className:'dodaj',onclick(){if(!b.classList.contains('jest')&&!b.classList.contains('trwa'))dodajProjekt(t)}},el('i'),el('span'));b.dataset.projekt=t.project_id;b.trafienie=t;maluje(b);return b}

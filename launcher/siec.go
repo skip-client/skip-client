@@ -307,7 +307,7 @@ type wersjaModrinth struct {
 func (w wersjaModrinth) pasuje() bool { return w.pasujeDo("mod") }
 
 func (w wersjaModrinth) pasujeDo(typ string) bool {
-	return slices.Contains(w.Gry, WersjaGry) && slices.Contains(w.Loadery, loadery[typ][0]) && len(w.Pliki) > 0
+	return slices.Contains(w.Gry, Gra()) && slices.Contains(w.Loadery, loadery[typ][0]) && len(w.Pliki) > 0
 }
 
 func (w wersjaModrinth) plik(tytul string) Plik { return w.plikTypu(tytul, ".jar") }
@@ -328,7 +328,7 @@ func najnowszaModrinth(ctx context.Context, projekt string) (wersjaModrinth, err
 }
 
 func najnowszaTypu(ctx context.Context, projekt, typ string) (wersjaModrinth, error) {
-	q := url.Values{"loaders": {`["` + loadery[typ][0] + `"]`}, "game_versions": {`["` + WersjaGry + `"]`}}
+	q := url.Values{"loaders": {`["` + loadery[typ][0] + `"]`}, "game_versions": {`["` + Gra() + `"]`}}
 	var l []wersjaModrinth
 	if err := pobierzJSON(ctx, adresModrinth+"/v2/project/"+url.PathEscape(projekt)+"/version?"+q.Encode(), &l); err != nil {
 		return wersjaModrinth{}, err
@@ -346,15 +346,48 @@ func najnowszaTypu(ctx context.Context, projekt, typ string) (wersjaModrinth, er
 		}
 	}
 	if pierwsza == nil {
-		return wersjaModrinth{}, blad("brak", errors.New(projekt+" nie ma wersji na "+WersjaGry))
+		return wersjaModrinth{}, blad("brak", errors.New(projekt+" nie ma wersji na "+Gra()))
 	}
 	return *pierwsza, nil
 }
 
 // rozwiaz zamienia wybrane dodatki na liste plikow razem z tym, czego same potrzebuja.
+// Dodatek, ktoremu czegos brakuje na te wersje gry, odpada, a reszta dziala bez niego.
 func rozwiaz(ctx context.Context, wybrane []Dodatek, pominiete func(Dodatek, error)) ([]Plik, error) {
-	mam := map[string]wersjaModrinth{}
-	tytuly := map[string]string{}
+	znane, bledy := map[string]wersjaModrinth{}, map[string]error{}
+	najnowsza := func(p string) (wersjaModrinth, error) {
+		if _, jest := znane[p]; !jest {
+			znane[p], bledy[p] = najnowszaModrinth(ctx, p)
+		}
+		return znane[p], bledy[p]
+	}
+	odpada := map[string]error{}
+	for i := 0; ; i++ {
+		pliki, bez, winny, err := rozwiazRaz(ctx, wybrane, odpada, najnowsza)
+		if winny != "" && i < 40 {
+			odpada[winny] = err
+			continue
+		}
+		if err != nil {
+			return nil, err
+		}
+		for _, d := range wybrane {
+			if e := bez[d.ID]; e != nil {
+				pominiete(d, e)
+			}
+		}
+		return pliki, nil
+	}
+}
+
+func nieMa(err error) bool {
+	var b *Blad
+	return errors.As(err, &b) && b.Kod == "brak"
+}
+
+// rozwiazRaz: gdy jakiemus projektowi brakuje zaleznosci, zwraca go jako winnego i trzeba zaczac jeszcze raz bez niego.
+func rozwiazRaz(ctx context.Context, wybrane []Dodatek, odpada map[string]error, najnowsza func(string) (wersjaModrinth, error)) (pliki []Plik, bez map[string]error, winny string, err error) {
+	mam, tytuly, bez := map[string]wersjaModrinth{}, map[string]string{}, map[string]error{}
 	var kolejnosc []string
 	dodaj := func(w wersjaModrinth, tytul string) {
 		if _, jest := mam[w.Projekt]; !jest {
@@ -366,18 +399,20 @@ func rozwiaz(ctx context.Context, wybrane []Dodatek, pominiete func(Dodatek, err
 		}
 	}
 	for _, d := range wybrane {
-		w, err := najnowszaModrinth(ctx, d.ID)
+		w, err := najnowsza(d.ID)
+		if err == nil {
+			err = odpada[w.Projekt]
+		}
 		if err != nil {
-			var b *Blad
-			if d.ID != "fabric-api" && errors.As(err, &b) && b.Kod == "brak" {
-				pominiete(d, err) // dodatek zniknal albo nie ma wersji: gra dziala bez niego
-				continue
+			if (d.ID == fabricAPI.ID && zeSkipem()) || !nieMa(err) {
+				return nil, nil, "", err
 			}
-			return nil, err
+			bez[d.ID] = err
+			continue
 		}
 		dodaj(w, d.Nazwa)
 	}
-	for i := 0; i < len(kolejnosc) && i < 40; i++ {
+	for i := 0; i < len(kolejnosc) && i < 60; i++ {
 		for _, z := range mam[kolejnosc[i]].Zaleznos {
 			if z.Rodzaj != "required" {
 				continue
@@ -387,10 +422,10 @@ func rozwiaz(ctx context.Context, wybrane []Dodatek, pominiete func(Dodatek, err
 					continue
 				}
 				var w wersjaModrinth
-				if err := pobierzJSON(ctx, adresModrinth+"/v2/version/"+url.PathEscape(z.Wersja), &w); err != nil {
-					return nil, err
+				if err := pobierzJSON(ctx, adresModrinth+"/v2/version/"+url.PathEscape(z.Wersja), &w); err != nil && !nieMa(err) {
+					return nil, nil, "", err
 				}
-				if w.pasuje() {
+				if w.pasuje() && odpada[w.Projekt] == nil {
 					dodaj(w, w.Nazwa)
 					continue
 				}
@@ -398,16 +433,21 @@ func rozwiaz(ctx context.Context, wybrane []Dodatek, pominiete func(Dodatek, err
 			if _, jest := mam[z.Projekt]; jest || z.Projekt == "" {
 				continue
 			}
-			w, err := najnowszaModrinth(ctx, z.Projekt)
+			w, err := najnowsza(z.Projekt)
+			if err == nil {
+				err = odpada[w.Projekt]
+			}
+			if nieMa(err) {
+				return nil, nil, kolejnosc[i], err
+			}
 			if err != nil {
-				return nil, err
+				return nil, nil, "", err
 			}
 			dodaj(w, w.Nazwa)
 		}
 	}
-	var pliki []Plik
 	for _, p := range kolejnosc {
 		pliki = append(pliki, mam[p].plik(tytuly[p]))
 	}
-	return pliki, nil
+	return pliki, bez, "", nil
 }

@@ -44,16 +44,16 @@ func (s *Silnik) Kopie() []Kopia {
 func (s *Silnik) ZrobKopie(poczatek string) error {
 	pliki := []string{}
 	for _, p := range plikiKopii {
-		if istnieje(filepath.Join(s.mc, p)) {
+		if istnieje(filepath.Join(s.gra(), p)) {
 			pliki = append(pliki, p)
 		}
 	}
 	for _, f := range folderyKopii {
-		_ = filepath.WalkDir(filepath.Join(s.mc, f), func(p string, d fs.DirEntry, err error) error {
+		_ = filepath.WalkDir(filepath.Join(s.gra(), f), func(p string, d fs.DirEntry, err error) error {
 			if err != nil || !d.Type().IsRegular() {
 				return nil
 			}
-			w, err := filepath.Rel(s.mc, p)
+			w, err := filepath.Rel(s.gra(), p)
 			if err != nil {
 				return nil
 			}
@@ -83,7 +83,7 @@ func (s *Silnik) ZrobKopie(poczatek string) error {
 	defer os.Remove(cel + ".part")
 	z := zip.NewWriter(f)
 	for _, p := range pliki {
-		if err = dopiszDoZipa(z, filepath.Join(s.mc, filepath.FromSlash(p)), p); err != nil {
+		if err = dopiszDoZipa(z, filepath.Join(s.gra(), filepath.FromSlash(p)), p); err != nil {
 			break
 		}
 	}
@@ -174,7 +174,7 @@ func (s *Silnik) Przywroc(nazwa string) error {
 		if err != nil {
 			return blad("kopia", err)
 		}
-		if err := zapiszBajty(filepath.Join(s.mc, filepath.FromSlash(f.Name)), d); err != nil {
+		if err := zapiszBajty(filepath.Join(s.gra(), filepath.FromSlash(f.Name)), d); err != nil {
 			return blad("zajety", err)
 		}
 	}

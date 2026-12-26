@@ -203,6 +203,15 @@ func serwer(s *Silnik, host, klucz string, okna *atomic.Int32) http.Handler {
 	})
 
 	// biblioteka
+	m.HandleFunc("GET /api/wersje", func(w http.ResponseWriter, r *http.Request) {
+		l, err := s.Wersje(r.Context())
+		if err != nil {
+			wynik(w, err)
+			return
+		}
+		odp(w, l)
+	})
+	robota("wersja", func(c context.Context, d Dane) error { return s.WybierzWersje(c, d.Nazwa) })
 	biore("moje", func(*http.Request) any { return s.bib.Lista() })
 	m.HandleFunc("GET /api/szukaj", func(w http.ResponseWriter, r *http.Request) {
 		q := r.URL.Query()
@@ -322,7 +331,7 @@ func serwer(s *Silnik, host, klucz string, okna *atomic.Int32) http.Handler {
 		case "kopie":
 			cel, folder = s.folder("kopie"), true
 		case "gra":
-			cel = s.mc
+			cel, folder = s.gra(), true
 		case "log":
 			cel = filepath.Join(s.dane, "log.txt")
 		case "launcher":

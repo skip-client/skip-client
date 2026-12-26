@@ -22,8 +22,8 @@
 
 <main id="graj" class="karta">
 	<div id="napis">
-		<h1>Skip Client</h1>
-		<p class="wersja"><span id="wersja"></span><button class="cichy" id="nowosci" data-en="What's new" hidden>Co nowego</button></p>
+		<h1 id="tytul">Skip Client</h1>
+		<p class="wersja"><button id="wersja" aria-haspopup="dialog"><span></span></button><span id="wersjaSkipa"></span><button class="cichy" id="nowosci" data-en="What's new" hidden>Co nowego</button></p>
 		<button id="play"><i id="pasek"></i><span id="playTekst">Graj</span></button>
 		<div id="info" role="status"></div>
 		<div id="szybkie" hidden><h2 data-en="Jump straight in">Wejdź od razu</h2><div id="szybkieLista"></div></div>
@@ -112,6 +112,14 @@
 <p id="toast" role="status" hidden></p>
 
 <dialog id="pytanie"><h2 id="pytTytul"></h2><p id="pytTekst"></p><div class="para2"><button class="maly" id="nie"></button><button class="maly zly" id="tak"></button></div></dialog>
+<dialog id="wybor">
+	<h2 data-en="Minecraft version">Wersja Minecrafta</h2>
+	<div id="polecaneWersje"></div>
+	<h3 data-en="All versions">Wszystkie wersje</h3>
+	<div id="wszystkieWersje"></div>
+	<p class="opis" data-en="Each other version has its own worlds, settings and mods. To join servers on 1.8.9 and other versions with Skip Client, stay on 1.21.11: ViaFabricPlus handles it.">Każda inna wersja ma osobne światy, ustawienia i mody. Na serwery 1.8.9 i inne wejdziesz też ze Skip Clientem na 1.21.11, robi to ViaFabricPlus.</p>
+	<div class="para2"><button class="maly" id="wyborZamknij" data-en="Close">Zamknij</button></div>
+</dialog>
 <dialog id="noweOkno"><h2 id="noweTytul"></h2><ul id="noweLista"></ul><div class="para2"><button class="maly" id="noweOk" data-en="Close">Zamknij</button></div></dialog>
 <dialog id="podglad">
 	<button class="ik" id="wLewo"></button><img id="duzy" alt=""><button class="ik" id="wPrawo"></button>
@@ -119,6 +127,7 @@
 </dialog>
 <script src="scena.js"></script>
 <script src="app.js"></script>
+<script src="wersje.js"></script>
 <script src="mody.js"></script>
 <script src="serwery.js"></script>
 <script src="galeria.js"></script>

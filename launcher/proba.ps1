@@ -43,11 +43,24 @@ Get-Process | Where-Object { $_.ProcessName -like '*inecraft*' } | Select-Object
 Ustaw '{"ram":5}'
 $czas = Get-Date; $s = Graj; "drugi raz: $([int]((Get-Date) - $czas).TotalSeconds) s, uwagi: $($s.uwagi)" | Tee-Object -Append wyniki/gra.txt
 Start-Sleep 45; Zdjecie 'minecraft-launcher-2'
+# Inne wersje: kazda ma pobrac swoja gre, mody i profil.
+curl.exe -s "${u}api/wersje" | Set-Content wyniki/wersje.json
+foreach ($w in '26.4.1', '1.20.1', '1.8.9') {
+  "{""nazwa"":""$w""}" | Set-Content -Encoding utf8NoBOM w.json; $o = curl.exe -s -X POST "${u}api/wersja" --data-binary '@w.json' | ConvertFrom-Json
+  if (-not $o.ok) { throw "Wersja $w odrzucona: $($o.blad) $($o.szczegol)" }
+  $czas = Get-Date; $s = Graj; $m = @(Get-ChildItem "$mc\skip-launcher\wersje\$w\skip-launcher\mods" -ErrorAction SilentlyContinue)
+  "$w`: fabric $($s.fabric), modow $($m.Count), $([int]((Get-Date) - $czas).TotalSeconds) s, uwagi: $($s.uwagi -join ', ') | $($m.Name -join ' ')" | Tee-Object -Append wyniki/gra.txt
+  if (-not $s.gotowa -or ($s.fabric -and $m.Count -lt 4) -or ($w -eq '1.8.9' -and $s.fabric)) { throw "Cos nie tak z $w" }
+}
+Start-Sleep 25; Zdjecie 'minecraft-launcher-3'
 taskkill /im MinecraftLauncher.exe | Out-Null; Start-Sleep 5
 "profil po zamknieciu launchera Minecrafta: $((Profil).name) $((Profil).lastVersionId) $((Profil).javaArgs.Substring(0, 6))" | Tee-Object -Append wyniki/gra.txt
 Copy-Item "$mc\versions\skip-client-1.21.11\skip-client-1.21.11.json", "$mc\launcher_profiles.json" wyniki
 Get-ChildItem $mc | Select-Object Name, Length | Format-Table | Out-String | Set-Content wyniki/folder-gry.txt
 Stop-Process $p; Start-Sleep 1; Copy-Item "$dane\log.txt" wyniki/log-serwer.txt; Get-Content wyniki/log-serwer.txt
+$wszystkie = (Get-Content -Raw "$mc\launcher_profiles.json" | ConvertFrom-Json).profiles.PSObject.Properties | Where-Object { $_.Name -like 'skip-*' } | ForEach-Object { "$($_.Value.name) [$($_.Value.lastVersionId)]" }
+"profile: $($wszystkie -join ', ')" | Tee-Object -Append wyniki/gra.txt
+if ($wszystkie.Count -lt 4) { throw 'Launcher Minecrafta zgubil profile innych wersji' }
 if ((Profil).lastVersionId -ne 'skip-client-1.21.11' -or -not (Profil).javaArgs.StartsWith('-Xmx5G')) { throw 'Launcher Minecrafta zgubil nasz profil' }
 
 $p = Start-Process $exe -PassThru

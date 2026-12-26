@@ -22,7 +22,7 @@ type Screen struct {
 	Kiedy int64  `json:"kiedy"` // ms
 }
 
-func (s *Silnik) folderScreenow() string { return filepath.Join(s.mc, "screenshots") }
+func (s *Silnik) folderScreenow() string { return filepath.Join(s.gra(), "screenshots") }
 
 func (s *Silnik) Screeny() []Screen {
 	l := []Screen{}

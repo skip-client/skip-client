@@ -9,6 +9,7 @@ const przyKarcie={},przyStanie=[],przyJezyku=[];
 const PIKSELE={
 	kosz:['...####...','##########','.#......#.','.#.#..#.#.','.#.#..#.#.','.#.#..#.#.','.#.#..#.#.','.#......#.','.########.'],
 	lewo:['.....##','....##.','...##..','..##...','.##....','..##...','...##..','....##.','.....##'],
+	dol:['#.....#','##...##','.##.##.','..###..','...#...'],
 	prawo:['##.....','.##....','..##...','...##..','....##.','...##..','..##...','.##....','##.....'],
 	klocek:['..######..','.#......#.','#........#','##########','#...##...#','#...##...#','#........#','#........#','##########'],
 	serwer:['##########','#........#','#.##..##.#','#........#','##########','#........#','#.##..##.#','#........#','##########'],
@@ -24,7 +25,7 @@ let toastCzas=0;function toast(t,zly){const o=$('toast');o.textContent=t;o.class
 const KODY={
 	internet:()=>T('Nie ma internetu albo serwer nie odpowiada. Spróbuj jeszcze raz.','No internet, or the server does not respond. Try again.'),
 	serwer:()=>T('Serwer ma teraz problem. Spróbuj za chwilę.','The server has a problem right now. Try again in a moment.'),
-	brak:()=>T('Nie ma tego na Minecrafta 1.21.11.','There is no version for Minecraft 1.21.11.'),
+	brak:()=>T(`Nie ma tego na Minecrafta ${stan.gra}.`,`There is no version for Minecraft ${stan.gra}.`),
 	suma:()=>T('Pobrany plik był uszkodzony, więc go nie wgrałem. Spróbuj jeszcze raz.','The downloaded file was damaged, so it was not installed. Try again.'),
 	zajety:()=>T('Gra trzyma ten plik. Zamknij Minecrafta i spróbuj jeszcze raz.','The game is using this file. Close Minecraft and try again.'),
 	typ:()=>T('To nie jest mod do Fabrica, paczka zasobów ani shader.','This is not a Fabric mod, a resource pack or a shader.'),
@@ -35,6 +36,7 @@ const KODY={
 	pusto:()=>T('Nie ma jeszcze czego kopiować. Włącz najpierw grę.','There is nothing to back up yet. Start the game first.'),
 	kopia:()=>T('Ta kopia jest uszkodzona, więc niczego nie zmieniłem.','This backup is damaged, so nothing was changed.'),
 	zapis:()=>T('Nie mogę zapisać pliku. Sprawdź, czy jest miejsce na dysku.','Cannot save the file. Check if there is space on the disk.'),
+	zajete:()=>T('Poczekaj, aż skończy się pobieranie.','Wait until the download finishes.'),
 	inny:()=>T('Coś poszło nie tak. Szczegóły są w logu.','Something went wrong. The log has the details.')};
 function zle(o){const[k,n]=(o.blad||'inny').split(':');toast(k==='kloci'?T(`Ten mod nie działa razem z ${n}.`,`This mod does not work together with ${n}.`):(KODY[k]||KODY.inny)(),1);return false}
 const rob=(co,dane)=>api(co,dane).then(o=>o.ok||zle(o),()=>zle({}));
@@ -98,29 +100,30 @@ let infoKlucz='';
 function graj(){
 	const s=stan,t=trwa(),p=$('play');p.classList.toggle('trwa',t);p.setAttribute('aria-disabled',t);
 	$('pasek').style.width=t?s.postep*100+'%':'0';
-	$('playTekst').textContent=s.etap==='sprawdzam'?T('Sprawdzam wersje','Checking versions'):s.etap==='pobieram'?`${s.co==='Launcher Minecrafta'?T(s.co,'Minecraft Launcher'):s.co} ${Math.floor(s.postep*100)}%`:s.etap==='instaluje'?T('Instaluję launcher Minecrafta','Installing the Minecraft Launcher'):s.etap==='odpalam'?T('Otwieram launcher','Opening the launcher'):s.etap==='zamykam'?T('Włączam nową wersję','Starting the new version'):s.skip?T('Graj','Play'):s.minecraft?T('Zainstaluj i graj','Install and play'):T('Pobierz Minecrafta','Download Minecraft');
-	p.style.fontSize=!t&&!s.skip?'24px':'';
-	$('wersja').textContent=`Minecraft ${s.gra}`+(s.skip?`, Skip Client ${s.skip}`:'');
-	$('nowosci').hidden=!(s.zmiany&&s.zmiany[0]&&s.zmiany[0].length);
+	$('playTekst').textContent=s.etap==='sprawdzam'?T('Sprawdzam wersje','Checking versions'):s.etap==='pobieram'?`${s.co==='Launcher Minecrafta'?T(s.co,'Minecraft Launcher'):s.co} ${Math.floor(s.postep*100)}%`:s.etap==='instaluje'?T('Instaluję launcher Minecrafta','Installing the Minecraft Launcher'):s.etap==='odpalam'?T('Otwieram launcher','Opening the launcher'):s.etap==='zamykam'?T('Włączam nową wersję','Starting the new version'):s.gotowa?T('Graj','Play'):s.minecraft?T('Zainstaluj i graj','Install and play'):T('Pobierz Minecrafta','Download Minecraft');
+	p.style.fontSize=!t&&!s.gotowa?'24px':'';
+	$('tytul').textContent=s.zeSkipem?'Skip Client':'Minecraft';$('wersja').firstChild.textContent=`Minecraft ${s.gra}`;$('wersja').disabled=t;$('wersjaSkipa').textContent=s.zeSkipem?s.skip?`Skip Client ${s.skip}`:'':T('bez Skip Clienta','without Skip Client');
+	$('nowosci').hidden=!s.zeSkipem||!(s.zmiany&&s.zmiany[0]&&s.zmiany[0].length);
 	const godz=Math.floor(s.czas/3600),w=s.dodatki.filter(d=>s.ust.dodatki[d.id]).map(d=>d.nazwa);
-	$('skrot').textContent=(w.length?T('Dodatki: ','Add-ons: ')+w.slice(0,2).join(', ')+(w.length>2?T(` i jeszcze ${w.length-2}`,` and ${w.length-2} more`):''):T('Bez dodatków','No add-ons'))+(s.czas>=600?T(`. W grze: ${godz?godz+' h':Math.floor(s.czas/60)+' min'}`,`. Played: ${godz?godz+' h':Math.floor(s.czas/60)+' min'}`):'');
+	$('skrot').textContent=(!s.fabric?T('Zwykły Minecraft, bez modów','Plain Minecraft, no mods'):w.length?T('Dodatki: ','Add-ons: ')+w.slice(0,2).join(', ')+(w.length>2?T(` i jeszcze ${w.length-2}`,` and ${w.length-2} more`):''):T('Bez dodatków','No add-ons'))+(s.czas>=600?T(`. W grze: ${godz?godz+' h':Math.floor(s.czas/60)+' min'}`,`. Played: ${godz?godz+' h':Math.floor(s.czas/60)+' min'}`):'');
 	if($('mb'))$('mb').textContent=ileMB(s);
-	const k=JSON.stringify([en,s.razem>0,s.etap,s.blad,s.co==='naprawione'||s.co==='usuniete'?s.co:'',s.minecraft,s.skip,s.nowa,s.nowyLauncher,s.uwagi,s.awaria]);if(k===infoKlucz)return;infoKlucz=k; // przyciski nie moga znikac pod myszka przy kazdym procencie pobierania
+	const k=JSON.stringify([en,s.razem>0,s.etap,s.blad,s.co==='naprawione'||s.co==='usuniete'?s.co:'',s.minecraft,s.gra,s.skip,s.nowa,s.nowyLauncher,s.uwagi,s.awaria]);if(k===infoKlucz)return;infoKlucz=k; // przyciski nie moga znikac pod myszka przy kazdym procencie pobierania
 	const i=[],zPrzyciskiem=([t,b],cl='')=>{i.push(el('p',{className:cl,textContent:t}));if(b)i.push(maly(b[1],()=>api('otworz?co='+b[0])))};
 	if(s.etap==='blad'){const[b,n]=s.blad.split(':');zPrzyciskiem((BLEDY[b]||BLEDY.inny)(n),b==='przerwane'?'':'bl')}
 	else if(s.etap==='instaluje')i.push(el('p',{textContent:T('Windows zapyta o zgodę. Wybierz Tak.','Windows asks for permission. Choose Yes.')}));
 	else if(s.etap==='pobieram')i.push(el('p',{id:'mb',textContent:ileMB(s)}),maly(T('Przerwij','Stop'),()=>api('przerwij')));
-	else if(s.etap==='odpalone')i.push(el('p',{},T('Gra jest pobrana, otwiera się launcher Minecrafta. Zaloguj się w nim, jeśli o to prosi, wybierz profil ','The game is ready and the Minecraft Launcher is opening. Sign in there if it asks, pick the '),el('b',{textContent:'Skip Client'}),T(' i kliknij Graj. W grze menu jest pod prawym Shiftem.',' profile and press Play. In game, the menu is under Right Shift.')));
-	else if(s.etap==='pobrane')i.push(el('p',{textContent:T(`Minecraft ${s.gra} ze Skip Clientem jest pobrany. Żeby go włączyć, trzeba się zalogować na swoje konto, a do tego potrzebny jest launcher Minecrafta.`,`Minecraft ${s.gra} with Skip Client is downloaded. To start it you need to sign in to your account, and that takes the Minecraft Launcher.`)}),maly(T('Zainstaluj launcher Minecrafta','Install the Minecraft Launcher'),()=>api('zlauncherem')));
+	else if(s.etap==='odpalone')i.push(el('p',{},T('Gra jest pobrana, otwiera się launcher Minecrafta. Zaloguj się w nim, jeśli o to prosi, wybierz profil ','The game is ready and the Minecraft Launcher is opening. Sign in there if it asks, pick the '),el('b',{textContent:s.zeSkipem?'Skip Client':'Minecraft '+s.gra}),T(' i kliknij Graj.',' profile and press Play.')+(s.zeSkipem?T(' W grze menu jest pod prawym Shiftem.',' In game, the menu is under Right Shift.'):'')));
+	else if(s.etap==='pobrane')i.push(el('p',{textContent:T(`Minecraft ${s.gra}${s.zeSkipem?' ze Skip Clientem':''} jest pobrany. Żeby go włączyć, trzeba się zalogować na swoje konto, a do tego potrzebny jest launcher Minecrafta.`,`Minecraft ${s.gra}${s.zeSkipem?' with Skip Client':''} is downloaded. To start it you need to sign in to your account, and that takes the Minecraft Launcher.`)}),maly(T('Zainstaluj launcher Minecrafta','Install the Minecraft Launcher'),()=>api('zlauncherem')));
 	else if(s.co==='naprawione')i.push(el('p',{textContent:T('Naprawione, wszystkie mody są świeżo pobrane.','Repaired, all mods were downloaded again.')}));
 	else if(s.co==='usuniete')i.push(el('p',{textContent:T('Skip Client usunięty.','Skip Client removed.')}));
-	else if(!t&&s.skip&&s.nowa&&s.nowa!==s.skip)i.push(el('p',{textContent:T(`Jest nowa wersja ${s.nowa}. Wgra się sama, gdy klikniesz Graj.`,`Version ${s.nowa} is out. It installs itself when you press Play.`)}));
+	else if(!t&&s.zeSkipem&&s.skip&&s.nowa&&s.nowa!==s.skip)i.push(el('p',{textContent:T(`Jest nowa wersja ${s.nowa}. Wgra się sama, gdy klikniesz Graj.`,`Version ${s.nowa} is out. It installs itself when you press Play.`)}));
 	if(!t&&s.awaria)i.push(awaria(s.awaria));
 	if(!t&&s.nowyLauncher)i.push(el('p',{textContent:T(`Jest nowy Skip Launcher ${s.nowyLauncher}.`,`Skip Launcher ${s.nowyLauncher} is out.`)}),maly(T('Zaktualizuj launcher','Update the launcher'),()=>api('zaktualizuj')));
 	for(const u of s.uwagi||[]){const[k,n]=u.split(':');
 		if(k==='offline')i.push(el('p',{textContent:T('Nie udało się sprawdzić aktualizacji, grasz na tym, co masz.','Could not check for updates, you play with what you have.')}));
 		if(k==='restart')i.push(el('p',{textContent:T('Launcher Minecrafta był już włączony. Jak nie widać w nim Skip Client, zamknij go i włącz ponownie.','The Minecraft Launcher was already open. If Skip Client is not there, close it and open it again.')}));
-		if(k==='pominiete')i.push(el('p',{textContent:T(`${n} nie ma teraz wersji na ${s.gra}, więc go pominąłem.`,`${n} has no version for ${s.gra} right now, so it was skipped.`)}))}
+		}
+	const bez=(s.uwagi||[]).filter(u=>u.startsWith('pominiete:')).map(u=>u.slice(10));if(bez.length)i.push(el('p',{textContent:T(`Pominięte, bo nie ma ich na ${s.gra}: ${bez.join(', ')}.`,`Skipped, no version for ${s.gra}: ${bez.join(', ')}.`)}));
 	$('info').replaceChildren(...i)}
 przyStanie.push(graj);
 const zagraj=adres=>{if(!trwa()){pokaz('graj');api('graj',{adres:adres||''})}};

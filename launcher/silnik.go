@@ -18,10 +18,8 @@ import (
 )
 
 const (
-	WersjaLaunchera = "2.1.1"
-	WersjaGry       = "1.21.11"
+	WersjaLaunchera = "2.2.0"
 	RepoModa        = "skip-client/skip-client"
-	idWersji        = "skip-client-" + WersjaGry
 	folderLaunchera = "skip-launcher"
 )
 
@@ -61,6 +59,8 @@ type Ustawienia struct {
 	Nick     string          `json:"nick"`     // czyj skin nosi postac
 	Slim     bool            `json:"slim"`     // skin z cienszymi rekami
 	Grane    int64           `json:"grane"`    // kiedy ostatnio kliknieto Graj (ms)
+	Wersja   string          `json:"wersja"`   // wybrany Minecraft
+	Fabric   bool            `json:"fabric"`   // czy jest na niego Fabric
 	Widziane int64           `json:"widziane"` // do kiedy gracz widzial juz awarie
 }
 
@@ -88,6 +88,9 @@ type Stan struct {
 	Nowa         string            `json:"nowa"`  // wersja w sieci
 	Wersje       map[string]string `json:"wersje"`
 	Gra          string            `json:"gra"`
+	ZeSkipem     bool              `json:"zeSkipem"` // Skip Client jest tylko na jedna wersje
+	Fabric       bool              `json:"fabric"`
+	Gotowa       bool              `json:"gotowa"` // wybrana wersja jest juz na dysku
 	Launcher     string            `json:"launcher"`
 	NowyLauncher string            `json:"nowyLauncher"`
 	Minecraft    bool              `json:"minecraft"` // czy jest launcher Minecrafta
@@ -112,6 +115,7 @@ type Silnik struct {
 	mc       string // .minecraft
 	dane     string // ustawienia launchera
 	bib      *Biblioteka
+	spis     spisWersji         // wersje gry z sieci
 	przerwij context.CancelFunc // zatrzymuje pobieranie
 	zamknij  func()             // wychodzi z programu, gdy okno moze sie zamknac
 }
@@ -132,15 +136,16 @@ func nowySilnik(mc, dane string) *Silnik {
 			log.Println("ustawienia:", err)
 		}
 	}
-	s.stan = Stan{Pobrania: map[string]float64{}, Etap: "gotowy", Gra: WersjaGry, Launcher: WersjaLaunchera, RamCaly: ram, Dodatki: katalog, Ust: u}
+	s.stan = Stan{Pobrania: map[string]float64{}, Etap: "gotowy", Launcher: WersjaLaunchera, RamCaly: ram, Dodatki: katalog, Ust: u}
 	s.popraw()
+	wersjaTeraz.Store(s.stan.Ust.Wersja)
 	s.odczytajDysk()
 	return s
 }
 
 func (s *Silnik) plikUstawien() string { return filepath.Join(s.dane, "ustawienia.json") }
 func (s *Silnik) folder(n ...string) string {
-	return filepath.Join(append([]string{s.mc, folderLaunchera}, n...)...)
+	return filepath.Join(append([]string{s.gra(), folderLaunchera}, n...)...)
 }
 
 // popraw trzyma ustawienia w granicach (wolane z blokada albo przed startem).
@@ -156,6 +161,9 @@ func (s *Silnik) popraw() {
 	}
 	if u.Dodatki == nil {
 		u.Dodatki = map[string]bool{}
+	}
+	if !dobraWersja.MatchString(u.Wersja) {
+		u.Wersja = WersjaSkipa
 	}
 	if !slices.Contains(motywy, u.Motyw) {
 		u.Motyw = motywy[0]
@@ -181,6 +189,11 @@ func (s *Silnik) odczytajDysk() {
 		if p.Projekt == "skip-client" {
 			s.stan.Skip = p.Wersja
 		}
+	}
+	s.stan.Gra, s.stan.ZeSkipem, s.stan.Fabric = Gra(), zeSkipem(), zeSkipem() || s.stan.Ust.Fabric
+	s.stan.Gotowa = s.stan.Skip != ""
+	if !zeSkipem() {
+		s.stan.Gotowa = istnieje(s.wGrze("versions/"+Gra()+"/"+Gra()+".jar")) && (!s.stan.Fabric || istnieje(s.wGrze("versions/"+idWersji()+"/"+idWersji()+".json")))
 	}
 	s.stan.NaStale = s.maSkrot()
 	s.stan.Czas, s.stan.Serwer = s.zGry()
@@ -261,8 +274,10 @@ func (s *Silnik) Skrot(ma bool) error {
 	return nil
 }
 
-func (s *Silnik) instalacja() (i Instalacja) {
-	if b, err := os.ReadFile(s.folder("instalacja.json")); err == nil {
+func (s *Silnik) instalacja() Instalacja { return instalacjaZ(s.folder()) }
+
+func instalacjaZ(folder string) (i Instalacja) {
+	if b, err := os.ReadFile(filepath.Join(folder, "instalacja.json")); err == nil {
 		_ = json.Unmarshal(b, &i)
 	}
 	return
@@ -504,23 +519,30 @@ func (s *Silnik) Napraw() bool {
 func (s *Silnik) Usun() bool {
 	return s.praca(func(context.Context) error {
 		for _, plik := range plikiProfili(s.mc) {
-			if _, err := zmienProfile(plik, nil, false); err != nil {
+			if _, err := zmienProfile(plik, "", nil, false); err != nil {
 				return blad("zapis", err)
 			}
 		}
-		for _, p := range s.instalacja().Pliki {
-			if bezpiecznaNazwa(p.Nazwa, ".jar") {
-				if err := os.Remove(s.folder("mods", p.Nazwa)); err != nil && !os.IsNotExist(err) {
-					return blad("zajety", err)
+		for _, f := range s.foldery() {
+			f = filepath.Join(f, folderLaunchera)
+			for _, p := range instalacjaZ(f).Pliki {
+				if bezpiecznaNazwa(p.Nazwa, ".jar") {
+					if err := os.Remove(filepath.Join(f, "mods", p.Nazwa)); err != nil && !os.IsNotExist(err) {
+						return blad("zajety", err)
+					}
 				}
 			}
+			os.Remove(filepath.Join(f, "instalacja.json"))
 		}
-		os.Remove(s.folder("instalacja.json"))
-		wersja := filepath.Join(s.mc, "versions", idWersji)
-		for _, n := range []string{idWersji + ".json", idWersji + ".jar"} {
-			os.Remove(filepath.Join(wersja, n))
+		d, _ := os.ReadDir(filepath.Join(s.mc, "versions"))
+		for _, w := range d {
+			if n := w.Name(); n == "skip-client-"+WersjaSkipa || strings.HasPrefix(n, "skip-fabric-") {
+				for _, k := range []string{".json", ".jar"} {
+					os.Remove(filepath.Join(s.mc, "versions", n, n+k))
+				}
+				os.Remove(filepath.Join(s.mc, "versions", n)) // tylko gdy pusty
+			}
 		}
-		os.Remove(wersja) // tylko gdy pusty
 		s.zmien(func(x *Stan) { x.Etap, x.Co = "gotowy", "usuniete" })
 		return nil
 	})
@@ -546,6 +568,9 @@ func (s *Silnik) zainstaluj(ctx context.Context, dokladnie bool) error {
 	if err := s.zalozPlikiProfili(); err != nil {
 		return err
 	}
+	if err := s.przygotujFolder(); err != nil {
+		return err
+	}
 	s.zmien(func(x *Stan) { x.Etap, x.Co, x.Postep, x.Minecraft = "sprawdzam", "", 0, maLauncher(s.mc) })
 	if err := s.zainstalujMody(ctx); err != nil {
 		return err
@@ -554,6 +579,9 @@ func (s *Silnik) zainstaluj(ctx context.Context, dokladnie bool) error {
 }
 
 func (s *Silnik) zainstalujMody(ctx context.Context) error {
+	if !s.fabric() {
+		return nil // np. 1.8.9: sam Minecraft
+	}
 	mods := s.folder("mods")
 	for _, f := range []string{mods, s.folder("moje")} {
 		if err := os.MkdirAll(f, 0o755); err != nil {
@@ -620,7 +648,7 @@ func (s *Silnik) kompletna(i Instalacja) bool {
 			return false
 		}
 	}
-	_, err := os.Stat(filepath.Join(s.mc, "versions", idWersji, idWersji+".json"))
+	_, err := os.Stat(filepath.Join(s.mc, "versions", idWersji(), idWersji()+".json"))
 	return err == nil
 }
 
@@ -657,11 +685,15 @@ func (s *Silnik) sprzataj(mods string, pliki []Plik, stara Instalacja) error {
 }
 
 func (s *Silnik) sprawdzSiec(ctx context.Context, wybrane []Dodatek) ([]Plik, string, error) {
-	skip, zmiany, err := najnowszySkip(ctx)
-	if err != nil {
-		return nil, "", err
+	var pliki []Plik
+	if zeSkipem() {
+		skip, zmiany, err := najnowszySkip(ctx)
+		if err != nil {
+			return nil, "", err
+		}
+		s.zmien(func(x *Stan) { x.Nowa, x.Zmiany = skip.Wersja, zmiany })
+		pliki = append(pliki, skip)
 	}
-	s.zmien(func(x *Stan) { x.Nowa, x.Zmiany = skip.Wersja, zmiany })
 	loader, err := s.wersjaFabric(ctx)
 	if err != nil {
 		return nil, "", err
@@ -673,7 +705,7 @@ func (s *Silnik) sprawdzSiec(ctx context.Context, wybrane []Dodatek) ([]Plik, st
 	if err != nil {
 		return nil, "", err
 	}
-	return append([]Plik{skip}, reszta...), loader, nil
+	return append(pliki, reszta...), loader, nil
 }
 
 // wersjaFabric zapisuje wlasna wersje gry: Fabric, ktory czyta mody z naszego folderu, a nie ze zwyklego mods.
@@ -684,12 +716,12 @@ func (s *Silnik) wersjaFabric(ctx context.Context) (string, error) {
 			Stable  bool   `json:"stable"`
 		} `json:"loader"`
 	}
-	baza := adresFabric + "/v2/versions/loader/" + WersjaGry
+	baza := adresFabric + "/v2/versions/loader/" + Gra()
 	if err := pobierzJSON(ctx, baza, &l); err != nil {
 		return "", err
 	}
 	if len(l) == 0 {
-		return "", blad("brak", errors.New("Fabric nie ma wersji na "+WersjaGry))
+		return "", blad("brak", errors.New("Fabric nie ma wersji na "+Gra()))
 	}
 	loader := l[0].Loader.Version
 	for _, x := range l {
@@ -702,10 +734,10 @@ func (s *Silnik) wersjaFabric(ctx context.Context) (string, error) {
 	if err := pobierzJSON(ctx, baza+"/"+loader+"/profile/json", &w); err != nil {
 		return "", err
 	}
-	if w["inheritsFrom"] != WersjaGry || w["mainClass"] == nil || w["libraries"] == nil {
+	if w["inheritsFrom"] != Gra() || w["mainClass"] == nil || w["libraries"] == nil {
 		return "", blad("serwer", errors.New("dziwna odpowiedz Fabrica"))
 	}
-	w["id"] = idWersji
+	w["id"] = idWersji()
 	arg, _ := w["arguments"].(map[string]any)
 	if arg == nil {
 		arg = map[string]any{}
@@ -714,7 +746,7 @@ func (s *Silnik) wersjaFabric(ctx context.Context) (string, error) {
 	// Sciezki sa wzgledem folderu gry, wiec spacje i polskie litery w nazwie konta nic nie psuja.
 	arg["jvm"] = append(jvm, "-Dfabric.modsFolder="+folderLaunchera+"/mods", "-Dfabric.addMods="+folderLaunchera+"/moje")
 	w["arguments"] = arg
-	if err := zapisz(filepath.Join(s.mc, "versions", idWersji, idWersji+".json"), w); err != nil {
+	if err := zapisz(filepath.Join(s.mc, "versions", idWersji(), idWersji()+".json"), w); err != nil {
 		return "", blad("zapis", err)
 	}
 	return loader, nil
@@ -739,13 +771,19 @@ func (s *Silnik) profil(naProbe bool) (nowy bool, err error) {
 	s.mu.Unlock()
 	teraz := time.Now().UTC().Format("2006-01-02T15:04:05.000Z")
 	p := map[string]any{
-		"name": "Skip Client", "type": "custom", "lastVersionId": idWersji, "created": teraz, "lastUsed": teraz,
+		"name": "Skip Client", "type": "custom", "lastVersionId": idWersji(), "created": teraz, "lastUsed": teraz,
 		"icon": "data:image/png;base64," + base64.StdEncoding.EncodeToString(ikonaProfilu),
 		// jak domyslne w launcherze, tylko z wybrana pamiecia
 		"javaArgs": "-Xmx" + strconv.Itoa(ram) + "G -XX:+UnlockExperimentalVMOptions -XX:+UseG1GC -XX:G1NewSizePercent=20 -XX:G1ReservePercent=20 -XX:MaxGCPauseMillis=50 -XX:G1HeapRegionSize=32M",
 	}
+	if !zeSkipem() {
+		p["name"], p["gameDir"] = "Minecraft "+Gra(), s.gra()
+		if !s.fabric() {
+			p["lastVersionId"] = Gra()
+		}
+	}
 	for _, plik := range plikiProfili(s.mc) {
-		z, err := zmienProfile(plik, p, naProbe)
+		z, err := zmienProfile(plik, kluczProfilu(), p, naProbe)
 		if err != nil {
 			return false, blad("profil", err)
 		}
@@ -755,7 +793,7 @@ func (s *Silnik) profil(naProbe bool) (nowy bool, err error) {
 }
 
 // zmienProfile dopisuje albo usuwa (nil) tylko nasz wpis. Mowi, czy zmienilo sie cos waznego.
-func zmienProfile(plik string, p map[string]any, naProbe bool) (bool, error) {
+func zmienProfile(plik, klucz string, p map[string]any, naProbe bool) (bool, error) {
 	b, err := os.ReadFile(plik)
 	if err != nil {
 		return false, err
@@ -773,14 +811,19 @@ func zmienProfile(plik string, p map[string]any, naProbe bool) (bool, error) {
 	if profile == nil {
 		profile = map[string]any{}
 	}
-	stary, byl := profile["skip-client"].(map[string]any)
+	stary, byl := profile[klucz].(map[string]any)
 	zmiana := !byl
-	if p == nil {
-		if !byl {
+	if p == nil { // zabieramy wszystkie nasze
+		zmiana = false
+		for k := range profile {
+			if nasz(k) {
+				delete(profile, k)
+				zmiana = true
+			}
+		}
+		if !zmiana {
 			return false, nil
 		}
-		delete(profile, "skip-client")
-		zmiana = true
 	} else {
 		nowy := map[string]any{}
 		for k, v := range stary { // to, co gracz sam ustawil w profilu, zostaje (np. rozdzielczosc)
@@ -795,7 +838,7 @@ func zmienProfile(plik string, p map[string]any, naProbe bool) (bool, error) {
 			}
 			nowy[k] = v
 		}
-		profile["skip-client"] = nowy
+		profile[klucz] = nowy
 	}
 	w["profiles"] = profile
 	if naProbe {

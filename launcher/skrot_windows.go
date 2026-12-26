@@ -120,7 +120,7 @@ func zrobSkrot(lnk, cel string) error {
 		hr(syscall.SyscallN(metoda(link, 20), uintptr(link), t(cel))),
 		hr(syscall.SyscallN(metoda(link, 9), uintptr(link), t(filepath.Dir(cel)))),
 		hr(syscall.SyscallN(metoda(link, 17), uintptr(link), t(cel), 0)),
-		hr(syscall.SyscallN(metoda(link, 7), uintptr(link), t("Skip Client, Minecraft "+WersjaGry))),
+		hr(syscall.SyscallN(metoda(link, 7), uintptr(link), t("Skip Client, Minecraft "+WersjaSkipa))),
 		hr(syscall.SyscallN(metoda(link, 0), uintptr(link), uintptr(unsafe.Pointer(id("{0000010B-0000-0000-C000-000000000046}"))), uintptr(unsafe.Pointer(&plik)))),
 	); err != nil {
 		return err
