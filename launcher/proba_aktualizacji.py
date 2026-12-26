@@ -11,11 +11,11 @@ class Github(http.server.BaseHTTPRequestHandler):
 
     def do_GET(self):
         kod, b = 200, b'{}'
-        if self.path == '/plik': b = nowe
+        if self.path == '/pliki/Skip-Launcher.exe': b = nowe
         elif '/releases?' in self.path:
             suma = '0' * 64 if zla_suma else hashlib.sha256(nowe).hexdigest()
             b = json.dumps([{'tag_name': 'launcher-v99.0.0', 'draft': False, 'prerelease': False, 'assets': [{
-                'name': 'Skip-Launcher.exe', 'size': len(nowe), 'digest': 'sha256:' + suma, 'browser_download_url': adres + '/plik'}]}]).encode()
+                'name': 'Skip-Launcher.exe', 'size': len(nowe), 'digest': 'sha256:' + suma, 'browser_download_url': adres + '/pliki/Skip-Launcher.exe'}]}]).encode()
         else: kod = 404
         self.send_response(kod); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b)
 
@@ -57,7 +57,7 @@ def propozycja(): return stan(u)['nowyLauncher'] == '99.0.0'
 czekaj(propozycja); time.sleep(6)
 
 urllib.request.urlopen(u + 'api/zaktualizuj', data=b'')
-def odrzucona_zla_suma(): return stan(u)['blad'] == 'suma'
+def odrzucona_zla_suma(): return stan(u)['blad'] == 'suma' and 'zrodlo' not in stan(u)['szczegol']
 czekaj(odrzucona_zla_suma); assert open(exe, 'rb').read() == open(stary, 'rb').read()
 
 zla_suma = False
