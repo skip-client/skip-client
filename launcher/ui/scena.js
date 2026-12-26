@@ -1,0 +1,94 @@
+'use strict';
+// Niebo i postac, te same co na stronie. Korzysta z niego app.js.
+const $=i=>document.getElementById(i),spokoj=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const el=(t,o={},...k)=>{const e=document.createElement(t);for(const a in o)a in e?e[a]=o[a]:e.setAttribute(a,o[a]);e.append(...k);return e};
+const UBRANIA={skrz:['frost','phoenix','dragon','angel','butterfly','monarch','void','energy'],pel:['','sunset','galaxy','aurora','royal','skip'],bron:['energy','katana','inferno','frost','void','royal','scythe','trident','battle_axe','mace','karambit','candy_cane'],pet:['ghost','cat','duck','robot','slime','bat']};
+const mam={skrz:'frost',pel:'',bron:'energy',pet:'ghost'};let kat=-32;
+
+/* ---------- niebo: aura z kwadracikow ---------- */
+const niebo=$('niebo'),g2=niebo.getContext('2d');
+const hex=c=>{const n=parseInt(c,16);return(255<<24|(n&255)<<16|(n>>8&255)<<8|n>>16)>>>0};
+const PAL=['1b1442','281850','3a1f62','52256f','732e78','9b3a78','c74a70','e8655f','ff8a57','ffb060','ffd27a'].map(hex);
+const BAY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>v/16-.5);
+let slonce=[.75,.45,400],K,R,baza,maska,obraz,piks,gwiazdy=[],kom=8;
+const los=n=>{const s=Math.sin(n*127.1)*43758.5453;return s-Math.floor(s)};
+function rozmiar(){
+	const r=niebo.getBoundingClientRect(),t=$('scena').getBoundingClientRect();if(!r.width)return;
+	if(t.width)slonce=[(t.left+t.width/2)/r.width,(t.top+t.height*.4)/r.height,t.height];const s={height:slonce[2]}; // na innych kartach slonce zostaje na miejscu
+	kom=r.width<700?6:8;K=Math.ceil(r.width/kom);R=Math.ceil(r.height/kom);niebo.width=K;niebo.height=R;
+	obraz=g2.createImageData(K,R);piks=new Uint32Array(obraz.data.buffer);baza=new Float32Array(K*R);maska=new Uint32Array(K*R);gwiazdy=[];
+	const sx=slonce[0]*K,sy=slonce[1]*R,zas=Math.max(50,Math.min(K*.62,110)),b=Math.round(s.height*.3/kom);
+	const e=$('napis').getBoundingClientRect(),n=[(e.left-r.left)/kom-1,(e.top-r.top)/kom-4,(e.right-r.left)/kom,(e.bottom-r.top)/kom+1];
+	const gora=(x,a,h,k)=>{const q=Math.floor(x/4);return Math.round((h+Math.sin(q*a)*k+Math.sin(q*a*2.7+1)*k*.5+los(q+k)*1.6)/2)*2};
+	for(let x=0;x<K;x++){
+		const h1=gora(x,.21,17,5),h2=gora(x+90,.33,11,4),h3=gora(x+30,.5,5,2);
+		for(let y=0;y<R;y++){const i=y*K+x,d=Math.hypot(x-sx,(y-sy)*1.15)/zas,dol=R-y;
+			baza[i]=9.4-d*9+Math.max(0,y/R-.45)*3.2;
+			const ax=Math.abs(x-sx),ay=Math.abs(y-sy);
+			if(ax<b&&ay<b&&!(ax>b-3&&ay>b-3))maska[i]=ax<b-3&&ay<b-3?hex('fff0b8'):hex('ffe08a');
+			if(dol<=h1)maska[i]=hex(dol>h1-2?'9b3f7c':'82336f');
+			if(dol<=h2)maska[i]=hex(dol>h2-2?'5e2b72':'4b2264');
+			if(dol<=h3)maska[i]=hex('1b1440');
+			if(!maska[i]&&baza[i]<2.6&&y<R*.7&&los(i)>.993&&(x<n[0]||x>n[2]||y<n[1]||y>n[3]))gwiazdy.push(i)}}
+	maluj(performance.now())}
+const chmury=[[.02,.2,22],[.3,.11,16],[.5,.47,26],[.78,.08,20],[.9,.42,24],[.18,.56,20]];
+function maluj(t){t/=1000;
+	for(let y=0,i=0;y<R;y++){const w=Math.sin(y*.09+t*.35)*2.2,b4=(y&3)*4;
+		for(let x=0;x<K;x++,i++){if(maska[i]){piks[i]=maska[i];continue}
+			const v=baza[i]+Math.sin(x*.07+w+t*.5)*.75+Math.sin((x+y)*.045-t*.4)*.6+BAY[b4+(x&3)]*.9;
+			piks[i]=PAL[v<0?0:v>10?10:v|0]}}
+	for(const s of gwiazdy)if(Math.sin(t*1.4+s)>-.5)piks[s]=los(s+1)>.6?0xffe2f3ff:0xffc39ab8;
+	for(const[cx,cy,dl]of chmury){const X=Math.floor((cx*K+t*(1+cy*2))%(K+dl*2))-dl,Y=Math.floor(cy*R);
+		for(let r=0;r<4;r++){const a=[4,0,2,7][r],o=dl-[9,3,0,5][r];for(let c=a;c<o;c++){const x=X+c,i=(Y+r)*K+x;if(x>=0&&x<K&&!maska[i]&&baza[i]>5.2){const v=baza[i]+(r<2?2.3:1.5);piks[i]=PAL[v<1?1:v>10?10:v|0]}}}}
+	g2.putImageData(obraz,0,0)}
+let widac=true,ost=0;const oko=new IntersectionObserver(e=>widac=e[0].isIntersecting);oko.observe(niebo);
+const roz=new ResizeObserver(rozmiar);roz.observe(niebo);roz.observe($('scena'));roz.observe($('napis'));
+
+/* ---------- postac: maly renderer WebGL, 1 jednostka = 1 piksel skina ---------- */
+const mul=(a,b)=>{const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)for(let k=0;k<4;k++)o[c*4+r]+=a[k*4+r]*b[c*4+k];return o};
+const obrot=(os,st)=>{const a=st*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return os==='x'?[1,0,0,0,0,c,s,0,0,-s,c,0,0,0,0,1]:os==='y'?[c,0,-s,0,0,1,0,0,s,0,c,0,0,0,0,1]:[c,s,0,0,-s,c,0,0,0,0,1,0,0,0,0,1]};
+const przes=(x,y,z)=>[1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1],M=(...l)=>l.reduce(mul);
+const CIEN=[0,.3,.24,.12,-.12,.5];
+function klocek(w,h,d,x,y,z,uv){const o=[],X=[x-w/2,x+w/2],Y=[y-h/2,y+h/2],Z=[z-d/2,z+d/2];
+	[[[0,0,1],[1,0,1],[1,1,1],[0,1,1]],[[1,0,0],[0,0,0],[0,1,0],[1,1,0]],[[0,0,0],[0,0,1],[0,1,1],[0,1,0]],[[1,0,1],[1,0,0],[1,1,0],[1,1,1]],[[0,0,0],[1,0,0],[1,0,1],[0,0,1]],[[0,1,1],[1,1,1],[1,1,0],[0,1,0]]].forEach((q,n)=>{const t=uv(n);if(!t)return;
+		const[u,v,a,b]=t,k=[[u,v],[u+a,v],[u+a,v+b],[u,v+b]],p=q.map(([i,j,l],m)=>[X[i],Y[j],Z[l],...k[m],CIEN[n]]);o.push(...p[0],...p[1],...p[2],...p[0],...p[2],...p[3])});return o}
+const plaski=(x,y,w,h,z=0,c=0)=>{const p=[[x,y,z,0,0,c],[x+w,y,z,1,0,c],[x+w,y+h,z,1,1,c],[x,y+h,z,0,1,c]];return[...p[0],...p[1],...p[2],...p[0],...p[2],...p[3]]};
+const skin=(u,v,w,h,d)=>n=>[[u+d,v+d,w,h],[u+2*d+w,v+d,w,h],[u,v+d,d,h],[u+d+w,v+d,d,h],[u+d,v,w,d],[u+d+w,v,w,d]][n].map(q=>q/64);
+const czlon=(x,y,z,...o)=>M(przes(x,y,z),...o),reka=czlon(-6,-6,0,obrot('x',24),obrot('z',3));
+const CZESCI=[
+	['klocek-bok.png',klocek(24,7,24,0,19.5,0,n=>n<4&&[0,0,1.5,.875]),przes(0,0,0)],['klocek-gora.png',klocek(24,7,24,0,19.5,0,n=>n>3&&[0,0,1.5,1.5]),przes(0,0,0)],
+	['skin.png',klocek(8,12,4,0,-2,0,skin(16,16,8,12,4)),przes(0,0,0)],['skin.png',klocek(8,8,8,0,-4,0,skin(0,0,8,8,8)),czlon(0,-8,0,obrot('x',3))],
+	['skin.png',klocek(4,12,4,0,6,0,skin(0,16,4,12,4)),czlon(-2,4,0,obrot('x',9))],['skin.png',klocek(4,12,4,0,6,0,skin(16,48,4,12,4)),czlon(2,4,0,obrot('x',-9))],
+	['skin.png',klocek(4,12,4,0,4,0,skin(40,16,4,12,4)),reka],['skin.png',klocek(4,12,4,0,4,0,skin(32,48,4,12,4)),czlon(6,-6,0,obrot('x',-14),obrot('z',-3))]];
+const SKRZ=[1,-1].map(k=>plaski(0,-9,17*k,17)),PEL=klocek(10,16,.5,0,8,0,n=>n<2?[0,0,1,1]:[.5,0,.02,1]),PET=plaski(-4,-4,8,8),SLAD=plaski(-7,-5,14,10);
+// bron jak w grze: przod, tyl i bok przy kazdym pikselu na krawedzi
+const BRON={},GRUB=.53;function bryla(i){const N=i.width,c=el('canvas',{width:N,height:N}),g=c.getContext('2d'),s=17/N,o=[...plaski(-3,-14,17,17,GRUB),...plaski(-3,-14,17,17,-GRUB,.15)];
+	try{g.drawImage(i,0,0,N,N);const d=g.getImageData(0,0,N,N).data,a=(x,y)=>x>=0&&y>=0&&x<N&&y<N&&d[(y*N+x)*4+3]>40;
+		for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(a(x,y))for(const[X,Y,k]of[[1,0,.25],[-1,0,.25],[0,-1,-.1],[0,1,.45]])if(!a(x+X,y+Y)){
+			const u=(x+.5)/N,v=(y+.5)/N,x0=-3+(x+(X>0))*s,y0=-14+(y+(Y>0))*s,x1=x0+(Y?s:0),y1=y0+(X?s:0),q=[[x0,y0,GRUB],[x1,y1,GRUB],[x1,y1,-GRUB],[x0,y0,-GRUB]].map(e=>[...e,u,v,k]);o.push(...q[0],...q[1],...q[2],...q[0],...q[2],...q[3])}}catch{}return o}
+const mBron=M(reka,przes(0,9,0),obrot('y',-90),obrot('z',14));
+const gl0=$('postac');let gl,pr,un,bufory,tekst;
+function gotuj(){
+	gl=gl0.getContext('webgl2',{antialias:true,alpha:true});if(!gl)return false;bufory=new Map;tekst={};pr=gl.createProgram();
+	const sh=(t,k)=>{const s=gl.createShader(t);gl.shaderSource(s,'#version 300 es\nprecision highp float;'+k);gl.compileShader(s);gl.attachShader(pr,s)};
+	sh(gl.VERTEX_SHADER,'layout(location=0)in vec3 p;layout(location=1)in vec3 t;uniform mat4 m;uniform vec2 r;out vec3 w;void main(){vec4 q=m*vec4(p,1.);w=t;gl_Position=vec4(q.x*110./r.x,-(q.y-3.2)*110./r.y,-q.z,110.-q.z);}');
+	sh(gl.FRAGMENT_SHADER,'in vec3 w;uniform sampler2D s;uniform float a;out vec4 o;void main(){vec4 c=a<0.?vec4(.06,.02,.14,1.)*-a:texture(s,w.xy);if(c.a<.06)discard;vec3 k=w.z>0.?vec3(.09,.04,.19):vec3(1.,.84,.59);o=vec4(mix(c.rgb,k*c.a,a<0.?0.:abs(w.z)),c.a);}');
+	gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return false;gl.useProgram(pr);
+	un={};for(const n of['m','r','a'])un[n]=gl.getUniformLocation(pr,n);
+	gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);return true}
+function obrazek(n){if(n in tekst)return tekst[n];tekst[n]=null;const i=new Image;i.onload=()=>{const t=gl.createTexture(),g=/^(wing|cape)/.test(n),W=/^kl/.test(n)?gl.REPEAT:gl.CLAMP_TO_EDGE;gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,i);
+	gl.generateMipmap(gl.TEXTURE_2D);for(const[a,b]of[[gl.TEXTURE_WRAP_S,W],[gl.TEXTURE_WRAP_T,W],[gl.TEXTURE_MAG_FILTER,g?gl.LINEAR:gl.NEAREST],[gl.TEXTURE_MIN_FILTER,g?gl.LINEAR_MIPMAP_LINEAR:gl.NEAREST]])gl.texParameteri(gl.TEXTURE_2D,a,b);tekst[n]=t;if(n[0]==='w'&&n[1]==='_')BRON[n]=bryla(i)};i.src='img/'+n;return null}
+function daj(n,v,m,a=1){const t=n?obrazek(n):true;if(!t)return;if(n)gl.bindTexture(gl.TEXTURE_2D,t);
+	let b=bufory.get(v);if(!b){b=gl.createVertexArray();gl.bindVertexArray(b);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);for(const l of[0,1]){gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,3,gl.FLOAT,false,24,l*12)}bufory.set(v,b)}
+	gl.bindVertexArray(b);gl.uniformMatrix4fv(un.m,false,m);gl.uniform1f(un.a,a);gl.drawArrays(gl.TRIANGLES,0,v.length/6)}
+function rysuj(t){
+	if(!gl||gl.isContextLost())return;const w=gl0.clientWidth,h=gl0.clientHeight,d=Math.min(devicePixelRatio||1,2),u=h/46;if(!w)return;
+	if(gl0.width!==Math.round(w*d)||gl0.height!==Math.round(h*d)){gl0.width=Math.round(w*d);gl0.height=Math.round(h*d)}
+	gl.viewport(0,0,gl0.width,gl0.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform2f(un.r,w/u/2,23);
+	const V=M(obrot('x',-13),obrot('y',kat)),D=(n,v,m,a)=>daj(n,v,mul(V,m),a);
+	for(const c of CZESCI)D(...c);D('',SLAD,czlon(0,15.96,0,obrot('x',90)),-.45);
+	if(mam.pel)D(`cape_${mam.pel}.webp`,PEL,czlon(0,-7.8,-2.3,obrot('x',-10.5+4.5*Math.sin(t*1.5))));
+	if(mam.bron){const n=`w_${mam.bron}.png`;D(n,BRON[n]||SLAD,mBron)}
+	if(mam.pet)D(`pet_${mam.pet}.png`,PET,czlon(9.5,11-.8*(1+Math.sin(t*2.8)),7,obrot('y',-kat)));
+	if(mam.skrz){const f=27+13*Math.sin(t*2.1),k=Math.sin(kat*Math.PI/180)>0?[0,1]:[1,0];gl.depthMask(false);for(const i of k)D(`wing_${mam.skrz}.png`,SKRZ[i],czlon(0,-4,-2.7,obrot('y',i?-f:f)));gl.depthMask(true)}}
+

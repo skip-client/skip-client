@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Skip Launcher</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="styl.css">
+</head>
+<body>
+<canvas id="niebo" aria-hidden="true"></canvas>
+<header>
+	<span class="znak"><img src="img/ikona.png" width="32" height="32" alt="">Skip Launcher</span>
+	<nav id="karty" role="tablist">
+		<button role="tab" data-karta="graj" data-en="Play">Graj</button>
+		<button role="tab" data-karta="dodatki" data-en="Add-ons">Dodatki</button>
+		<button role="tab" data-karta="ustawienia" data-en="Settings">Ustawienia</button>
+	</nav>
+</header>
+
+<main id="graj" class="karta">
+	<div id="napis">
+		<h1>Skip Client</h1>
+		<p class="wersja" id="wersja"></p>
+		<button id="play"><i id="pasek"></i><span id="playTekst">Graj</span></button>
+		<div id="info" role="status"></div>
+		<button class="cichy" id="skrot"></button>
+	</div>
+	<div class="scena" id="scena" title=""><canvas id="postac"></canvas></div>
+</main>
+
+<main id="dodatki" class="karta panel" hidden>
+	<h2 data-en="Add-ons">Dodatki</h2>
+	<p class="opis" data-en="They download from Modrinth and update by themselves. Changes apply the next time you press Play.">Pobierają się z Modrinth i same się aktualizują. Zmiany wejdą, gdy następnym razem klikniesz Graj.</p>
+	<div id="lista"></div>
+	<section class="wlasne">
+		<div><h3 data-en="Your own mods">Własne mody</h3><p id="mojeTekst"></p></div>
+		<button class="maly" data-otworz="moje" data-en="Open folder">Otwórz folder</button>
+	</section>
+</main>
+
+<main id="ustawienia" class="karta panel" hidden>
+	<h2 data-en="Settings">Ustawienia</h2>
+	<section class="wiersz">
+		<div><h3><label for="ram" data-en="Memory for the game">Pamięć dla gry</label></h3><p id="ramTekst"></p></div>
+		<div class="ram"><input type="range" id="ram" min="2" max="16" step="1"><output id="ramIle" for="ram"></output></div>
+	</section>
+	<section class="wiersz">
+		<div><h3 data-en="Language">Język</h3></div>
+		<div class="para" id="jezyki"><button data-j="pl">Polski</button><button data-j="en">English</button></div>
+	</section>
+	<section class="wiersz">
+		<div><h3 data-en="Game folder">Folder gry</h3><p data-en="The usual .minecraft: your worlds, servers and settings stay the same.">Zwykły .minecraft, więc światy, serwery i ustawienia zostają te same.</p></div>
+		<button class="maly" data-otworz="gra" data-en="Open folder">Otwórz folder</button>
+	</section>
+	<section class="wiersz">
+		<div><h3 data-en="Something is broken">Coś nie działa</h3><p data-en="Repair downloads all mods again. The log shows what the launcher was doing.">Napraw pobiera wszystkie mody od nowa. W logu widać, co launcher robił.</p></div>
+		<div class="para2"><button class="maly" data-otworz="log" data-en="Open log">Otwórz log</button><button class="maly" id="napraw" data-en="Repair">Napraw</button></div>
+	</section>
+	<section class="wiersz">
+		<div><h3 data-en="Remove Skip Client">Usuń Skip Client</h3><p data-en="Removes the profile and the downloaded mods. Worlds and your own mods stay.">Zabiera profil i pobrane mody. Światy i Twoje własne mody zostają.</p></div>
+		<button class="maly zly" id="usun" data-en="Remove">Usuń</button>
+	</section>
+	<p class="stopka" id="stopka"></p>
+</main>
+
+<dialog id="pytanie">
+	<h2 data-en="Remove Skip Client?">Usunąć Skip Client?</h2>
+	<p data-en="The Skip Client profile and the downloaded mods will be gone. You can install them again with Play.">Zniknie profil Skip Client i pobrane mody. Przycisk Graj zainstaluje je z powrotem.</p>
+	<div class="para2"><button class="maly" id="nie" data-en="Keep it">Zostaw</button><button class="maly zly" id="tak" data-en="Remove">Usuń</button></div>
+</dialog>
+<script src="scena.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

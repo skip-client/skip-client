@@ -60,7 +60,7 @@ public final class Microsoft {
     public static synchronized void login() {
         if (worker != null) return;
         if (!available()) {
-            Accounts.note = "Microsoft sign-in is not set up yet, see README";
+            Accounts.note = "Microsoft sign-in is not turned on yet";
             return;
         }
         Accounts.note = "Sign in with Microsoft in your browser...";
@@ -123,7 +123,7 @@ public final class Microsoft {
             String hash = x.get("DisplayClaims") instanceof Map<?, ?> d && d.get("xui") instanceof List<?> l && !l.isEmpty() ? Json.str(l.getFirst(), "uhs") : "";
 
             a = Net.post(mc + "/authentication/login_with_xbox", "{\"identityToken\":" + Json.quote("XBL3.0 x=" + hash + ";" + Json.str(x, "Token")) + "}", null);
-            if (a.code() == 403) throw new Told("Mojang has not approved this app yet, see README");
+            if (a.code() == 403) throw new Told("Mojang has not approved this app yet");
             if (a.code() != 200) throw new IOException("Minecraft " + a.code());
             Map<String, Object> m = object(a.body());
             String play = Json.str(m, "access_token");

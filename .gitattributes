@@ -8,3 +8,5 @@
 *.bat           text eol=crlf
 
 *.sh text eol=lf
+*.dll binary
+*.ico binary

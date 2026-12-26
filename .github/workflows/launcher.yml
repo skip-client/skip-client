@@ -1,0 +1,66 @@
+# Skip Launcher: buduje exe, probuje je na prawdziwym Windowsie, a gdy na main jest nowy numer wersji, robi wydanie launcher-v...
+name: launcher
+on:
+  workflow_dispatch:
+  push:
+    paths: ['launcher/**', '.github/workflows/launcher.yml']
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: launcher/go.mod
+          cache: false
+      - run: sudo apt-get update -q && sudo apt-get install -yq binutils-mingw-w64-x86-64 > /dev/null
+      - run: sh launcher/zbuduj.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: launcher
+          path: launcher/gotowe/Skip-Launcher.exe
+
+  proba:
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v8
+        with:
+          name: launcher
+          path: exe
+      - name: try it on Windows
+        shell: pwsh
+        run: ./launcher/proba.ps1
+      - name: save the results
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p wyniki && cd wyniki && git init -q -b wyniki && git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add -A && git commit -qm "Wyniki proby launchera ${{ github.run_number }}" --allow-empty
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" wyniki:proba-wyniki-launcher
+
+  wydanie:
+    needs: proba
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v8
+        with:
+          name: launcher
+          path: exe
+      - name: publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          wersja=$(sed -n 's/.*WersjaLaunchera *= *"\(.*\)".*/\1/p' launcher/silnik.go); tag="launcher-v$wersja"
+          if gh release view "$tag" > /dev/null 2>&1; then echo "Wydanie $tag juz jest, nic nie zmieniam."; exit 0; fi
+          gh release create "$tag" exe/Skip-Launcher.exe --title "Skip Launcher $wersja" --latest=false --target "$GITHUB_SHA" \
+            --notes "Launcher na Windowsa 10 i 11. Instaluje Skip Client z dodatkami i otwiera go w zwykłym launcherze Minecrafta. SHA-256: $(sha256sum exe/Skip-Launcher.exe | cut -d' ' -f1)"

@@ -1,9 +1,9 @@
-# Skip Client 2.4 (Minecraft 1.21.11, Fabric)
+# Skip Client (Minecraft 1.21.11, Fabric)
 
-## Bez komputera: jar z GitHuba
-1. Zainstaluj [GitHub Desktop](https://desktop.github.com), zaloz w nim nowe repozytorium, skopiuj do jego folderu cala zawartosc tego folderu (razem z ukrytym `.github`), kliknij **Commit**, a potem **Publish repository** z odznaczonym **Keep this code private**. Przez przegladarke sie nie uda, bo GitHub przyjmuje tam do 100 plikow naraz, a tu jest ich prawie 300.
-2. Wejdz w zakladke **Actions**, poczekaj na zielony ptaszek i wejdz w **Releases**.
-3. Pobierz `skip-client-...-mods.zip`: Skip Client, Fabric API i ViaFabricPlus. Rozpakuj i wrzuc wszystkie trzy jary do folderu `mods` w grze.
+Pobieranie: **https://skip-client.vercel.app**
+
+- **Windows 10 i 11**: Skip Launcher. Klikasz Graj, a on instaluje Fabrica, moda i dodatki i otwiera zwykly launcher Minecrafta z gotowym profilem. Kod i opis sa w folderze `launcher`.
+- **Linux, macOS albo recznie**: paczka `skip-client-...-mods.zip` z [Releases](../../releases), trzy jary do folderu `mods`.
 
 ## Strona z pobieraniem
 Folder `strona` to gotowa strona. Po kazdym udanym buildzie GitHub wrzuca jara i paczke zip (Skip Client, Fabric API, ViaFabricPlus) do **Releases**, a strona sama pokazuje najnowsze wydanie.
@@ -11,6 +11,8 @@ Folder `strona` to gotowa strona. Po kazdym udanym buildzie GitHub wrzuca jara i
 1. Repozytorium musi byc publiczne, inaczej nikt poza Toba nie pobierze jara.
 2. Na vercel.com kliknij **Add New**, **Project**, wybierz to repozytorium i kliknij **Deploy**. Nic nie ustawiaj, wszystko jest w `vercel.json`.
 3. Jara nie wrzucasz na Vercela. Pojawi sie na stronie sam, gdy build w zakladce **Actions** bedzie zielony.
+
+Launcher tez jest w **Releases**, pod nazwa `launcher-v...`. Nowe wydanie robi sie samo, gdy zmienisz numer wersji w `launcher/silnik.go`.
 
 Teksty zmieniasz w `strona/index.html`: polski jest w srodku znacznika, angielski w `data-en`. Lista modulow jest w `strona/moduly.js`.
 
@@ -66,6 +68,24 @@ Menu, Music. Cztery zakladki:
 
 Spotify i YouTube na Windows 10 (1809 lub nowszy) i 11 dzialaja od razu. Linux potrzebuje `playerctl` (CachyOS: `sudo pacman -S playerctl`). Na Macu dziala tylko Spotify.
 Spotify i YouTube nie oddaja samego dzwieku, wiec slupki przy nich sa animacja. Przy MP3 i radiu licza sie z muzyki.
+
+## Konta
+Menu, Accounts, albo przycisk z nickiem na ekranie startowym. Konto zmieniasz tylko w menu glownym, nie w trakcie gry na serwerze.
+
+- **Z launchera** - to, na ktorym odpaliles gre. Zawsze mozna do niego wrocic.
+- **Offline** - sam nick. Dziala w trybie jednoosobowym i na serwerach z `online-mode=false`. Na zwykle serwery nim nie wejdziesz.
+- **Microsoft** - drugie konto z kupionym Minecraftem. Logujesz sie w przegladarce, wiec klient nie widzi hasla. Dostep trzyma tylko w pamieci gry, po restarcie logujesz sie od nowa.
+
+W pliku `skip-client/accounts.txt` sa same nicki i numery kont.
+
+### Logowanie Microsoft
+Microsoft i Mojang wpuszczaja tylko zgloszone aplikacje, wiec przycisk **Add Microsoft** ruszy, gdy klient dostanie wlasny numer:
+
+1. Wejdz na [portal.azure.com](https://portal.azure.com) (darmowe konto, Microsoft moze poprosic o karte do weryfikacji), wyszukaj **App registrations** i kliknij **New registration**.
+2. Nazwa: `Skip Client`. Supported account types: **Personal Microsoft accounts only**. Kliknij **Register**.
+3. **Authentication**, **Add a platform**, **Mobile and desktop applications**, wpisz `http://localhost` i zapisz.
+4. Skopiuj **Application (client) ID** ze strony Overview i wyslij go w formularzu Mojangu: https://aka.ms/mce-reviewappid. Bez ich zgody logowanie konczy sie bledem 403.
+5. Wklej ten numer do pliku `src/main/resources/assets/skip-client/microsoft.txt`. To nie jest haslo, moze byc publiczny. Zadnego "client secret" nie tworz.
 
 ## Jezyki
 Menu, Settings: English (US), Polski, Deutsch, Espanol. Auto bierze jezyk z Minecrafta. Nazwy modulow sa wszedzie takie same, zeby configi pasowaly do siebie.

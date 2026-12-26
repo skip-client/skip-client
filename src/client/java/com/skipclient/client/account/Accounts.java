@@ -143,7 +143,7 @@ public final class Accounts {
         }
         if (a.kind == Kind.LAUNCHER) Session.restore(); else Session.use(a.name, a.id, a.token);
         active = a;
-        note = a.kind == Kind.OFFLINE ? "Offline works in singleplayer and on servers without account check" : "";
+        note = a.kind == Kind.OFFLINE ? "Offline: singleplayer and servers in offline mode" : "";
         Online.accountChanged();
     }
 
