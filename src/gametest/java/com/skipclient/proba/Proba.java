@@ -320,7 +320,7 @@ public class Proba implements FabricClientGameTest {
             if (c.computeOnClient(mc -> LauncherLink.join()) || java.nio.file.Files.exists(plik)) throw new AssertionError("stara karteczka zadzialala");
             java.nio.file.Files.writeString(plik, "127.0.0.1:1\n" + System.currentTimeMillis());
             if (!c.computeOnClient(mc -> LauncherLink.join())) throw new AssertionError("nie wchodzi na serwer");
-            c.waitTicks(30);
+            c.waitTicks(80); // Windows dopiero po dwoch sekundach mowi, ze nikogo tam nie ma
             pisz("po karteczce: " + c.computeOnClient(mc -> Game.screen().getClass().getSimpleName()));
             foto("wejscie-z-launchera");
             c.setScreen(TitleScreen::new);

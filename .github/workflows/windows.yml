@@ -13,9 +13,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
         with: { gradle-version: '9.4.0' }
       - working-directory: wersje/1.8.9
-        run: bash ../zbuduj.sh gradle -Pproba jaryProby --no-configuration-cache
+        run: bash ../zbuduj.sh gradle -Pproba jaryProby --no-configuration-cache && mkdir /tmp/jary && cp build/proba/*-proba.jar build/libs/skip-client-mc*.jar /tmp/jary/ && ls /tmp/jary
       - uses: actions/upload-artifact@v7
-        with: { name: proba, path: 'wersje/1.8.9/build/proba/*-proba.jar' }
+        with: { name: proba, path: '/tmp/jary/*.jar' }
   gra:
     needs: jar
     runs-on: windows-latest

@@ -113,12 +113,17 @@ os.makedirs(gra, exist_ok=True)
 serwer = None
 if proba:
     moje = gra + '\\skip-launcher\\moje'; os.makedirs(moje, exist_ok=True)
-    for x in proba: shutil.copy(x, moje)
+    for x in proba:
+        if x.endswith('-proba.jar'): shutil.copy(x, moje); continue
+        for y in glob.glob(gra + '\\skip-launcher\\mods\\skip-client*.jar'): os.remove(y)
+        shutil.copy(x, gra + '\\skip-launcher\\mods')
     srv = os.path.abspath('serwer'); os.makedirs(srv, exist_ok=True); k = w['downloads']['server']
     open(srv + '\\eula.txt', 'w').write('eula=true\n'); open(srv + '\\server.properties', 'w').write('online-mode=false\nlevel-type=FLAT\nspawn-monsters=false\nview-distance=4\n')
     serwer = subprocess.Popen([java, '-Xmx1G', '-jar', pobierz(k['url'], srv + '\\serwer.jar', k['sha1']), 'nogui'], cwd=srv, stdin=subprocess.PIPE, stdout=open(wyniki + '\\serwer.log', 'w'), stderr=subprocess.STDOUT)
     open('xdotool.bat', 'w').write(f'@"{sys.executable}" "{os.path.abspath(__file__)}" xdotool %*\n')
 
+o = gra + '\\options.txt'; print('ustawienia gry od launchera:', os.path.exists(o))
+if not proba and not os.path.exists(o): open(o, 'w').write('onboardAccessibility:false\nskipMultiplayerWarning:true\n')
 log = open(wyniki + '\\gra.log', 'wb'); t0 = time.time()
 g = subprocess.Popen(cmd, cwd=gra, stdout=log, stderr=subprocess.STDOUT, env={**os.environ, 'GALLIUM_DRIVER': 'llvmpipe', 'PATH': os.getcwd() + ';' + os.environ['PATH']})
 def zdjecie(n): ImageGrab.grab().save(f'{wyniki}\\{n}.png')
@@ -127,12 +132,13 @@ if proba:
     while g.poll() is None and time.time() - t0 < 900:
         time.sleep(30); zdjecie(f'pulpit-{int(time.time() - t0):03}')
 else:
-    for i in range(12):
+    for i in range(10):
         time.sleep(10)
         if g.poll() is not None: break
     zdjecie('1-menu')
     if g.poll() is None:
         xd('mousemove', '640', '464', 'click', '1'); time.sleep(6); zdjecie('2-po-kliknieciu')
+        xd('type', 'zoom'); time.sleep(3); zdjecie('3-szukanie'); xd('key', 'Escape'); time.sleep(4); zdjecie('4-esc')
 print('gra dzialala', int(time.time() - t0), 's, kod', g.poll())
 if not proba and g.poll() is not None: bledy.append('gra sie zamknela')
 g.kill(); serwer and serwer.kill()
