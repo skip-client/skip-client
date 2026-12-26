@@ -45,6 +45,8 @@ def pobierz(url, gdzie, sha=None):
     return gdzie
 
 # 1. Skip Launcher przygotowuje gre
+# launchera Minecrafta tu nie ma, wiec plik profili, ktory on zaklada, robie sam
+os.makedirs(MC, exist_ok=True); open(MC + '\\launcher_profiles.json', 'w').write('{"profiles":{},"settings":{},"version":3}')
 p = subprocess.Popen([exe, '--serwer'])
 while not os.path.exists(dane + '\\adres.txt'): time.sleep(.3)
 time.sleep(1); u = open(dane + '\\adres.txt').read().strip()
