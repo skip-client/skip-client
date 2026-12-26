@@ -21,3 +21,14 @@ func otworz(co, arg string) error {
 }
 func otworzMinecrafta(mc string) error { return otworz("minecraft", "") }
 func komunikat(t string)               { log.Println(t) }
+func pokazPlik(p string) error         { return otworz(p, "") }
+func plikDoSchowka(p string) error     { return otworz("schowek", p) }
+func doKosza(p, dane string) error {
+	k := filepath.Join(dane, "kosz")
+	_ = os.MkdirAll(k, 0o755)
+	return os.Rename(p, filepath.Join(k, filepath.Base(p)))
+}
+func plikiSkrotow() []string {
+	return []string{filepath.Join(os.Getenv("LOCALAPPDATA"), "Pulpit", "Skip Launcher.lnk")}
+}
+func zrobSkrot(lnk, cel string) error { return zapiszBajty(lnk, []byte(cel)) }

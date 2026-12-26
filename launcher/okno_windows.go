@@ -65,7 +65,7 @@ func pokazOkno(adres, dane string, wlasne bool) bool {
 		}
 		// na laptopie z duzym powiekszeniem okno nie moze wyjsc poza ekran
 		metryka := func(n uintptr) uint { r, _, _ := user32.NewProc("GetSystemMetrics").Call(n); return uint(r) }
-		szer, wys := 1040*skala/100, 680*skala/100
+		szer, wys := 1120*skala/100, 740*skala/100
 		if w, h := metryka(16), metryka(17); w > 0 && h > 0 {
 			szer, wys = min(szer, w*94/100), min(wys, h*94/100)
 		}
@@ -86,7 +86,7 @@ func pokazOkno(adres, dane string, wlasne bool) bool {
 	// Stary Windows 10 bez WebView2: Edge w trybie aplikacji, a jak go nie ma, domyslna przegladarka.
 	for _, z := range []string{"ProgramFiles(x86)", "ProgramFiles"} {
 		plik := filepath.Join(os.Getenv(z), "Microsoft", "Edge", "Application", "msedge.exe")
-		if _, err := os.Stat(plik); err == nil && exec.Command(plik, "--app="+adres, "--window-size=1040,680").Start() == nil {
+		if _, err := os.Stat(plik); err == nil && exec.Command(plik, "--app="+adres, "--window-size=1120,740").Start() == nil {
 			return false
 		}
 	}

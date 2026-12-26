@@ -2,6 +2,7 @@ package com.skipclient.proba;
 
 import com.skipclient.client.Config;
 import com.skipclient.client.Lang;
+import com.skipclient.client.LauncherLink;
 import com.skipclient.client.SkipClientClient;
 import com.skipclient.client.Via;
 import com.skipclient.client.account.Accounts;
@@ -311,6 +312,18 @@ public class Proba implements FabricClientGameTest {
             c.waitTicks(3);
         }
 
+        faza("wejscie z launchera", () -> {
+            var plik = FabricLoader.getInstance().getGameDir().resolve("skip-client/wejdz.txt");
+            java.nio.file.Files.writeString(plik, "127.0.0.1:1\n" + (System.currentTimeMillis() - 3_600_000));
+            if (c.computeOnClient(LauncherLink::join) || java.nio.file.Files.exists(plik)) throw new AssertionError("stara karteczka zadzialala");
+            java.nio.file.Files.writeString(plik, "127.0.0.1:1\n" + System.currentTimeMillis());
+            if (!c.computeOnClient(LauncherLink::join)) throw new AssertionError("nie wchodzi na serwer");
+            c.waitTicks(30);
+            pisz("po karteczce: " + c.computeOnClient(mc -> mc.screen.getClass().getSimpleName()));
+            foto("wejscie-z-launchera");
+            c.setScreen(TitleScreen::new);
+            pisz("czas.txt: " + java.nio.file.Files.readAllLines(FabricLoader.getInstance().getGameDir().resolve("skip-client/czas.txt")));
+        });
         faza("powrot do menu", () -> {
             ustaw(true, "Main Menu");
             c.waitTicks(20);

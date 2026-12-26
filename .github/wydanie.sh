@@ -24,7 +24,10 @@ online=false; grep -qE '^[[:space:]]*https?://' src/main/resources/assets/skip-c
 microsoft=false; grep -qiE '^[[:space:]]*[0-9a-f]{8}-[0-9a-f-]{27}' src/main/resources/assets/skip-client/microsoft.txt && microsoft=true
 dane=$(jq -cn --argjson online "$online" --argjson microsoft "$microsoft" --arg sha256 "$(sha256sum "$jar" | cut -d' ' -f1)" \
   --argjson mody "$(ls _paczka/*.jar | sed 's|.*/||; s|\.jar$||' | jq -R . | jq -s .)" '$ARGS.named')
+zmiany=$(awk -v w="## $wersja" '$0==w{p=1;next} /^## /{p=0} p' ZMIANY.md 2>/dev/null || true)
 cat > _notatki.md <<TXT
+$zmiany
+
 Minecraft 1.21.11, Fabric. Windows: najprościej przez launcher ze strony https://skip-client.vercel.app. Ręcznie: pobierz \`$zip\`, rozpakuj i wrzuć pliki do folderu \`mods\`.
 
 <!--skip $dane -->

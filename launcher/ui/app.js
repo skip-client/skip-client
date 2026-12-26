@@ -1,10 +1,48 @@
 'use strict';
-{
+// Wspolne rzeczy i ekran Graj.
 let stan=null,karta='graj',en=false;const T=(p,e)=>en?e:p;
 const api=(co,dane)=>fetch('api/'+co,{method:'POST',headers:{'Content-Type':'application/json'},body:dane?JSON.stringify(dane):null}).then(r=>r.json());
+const wez=co=>fetch('api/'+co).then(r=>r.json());
+const przyKarcie={},przyStanie=[],przyJezyku=[];
+
+/* ---------- ikony z pikseli ---------- */
+const PIKSELE={
+	kosz:['...####...','##########','.#......#.','.#.#..#.#.','.#.#..#.#.','.#.#..#.#.','.#.#..#.#.','.#......#.','.########.'],
+	lewo:['.....##','....##.','...##..','..##...','.##....','..##...','...##..','....##.','.....##'],
+	prawo:['##.....','.##....','..##...','...##..','....##.','...##..','..##...','.##....','##.....'],
+	klocek:['..######..','.#......#.','#........#','##########','#...##...#','#...##...#','#........#','#........#','##########'],
+	serwer:['##########','#........#','#.##..##.#','#........#','##########','#........#','#.##..##.#','#........#','##########'],
+	obraz:['##########','#........#','#.##.....#','#.##..#..#','#....###.#','#.#.#####.','#########.','#........#','##########']};
+function ik(n){const w=PIKSELE[n],m=Math.max(w[0].length,w.length),x0=(m-w[0].length)/2,y0=(m-w.length)/2;let d='';w.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='#')d+=`M${x+x0} ${y+y0}h1v1h-1z`}));
+	const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox',`0 0 ${m} ${m}`);s.setAttribute('aria-hidden','true');s.setAttribute('shape-rendering','crispEdges');const p=document.createElementNS(s.namespaceURI,'path');p.setAttribute('d',d);p.setAttribute('fill','currentColor');s.append(p);return s}
+const zastepcza=n=>{const s=ik(n);s.setAttribute('class','ikona pix');return s};
+function ikona(u,n){if(!u)return zastepcza(n);const i=el('img',{className:'ikona',alt:'',loading:'lazy',src:u.startsWith('data:')?u:'api/ikona?u='+encodeURIComponent(u)});i.onerror=()=>i.replaceWith(zastepcza(n));return i}
+const guzikIk=(n,opis,f)=>{const b=el('button',{className:'ik',title:opis,'aria-label':opis,onclick:f});b.append(ik(n));return b};
+
+/* ---------- komunikaty ---------- */
+let toastCzas=0;function toast(t,zly){const o=$('toast');o.textContent=t;o.classList.toggle('zly',!!zly);o.hidden=false;clearTimeout(toastCzas);toastCzas=setTimeout(()=>o.hidden=true,zly?7000:3800)}
+const KODY={
+	internet:()=>T('Nie ma internetu albo serwer nie odpowiada. Spróbuj jeszcze raz.','No internet, or the server does not respond. Try again.'),
+	serwer:()=>T('Serwer ma teraz problem. Spróbuj za chwilę.','The server has a problem right now. Try again in a moment.'),
+	brak:()=>T('Nie ma tego na Minecrafta 1.21.11.','There is no version for Minecraft 1.21.11.'),
+	suma:()=>T('Pobrany plik był uszkodzony, więc go nie wgrałem. Spróbuj jeszcze raz.','The downloaded file was damaged, so it was not installed. Try again.'),
+	zajety:()=>T('Gra trzyma ten plik. Zamknij Minecrafta i spróbuj jeszcze raz.','The game is using this file. Close Minecraft and try again.'),
+	typ:()=>T('To nie jest mod do Fabrica, paczka zasobów ani shader.','This is not a Fabric mod, a resource pack or a shader.'),
+	skip:()=>T('Skip Client już masz, launcher sam go aktualizuje.','You already have Skip Client, the launcher updates it.'),
+	adres:()=>T('Ten adres serwera wygląda źle. Wpisz go na przykład tak: play.serwer.pl','This server address looks wrong. Type it like this: play.server.com'),
+	nick:()=>T('Nie ma konta premium z takim nickiem.','There is no premium account with this name.'),
+	skin:()=>T('Ten gracz nie ma własnego skina.','This player has no custom skin.'),
+	pusto:()=>T('Nie ma jeszcze czego kopiować. Włącz najpierw grę.','There is nothing to back up yet. Start the game first.'),
+	kopia:()=>T('Ta kopia jest uszkodzona, więc niczego nie zmieniłem.','This backup is damaged, so nothing was changed.'),
+	zapis:()=>T('Nie mogę zapisać pliku. Sprawdź, czy jest miejsce na dysku.','Cannot save the file. Check if there is space on the disk.'),
+	inny:()=>T('Coś poszło nie tak. Szczegóły są w logu.','Something went wrong. The log has the details.')};
+function zle(o){const[k,n]=(o.blad||'inny').split(':');toast(k==='kloci'?T(`Ten mod nie działa razem z ${n}.`,`This mod does not work together with ${n}.`):(KODY[k]||KODY.inny)(),1);return false}
+const rob=(co,dane)=>api(co,dane).then(o=>o.ok||zle(o),()=>zle({}));
+function zapytaj(tytul,tekst,tak,f,lagodne){$('pytTytul').textContent=tytul;$('pytTekst').textContent=tekst;$('tak').textContent=tak;$('tak').classList.toggle('zly',!lagodne);$('nie').textContent=T('Nie','No');$('tak').onclick=()=>{$('pytanie').close();f()};$('pytanie').showModal();$('nie').focus()}
+$('nie').onclick=()=>$('pytanie').close();
 
 /* ---------- postac ---------- */
-let widac=true,ciagne=null,ost=0,poprz=0,pauza=0;const scena=$('scena');
+let ciagne=null,poprz=0,pauza=0;const scena=$('scena');
 const losuj=()=>{for(const k in UBRANIA){const l=UBRANIA[k].filter(x=>x!==mam[k]);mam[k]=l[Math.random()*l.length|0]}try{localStorage.setItem('ubranie',JSON.stringify(mam))}catch{}};
 try{const u=JSON.parse(localStorage.getItem('ubranie')||'{}');for(const k in UBRANIA)if(UBRANIA[k].includes(u[k]))mam[k]=u[k]}catch{}
 scena.onpointerdown=e=>{ciagne=[e.clientX,kat,0];scena.setPointerCapture(e.pointerId)};
@@ -15,82 +53,71 @@ gl0.addEventListener('webglcontextlost',e=>e.preventDefault());gl0.addEventListe
 function klatka(t){
 	const dt=Math.min(.05,(t-poprz)/1000);poprz=t;
 	if(karta==='graj'){if(!ciagne&&!spokoj&&t>pauza)kat+=dt*12;rysuj(spokoj?0:t/1000)}
-	if(!spokoj&&t-ost>83&&K){ost=t;maluj(t)}
+	if(!spokoj&&t-ost>83&&K&&!$('podglad').open){ost=t;maluj(t)}
 	requestAnimationFrame(klatka)}
 requestAnimationFrame(klatka);
 
 /* ---------- karty ---------- */
+function zakladki(przyciski,wybor){przyciski.forEach((b,i)=>{b.onclick=()=>wybor(b);b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();const n=przyciski[(i+d+przyciski.length)%przyciski.length];wybor(n);n.focus()}}})}
+const zaznacz=(przyciski,ten)=>przyciski.forEach(b=>{b.setAttribute('aria-selected',b===ten);b.tabIndex=b===ten?0:-1});
 const karty=[...$('karty').children];
-function pokaz(k,f){karta=k;for(const b of karty){const o=b.dataset.karta===k;b.setAttribute('aria-selected',o);b.tabIndex=o?0:-1;$(b.dataset.karta).hidden=!o;if(o&&f)b.focus()}if(k==='dodatki')moje()}
-karty.forEach((b,i)=>{b.onclick=()=>pokaz(b.dataset.karta);b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();pokaz(karty[(i+d+karty.length)%karty.length].dataset.karta,1)}}});
+function pokaz(k){karta=k;zaznacz(karty,karty.find(b=>b.dataset.karta===k));for(const b of karty)$(b.dataset.karta).hidden=b.dataset.karta!==k;if(przyKarcie[k])przyKarcie[k]()}
+zakladki(karty,b=>pokaz(b.dataset.karta));
 
 /* ---------- graj ---------- */
-const TRWA=['sprawdzam','pobieram','odpalam','zamykam'];
+const TRWA=['sprawdzam','pobieram','odpalam','zamykam'],trwa=()=>!stan||TRWA.includes(stan.etap);
+const zLogiem=t=>[t,['log',T('Otwórz log','Open log')]];
 const BLEDY={
 	minecraft:()=>[T('Najpierw potrzebny jest launcher Minecrafta. Zainstaluj go, zaloguj się i włącz choć raz, a potem wróć tutaj.','You need the Minecraft Launcher first. Install it, sign in and open it once, then come back.'),['launcher',T('Otwórz albo pobierz launcher','Open or get the launcher')]],
-	internet:()=>[T('Nie ma internetu albo serwer nie odpowiada. Sprawdź połączenie i kliknij jeszcze raz.','No internet, or the server does not respond. Check your connection and try again.')],
-	serwer:()=>[T('Serwer z modami ma teraz problem. Spróbuj za chwilę.','The mod server has a problem right now. Try again in a moment.')],
-	brak:()=>[T('Nie znalazłem potrzebnego pliku w sieci. Zajrzyj do logu.','A file the launcher needs is missing online. Check the log.'),['log',T('Otwórz log','Open log')]],
-	suma:()=>[T('Pobrany plik jest inny, niż powinien, więc go nie wgrałem. Spróbuj jeszcze raz.','The downloaded file is not what it should be, so it was not installed. Try again.'),['log',T('Otwórz log','Open log')]],
+	internet:()=>[KODY.internet()],serwer:()=>[KODY.serwer()],
+	brak:()=>zLogiem(T('Nie znalazłem potrzebnego pliku w sieci. Zajrzyj do logu.','A file the launcher needs is missing online. Check the log.')),
+	suma:()=>zLogiem(KODY.suma()),
 	zajety:()=>[T('Gra trzyma stare pliki. Zamknij Minecrafta i kliknij jeszcze raz.','The game is still using the old files. Close Minecraft and try again.')],
-	profil:()=>[T('Plik z profilami launchera Minecrafta jest uszkodzony, więc go nie ruszam. Otwórz launcher, zamknij go i spróbuj jeszcze raz.','The Minecraft Launcher profile file is damaged, so I left it alone. Open and close that launcher, then try again.'),['log',T('Otwórz log','Open log')]],
+	profil:()=>zLogiem(T('Plik z profilami launchera Minecrafta jest uszkodzony, więc go nie ruszam. Otwórz launcher, zamknij go i spróbuj jeszcze raz.','The Minecraft Launcher profile file is damaged, so I left it alone. Open and close that launcher, then try again.')),
 	start:()=>[T('Mody są gotowe, ale nie udało się otworzyć launchera Minecrafta. Włącz go sam i wybierz profil Skip Client.','The mods are ready, but the Minecraft Launcher did not open. Start it yourself and pick the Skip Client profile.')],
 	folder:()=>[T('Nie mogę podmienić pliku launchera w tym folderze. Przenieś go na przykład na Pulpit i spróbuj jeszcze raz.','Cannot replace the launcher file in this folder. Move it, for example to the Desktop, and try again.')],
-	zapis:()=>[T('Nie mogę zapisać plików w folderze gry. Sprawdź, czy jest miejsce na dysku.','Cannot save files in the game folder. Check if there is space on the disk.'),['log',T('Otwórz log','Open log')]],
-	inny:()=>[T('Coś poszło nie tak. Szczegóły są w logu.','Something went wrong. The log has the details.'),['log',T('Otwórz log','Open log')]]};
+	adres:()=>[KODY.adres()],zapis:()=>zLogiem(T('Nie mogę zapisać plików w folderze gry. Sprawdź, czy jest miejsce na dysku.','Cannot save files in the game folder. Check if there is space on the disk.')),
+	inny:()=>zLogiem(KODY.inny())};
+const maly=(t,f)=>el('button',{className:'maly',textContent:t,onclick:f});
+function awaria(a){
+	const p=[],g=[],t={
+		mody:()=>{p.push(T('Gra nie wystartowała, bo mody do siebie nie pasują.','The game did not start because some mods do not fit together.'));g.push(maly(T('Pokaż moje mody','Show my mods'),()=>{pokaz('mody');widok('moje')}))},
+		pamiec:()=>{p.push(T('Grze zabrakło pamięci. Daj jej więcej w Ustawieniach.','The game ran out of memory. Give it more in Settings.'));g.push(maly(T('Zmień pamięć','Change memory'),()=>{pokaz('ustawienia');$('ram').focus()}))},
+		grafika:()=>p.push(T('Karta graficzna nie dogadała się z grą. Zaktualizuj jej sterowniki i uruchom komputer ponownie.','The graphics card did not work with the game. Update its drivers and restart the computer.')),
+		mod:()=>{p.push(a.mod==='skip-client'?T('Gra się wywaliła, a w raporcie jest Skip Client. Zgłoś to i dołącz raport, naprawię.','The game crashed and the report points at Skip Client. Please report it with the crash report.'):T(`Gra się wywaliła. Najpewniej przez mod ${a.nazwa}.`,`The game crashed. The likely cause is ${a.nazwa}.`));
+			if(a.gdzie)g.push(maly(T('Wyłącz '+a.nazwa,'Turn off '+a.nazwa),()=>rob('awaria',{co:'wylacz'}).then(o=>o&&toast(T(a.nazwa+' wyłączony. Kliknij Graj.',a.nazwa+' is off. Press Play.')))));if(a.mod==='skip-client')g.push(maly(T('Zgłoś błąd','Report it'),()=>api('otworz?co=zglos')))},
+		inna:()=>p.push(T('Ostatnim razem gra się wywaliła','The game crashed last time')+(a.opis?': '+a.opis:'.'))};
+	(t[a.rodzaj]||t.inna)();
+	g.push(maly(T('Otwórz raport','Open the report'),()=>rob('awaria',{co:'otworz'})),maly(T('Kopiuj raport','Copy the report'),async()=>{const o=await api('awaria',{co:'tekst'});try{await navigator.clipboard.writeText(o.tekst);toast(T('Raport skopiowany','Report copied'))}catch{zle({})}}),maly(T('Zamknij','Dismiss'),()=>rob('awaria',{co:'zamknij'})));
+	return el('div',{className:'awaria'},...p.map(x=>el('p',{textContent:x})),...(a.rady&&a.rady.length?[el('ul',{},...a.rady.map(x=>el('li',{textContent:x})))]:[]),el('div',{className:'para2'},...g))}
+let infoKlucz='';
 function graj(){
-	const s=stan,trwa=TRWA.includes(s.etap),p=$('play');p.classList.toggle('trwa',trwa);p.setAttribute('aria-disabled',trwa);
-	$('pasek').style.width=trwa?s.postep*100+'%':'0';
+	const s=stan,t=trwa(),p=$('play');p.classList.toggle('trwa',t);p.setAttribute('aria-disabled',t);
+	$('pasek').style.width=t?s.postep*100+'%':'0';
 	$('playTekst').textContent=s.etap==='sprawdzam'?T('Sprawdzam wersje','Checking versions'):s.etap==='pobieram'?`${s.co} ${Math.round(s.postep*100)}%`:s.etap==='odpalam'?T('Otwieram launcher','Opening the launcher'):s.etap==='zamykam'?T('Włączam nową wersję','Starting the new version'):s.skip?T('Graj','Play'):T('Zainstaluj i graj','Install and play');
-	if(!trwa)p.style.fontSize=s.skip?'':'24px';else p.style.fontSize='';
+	p.style.fontSize=!t&&!s.skip?'24px':'';
 	$('wersja').textContent=`Minecraft ${s.gra}`+(s.skip?`, Skip Client ${s.skip}`:'');
-	const i=[];
-	if(s.etap==='blad'){const[t,b]=(BLEDY[s.blad]||BLEDY.inny)();i.push(el('p',{className:'bl',textContent:t}));if(b)i.push(el('button',{className:'maly',textContent:b[1],onclick:()=>api('otworz?co='+b[0])}))}
+	$('nowosci').hidden=!(s.zmiany&&s.zmiany[0]&&s.zmiany[0].length);
+	const godz=Math.floor(s.czas/3600),w=s.dodatki.filter(d=>s.ust.dodatki[d.id]).map(d=>d.nazwa);
+	$('skrot').textContent=(w.length?T('Dodatki: ','Add-ons: ')+w.slice(0,2).join(', ')+(w.length>2?T(` i jeszcze ${w.length-2}`,` and ${w.length-2} more`):''):T('Bez dodatków','No add-ons'))+(s.czas>=600?T(`. W grze: ${godz?godz+' h':Math.floor(s.czas/60)+' min'}`,`. Played: ${godz?godz+' h':Math.floor(s.czas/60)+' min'}`):'');
+	const k=JSON.stringify([en,s.etap,s.blad,s.co==='naprawione'||s.co==='usuniete'?s.co:'',s.minecraft,s.skip,s.nowa,s.nowyLauncher,s.uwagi,s.awaria]);if(k===infoKlucz)return;infoKlucz=k; // przyciski nie moga znikac pod myszka przy kazdym procencie pobierania
+	const i=[],zPrzyciskiem=([t,b],cl='')=>{i.push(el('p',{className:cl,textContent:t}));if(b)i.push(maly(b[1],()=>api('otworz?co='+b[0])))};
+	if(s.etap==='blad')zPrzyciskiem((BLEDY[s.blad]||BLEDY.inny)(),'bl');
 	else if(s.etap==='odpalone')i.push(el('p',{},T('Otworzył się launcher Minecrafta. Wybierz w nim profil ','The Minecraft Launcher is open. Pick the '),el('b',{textContent:'Skip Client'}),T(' i kliknij Graj. W grze menu jest pod prawym Shiftem.',' profile and press Play. In game, the menu is under Right Shift.')));
-	else if(!trwa&&!s.minecraft&&s.co!=='usuniete'){const[t,b]=BLEDY.minecraft();i.push(el('p',{textContent:t}),el('button',{className:'maly',textContent:b[1],onclick:()=>api('otworz?co='+b[0])}))}
+	else if(!t&&!s.minecraft&&s.co!=='usuniete')zPrzyciskiem(BLEDY.minecraft());
 	else if(s.co==='naprawione')i.push(el('p',{textContent:T('Naprawione, wszystkie mody są świeżo pobrane.','Repaired, all mods were downloaded again.')}));
 	else if(s.co==='usuniete')i.push(el('p',{textContent:T('Skip Client usunięty.','Skip Client removed.')}));
-	else if(!trwa&&s.skip&&s.nowa&&s.nowa!==s.skip)i.push(el('p',{textContent:T(`Jest nowa wersja ${s.nowa}. Wgra się sama, gdy klikniesz Graj.`,`Version ${s.nowa} is out. It installs itself when you press Play.`)}));
-	if(!trwa&&s.nowyLauncher)i.push(el('p',{textContent:T(`Jest nowy Skip Launcher ${s.nowyLauncher}.`,`Skip Launcher ${s.nowyLauncher} is out.`)}),el('button',{className:'maly',textContent:T('Zaktualizuj launcher','Update the launcher'),onclick:()=>api('zaktualizuj')}));
+	else if(!t&&s.skip&&s.nowa&&s.nowa!==s.skip)i.push(el('p',{textContent:T(`Jest nowa wersja ${s.nowa}. Wgra się sama, gdy klikniesz Graj.`,`Version ${s.nowa} is out. It installs itself when you press Play.`)}));
+	if(!t&&s.awaria)i.push(awaria(s.awaria));
+	if(!t&&s.nowyLauncher)i.push(el('p',{textContent:T(`Jest nowy Skip Launcher ${s.nowyLauncher}.`,`Skip Launcher ${s.nowyLauncher} is out.`)}),maly(T('Zaktualizuj launcher','Update the launcher'),()=>api('zaktualizuj')));
 	for(const u of s.uwagi||[]){const[k,n]=u.split(':');
 		if(k==='offline')i.push(el('p',{textContent:T('Nie udało się sprawdzić aktualizacji, grasz na tym, co masz.','Could not check for updates, you play with what you have.')}));
 		if(k==='restart')i.push(el('p',{textContent:T('Launcher Minecrafta był już włączony. Jak nie widać w nim Skip Client, zamknij go i włącz ponownie.','The Minecraft Launcher was already open. If Skip Client is not there, close it and open it again.')}));
 		if(k==='pominiete')i.push(el('p',{textContent:T(`${n} nie ma teraz wersji na ${s.gra}, więc go pominąłem.`,`${n} has no version for ${s.gra} right now, so it was skipped.`)}))}
-	$('info').replaceChildren(...i);
-	const w=s.dodatki.filter(d=>s.ust.dodatki[d.id]).map(d=>d.nazwa);
-	$('skrot').textContent=w.length?T('Dodatki: ','Add-ons: ')+w.slice(0,2).join(', ')+(w.length>2?T(` i jeszcze ${w.length-2}`,` and ${w.length-2} more`):''):T('Bez dodatków','No add-ons')}
-$('play').onclick=()=>{if(stan&&!TRWA.includes(stan.etap))api('graj')};
-$('skrot').onclick=()=>pokaz('dodatki',1);
-
-/* ---------- dodatki ---------- */
-const GRUPY=[['fps','Więcej FPS','More FPS'],['wyglad','Wygląd','Looks'],['gra','Granie','Playing']];
-function dodatki(){
-	const mam=document.activeElement&&document.activeElement.dataset.id;
-	$('lista').replaceChildren(...GRUPY.flatMap(([g,p,e])=>[el('h3',{textContent:T(p,e)}),el('div',{className:'siatka'},...stan.dodatki.filter(d=>d.grupa===g).map(d=>{const w=stan.wersje[d.nazwa],b=el('button',{className:'dod',role:'switch','aria-checked':!!stan.ust.dodatki[d.id],onclick(){api('ustaw',{dodatki:{[d.id]:!stan.ust.dodatki[d.id]}})}},el('span',{},el('strong',{textContent:d.nazwa}),...(w?[el('em',{textContent:w.replace(/^mc[\d.]+-|[+-]?(mc)?1\.21\.11|[+-]fabric/g,'').replace(/^[+-]|[+-]$/g,'')})]:[])),el('i',{className:'suwak'}),el('small',{textContent:d.opis[+en]}));b.dataset.id=d.id;return b}))]));
-	if(mam){const b=document.querySelector(`[data-id="${mam}"]`);if(b)b.focus()}}
-async function moje(){const l=await fetch('api/moje').then(r=>r.json()).catch(()=>[]);$('mojeTekst').textContent=l.length?l.join(', '):T('Wrzuć tu pliki .jar, wczytają się razem ze Skip Client.','Drop .jar files here, they load together with Skip Client.')}
-addEventListener('focus',()=>{api('odswiez');if(karta==='dodatki')moje()});
-
-/* ---------- ustawienia ---------- */
-let ramCzas=0;
-$('ram').oninput=()=>{$('ramIle').textContent=$('ram').value+' GB';clearTimeout(ramCzas);ramCzas=setTimeout(()=>{ramCzas=0;api('ustaw',{ram:+$('ram').value})},250)};
-for(const b of $('jezyki').children)b.onclick=()=>api('ustaw',{jezyk:b.dataset.j});
-document.querySelectorAll('[data-otworz]').forEach(b=>b.onclick=()=>api('otworz?co='+b.dataset.otworz));
-$('napraw').onclick=()=>{pokaz('graj');api('napraw')};
-$('usun').onclick=()=>$('pytanie').showModal();$('nie').onclick=()=>$('pytanie').close();$('tak').onclick=()=>{$('pytanie').close();pokaz('graj');api('usun')};
-function ustawienia(){
-	const s=stan,gora=s.ramCaly?Math.max(2,Math.min(16,s.ramCaly-2)):16;$('ram').max=gora;
-	if(!ramCzas){$('ram').value=s.ust.ram;$('ramIle').textContent=s.ust.ram+' GB'}
-	$('ramTekst').textContent=(s.ramCaly?T(`Ten komputer ma ${s.ramCaly} GB. `,`This computer has ${s.ramCaly} GB. `):'')+T('Zwykle wystarczą 4 GB, więcej daj przy shaderach.','4 GB is usually enough, give more for shaders.');
-	for(const b of $('jezyki').children)b.setAttribute('aria-pressed',b.dataset.j===s.ust.jezyk);
-	$('napraw').disabled=$('usun').disabled=TRWA.includes(s.etap);
-	$('stopka').textContent=T(`Skip Launcher ${s.launcher}. Fanowski program, nie jest powiązany z Mojang ani Microsoftem. Nie widzi Twojego hasła, logujesz się w zwykłym launcherze.`,`Skip Launcher ${s.launcher}. Fan-made, not associated with Mojang or Microsoft. It never sees your password, you sign in with the normal launcher.`)}
-
-function wszystko(){
-	const e=stan.ust.jezyk==='en';if(e!==en||!document.body.dataset.gotowe){en=e;document.body.dataset.gotowe=1;document.documentElement.lang=T('pl','en');document.querySelectorAll('[data-en]').forEach(x=>{x.dataset.pl??=x.textContent;x.textContent=en?x.dataset.en:x.dataset.pl});scena.title=T('Kliknij, żeby zmienić strój','Click to change the outfit');if(karta==='dodatki')moje()}
-	graj();dodatki();ustawienia()}
-pokaz('graj');
-const zd=new EventSource('api/zdarzenia');zd.onmessage=e=>{stan=JSON.parse(e.data);wszystko()};
-addEventListener('contextmenu',e=>e.preventDefault());addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
-addEventListener('keydown',e=>{if(e.key==='F5'||(e.ctrlKey&&/^[rpsfg+=0-]$/i.test(e.key)))e.preventDefault()});
-}
+	$('info').replaceChildren(...i)}
+przyStanie.push(graj);
+const zagraj=adres=>{if(!trwa()){pokaz('graj');api('graj',{adres:adres||''})}};
+$('play').onclick=()=>zagraj();
+$('skrot').onclick=()=>{pokaz('mody');widok('polecane')};
+$('nowosci').onclick=()=>{$('noweTytul').textContent=T('Co nowego w ','What is new in ')+stan.nowa;$('noweLista').replaceChildren(...(stan.zmiany[+en]&&stan.zmiany[+en].length?stan.zmiany[+en]:stan.zmiany[0]).map(z=>el('li',{textContent:z})));$('noweOkno').showModal()};
+$('noweOk').onclick=()=>$('noweOkno').close();

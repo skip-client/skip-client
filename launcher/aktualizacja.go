@@ -14,7 +14,10 @@ import (
 
 // Aktualizacje samego launchera. Nic nie dzieje sie bez klikniecia gracza.
 
-const plikLaunchera = "Skip-Launcher.exe"
+const (
+	plikLaunchera     = "Skip-Launcher.exe"
+	plikLauncheraMaly = "skip-launcher.exe" // koncowki porownujemy malymi literami
+)
 
 // nowsza porownuje wersje typu 1.10.2.
 func nowsza(a, b string) bool {
@@ -95,7 +98,7 @@ func (s *Silnik) Zaktualizuj() bool {
 		}
 		defer os.RemoveAll(tymczasem)
 		var jest int64
-		if err := pobierzPlik(ctx, p, tymczasem, func(n int64) {
+		if err := pobierzPlik(ctx, p, plikLauncheraMaly, tymczasem, func(n int64) {
 			jest += n
 			s.zmien(func(x *Stan) { x.Postep = min(1, float64(jest)/float64(max(1, p.Rozmiar))) })
 		}); err != nil {

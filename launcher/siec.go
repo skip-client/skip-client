@@ -1,7 +1,7 @@
 package main
 
 import (
-	"archive/zip"
+	"bytes"
 	"context"
 	"crypto/sha256"
 	"crypto/sha512"
@@ -16,6 +16,7 @@ import (
 	"os"
 	"path"
 	"path/filepath"
+	"slices"
 	"strings"
 	"time"
 )
@@ -42,9 +43,24 @@ func (b *Blad) Unwrap() error { return b.Err }
 func blad(kod string, err error) error { return &Blad{kod, err} }
 
 func zapytaj(ctx context.Context, adres string) (*http.Response, error) {
-	r, err := http.NewRequestWithContext(ctx, "GET", adres, nil)
+	return wyslij(ctx, adres, nil)
+}
+
+func wyslij(ctx context.Context, adres string, dane any) (*http.Response, error) {
+	metoda, tresc := "GET", io.Reader(nil)
+	if dane != nil {
+		b, err := json.Marshal(dane)
+		if err != nil {
+			return nil, err
+		}
+		metoda, tresc = "POST", bytes.NewReader(b)
+	}
+	r, err := http.NewRequestWithContext(ctx, metoda, adres, tresc)
 	if err != nil {
 		return nil, err
+	}
+	if dane != nil {
+		r.Header.Set("Content-Type", "application/json")
 	}
 	r.Header.Set("User-Agent", "skip-client/skip-launcher/"+WersjaLaunchera)
 	o, err := klient.Do(r)
@@ -63,9 +79,14 @@ func zapytaj(ctx context.Context, adres string) (*http.Response, error) {
 }
 
 func pobierzJSON(ctx context.Context, adres string, cel any) error {
+	return zapytajJSON(ctx, adres, nil, cel)
+}
+
+// zapytajJSON: z danymi robi POST.
+func zapytajJSON(ctx context.Context, adres string, dane, cel any) error {
 	ctx, stop := context.WithTimeout(ctx, 30*time.Second)
 	defer stop()
-	o, err := zapytaj(ctx, adres)
+	o, err := wyslij(ctx, adres, dane)
 	if err != nil {
 		return err
 	}
@@ -120,20 +141,31 @@ func zgadza(sciezka, suma string) bool {
 }
 
 // bezpiecznaNazwa: nazwa pliku z sieci nie moze wyjsc z folderu.
-func bezpiecznaNazwa(n string) bool {
-	return n == path.Base(n) && n == filepath.Base(n) && (strings.HasSuffix(strings.ToLower(n), ".jar") || n == plikLaunchera) && !strings.ContainsAny(n, `\/:*?"<>|`) && !strings.HasPrefix(n, ".")
+func bezpiecznaNazwa(n, koncowka string) bool {
+	for _, r := range n {
+		if r < ' ' {
+			return false
+		}
+	}
+	return len(n) < 200 && n == path.Base(n) && n == filepath.Base(n) && strings.HasSuffix(strings.ToLower(n), koncowka) && !strings.ContainsAny(n, `\/:*?"<>|`) && !strings.HasPrefix(n, ".")
+}
+
+// zeZrodla: launcher bierze pliki tylko z tych miejsc.
+func zeZrodla(adres string) bool {
+	dobre := false
+	for _, z := range zrodlaPlikow {
+		dobre = dobre || strings.HasPrefix(adres, z)
+	}
+	u, err := url.Parse(adres)
+	return err == nil && dobre && !strings.Contains(u.Path, "..")
 }
 
 // pobierzPlik zapisuje obok jako .part i podmienia dopiero po sprawdzeniu sumy.
-func pobierzPlik(ctx context.Context, p Plik, folder string, postep func(int64)) error {
-	if !bezpiecznaNazwa(p.Nazwa) {
+func pobierzPlik(ctx context.Context, p Plik, koncowka, folder string, postep func(int64)) error {
+	if !bezpiecznaNazwa(p.Nazwa, koncowka) {
 		return blad("suma", errors.New("dziwna nazwa pliku: "+p.Nazwa))
 	}
-	dobre := false
-	for _, z := range zrodlaPlikow {
-		dobre = dobre || strings.HasPrefix(p.Adres, z)
-	}
-	if u, err := url.Parse(p.Adres); err != nil || !dobre || strings.Contains(u.Path, "..") {
+	if !zeZrodla(p.Adres) {
 		return blad("suma", errors.New("nieznane zrodlo pliku: "+p.Adres))
 	}
 	h, chce, err := nowaSuma(p.Suma)
@@ -194,38 +226,45 @@ type zasob struct {
 	URL    string `json:"browser_download_url"`
 }
 
-func najnowszySkip(ctx context.Context) (Plik, error) {
+func najnowszySkip(ctx context.Context) (Plik, [2][]string, error) {
 	var w struct {
 		Tag    string  `json:"tag_name"`
+		Opis   string  `json:"body"`
 		Assets []zasob `json:"assets"`
 	}
 	if err := pobierzJSON(ctx, adresGithub+"/repos/"+RepoModa+"/releases/latest", &w); err != nil {
-		return Plik{}, err
+		return Plik{}, [2][]string{}, err
 	}
 	wersja := strings.TrimPrefix(w.Tag, "v")
 	for _, a := range w.Assets {
 		if a.Name == "skip-client-"+wersja+".jar" && strings.HasPrefix(a.Digest, "sha256:") {
-			return Plik{"skip-client", "Skip Client", wersja, a.Name, a.URL, a.Digest, a.Size}, nil
+			return Plik{"skip-client", "Skip Client", wersja, a.Name, a.URL, a.Digest, a.Size}, zmianyZOpisu(w.Opis), nil
 		}
 	}
-	return Plik{}, blad("brak", errors.New("w wydaniu "+w.Tag+" nie ma jara"))
+	return Plik{}, [2][]string{}, blad("brak", errors.New("w wydaniu "+w.Tag+" nie ma jara"))
+}
+
+// zmianyZOpisu wyciaga z opisu wydania listy "Co nowego" i "What's new".
+func zmianyZOpisu(t string) (z [2][]string) {
+	gdzie := -1
+	for _, l := range strings.Split(t, "\n") {
+		l = strings.TrimSpace(l)
+		switch {
+		case strings.HasPrefix(l, "### Co nowego"):
+			gdzie = 0
+		case strings.HasPrefix(l, "### What's new"):
+			gdzie = 1
+		case strings.HasPrefix(l, "#"), strings.HasPrefix(l, "<!--"):
+			gdzie = -1
+		case gdzie >= 0 && strings.HasPrefix(l, "- ") && len(z[gdzie]) < 20:
+			z[gdzie] = append(z[gdzie], przytnij(l[2:], 300))
+		}
+	}
+	return
 }
 
 // toSkip sprawdza, czy jar naprawde jest Skip Clientem.
-func toSkip(sciezka string) bool {
-	z, err := zip.OpenReader(sciezka)
-	if err != nil {
-		return false
-	}
-	defer z.Close()
-	f, err := z.Open("fabric.mod.json")
-	if err != nil {
-		return false
-	}
-	defer f.Close()
-	var m struct{ ID string }
-	return json.NewDecoder(io.LimitReader(f, 1<<20)).Decode(&m) == nil && m.ID == "skip-client"
-}
+func toSkip(sciezka string) bool { return opisJara(sciezka).ID == "skip-client" }
 
 // ---------- reszta modow z Modrinth ----------
 
@@ -251,21 +290,18 @@ type wersjaModrinth struct {
 	} `json:"files"`
 }
 
-func (w wersjaModrinth) pasuje() bool {
-	gra, fabric := false, false
-	for _, g := range w.Gry {
-		gra = gra || g == WersjaGry
-	}
-	for _, l := range w.Loadery {
-		fabric = fabric || l == "fabric"
-	}
-	return gra && fabric && len(w.Pliki) > 0
+func (w wersjaModrinth) pasuje() bool { return w.pasujeDo("mod") }
+
+func (w wersjaModrinth) pasujeDo(typ string) bool {
+	return slices.Contains(w.Gry, WersjaGry) && slices.Contains(w.Loadery, loadery[typ][0]) && len(w.Pliki) > 0
 }
 
-func (w wersjaModrinth) plik(tytul string) Plik {
+func (w wersjaModrinth) plik(tytul string) Plik { return w.plikTypu(tytul, ".jar") }
+
+func (w wersjaModrinth) plikTypu(tytul, koncowka string) Plik {
 	f := w.Pliki[0]
 	for _, x := range w.Pliki {
-		if x.Glowny {
+		if x.Glowny && strings.HasSuffix(strings.ToLower(x.Nazwa), koncowka) {
 			f = x
 			break
 		}
@@ -274,14 +310,18 @@ func (w wersjaModrinth) plik(tytul string) Plik {
 }
 
 func najnowszaModrinth(ctx context.Context, projekt string) (wersjaModrinth, error) {
-	q := url.Values{"loaders": {`["fabric"]`}, "game_versions": {`["` + WersjaGry + `"]`}}
+	return najnowszaTypu(ctx, projekt, "mod")
+}
+
+func najnowszaTypu(ctx context.Context, projekt, typ string) (wersjaModrinth, error) {
+	q := url.Values{"loaders": {`["` + loadery[typ][0] + `"]`}, "game_versions": {`["` + WersjaGry + `"]`}}
 	var l []wersjaModrinth
 	if err := pobierzJSON(ctx, adresModrinth+"/v2/project/"+url.PathEscape(projekt)+"/version?"+q.Encode(), &l); err != nil {
 		return wersjaModrinth{}, err
 	}
 	var pierwsza *wersjaModrinth
 	for i := range l {
-		if !l[i].pasuje() {
+		if !l[i].pasujeDo(typ) {
 			continue
 		}
 		if l[i].Rodzaj == "release" {

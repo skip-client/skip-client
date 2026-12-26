@@ -10,7 +10,7 @@ import (
 	"log"
 	"os"
 	"path/filepath"
-	"sort"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -18,7 +18,7 @@ import (
 )
 
 const (
-	WersjaLaunchera = "1.0.1"
+	WersjaLaunchera = "2.0.0"
 	WersjaGry       = "1.21.11"
 	RepoModa        = "skip-client/skip-client"
 	idWersji        = "skip-client-" + WersjaGry
@@ -53,10 +53,18 @@ var katalog = []Dodatek{
 }
 
 type Ustawienia struct {
-	Jezyk   string          `json:"jezyk"`
-	Ram     int             `json:"ram"`
-	Dodatki map[string]bool `json:"dodatki"`
+	Jezyk    string          `json:"jezyk"`
+	Ram      int             `json:"ram"`
+	Dodatki  map[string]bool `json:"dodatki"`
+	Motyw    string          `json:"motyw"`
+	Zamykaj  *bool           `json:"zamykaj"`  // zamknij launcher, gdy gra sie odpala
+	Nick     string          `json:"nick"`     // czyj skin nosi postac
+	Slim     bool            `json:"slim"`     // skin z cienszymi rekami
+	Grane    int64           `json:"grane"`    // kiedy ostatnio kliknieto Graj (ms)
+	Widziane int64           `json:"widziane"` // do kiedy gracz widzial juz awarie
 }
+
+var motywy = []string{"zachod", "aurora", "ocean", "nether", "kres", "wisnia"}
 
 // Instalacja to to, co launcher sam wlozyl do folderu mods.
 type Instalacja struct {
@@ -84,6 +92,14 @@ type Stan struct {
 	RamCaly      int               `json:"ramCaly"`
 	Ust          Ustawienia        `json:"ust"`
 	Dodatki      []Dodatek         `json:"dodatki"`
+
+	Pobrania map[string]float64 `json:"pobrania"` // projekt z Modrinth -> postep
+	Skin     int                `json:"skin"`     // rosnie, gdy zmienil sie plik ze skinem
+	NaStale  bool               `json:"naStale"`  // jest skrot na pulpicie
+	Zmiany   [2][]string        `json:"zmiany"`   // co nowego w modzie: pl, en
+	Awaria   *Awaria            `json:"awaria"`
+	Czas     int                `json:"czas"`   // sekundy w grze
+	Serwer   string             `json:"serwer"` // ostatni serwer
 }
 
 type Silnik struct {
@@ -93,10 +109,13 @@ type Silnik struct {
 	sluchacz map[chan []byte]bool
 	mc       string // .minecraft
 	dane     string // ustawienia launchera
+	bib      *Biblioteka
+	zamknij  func() // wychodzi z programu, gdy okno moze sie zamknac
 }
 
 func nowySilnik(mc, dane string) *Silnik {
 	s := &Silnik{mc: mc, dane: dane, sluchacz: map[chan []byte]bool{}}
+	s.bib = &Biblioteka{s: s, nowe: map[string]wersjaModrinth{}}
 	ram := pamiecGB()
 	u := Ustawienia{Jezyk: jezykSystemu(), Ram: 4, Dodatki: map[string]bool{}}
 	if ram > 0 && ram < 8 {
@@ -110,7 +129,7 @@ func nowySilnik(mc, dane string) *Silnik {
 			log.Println("ustawienia:", err)
 		}
 	}
-	s.stan = Stan{Etap: "gotowy", Gra: WersjaGry, Launcher: WersjaLaunchera, RamCaly: ram, Dodatki: katalog, Ust: u}
+	s.stan = Stan{Pobrania: map[string]float64{}, Etap: "gotowy", Gra: WersjaGry, Launcher: WersjaLaunchera, RamCaly: ram, Dodatki: katalog, Ust: u}
 	s.popraw()
 	s.odczytajDysk()
 	return s
@@ -135,6 +154,12 @@ func (s *Silnik) popraw() {
 	if u.Dodatki == nil {
 		u.Dodatki = map[string]bool{}
 	}
+	if !slices.Contains(motywy, u.Motyw) {
+		u.Motyw = motywy[0]
+	}
+	if u.Zamykaj == nil {
+		u.Zamykaj = new(bool)
+	}
 	for _, d := range katalog {
 		if d.Wymaga != "" && u.Dodatki[d.ID] {
 			u.Dodatki[d.Wymaga] = true
@@ -154,6 +179,83 @@ func (s *Silnik) odczytajDysk() {
 			s.stan.Skip = p.Wersja
 		}
 	}
+	s.stan.NaStale = s.maSkrot()
+	s.stan.Czas, s.stan.Serwer = s.zGry()
+}
+
+// zGry czyta to, co Skip Client zapisal po graniu: ile czasu i na jakim serwerze.
+func (s *Silnik) zGry() (czas int, serwer string) {
+	b, _ := os.ReadFile(filepath.Join(s.mc, "skip-client", "czas.txt"))
+	for _, l := range strings.Split(string(b), "\n") {
+		k, v, _ := strings.Cut(strings.TrimSpace(l), "=")
+		switch k {
+		case "sekundy":
+			czas, _ = strconv.Atoi(v)
+		case "serwer":
+			if dobryAdres.MatchString(v) {
+				serwer = v
+			}
+		}
+	}
+	return
+}
+
+// SprawdzPoGrze: czy ostatnie granie skonczylo sie bledem.
+func (s *Silnik) SprawdzPoGrze() {
+	a := s.sprawdzAwarie(s.bib.Lista())
+	s.zmien(func(x *Stan) { x.Awaria = a })
+}
+
+// zapiszUstawienia wola sie z blokada (w zmien).
+func (s *Silnik) zapiszUstawienia() {
+	if err := zapisz(s.plikUstawien(), s.stan.Ust); err != nil {
+		log.Println("ustawienia:", err)
+	}
+}
+
+// ---------- launcher na stale: kopia exe w folderze programu i skroty ----------
+
+func (s *Silnik) exeNaStale() string { return filepath.Join(s.dane, plikLaunchera) }
+
+func (s *Silnik) maSkrot() bool {
+	for _, p := range plikiSkrotow() {
+		if istnieje(p) && istnieje(s.exeNaStale()) {
+			return true
+		}
+	}
+	return false
+}
+
+func (s *Silnik) Skrot(ma bool) error {
+	if !ma {
+		for _, p := range plikiSkrotow() {
+			if err := os.Remove(p); err != nil && !os.IsNotExist(err) {
+				return blad("zapis", err)
+			}
+		}
+	} else {
+		ja, err := os.Executable()
+		if err != nil {
+			return blad("zapis", err)
+		}
+		cel := s.exeNaStale()
+		if !strings.EqualFold(filepath.Clean(ja), filepath.Clean(cel)) {
+			b, err := os.ReadFile(ja)
+			if err == nil {
+				err = zapiszBajty(cel, b)
+			}
+			if err != nil {
+				return blad("zapis", err)
+			}
+		}
+		for _, p := range plikiSkrotow() {
+			if err := zrobSkrot(p, cel); err != nil {
+				return blad("zapis", err)
+			}
+		}
+	}
+	s.zmien(func(x *Stan) { x.NaStale = s.maSkrot() })
+	return nil
 }
 
 func (s *Silnik) instalacja() (i Instalacja) {
@@ -203,6 +305,12 @@ func (s *Silnik) ustaw(u Ustawienia) {
 		if u.Ram != 0 {
 			x.Ust.Ram = u.Ram
 		}
+		if u.Motyw != "" {
+			x.Ust.Motyw = u.Motyw
+		}
+		if u.Zamykaj != nil {
+			x.Ust.Zamykaj = u.Zamykaj
+		}
 		nowe := map[string]bool{}
 		for k, v := range x.Ust.Dodatki {
 			nowe[k] = v
@@ -223,9 +331,7 @@ func (s *Silnik) ustaw(u Ustawienia) {
 		}
 		x.Ust.Dodatki = nowe
 		s.popraw()
-		if err := zapisz(s.plikUstawien(), x.Ust); err != nil {
-			log.Println("ustawienia:", err)
-		}
+		s.zapiszUstawienia()
 	})
 }
 
@@ -289,17 +395,20 @@ func (s *Silnik) uwaga(u string) { s.zmien(func(x *Stan) { x.Uwagi = append(x.Uw
 
 // sprawdzNowa: przy starcie, zeby okno wiedzialo o aktualizacji. Bez internetu po prostu nic nie mowi.
 func (s *Silnik) sprawdzNowa() {
-	if p, err := najnowszySkip(context.Background()); err == nil {
-		s.zmien(func(x *Stan) { x.Nowa = p.Wersja })
+	if p, z, err := najnowszySkip(context.Background()); err == nil {
+		s.zmien(func(x *Stan) { x.Nowa, x.Zmiany = p.Wersja, z })
 	} else {
 		log.Println("nowa wersja:", err)
 	}
 }
 
-// Graj: mody, wersja Fabrica, profil i start launchera Minecrafta.
-func (s *Silnik) Graj() bool {
+// Graj: mody, wersja Fabrica, profil i start launchera Minecrafta. Z adresem gra sama wejdzie na serwer.
+func (s *Silnik) Graj(serwer string) bool {
 	return s.praca(func(ctx context.Context) error {
 		if err := s.zainstaluj(ctx); err != nil {
+			return err
+		}
+		if err := s.wejdz(serwer); err != nil {
 			return err
 		}
 		s.zmien(func(x *Stan) { x.Etap, x.Co, x.Postep = "odpalam", "", 1 })
@@ -314,7 +423,16 @@ func (s *Silnik) Graj() bool {
 		if nowy && dzialal {
 			s.uwaga("restart")
 		}
-		s.zmien(func(x *Stan) { x.Etap = "odpalone" })
+		zamknac := false
+		s.zmien(func(x *Stan) {
+			x.Etap, x.Awaria = "odpalone", nil
+			x.Ust.Grane = time.Now().UnixMilli()
+			s.zapiszUstawienia()
+			zamknac = *x.Ust.Zamykaj && len(x.Uwagi) == 0
+		})
+		if zamknac && s.zamknij != nil {
+			time.AfterFunc(2*time.Second, s.zamknij)
+		}
 		return nil
 	})
 }
@@ -332,7 +450,7 @@ func (s *Silnik) Odswiez() {
 func (s *Silnik) Napraw() bool {
 	return s.praca(func(ctx context.Context) error {
 		for _, p := range s.instalacja().Pliki {
-			if bezpiecznaNazwa(p.Nazwa) {
+			if bezpiecznaNazwa(p.Nazwa, ".jar") {
 				if err := os.Remove(s.folder("mods", p.Nazwa)); err != nil && !os.IsNotExist(err) {
 					return blad("zajety", err)
 				}
@@ -356,7 +474,7 @@ func (s *Silnik) Usun() bool {
 			}
 		}
 		for _, p := range s.instalacja().Pliki {
-			if bezpiecznaNazwa(p.Nazwa) {
+			if bezpiecznaNazwa(p.Nazwa, ".jar") {
 				if err := os.Remove(s.folder("mods", p.Nazwa)); err != nil && !os.IsNotExist(err) {
 					return blad("zajety", err)
 				}
@@ -425,7 +543,7 @@ func (s *Silnik) zainstaluj(ctx context.Context) error {
 	for _, p := range brakuje {
 		s.zmien(func(x *Stan) { x.Etap, x.Co = "pobieram", p.Tytul })
 		ostatnio := time.Time{}
-		err := pobierzPlik(ctx, p, mods, func(n int64) {
+		err := pobierzPlik(ctx, p, ".jar", mods, func(n int64) {
 			jest += n
 			if time.Since(ostatnio) > 80*time.Millisecond {
 				ostatnio = time.Now()
@@ -443,6 +561,7 @@ func (s *Silnik) zainstaluj(ctx context.Context) error {
 	if err := s.sprzataj(mods, pliki, stara); err != nil {
 		return err
 	}
+	s.bib.Podwojne(pliki)
 	if err := zapisz(s.folder("instalacja.json"), Instalacja{loader, time.Now(), id, pliki}); err != nil {
 		return blad("zapis", err)
 	}
@@ -495,11 +614,11 @@ func (s *Silnik) sprzataj(mods string, pliki []Plik, stara Instalacja) error {
 }
 
 func (s *Silnik) sprawdzSiec(ctx context.Context, wybrane []Dodatek) ([]Plik, string, error) {
-	skip, err := najnowszySkip(ctx)
+	skip, zmiany, err := najnowszySkip(ctx)
 	if err != nil {
 		return nil, "", err
 	}
-	s.zmien(func(x *Stan) { x.Nowa = skip.Wersja })
+	s.zmien(func(x *Stan) { x.Nowa, x.Zmiany = skip.Wersja, zmiany })
 	loader, err := s.wersjaFabric(ctx)
 	if err != nil {
 		return nil, "", err
@@ -642,17 +761,4 @@ func zmienProfile(plik string, p map[string]any) (bool, error) {
 		}
 	}
 	return zmiana, zapisz(plik, w)
-}
-
-// mojeMody: jary, ktore gracz dolozyl sam.
-func (s *Silnik) mojeMody() []string {
-	l := []string{}
-	d, _ := os.ReadDir(s.folder("moje"))
-	for _, f := range d {
-		if !f.IsDir() && strings.HasSuffix(strings.ToLower(f.Name()), ".jar") {
-			l = append(l, f.Name())
-		}
-	}
-	sort.Strings(l)
-	return l
 }

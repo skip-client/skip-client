@@ -9,10 +9,12 @@
 <body>
 <canvas id="niebo" aria-hidden="true"></canvas>
 <header>
-	<span class="znak"><img src="img/ikona.png" width="32" height="32" alt="">Skip Launcher</span>
+	<span class="znak"><img src="img/ikona.png" width="32" height="32" alt=""><span>Skip Launcher</span></span>
 	<nav id="karty" role="tablist">
 		<button role="tab" data-karta="graj" data-en="Play">Graj</button>
-		<button role="tab" data-karta="dodatki" data-en="Add-ons">Dodatki</button>
+		<button role="tab" data-karta="mody" data-en="Mods">Mody</button>
+		<button role="tab" data-karta="serwery" data-en="Servers">Serwery</button>
+		<button role="tab" data-karta="galeria" data-en="Screenshots">Screeny</button>
 		<button role="tab" data-karta="ustawienia" data-en="Settings">Ustawienia</button>
 	</nav>
 </header>
@@ -20,38 +22,80 @@
 <main id="graj" class="karta">
 	<div id="napis">
 		<h1>Skip Client</h1>
-		<p class="wersja" id="wersja"></p>
+		<p class="wersja"><span id="wersja"></span><button class="cichy" id="nowosci" data-en="What's new" hidden>Co nowego</button></p>
 		<button id="play"><i id="pasek"></i><span id="playTekst">Graj</span></button>
 		<div id="info" role="status"></div>
+		<div id="szybkie" hidden><h2 data-en="Jump straight in">Wejdź od razu</h2><div id="szybkieLista"></div></div>
 		<button class="cichy" id="skrot"></button>
 	</div>
 	<div class="scena" id="scena" title=""><canvas id="postac"></canvas></div>
 </main>
 
-<main id="dodatki" class="karta panel" hidden>
-	<h2 data-en="Add-ons">Dodatki</h2>
-	<p class="opis" data-en="They download from Modrinth and update by themselves. Changes apply the next time you press Play.">Pobierają się z Modrinth i same się aktualizują. Zmiany wejdą, gdy następnym razem klikniesz Graj.</p>
-	<div id="lista"></div>
-	<section class="wlasne">
-		<div><h3 data-en="Your own mods">Własne mody</h3><p id="mojeTekst"></p></div>
-		<button class="maly" data-otworz="moje" data-en="Open folder">Otwórz folder</button>
+<main id="mody" class="karta panel" hidden>
+	<div class="gora">
+		<div class="para" id="widoki" role="tablist">
+			<button role="tab" data-w="polecane" data-en="Recommended">Polecane</button><button role="tab" data-w="mod" data-en="Mods">Mody</button><button role="tab" data-w="resourcepack" data-en="Resource packs">Paczki zasobów</button><button role="tab" data-w="shader" data-en="Shaders">Shadery</button><button role="tab" data-w="moje"><span data-en="Mine">Moje</span> <b id="ileMoich"></b></button>
+		</div>
+		<label class="lupa" id="lupa"><input id="szukaj" type="search" autocomplete="off" spellcheck="false"></label>
+	</div>
+	<section id="polecane"><div id="lista"></div></section>
+	<section id="wyniki" hidden><p class="opis" id="opisWynikow"></p><div class="siatka szeroka" id="trafienia"></div><button class="maly srodek" id="wiecej" data-en="Show more" hidden>Pokaż więcej</button></section>
+	<section id="moje" hidden>
+		<div class="pasekMoich"><p class="opis" id="opisMoich"></p><div class="para2"><button class="maly" id="aktualizuj"></button><button class="maly" id="zPliku" data-en="Add a file">Dodaj z pliku</button><input type="file" id="plik" accept=".jar,.zip" multiple hidden></div></div>
+		<div id="listaMoich"></div>
 	</section>
 </main>
 
+<main id="serwery" class="karta panel" hidden>
+	<div class="gora"><h2 data-en="Servers">Serwery</h2>
+		<form class="dopisz" id="nowySerwer"><input id="adres" autocomplete="off" spellcheck="false" maxlength="200"><button class="maly" data-en="Add">Dodaj</button></form></div>
+	<div id="listaSerwerow"></div>
+</main>
+
+<main id="galeria" class="karta panel" hidden>
+	<div class="gora"><h2 data-en="Screenshots">Screeny</h2><button class="maly" data-otworz="screeny" data-en="Open folder">Otwórz folder</button></div>
+	<div id="zdjecia"></div>
+</main>
+
 <main id="ustawienia" class="karta panel" hidden>
-	<h2 data-en="Settings">Ustawienia</h2>
+	<h2 data-en="Look">Wygląd</h2>
 	<section class="wiersz">
-		<div><h3><label for="ram" data-en="Memory for the game">Pamięć dla gry</label></h3><p id="ramTekst"></p></div>
-		<div class="ram"><input type="range" id="ram" min="2" max="16" step="1"><output id="ramIle" for="ram"></output></div>
+		<div><h3 data-en="Theme">Motyw</h3></div>
+		<div id="motywy"></div>
+	</section>
+	<section class="wiersz">
+		<div><h3><label for="nick" data-en="Your skin">Twój skin</label></h3><p id="skinTekst"></p></div>
+		<form class="dopisz" id="formaSkina"><input id="nick" autocomplete="off" spellcheck="false" maxlength="16"><button class="maly" id="wezSkin" data-en="Wear it">Załóż</button></form>
 	</section>
 	<section class="wiersz">
 		<div><h3 data-en="Language">Język</h3></div>
 		<div class="para" id="jezyki"><button data-j="pl">Polski</button><button data-j="en">English</button></div>
 	</section>
+
+	<h2 data-en="Game">Gra</h2>
+	<section class="wiersz">
+		<div><h3><label for="ram" data-en="Memory for the game">Pamięć dla gry</label></h3><p id="ramTekst"></p></div>
+		<div class="ram"><input type="range" id="ram" min="2" max="16" step="1"><output id="ramIle" for="ram"></output></div>
+	</section>
+	<button class="wiersz przel" role="switch" id="zamykaj">
+		<span><strong data-en="Close the launcher when the game starts">Zamknij launcher, gdy gra się włącza</strong></span><i class="suwak"></i>
+	</button>
 	<section class="wiersz">
 		<div><h3 data-en="Game folder">Folder gry</h3><p data-en="The usual .minecraft: your worlds, servers and settings stay the same.">Zwykły .minecraft, więc światy, serwery i ustawienia zostają te same.</p></div>
 		<button class="maly" data-otworz="gra" data-en="Open folder">Otwórz folder</button>
 	</section>
+
+	<h2 data-en="Backups">Kopie ustawień</h2>
+	<section class="wiersz">
+		<div><h3 data-en="Save your settings">Zapisz ustawienia</h3><p data-en="Keys, video options, servers, mod settings and Skip Client configs. Worlds and mods are not included.">Klawisze, grafika, serwery, ustawienia modów i configi Skip Client. Bez światów i samych modów.</p></div>
+		<div class="para2"><button class="maly" data-otworz="kopie" data-en="Open folder">Otwórz folder</button><button class="maly" id="zrobKopie" data-en="Make a backup">Zrób kopię</button></div>
+	</section>
+	<div id="kopie"></div>
+
+	<h2 data-en="Launcher">Launcher</h2>
+	<button class="wiersz przel" role="switch" id="naStale">
+		<span><strong data-en="Desktop and Start menu shortcut">Skrót na pulpicie i w menu Start</strong><small data-en="Puts the launcher in its own folder, so you can delete the downloaded file.">Launcher dostaje własny folder, więc pobrany plik możesz potem skasować.</small></span><i class="suwak"></i>
+	</button>
 	<section class="wiersz">
 		<div><h3 data-en="Something is broken">Coś nie działa</h3><p data-en="Repair downloads all mods again. The log shows what the launcher was doing.">Napraw pobiera wszystkie mody od nowa. W logu widać, co launcher robił.</p></div>
 		<div class="para2"><button class="maly" data-otworz="log" data-en="Open log">Otwórz log</button><button class="maly" id="napraw" data-en="Repair">Napraw</button></div>
@@ -63,12 +107,21 @@
 	<p class="stopka" id="stopka"></p>
 </main>
 
-<dialog id="pytanie">
-	<h2 data-en="Remove Skip Client?">Usunąć Skip Client?</h2>
-	<p data-en="The Skip Client profile and the downloaded mods will be gone. You can install them again with Play.">Zniknie profil Skip Client i pobrane mody. Przycisk Graj zainstaluje je z powrotem.</p>
-	<div class="para2"><button class="maly" id="nie" data-en="Keep it">Zostaw</button><button class="maly zly" id="tak" data-en="Remove">Usuń</button></div>
+<div id="upusc" hidden><p data-en="Drop a mod, resource pack or shader">Upuść mod, paczkę zasobów albo shader</p></div>
+<p id="toast" role="status" hidden></p>
+
+<dialog id="pytanie"><h2 id="pytTytul"></h2><p id="pytTekst"></p><div class="para2"><button class="maly" id="nie"></button><button class="maly zly" id="tak"></button></div></dialog>
+<dialog id="noweOkno"><h2 id="noweTytul"></h2><ul id="noweLista"></ul><div class="para2"><button class="maly" id="noweOk" data-en="Close">Zamknij</button></div></dialog>
+<dialog id="podglad">
+	<button class="ik" id="wLewo"></button><img id="duzy" alt=""><button class="ik" id="wPrawo"></button>
+	<div class="pasekZdjecia"><span id="kiedy"></span><span class="para2"><button class="maly" id="kopiuj" data-en="Copy">Kopiuj</button><button class="maly" id="wFolderze" data-en="Show in folder">Pokaż w folderze</button><button class="maly zly" id="doKosza" data-en="Delete">Usuń</button><button class="maly" id="zamknijZdjecie" data-en="Close">Zamknij</button></span></div>
 </dialog>
 <script src="scena.js"></script>
 <script src="app.js"></script>
+<script src="mody.js"></script>
+<script src="serwery.js"></script>
+<script src="galeria.js"></script>
+<script src="ustawienia.js"></script>
+<script src="start.js"></script>
 </body>
 </html>

@@ -48,6 +48,11 @@ jobs:
       - name: try it on Windows
         shell: pwsh
         run: ./launcher/proba.ps1
+      - name: click through the window
+        shell: bash
+        run: |
+          pip install -q playwright
+          PYTHONUTF8=1 python launcher/proba_okna.py exe/Skip-Launcher.exe wyniki
       - name: update itself
         shell: bash
         run: PYTHONUTF8=1 python launcher/proba_aktualizacji.py proba/stary.exe proba/nowy.exe wyniki

@@ -82,15 +82,18 @@ public class SkipClientClient implements ClientModInitializer {
         ClientLifecycleEvents.CLIENT_STARTED.register(c -> {
             SkyboxManager.rescan();
             Config.load();
+            LauncherLink.start();
         });
         ClientLifecycleEvents.CLIENT_STOPPING.register(c -> {
             Config.shutdown();
+            LauncherLink.save();
             Spotify.INSTANCE.disconnect();
             MusicPlayer.INSTANCE.shutdown();
         });
         ClientPlayConnectionEvents.JOIN.register((handler, sender, c) -> c.execute(Config::joined));
         ClientTickEvents.END_CLIENT_TICK.register(c -> {
             if (c.screen instanceof TitleScreen && Effects.MainMenu.on()) c.setScreen(new MainMenuScreen());
+            LauncherLink.tick(c);
             while (gui.consumeClick()) if (c.screen == null) c.setScreen(new ClickGuiScreen());
             while (edit.consumeClick()) if (c.screen == null) c.setScreen(new HudEditScreen());
             while (prev.consumeClick()) Media.previous();

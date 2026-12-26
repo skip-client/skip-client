@@ -139,7 +139,7 @@ public class MainMenuScreen extends Screen {
         button(g, "", 8, 8, Fonts.width(nick) + 34, 22, false, () -> this.minecraft.setScreen(ClickGuiScreen.accounts(this)));
         PlayerFaceRenderer.draw(g, me.skin(), 13, 12, 14);
         Fonts.draw(g, nick, 33, 15, Draw.alpha(0xFFFFFF, Math.max(0.05f, open)), false);
-        String info = "Skip Client 2.5  -  Minecraft 1.21.11";
+        String info = "Skip Client 2.6  -  Minecraft 1.21.11";
         Fonts.draw(g, info, w - Fonts.width(info) - 8, h - 14, Draw.alpha(0xB8B8CC, 0.85f * open + 0.05f), false);
         if (Online.state() == Online.State.OK) {
             String on = t("%s playing on Skip Client", Online.count());
