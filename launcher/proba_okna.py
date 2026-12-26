@@ -37,7 +37,7 @@ with sync_playwright() as w:
     zdj = lambda n: (g.wait_for_timeout(500), g.screenshot(path=f'{wyniki}/okno-{n}.png'))
     karta = lambda i: g.click(f'#karty button:nth-child({i})')
     moje = lambda: json.loads(g.evaluate("wez('moje').then(JSON.stringify)"))
-    g.wait_for_function('gotowe'); g.wait_for_timeout(2500)
+    g.wait_for_function("typeof gotowe!=='undefined'&&gotowe"); g.wait_for_timeout(2500)
 
     def dodaj(typ, szukaj):
         g.click(f'[data-w={typ}]'); g.fill('#szukaj', szukaj); g.wait_for_timeout(2500)
