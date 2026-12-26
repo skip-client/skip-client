@@ -18,7 +18,7 @@ import (
 )
 
 const (
-	WersjaLaunchera = "2.1.0"
+	WersjaLaunchera = "2.1.1"
 	WersjaGry       = "1.21.11"
 	RepoModa        = "skip-client/skip-client"
 	idWersji        = "skip-client-" + WersjaGry
@@ -76,7 +76,7 @@ type Instalacja struct {
 
 // Stan leci do okna po kazdej zmianie.
 type Stan struct {
-	Etap         string            `json:"etap"` // gotowy, sprawdzam, pobieram, instaluje, odpalam, odpalone, blad
+	Etap         string            `json:"etap"` // gotowy, sprawdzam, pobieram, instaluje, odpalam, odpalone, pobrane, blad
 	Co           string            `json:"co"`
 	Postep       float64           `json:"postep"`
 	Jest         int64             `json:"jest"` // bajty, tylko przy pobieraniu gry
@@ -415,45 +415,61 @@ func (s *Silnik) sprawdzNowa() {
 
 // Graj: mody, wersja Fabrica, profil i start launchera Minecrafta. Z adresem gra sama wejdzie na serwer.
 func (s *Silnik) Graj(serwer string) bool {
+	return s.praca(func(ctx context.Context) error { return s.graj(ctx, serwer) })
+}
+
+// ZLauncherem: gracz sam kliknal, ze chce tez launcher Minecrafta.
+func (s *Silnik) ZLauncherem() bool {
 	return s.praca(func(ctx context.Context) error {
-		if err := s.zainstaluj(ctx, false); err != nil {
+		if err := s.zainstalujLauncher(ctx); err != nil {
 			return err
 		}
-		if err := s.wejdz(serwer); err != nil {
-			return err
-		}
-		s.zmien(func(x *Stan) { x.Etap, x.Co, x.Postep = "odpalam", "", 1 })
-		// Wlaczony launcher Minecrafta nadpisalby nam profile przy zamykaniu, wiec najpierw go zamykamy. Samej gry to nie rusza.
-		zmiana, err := s.profil(true)
-		if err != nil {
-			return err
-		}
-		dzialal := launcherDziala()
-		if zmiana && dzialal && zamknijMinecrafta() {
-			dzialal = false
-		}
-		nowy, err := s.profil(false)
-		if err != nil {
-			return err
-		}
-		if err := otworzMinecrafta(s.mc); err != nil {
-			return blad("start", err)
-		}
-		if nowy && dzialal {
-			s.uwaga("restart")
-		}
-		zamknac := false
-		s.zmien(func(x *Stan) {
-			x.Etap, x.Awaria = "odpalone", nil
-			x.Ust.Grane = time.Now().UnixMilli()
-			s.zapiszUstawienia()
-			zamknac = *x.Ust.Zamykaj && len(x.Uwagi) == 0
-		})
-		if zamknac && s.zamknij != nil {
-			time.AfterFunc(2*time.Second, s.zamknij)
-		}
-		return nil
+		return s.graj(ctx, "")
 	})
+}
+
+func (s *Silnik) graj(ctx context.Context, serwer string) error {
+	if err := s.zainstaluj(ctx, false); err != nil {
+		return err
+	}
+	if !maLauncher(s.mc) { // gra i mody sa na dysku, ale nie ma czym sie zalogowac
+		s.zmien(func(x *Stan) { x.Etap, x.Co, x.Postep = "pobrane", "", 1 })
+		return nil
+	}
+	if err := s.wejdz(serwer); err != nil {
+		return err
+	}
+	s.zmien(func(x *Stan) { x.Etap, x.Co, x.Postep = "odpalam", "", 1 })
+	// Wlaczony launcher Minecrafta nadpisalby nam profile przy zamykaniu, wiec najpierw go zamykamy. Samej gry to nie rusza.
+	zmiana, err := s.profil(true)
+	if err != nil {
+		return err
+	}
+	dzialal := launcherDziala()
+	if zmiana && dzialal && zamknijMinecrafta() {
+		dzialal = false
+	}
+	nowy, err := s.profil(false)
+	if err != nil {
+		return err
+	}
+	if err := otworzMinecrafta(s.mc); err != nil {
+		return blad("start", err)
+	}
+	if nowy && dzialal {
+		s.uwaga("restart")
+	}
+	zamknac := false
+	s.zmien(func(x *Stan) {
+		x.Etap, x.Awaria = "odpalone", nil
+		x.Ust.Grane = time.Now().UnixMilli()
+		s.zapiszUstawienia()
+		zamknac = *x.Ust.Zamykaj && len(x.Uwagi) == 0
+	})
+	if zamknac && s.zamknij != nil {
+		time.AfterFunc(2*time.Second, s.zamknij)
+	}
+	return nil
 }
 
 // Odswiez sprawdza, czy w miedzyczasie pojawil sie launcher Minecrafta.
@@ -527,13 +543,10 @@ func (s *Silnik) wybrane() (d []Dodatek, id []string) {
 
 func (s *Silnik) zainstaluj(ctx context.Context, dokladnie bool) error {
 	s.zmien(func(*Stan) { s.odczytajDysk() })
-	if err := s.zainstalujLauncher(ctx); err != nil {
-		return err
-	}
 	if err := s.zalozPlikiProfili(); err != nil {
 		return err
 	}
-	s.zmien(func(x *Stan) { x.Etap, x.Co, x.Postep, x.Minecraft = "sprawdzam", "", 0, true })
+	s.zmien(func(x *Stan) { x.Etap, x.Co, x.Postep, x.Minecraft = "sprawdzam", "", 0, maLauncher(s.mc) })
 	if err := s.zainstalujMody(ctx); err != nil {
 		return err
 	}

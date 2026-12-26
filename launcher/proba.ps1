@@ -1,5 +1,5 @@
-# Proba na Windowsie z GitHuba, na prawdziwych serwerach. Launchera Minecrafta na poczatku tam nie ma,
-# wiec Skip Launcher sam go instaluje, pobiera gre i mody, a potem otwiera launcher z naszym profilem.
+# Proba na Windowsie z GitHuba, na prawdziwych serwerach. Launchera Minecrafta na poczatku tam nie ma:
+# najpierw pobiera sie sama gra z modami, a launcher dopiero po kliknieciu w osobny przycisk.
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 $exe = (Resolve-Path 'exe/Skip-Launcher.exe').Path
@@ -14,10 +14,10 @@ function Zdjecie($n) {
 }
 function Stan { (curl.exe -sN --max-time 1 "${u}api/zdarzenia" | Where-Object { $_ -like 'data: *' } | Select-Object -Last 1).Substring(6) | ConvertFrom-Json }
 function Ustaw($j) { $j | Set-Content -Encoding utf8NoBOM ust.json; curl.exe -s -X POST "${u}api/ustaw" --data-binary '@ust.json' | Out-Null }
-function Graj {
-  curl.exe -s -X POST "${u}api/graj" | Out-Null; Start-Sleep 1
-  for ($i = 0; $i -lt 420; $i++) { $s = Stan; if ($s.etap -in 'blad', 'odpalone') { break }; Start-Sleep 1 }
-  if ($s.etap -ne 'odpalone') { Get-Content "$dane\log.txt"; throw "Gra sie nie przygotowala: $($s.etap) $($s.blad) $($s.szczegol)" }
+function Graj($co = 'graj', $koniec = 'odpalone') {
+  curl.exe -s -X POST "${u}api/$co" | Out-Null; Start-Sleep 1
+  for ($i = 0; $i -lt 420; $i++) { $s = Stan; if ($s.etap -in 'blad', 'odpalone', 'pobrane') { break }; Start-Sleep 1 }
+  if ($s.etap -ne $koniec) { Get-Content "$dane\log.txt"; throw "Gra sie nie przygotowala: $($s.etap) $($s.blad) $($s.szczegol)" }
   $s
 }
 function Profil { (Get-Content -Raw "$mc\launcher_profiles.json" | ConvertFrom-Json).profiles.'skip-client' }
@@ -26,12 +26,15 @@ $p = Start-Process $exe -ArgumentList '--serwer' -PassThru
 for ($i = 0; $i -lt 60 -and -not (Test-Path "$dane\adres.txt"); $i++) { Start-Sleep -Milliseconds 250 }
 $u = Get-Content "$dane\adres.txt"
 Ustaw '{"dodatki":{"iris":true,"modmenu":true,"simple-voice-chat":true}}'
-$czas = Get-Date; $s = Graj; $trwalo = [int]((Get-Date) - $czas).TotalSeconds
+$czas = Get-Date; $s = Graj 'graj' 'pobrane'; $trwalo = [int]((Get-Date) - $czas).TotalSeconds
 $s | ConvertTo-Json -Depth 6 | Set-Content wyniki/stan.json
 Get-ChildItem "$mc\skip-launcher\mods" | Select-Object Name, Length | Format-Table | Out-String | Tee-Object wyniki/mody.txt
 $gra = Get-ChildItem -Recurse -File "$mc\versions", "$mc\libraries", "$mc\assets"
 "pliki gry: $($gra.Count), $([math]::Round(($gra | Measure-Object Length -Sum).Sum / 1MB)) MB w $trwalo s, launcher Minecrafta: $(Test-Path $oficjalny)" | Tee-Object wyniki/gra.txt
-if ((Get-ChildItem "$mc\skip-launcher\mods").Count -lt 11 -or $gra.Count -lt 3000 -or -not (Test-Path $oficjalny)) { throw 'Czegos brakuje' }
+if ((Get-ChildItem "$mc\skip-launcher\mods").Count -lt 11 -or $gra.Count -lt 3000) { throw 'Czegos brakuje' }
+if (Test-Path $oficjalny) { throw 'Launcher Minecrafta zainstalowal sie bez pytania' }
+$s = Graj 'zlauncherem'
+if (-not (Test-Path $oficjalny)) { throw 'Przycisk nie zainstalowal launchera Minecrafta' }
 
 # Launcher Minecrafta musi wstac i nie zgubic naszego profilu.
 Start-Sleep 90; Zdjecie 'minecraft-launcher'

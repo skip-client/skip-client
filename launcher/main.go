@@ -179,6 +179,7 @@ func serwer(s *Silnik, host, klucz string, okna *atomic.Int32) http.Handler {
 
 	post("odswiez", func(w http.ResponseWriter, r *http.Request, _ Dane) { s.Odswiez(); go s.SprawdzPoGrze(); odp(w, true) })
 	post("graj", func(w http.ResponseWriter, r *http.Request, d Dane) { odp(w, s.Graj(d.Adres)) })
+	post("zlauncherem", func(w http.ResponseWriter, r *http.Request, _ Dane) { odp(w, s.ZLauncherem()) })
 	post("przerwij", func(w http.ResponseWriter, r *http.Request, _ Dane) {
 		s.mu.Lock()
 		f := s.przerwij

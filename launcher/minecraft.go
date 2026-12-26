@@ -294,7 +294,7 @@ func (s *Silnik) pobierzMinecrafta(ctx context.Context, dokladnie bool) error {
 	return pierwszy
 }
 
-// zainstalujLauncher: gdy na komputerze nie ma launchera Minecrafta, bierze oficjalny instalator i sprawdza jego podpis.
+// zainstalujLauncher tylko na wyrazne klikniecie: bierze oficjalny instalator launchera Minecrafta i sprawdza jego podpis.
 func (s *Silnik) zainstalujLauncher(ctx context.Context) error {
 	if maLauncher(s.mc) {
 		return nil

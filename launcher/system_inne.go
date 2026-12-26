@@ -24,7 +24,12 @@ func komunikat(t string)               { log.Println(t) }
 func maLauncher(mc string) bool {
 	return len(plikiProfili(mc)) > 0 || istnieje(filepath.Join(filepath.Dir(mc), "launcher-jest"))
 }
-func nazwyProfili() []string    { return []string{"launcher_profiles.json"} }
+func nazwyProfili() []string {
+	if maLauncher(folderMinecrafta()) {
+		return []string{"launcher_profiles.json"}
+	}
+	return nil
+}
 func zamknijMinecrafta() bool   { return false }
 func wolneMiejsce(string) int64 { return -1 }
 func podpis(p string) (string, error) {

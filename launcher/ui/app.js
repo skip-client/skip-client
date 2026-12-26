@@ -98,7 +98,7 @@ let infoKlucz='';
 function graj(){
 	const s=stan,t=trwa(),p=$('play');p.classList.toggle('trwa',t);p.setAttribute('aria-disabled',t);
 	$('pasek').style.width=t?s.postep*100+'%':'0';
-	$('playTekst').textContent=s.etap==='sprawdzam'?T('Sprawdzam wersje','Checking versions'):s.etap==='pobieram'?`${s.co==='Launcher Minecrafta'?T(s.co,'Minecraft Launcher'):s.co} ${Math.floor(s.postep*100)}%`:s.etap==='instaluje'?T('Instaluję launcher Minecrafta','Installing the Minecraft Launcher'):s.etap==='odpalam'?T('Otwieram launcher','Opening the launcher'):s.etap==='zamykam'?T('Włączam nową wersję','Starting the new version'):s.skip?T('Graj','Play'):T('Zainstaluj i graj','Install and play');
+	$('playTekst').textContent=s.etap==='sprawdzam'?T('Sprawdzam wersje','Checking versions'):s.etap==='pobieram'?`${s.co==='Launcher Minecrafta'?T(s.co,'Minecraft Launcher'):s.co} ${Math.floor(s.postep*100)}%`:s.etap==='instaluje'?T('Instaluję launcher Minecrafta','Installing the Minecraft Launcher'):s.etap==='odpalam'?T('Otwieram launcher','Opening the launcher'):s.etap==='zamykam'?T('Włączam nową wersję','Starting the new version'):s.skip?T('Graj','Play'):s.minecraft?T('Zainstaluj i graj','Install and play'):T('Pobierz Minecrafta','Download Minecraft');
 	p.style.fontSize=!t&&!s.skip?'24px':'';
 	$('wersja').textContent=`Minecraft ${s.gra}`+(s.skip?`, Skip Client ${s.skip}`:'');
 	$('nowosci').hidden=!(s.zmiany&&s.zmiany[0]&&s.zmiany[0].length);
@@ -111,7 +111,7 @@ function graj(){
 	else if(s.etap==='instaluje')i.push(el('p',{textContent:T('Windows zapyta o zgodę. Wybierz Tak.','Windows asks for permission. Choose Yes.')}));
 	else if(s.etap==='pobieram')i.push(el('p',{id:'mb',textContent:ileMB(s)}),maly(T('Przerwij','Stop'),()=>api('przerwij')));
 	else if(s.etap==='odpalone')i.push(el('p',{},T('Gra jest pobrana, otwiera się launcher Minecrafta. Zaloguj się w nim, jeśli o to prosi, wybierz profil ','The game is ready and the Minecraft Launcher is opening. Sign in there if it asks, pick the '),el('b',{textContent:'Skip Client'}),T(' i kliknij Graj. W grze menu jest pod prawym Shiftem.',' profile and press Play. In game, the menu is under Right Shift.')));
-	else if(!t&&!s.minecraft&&s.co!=='usuniete')i.push(el('p',{textContent:T('Nie masz jeszcze launchera Minecrafta. Zainstaluję go razem z grą, Windows tylko zapyta o zgodę.','You do not have the Minecraft Launcher yet. It gets installed together with the game, Windows only asks for permission.')}));
+	else if(s.etap==='pobrane')i.push(el('p',{textContent:T(`Minecraft ${s.gra} ze Skip Clientem jest pobrany. Żeby go włączyć, trzeba się zalogować na swoje konto, a do tego potrzebny jest launcher Minecrafta.`,`Minecraft ${s.gra} with Skip Client is downloaded. To start it you need to sign in to your account, and that takes the Minecraft Launcher.`)}),maly(T('Zainstaluj launcher Minecrafta','Install the Minecraft Launcher'),()=>api('zlauncherem')));
 	else if(s.co==='naprawione')i.push(el('p',{textContent:T('Naprawione, wszystkie mody są świeżo pobrane.','Repaired, all mods were downloaded again.')}));
 	else if(s.co==='usuniete')i.push(el('p',{textContent:T('Skip Client usunięty.','Skip Client removed.')}));
 	else if(!t&&s.skip&&s.nowa&&s.nowa!==s.skip)i.push(el('p',{textContent:T(`Jest nowa wersja ${s.nowa}. Wgra się sama, gdy klikniesz Graj.`,`Version ${s.nowa} is out. It installs itself when you press Play.`)}));
