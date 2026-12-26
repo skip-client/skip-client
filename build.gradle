@@ -84,3 +84,38 @@ publishing {
 		// retrieving dependencies.
 	}
 }
+
+// Proba w prawdziwej grze: ./gradlew -Pproba runProba. Odpala ja GitHub (.github/workflows/proba.yml), zwykly build jej nie widzi.
+if (providers.gradleProperty("proba").isPresent()) {
+	fabricApi.configureTests {
+		createSourceSet = true
+		modId = "skip-client-proba"
+		enableGameTests = false
+		eula = true
+	}
+
+	dependencies {
+		gametestImplementation "org.jspecify:jspecify:1.0.0"
+		productionRuntimeMods "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+		productionRuntimeMods fabricApi.module("fabric-client-gametest-api-v1", project.fabric_api_version)
+	}
+
+	def probaJar = tasks.register("probaJar", Jar) {
+		from sourceSets.gametest.output
+		archiveClassifier = "proba-dev"
+		destinationDirectory = layout.buildDirectory.dir("proba")
+	}
+	def remapProbaJar = tasks.register("remapProbaJar", net.fabricmc.loom.task.RemapJarTask) {
+		inputFile = probaJar.flatMap { it.archiveFile }
+		classpath.from sourceSets.gametest.compileClasspath
+		archiveClassifier = "proba"
+		addNestedDependencies = false
+		destinationDirectory = layout.buildDirectory.dir("proba")
+	}
+	tasks.register("runProba", net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+		mods.from remapProbaJar
+		useXVFB = true
+		runDir = layout.buildDirectory.dir("run/proba")
+		jvmArgs.addAll "-Dfabric.client.gametest", "-Dfabric.client.gametest.disableNetworkSynchronizer=true", "-Xmx3G"
+	}
+}

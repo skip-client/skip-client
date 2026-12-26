@@ -1,0 +1,11 @@
+{
+	"schemaVersion": 1,
+	"id": "skip-client-proba",
+	"version": "1.0.0",
+	"name": "Skip Client: proba",
+	"environment": "client",
+	"entrypoints": {
+		"fabric-client-gametest": ["com.skipclient.proba.Proba"]
+	},
+	"depends": { "skip-client": "*" }
+}

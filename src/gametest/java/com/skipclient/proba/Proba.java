@@ -1,0 +1,240 @@
+package com.skipclient.proba;
+
+import com.skipclient.client.Config;
+import com.skipclient.client.Lang;
+import com.skipclient.client.SkipClientClient;
+import com.skipclient.client.gui.ClickGuiScreen;
+import com.skipclient.client.gui.HudEditScreen;
+import com.skipclient.client.gui.MainMenuScreen;
+import com.skipclient.client.module.Module;
+import com.skipclient.client.module.Setting;
+import com.skipclient.client.sky.SkyboxManager;
+import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
+import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.minecraft.client.CameraType;
+import net.minecraft.client.gui.screens.TitleScreen;
+import org.lwjgl.glfw.GLFW;
+
+import java.lang.reflect.Field;
+import java.util.ArrayList;
+import java.util.List;
+
+/** Przechodzi po calym modzie w prawdziwej grze i robi zrzuty. Bledy ida do logu z napisem [proba]. */
+public class Proba implements FabricClientGameTest {
+    private interface Krok { void run() throws Exception; }
+
+    private ClientGameTestContext c;
+    private int nr = 0, bledy = 0;
+
+    private static void pisz(String s) { System.out.println("[proba] " + s); }
+
+    private void faza(String nazwa, Krok k) {
+        pisz("== " + nazwa);
+        try {
+            k.run();
+        } catch (Throwable e) {
+            bledy++;
+            pisz("BLAD w: " + nazwa + ": " + e);
+            e.printStackTrace();
+        }
+    }
+
+    private void foto(String nazwa) {
+        c.waitTicks(2);
+        c.takeScreenshot(String.format("%02d-%s", nr++, nazwa));
+    }
+
+    private static Module mod(String n) {
+        for (Module m : SkipClientClient.MODULES.getModules()) if (m.name.equals(n)) return m;
+        throw new IllegalArgumentException("nie ma modulu " + n);
+    }
+
+    private void ustaw(boolean on, String... n) {
+        c.runOnClient(mc -> { for (String s : n) mod(s).setEnabled(on); });
+    }
+
+    private static void strona(int p) throws Exception {
+        Field f = ClickGuiScreen.class.getDeclaredField("page");
+        f.setAccessible(true);
+        f.setInt(null, p);
+    }
+
+    private void menu(int p) throws Exception {
+        strona(p);
+        c.setScreen(ClickGuiScreen::new);
+        c.waitTicks(14);
+    }
+
+    @Override
+    public void runTest(ClientGameTestContext ctx) {
+        c = ctx;
+        c.getInput().resizeWindow(1280, 720);
+        c.waitTicks(40);
+        faza("ekran startowy", () -> {
+            String s = c.computeOnClient(mc -> String.valueOf(mc.screen));
+            pisz("ekran: " + s);
+            if (!s.contains("MainMenuScreen")) throw new AssertionError("zamiast wlasnego menu jest " + s);
+            foto("start");
+            menu(12);
+            foto("ustawienia-z-menu");
+        });
+        ustaw(false, "Main Menu");
+        c.setScreen(TitleScreen::new);
+        c.waitTicks(5);
+
+        List<Module> wszystkie = SkipClientClient.MODULES.getModules();
+        try (TestSingleplayerContext swiat = c.worldBuilder().create()) {
+            swiat.getClientWorld().waitForChunksRender();
+            swiat.getServer().runCommand("gamemode creative @a");
+            swiat.getServer().runCommand("time set noon");
+            c.waitTicks(20);
+            faza("hud", () -> foto("hud"));
+            faza("prawy shift", () -> {
+                c.getInput().pressKey(GLFW.GLFW_KEY_RIGHT_SHIFT);
+                c.waitTicks(4);
+                String s = c.computeOnClient(mc -> String.valueOf(mc.screen));
+                if (!s.contains("ClickGuiScreen")) throw new AssertionError("prawy shift otworzyl " + s);
+            });
+            for (int p = 0; p < 13; p++) {
+                int q = p;
+                faza("strona menu " + p, () -> { menu(q); foto("menu-" + q); });
+            }
+            faza("edycja hudu", () -> {
+                c.setScreen(() -> null);
+                c.waitTicks(3);
+                c.getInput().pressKey(GLFW.GLFW_KEY_RIGHT_CONTROL);
+                c.waitTicks(10);
+                String s = c.computeOnClient(mc -> String.valueOf(mc.screen));
+                if (!s.contains("HudEditScreen")) throw new AssertionError("prawy ctrl otworzyl " + s);
+                foto("edycja");
+            });
+            c.setScreen(() -> null);
+
+            faza("kazdy modul po kolei", () -> {
+                for (Module m : wszystkie) {
+                    boolean byl = m.isEnabled();
+                    pisz("modul " + m.name);
+                    c.runOnClient(mc -> m.setEnabled(true));
+                    c.waitTicks(3);
+                    if (!m.isEnabled() && !m.silent) pisz("sam sie wylaczyl: " + m.name);
+                    for (Setting s : m.getSettings()) if (s instanceof Setting.Mode w) {
+                        String przed = w.get();
+                        for (String o : w.options) {
+                            c.runOnClient(mc -> { w.load(o); m.onSettingChanged(); });
+                            c.waitTick();
+                        }
+                        c.runOnClient(mc -> { w.load(przed); m.onSettingChanged(); });
+                    }
+                    c.runOnClient(mc -> m.setEnabled(byl));
+                }
+            });
+
+            faza("kosmetyki", () -> {
+                swiat.getServer().runCommand("item replace entity @a weapon.mainhand with diamond_sword");
+                swiat.getServer().runCommand("tp @a 0 -60 0 0 5");
+                ustaw(true, "Wings", "Cape", "Hat", "Halo", "Glasses", "Weapon Skins", "Tail", "Scarf", "Boots", "Magic Circle", "Crystals", "Own Nametag");
+                c.runOnClient(mc -> mc.options.setCameraType(CameraType.THIRD_PERSON_BACK));
+                c.waitTicks(10);
+                foto("plecy");
+                c.runOnClient(mc -> mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT));
+                c.waitTicks(5);
+                foto("przod");
+                ustaw(true, "Backpack", "Balloon", "Energy Rings", "Headphones");
+                ustaw(false, "Wings", "Cape", "Magic Circle", "Crystals", "Halo");
+                c.waitTicks(5);
+                foto("reszta");
+                c.runOnClient(mc -> mc.options.setCameraType(CameraType.FIRST_PERSON));
+                c.waitTicks(5);
+                foto("bron-w-rece");
+            });
+
+            faza("niebo", () -> {
+                ustaw(true, "Custom Skybox");
+                swiat.getServer().runCommand("tp @a 0 -60 0 0 -20");
+                for (String s : new String[]{"Galaxy", "Aurora", "Sunset"}) {
+                    c.runOnClient(mc -> SkyboxManager.selected = s);
+                    c.waitTicks(30);
+                    foto("niebo-" + s);
+                }
+            });
+
+            faza("motion blur", () -> {
+                ustaw(true, "Motion Blur");
+                for (int i = 0; i < 25; i++) {
+                    c.runOnClient(mc -> mc.player.setYRot(mc.player.getYRot() + 18));
+                    c.waitTick();
+                }
+                c.takeScreenshot(String.format("%02d-motion-blur", nr++));
+                ustaw(false, "Motion Blur");
+            });
+
+            faza("walka", () -> {
+                ustaw(true, "Combo", "Hit Particles", "Attack Sounds", "Hurt Flash", "Totem Pop", "Totem Skin", "Low Health", "Hit Stats");
+                swiat.getServer().runCommand("tp @a 0 -60 0 0 10");
+                swiat.getServer().runCommand("summon zombie 0 -60 2 {NoAI:1b}");
+                c.waitTicks(10);
+                for (int i = 0; i < 3; i++) { c.getInput().pressMouse(0); c.waitTicks(4); }
+                foto("bicie");
+                swiat.getServer().runCommand("kill @e[type=zombie]");
+                swiat.getServer().runCommand("item replace entity @a weapon.offhand with totem_of_undying");
+                swiat.getServer().runCommand("gamemode survival @a");
+                c.waitTicks(5);
+                foto("totem-w-rece");
+                swiat.getServer().runCommand("damage @p 100");
+                c.waitTicks(8);
+                foto("totem-pop");
+                swiat.getServer().runCommand("gamemode creative @a");
+            });
+
+            faza("zoom", () -> {
+                c.getInput().holdKeyFor(GLFW.GLFW_KEY_C, 10);
+                c.waitTicks(5);
+            });
+
+            for (String p : Config.PRESETS.keySet()) faza("preset " + p, () -> {
+                c.runOnClient(mc -> Config.preset(p));
+                c.waitTicks(6);
+                foto("preset-" + p.toLowerCase(java.util.Locale.ROOT).replaceAll("[^a-z0-9]+", "-"));
+            });
+
+            faza("wszystko naraz", () -> {
+                c.runOnClient(mc -> { for (Module m : wszystkie) if (!m.name.startsWith("Quick Chat") && !m.name.equals("Next Config") && !m.name.equals("Main Menu")) m.setEnabled(true); });
+                c.waitTicks(40);
+                foto("wszystko");
+                c.runOnClient(mc -> mc.options.setCameraType(CameraType.THIRD_PERSON_BACK));
+                c.waitTicks(10);
+                foto("wszystko-plecy");
+            });
+
+            faza("nether", () -> {
+                swiat.getServer().runCommand("execute in minecraft:the_nether run tp @a 0 90 0");
+                c.waitTicks(80);
+                foto("nether");
+            });
+
+            faza("jezyki", () -> {
+                for (int i = 1; i < Lang.CODES.length; i++) {
+                    int q = i;
+                    c.runOnClient(mc -> Lang.index = q);
+                    menu(0);
+                    foto("jezyk-" + Lang.CODES[i]);
+                }
+                c.setScreen(() -> null);
+            });
+            c.runOnClient(mc -> { for (Module m : wszystkie) m.setEnabled(false); mc.options.setCameraType(CameraType.FIRST_PERSON); });
+            c.waitTicks(3);
+        }
+
+        faza("powrot do menu", () -> {
+            ustaw(true, "Main Menu");
+            c.waitTicks(20);
+            if (!c.computeOnClient(mc -> mc.screen instanceof MainMenuScreen)) throw new AssertionError("po wyjsciu ze swiata nie ma wlasnego menu");
+            foto("po-wyjsciu");
+        });
+        ustaw(false, "Main Menu");
+        c.setScreen(TitleScreen::new);
+        c.waitTicks(3);
+        pisz("KONIEC, bledow w fazach: " + bledy);
+    }
+}

@@ -17,12 +17,27 @@ public class ModuleManager {
 
     public List<Module> getModules() { return modules; }
 
+    /** Modul, ktory sie wywalil, sam sie wylacza, zamiast zamykac cala gre. */
+    private static void guard(Module m, Runnable run) {
+        try {
+            run.run();
+        } catch (RuntimeException | LinkageError e) {
+            System.out.println("[Skip Client] Modul " + m.name + " wylaczony przez blad: " + e);
+            e.printStackTrace();
+            try {
+                m.setEnabled(false);
+            } catch (RuntimeException | LinkageError again) {
+                System.out.println("[Skip Client] " + again);
+            }
+        }
+    }
+
     public void tick() {
         Minecraft mc = Minecraft.getInstance();
         if (mc.screen == null && mc.player != null) {
             for (Module m : modules) if (m.key > 0) m.pollKey(InputConstants.isKeyDown(mc.getWindow(), m.key));
         }
-        for (Module m : modules) if (m.isEnabled()) m.onTick();
+        for (Module m : modules) if (m.isEnabled()) guard(m, m::onTick);
     }
 
     public <T extends Module> T get(Class<T> type) {
@@ -31,10 +46,10 @@ public class ModuleManager {
     }
 
     public void renderUnder(GuiGraphics g) {
-        for (Module m : modules) if (m.isEnabled()) m.onRenderUnder(g);
+        for (Module m : modules) if (m.isEnabled()) guard(m, () -> m.onRenderUnder(g));
     }
 
     public void render(GuiGraphics g) {
-        for (Module m : modules) if (m.isEnabled()) m.onRender(g);
+        for (Module m : modules) if (m.isEnabled()) guard(m, () -> m.onRender(g));
     }
 }
