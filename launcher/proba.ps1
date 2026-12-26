@@ -1,33 +1,54 @@
-# Proba na Windowsie z GitHuba: prawdziwe serwery z modami, prawdziwe okno. Launchera Minecrafta tam nie ma, wiec na koncu ma byc blad "start".
+# Proba na Windowsie z GitHuba, na prawdziwych serwerach. Launchera Minecrafta na poczatku tam nie ma,
+# wiec Skip Launcher sam go instaluje, pobiera gre i mody, a potem otwiera launcher z naszym profilem.
 $ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 $exe = (Resolve-Path 'exe/Skip-Launcher.exe').Path
 New-Item -ItemType Directory -Force wyniki | Out-Null
-$env:APPDATA = "$env:RUNNER_TEMP\Zażółć gęślą\Roaming"; $env:LOCALAPPDATA = "$env:RUNNER_TEMP\Zażółć gęślą\Local"
-$mc = "$env:APPDATA\.minecraft"; New-Item -ItemType Directory -Force $mc, $env:LOCALAPPDATA | Out-Null
-'{"profiles":{"moj":{"name":"Moj","type":"custom","lastVersionId":"1.20.1"}},"version":3}' | Set-Content -Encoding utf8NoBOM "$mc\launcher_profiles.json"
+$mc = "$env:APPDATA\.minecraft"; $dane = "$env:LOCALAPPDATA\SkipLauncher"
+$oficjalny = "${env:ProgramFiles(x86)}\Minecraft Launcher\MinecraftLauncher.exe"
+if (Test-Path $oficjalny) { throw 'Launcher Minecrafta juz tu jest, proba nic by nie sprawdzila' }
 
-$dane = "$env:LOCALAPPDATA\SkipLauncher"
+function Zdjecie($n) {
+  $r = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $b = New-Object System.Drawing.Bitmap $r.Width, $r.Height
+  [System.Drawing.Graphics]::FromImage($b).CopyFromScreen(0, 0, 0, 0, $b.Size); $b.Save("$PWD\wyniki\$n.png")
+}
+function Stan { (curl.exe -sN --max-time 1 "${u}api/zdarzenia" | Where-Object { $_ -like 'data: *' } | Select-Object -Last 1).Substring(6) | ConvertFrom-Json }
+function Ustaw($j) { $j | Set-Content -Encoding utf8NoBOM ust.json; curl.exe -s -X POST "${u}api/ustaw" --data-binary '@ust.json' | Out-Null }
+function Graj {
+  curl.exe -s -X POST "${u}api/graj" | Out-Null; Start-Sleep 1
+  for ($i = 0; $i -lt 420; $i++) { $s = Stan; if ($s.etap -in 'blad', 'odpalone') { break }; Start-Sleep 1 }
+  if ($s.etap -ne 'odpalone') { Get-Content "$dane\log.txt"; throw "Gra sie nie przygotowala: $($s.etap) $($s.blad) $($s.szczegol)" }
+  $s
+}
+function Profil { (Get-Content -Raw "$mc\launcher_profiles.json" | ConvertFrom-Json).profiles.'skip-client' }
+
 $p = Start-Process $exe -ArgumentList '--serwer' -PassThru
 for ($i = 0; $i -lt 60 -and -not (Test-Path "$dane\adres.txt"); $i++) { Start-Sleep -Milliseconds 250 }
 $u = Get-Content "$dane\adres.txt"
-function Stan { (curl.exe -sN --max-time 1 "${u}api/zdarzenia" | Where-Object { $_ -like 'data: *' } | Select-Object -Last 1).Substring(6) | ConvertFrom-Json }
-'{"dodatki":{"iris":true,"modmenu":true,"simple-voice-chat":true}}' | Set-Content -Encoding utf8NoBOM ust.json
-curl.exe -s -X POST "${u}api/ustaw" --data-binary '@ust.json' | Out-Null
-curl.exe -s -X POST "${u}api/graj" | Out-Null
-for ($i = 0; $i -lt 120; $i++) { $s = Stan; if ($s.etap -in 'blad', 'odpalone') { break }; Start-Sleep 1 }
+Ustaw '{"dodatki":{"iris":true,"modmenu":true,"simple-voice-chat":true}}'
+$czas = Get-Date; $s = Graj; $trwalo = [int]((Get-Date) - $czas).TotalSeconds
 $s | ConvertTo-Json -Depth 6 | Set-Content wyniki/stan.json
-Get-ChildItem "$mc\skip-launcher\mods" -ErrorAction SilentlyContinue | Select-Object Name, Length | Format-Table | Out-String | Tee-Object wyniki/mody.txt
-Copy-Item "$mc\versions\skip-client-1.21.11\skip-client-1.21.11.json", "$mc\launcher_profiles.json" wyniki -ErrorAction SilentlyContinue
+Get-ChildItem "$mc\skip-launcher\mods" | Select-Object Name, Length | Format-Table | Out-String | Tee-Object wyniki/mody.txt
+$gra = Get-ChildItem -Recurse -File "$mc\versions", "$mc\libraries", "$mc\assets"
+"pliki gry: $($gra.Count), $([math]::Round(($gra | Measure-Object Length -Sum).Sum / 1MB)) MB w $trwalo s, launcher Minecrafta: $(Test-Path $oficjalny)" | Tee-Object wyniki/gra.txt
+if ((Get-ChildItem "$mc\skip-launcher\mods").Count -lt 11 -or $gra.Count -lt 3000 -or -not (Test-Path $oficjalny)) { throw 'Czegos brakuje' }
+
+# Launcher Minecrafta musi wstac i nie zgubic naszego profilu.
+Start-Sleep 90; Zdjecie 'minecraft-launcher'
+Get-Process | Where-Object { $_.ProcessName -like '*inecraft*' } | Select-Object ProcessName, MainWindowTitle | Format-Table | Out-String | Tee-Object wyniki/procesy.txt
+# Jest wlaczony, a profil sie zmienia: Skip Launcher ma go zamknac, dopisac sie i otworzyc jeszcze raz.
+Ustaw '{"ram":5}'
+$czas = Get-Date; $s = Graj; "drugi raz: $([int]((Get-Date) - $czas).TotalSeconds) s, uwagi: $($s.uwagi)" | Tee-Object -Append wyniki/gra.txt
+Start-Sleep 45; Zdjecie 'minecraft-launcher-2'
+taskkill /im MinecraftLauncher.exe | Out-Null; Start-Sleep 5
+"profil po zamknieciu launchera Minecrafta: $((Profil).name) $((Profil).lastVersionId) $((Profil).javaArgs.Substring(0, 6))" | Tee-Object -Append wyniki/gra.txt
+Copy-Item "$mc\versions\skip-client-1.21.11\skip-client-1.21.11.json", "$mc\launcher_profiles.json" wyniki
+Get-ChildItem $mc | Select-Object Name, Length | Format-Table | Out-String | Set-Content wyniki/folder-gry.txt
 Stop-Process $p; Start-Sleep 1; Copy-Item "$dane\log.txt" wyniki/log-serwer.txt; Get-Content wyniki/log-serwer.txt
-if ($s.blad -ne 'start') { throw "Mialo zabraknac tylko launchera Minecrafta, a jest: $($s.etap) $($s.blad) $($s.szczegol)" }
-if ((Get-ChildItem "$mc\skip-launcher\mods").Count -lt 11) { throw 'Za malo modow' }
+if ((Profil).lastVersionId -ne 'skip-client-1.21.11' -or -not (Profil).javaArgs.StartsWith('-Xmx5G')) { throw 'Launcher Minecrafta zgubil nasz profil' }
 
 $p = Start-Process $exe -PassThru
-Start-Sleep 12
-Add-Type -AssemblyName System.Windows.Forms, System.Drawing
-$r = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
-$b = New-Object System.Drawing.Bitmap $r.Width, $r.Height
-[System.Drawing.Graphics]::FromImage($b).CopyFromScreen(0, 0, 0, 0, $b.Size); $b.Save("$PWD\wyniki\okno.png")
+Start-Sleep 12; Zdjecie 'okno'
 Copy-Item "$dane\log.txt" wyniki/log-okno.txt; Get-Content wyniki/log-okno.txt
 $p.Refresh(); "tytul okna: $($p.MainWindowTitle)" | Tee-Object wyniki/okno.txt
 if ($p.HasExited -or $p.MainWindowTitle -ne 'Skip Launcher') { throw 'Okno sie nie otworzylo' }

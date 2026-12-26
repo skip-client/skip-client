@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"context"
+	"crypto/sha1"
 	"crypto/sha256"
 	"crypto/sha512"
 	"encoding/hex"
@@ -29,7 +30,7 @@ var (
 	zrodlaPlikow  = []string{"https://cdn.modrinth.com/", "https://github.com/" + RepoModa + "/releases/download/"}
 )
 
-var klient = &http.Client{Transport: &http.Transport{Proxy: http.ProxyFromEnvironment, ResponseHeaderTimeout: 20 * time.Second, IdleConnTimeout: 30 * time.Second}}
+var klient = &http.Client{Transport: &http.Transport{Proxy: http.ProxyFromEnvironment, ResponseHeaderTimeout: 20 * time.Second, IdleConnTimeout: 30 * time.Second, MaxIdleConnsPerHost: 16}}
 
 // Blad ma kod, ktory okno zamienia na zdanie w jezyku gracza.
 type Blad struct {
@@ -108,7 +109,7 @@ type Plik struct {
 	Wersja  string `json:"wersja"`
 	Nazwa   string `json:"nazwa"`
 	Adres   string `json:"adres"`
-	Suma    string `json:"suma"` // "sha512:..." albo "sha256:..."
+	Suma    string `json:"suma"` // "sha512:..." albo "sha256:...", pliki gry maja "sha1:..."
 	Rozmiar int64  `json:"rozmiar"`
 }
 
@@ -119,6 +120,8 @@ func nowaSuma(s string) (hash.Hash, string, error) {
 		return sha512.New(), wartosc, nil
 	case rodzaj == "sha256" && len(wartosc) == 64:
 		return sha256.New(), wartosc, nil
+	case rodzaj == "sha1" && len(wartosc) == 40: // Mojang innej nie podaje
+		return sha1.New(), wartosc, nil
 	}
 	return nil, "", errors.New("nieznana suma kontrolna: " + s)
 }
@@ -160,7 +163,7 @@ func zeZrodla(adres string) bool {
 	return err == nil && dobre && !strings.Contains(u.Path, "..")
 }
 
-// pobierzPlik zapisuje obok jako .part i podmienia dopiero po sprawdzeniu sumy.
+// pobierzPlik bierze jeden mod, paczke albo shader.
 func pobierzPlik(ctx context.Context, p Plik, koncowka, folder string, postep func(int64)) error {
 	if !bezpiecznaNazwa(p.Nazwa, koncowka) {
 		return blad("suma", errors.New("dziwna nazwa pliku: "+p.Nazwa))
@@ -168,16 +171,27 @@ func pobierzPlik(ctx context.Context, p Plik, koncowka, folder string, postep fu
 	if !zeZrodla(p.Adres) {
 		return blad("suma", errors.New("nieznane zrodlo pliku: "+p.Adres))
 	}
-	h, chce, err := nowaSuma(p.Suma)
-	if err != nil {
+	if _, _, err := nowaSuma(p.Suma); err != nil {
 		return blad("suma", err)
 	}
-	o, err := zapytaj(ctx, p.Adres)
+	return sciagnij(ctx, p.Adres, filepath.Join(folder, p.Nazwa), p.Suma, postep)
+}
+
+// sciagnij zapisuje obok jako .part i podmienia dopiero po sprawdzeniu sumy. Pusta suma = sprawdzi ten, kto wola.
+func sciagnij(ctx context.Context, adres, cel, suma string, postep func(int64)) error {
+	var h hash.Hash = sha256.New()
+	chce := ""
+	if suma != "" {
+		var err error
+		if h, chce, err = nowaSuma(suma); err != nil {
+			return blad("suma", err)
+		}
+	}
+	o, err := zapytaj(ctx, adres)
 	if err != nil {
 		return err
 	}
 	defer o.Body.Close()
-	cel := filepath.Join(folder, p.Nazwa)
 	f, err := os.Create(cel + ".part")
 	if err != nil {
 		return blad("zapis", err)
@@ -208,8 +222,8 @@ func pobierzPlik(ctx context.Context, p Plik, koncowka, folder string, postep fu
 	if err := f.Close(); err != nil {
 		return blad("zapis", err)
 	}
-	if hex.EncodeToString(h.Sum(nil)) != chce {
-		return blad("suma", errors.New("suma kontrolna sie nie zgadza: "+p.Nazwa))
+	if chce != "" && hex.EncodeToString(h.Sum(nil)) != chce {
+		return blad("suma", errors.New("suma kontrolna sie nie zgadza: "+filepath.Base(cel)))
 	}
 	if err := os.Rename(cel+".part", cel); err != nil {
 		return blad("zajety", err) // gra trzyma stary plik

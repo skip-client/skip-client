@@ -65,10 +65,13 @@ function pokaz(k){karta=k;zaznacz(karty,karty.find(b=>b.dataset.karta===k));for(
 zakladki(karty,b=>pokaz(b.dataset.karta));
 
 /* ---------- graj ---------- */
-const TRWA=['sprawdzam','pobieram','odpalam','zamykam'],trwa=()=>!stan||TRWA.includes(stan.etap);
+const TRWA=['sprawdzam','pobieram','instaluje','odpalam','zamykam'],trwa=()=>!stan||TRWA.includes(stan.etap);
 const zLogiem=t=>[t,['log',T('Otwórz log','Open log')]];
 const BLEDY={
-	minecraft:()=>[T('Najpierw potrzebny jest launcher Minecrafta. Zainstaluj go, zaloguj się i włącz choć raz, a potem wróć tutaj.','You need the Minecraft Launcher first. Install it, sign in and open it once, then come back.'),['launcher',T('Otwórz albo pobierz launcher','Open or get the launcher')]],
+	instalator:()=>[T('Nie udało się zainstalować launchera Minecrafta. Pobierz go sam z minecraft.net, a potem kliknij tu jeszcze raz.','The Minecraft Launcher did not install. Get it from minecraft.net yourself, then press the button here again.'),['minecraft',T('Otwórz minecraft.net','Open minecraft.net')]],
+	zgoda:()=>[T('Windows pytał o zgodę na instalację launchera Minecrafta i dostał odmowę. Kliknij jeszcze raz i wybierz Tak.','Windows asked for permission to install the Minecraft Launcher and got a no. Press the button again and choose Yes.')],
+	przerwane:()=>[T('Przerwane. Gdy klikniesz jeszcze raz, pobierze się tylko reszta.','Stopped. Press the button again and only the rest downloads.')],
+	miejsce:n=>[T(`Za mało miejsca na dysku. Potrzeba około ${(n/1024).toLocaleString('pl',{maximumFractionDigits:1})} GB.`,`Not enough disk space. About ${(n/1024).toFixed(1)} GB is needed.`)],
 	internet:()=>[KODY.internet()],serwer:()=>[KODY.serwer()],
 	brak:()=>zLogiem(T('Nie znalazłem potrzebnego pliku w sieci. Zajrzyj do logu.','A file the launcher needs is missing online. Check the log.')),
 	suma:()=>zLogiem(KODY.suma()),
@@ -78,6 +81,7 @@ const BLEDY={
 	folder:()=>[T('Nie mogę podmienić pliku launchera w tym folderze. Przenieś go na przykład na Pulpit i spróbuj jeszcze raz.','Cannot replace the launcher file in this folder. Move it, for example to the Desktop, and try again.')],
 	adres:()=>[KODY.adres()],zapis:()=>zLogiem(T('Nie mogę zapisać plików w folderze gry. Sprawdź, czy jest miejsce na dysku.','Cannot save files in the game folder. Check if there is space on the disk.')),
 	inny:()=>zLogiem(KODY.inny())};
+const ileMB=s=>s.razem?T(`${Math.round(s.jest/1048576)} z ${Math.round(s.razem/1048576)} MB. Gra pobiera się tylko raz.`,`${Math.round(s.jest/1048576)} of ${Math.round(s.razem/1048576)} MB. The game downloads only once.`):'';
 const maly=(t,f)=>el('button',{className:'maly',textContent:t,onclick:f});
 function awaria(a){
 	const p=[],g=[],t={
@@ -94,17 +98,20 @@ let infoKlucz='';
 function graj(){
 	const s=stan,t=trwa(),p=$('play');p.classList.toggle('trwa',t);p.setAttribute('aria-disabled',t);
 	$('pasek').style.width=t?s.postep*100+'%':'0';
-	$('playTekst').textContent=s.etap==='sprawdzam'?T('Sprawdzam wersje','Checking versions'):s.etap==='pobieram'?`${s.co} ${Math.round(s.postep*100)}%`:s.etap==='odpalam'?T('Otwieram launcher','Opening the launcher'):s.etap==='zamykam'?T('Włączam nową wersję','Starting the new version'):s.skip?T('Graj','Play'):T('Zainstaluj i graj','Install and play');
+	$('playTekst').textContent=s.etap==='sprawdzam'?T('Sprawdzam wersje','Checking versions'):s.etap==='pobieram'?`${s.co==='Launcher Minecrafta'?T(s.co,'Minecraft Launcher'):s.co} ${Math.floor(s.postep*100)}%`:s.etap==='instaluje'?T('Instaluję launcher Minecrafta','Installing the Minecraft Launcher'):s.etap==='odpalam'?T('Otwieram launcher','Opening the launcher'):s.etap==='zamykam'?T('Włączam nową wersję','Starting the new version'):s.skip?T('Graj','Play'):T('Zainstaluj i graj','Install and play');
 	p.style.fontSize=!t&&!s.skip?'24px':'';
 	$('wersja').textContent=`Minecraft ${s.gra}`+(s.skip?`, Skip Client ${s.skip}`:'');
 	$('nowosci').hidden=!(s.zmiany&&s.zmiany[0]&&s.zmiany[0].length);
 	const godz=Math.floor(s.czas/3600),w=s.dodatki.filter(d=>s.ust.dodatki[d.id]).map(d=>d.nazwa);
 	$('skrot').textContent=(w.length?T('Dodatki: ','Add-ons: ')+w.slice(0,2).join(', ')+(w.length>2?T(` i jeszcze ${w.length-2}`,` and ${w.length-2} more`):''):T('Bez dodatków','No add-ons'))+(s.czas>=600?T(`. W grze: ${godz?godz+' h':Math.floor(s.czas/60)+' min'}`,`. Played: ${godz?godz+' h':Math.floor(s.czas/60)+' min'}`):'');
-	const k=JSON.stringify([en,s.etap,s.blad,s.co==='naprawione'||s.co==='usuniete'?s.co:'',s.minecraft,s.skip,s.nowa,s.nowyLauncher,s.uwagi,s.awaria]);if(k===infoKlucz)return;infoKlucz=k; // przyciski nie moga znikac pod myszka przy kazdym procencie pobierania
+	if($('mb'))$('mb').textContent=ileMB(s);
+	const k=JSON.stringify([en,s.razem>0,s.etap,s.blad,s.co==='naprawione'||s.co==='usuniete'?s.co:'',s.minecraft,s.skip,s.nowa,s.nowyLauncher,s.uwagi,s.awaria]);if(k===infoKlucz)return;infoKlucz=k; // przyciski nie moga znikac pod myszka przy kazdym procencie pobierania
 	const i=[],zPrzyciskiem=([t,b],cl='')=>{i.push(el('p',{className:cl,textContent:t}));if(b)i.push(maly(b[1],()=>api('otworz?co='+b[0])))};
-	if(s.etap==='blad')zPrzyciskiem((BLEDY[s.blad]||BLEDY.inny)(),'bl');
-	else if(s.etap==='odpalone')i.push(el('p',{},T('Otworzył się launcher Minecrafta. Wybierz w nim profil ','The Minecraft Launcher is open. Pick the '),el('b',{textContent:'Skip Client'}),T(' i kliknij Graj. W grze menu jest pod prawym Shiftem.',' profile and press Play. In game, the menu is under Right Shift.')));
-	else if(!t&&!s.minecraft&&s.co!=='usuniete')zPrzyciskiem(BLEDY.minecraft());
+	if(s.etap==='blad'){const[b,n]=s.blad.split(':');zPrzyciskiem((BLEDY[b]||BLEDY.inny)(n),b==='przerwane'?'':'bl')}
+	else if(s.etap==='instaluje')i.push(el('p',{textContent:T('Windows zapyta o zgodę. Wybierz Tak.','Windows asks for permission. Choose Yes.')}));
+	else if(s.etap==='pobieram')i.push(el('p',{id:'mb',textContent:ileMB(s)}),maly(T('Przerwij','Stop'),()=>api('przerwij')));
+	else if(s.etap==='odpalone')i.push(el('p',{},T('Gra jest pobrana, otwiera się launcher Minecrafta. Zaloguj się w nim, jeśli o to prosi, wybierz profil ','The game is ready and the Minecraft Launcher is opening. Sign in there if it asks, pick the '),el('b',{textContent:'Skip Client'}),T(' i kliknij Graj. W grze menu jest pod prawym Shiftem.',' profile and press Play. In game, the menu is under Right Shift.')));
+	else if(!t&&!s.minecraft&&s.co!=='usuniete')i.push(el('p',{textContent:T('Nie masz jeszcze launchera Minecrafta. Zainstaluję go razem z grą, Windows tylko zapyta o zgodę.','You do not have the Minecraft Launcher yet. It gets installed together with the game, Windows only asks for permission.')}));
 	else if(s.co==='naprawione')i.push(el('p',{textContent:T('Naprawione, wszystkie mody są świeżo pobrane.','Repaired, all mods were downloaded again.')}));
 	else if(s.co==='usuniete')i.push(el('p',{textContent:T('Skip Client usunięty.','Skip Client removed.')}));
 	else if(!t&&s.skip&&s.nowa&&s.nowa!==s.skip)i.push(el('p',{textContent:T(`Jest nowa wersja ${s.nowa}. Wgra się sama, gdy klikniesz Graj.`,`Version ${s.nowa} is out. It installs itself when you press Play.`)}));

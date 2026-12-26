@@ -18,7 +18,7 @@ import (
 )
 
 const (
-	WersjaLaunchera = "2.0.0"
+	WersjaLaunchera = "2.1.0"
 	WersjaGry       = "1.21.11"
 	RepoModa        = "skip-client/skip-client"
 	idWersji        = "skip-client-" + WersjaGry
@@ -76,9 +76,11 @@ type Instalacja struct {
 
 // Stan leci do okna po kazdej zmianie.
 type Stan struct {
-	Etap         string            `json:"etap"` // gotowy, sprawdzam, pobieram, odpalam, odpalone, blad
+	Etap         string            `json:"etap"` // gotowy, sprawdzam, pobieram, instaluje, odpalam, odpalone, blad
 	Co           string            `json:"co"`
 	Postep       float64           `json:"postep"`
+	Jest         int64             `json:"jest"` // bajty, tylko przy pobieraniu gry
+	Razem        int64             `json:"razem"`
 	Blad         string            `json:"blad"`
 	Szczegol     string            `json:"szczegol"`
 	Uwagi        []string          `json:"uwagi"` // offline, restart, pominiete:Nazwa
@@ -110,7 +112,8 @@ type Silnik struct {
 	mc       string // .minecraft
 	dane     string // ustawienia launchera
 	bib      *Biblioteka
-	zamknij  func() // wychodzi z programu, gdy okno moze sie zamknac
+	przerwij context.CancelFunc // zatrzymuje pobieranie
+	zamknij  func()             // wychodzi z programu, gdy okno moze sie zamknac
 }
 
 func nowySilnik(mc, dane string) *Silnik {
@@ -168,7 +171,7 @@ func (s *Silnik) popraw() {
 }
 
 func (s *Silnik) odczytajDysk() {
-	s.stan.Minecraft = len(plikiProfili(s.mc)) > 0
+	s.stan.Minecraft = maLauncher(s.mc)
 	s.stan.Skip, s.stan.Wersje = "", map[string]string{}
 	for _, p := range s.instalacja().Pliki {
 		if _, err := os.Stat(s.folder("mods", p.Nazwa)); err != nil {
@@ -367,10 +370,18 @@ func (s *Silnik) praca(f func(context.Context) error) bool {
 		return false
 	}
 	s.zajety = true
+	ctx, stop := context.WithCancel(context.Background())
+	s.przerwij = stop
 	s.mu.Unlock()
 	go func() {
-		s.zmien(func(x *Stan) { x.Etap, x.Co, x.Postep, x.Blad, x.Szczegol, x.Uwagi = "sprawdzam", "", 0, "", "", nil })
-		err := f(context.Background())
+		defer stop()
+		s.zmien(func(x *Stan) {
+			x.Etap, x.Co, x.Postep, x.Blad, x.Szczegol, x.Uwagi, x.Jest, x.Razem = "sprawdzam", "", 0, "", "", nil, 0, 0
+		})
+		err := f(ctx)
+		if err != nil && ctx.Err() != nil {
+			err = blad("przerwane", errors.New("przerwane przez gracza"))
+		}
 		if err != nil {
 			log.Println("blad:", err)
 		}
@@ -405,15 +416,23 @@ func (s *Silnik) sprawdzNowa() {
 // Graj: mody, wersja Fabrica, profil i start launchera Minecrafta. Z adresem gra sama wejdzie na serwer.
 func (s *Silnik) Graj(serwer string) bool {
 	return s.praca(func(ctx context.Context) error {
-		if err := s.zainstaluj(ctx); err != nil {
+		if err := s.zainstaluj(ctx, false); err != nil {
 			return err
 		}
 		if err := s.wejdz(serwer); err != nil {
 			return err
 		}
 		s.zmien(func(x *Stan) { x.Etap, x.Co, x.Postep = "odpalam", "", 1 })
+		// Wlaczony launcher Minecrafta nadpisalby nam profile przy zamykaniu, wiec najpierw go zamykamy. Samej gry to nie rusza.
+		zmiana, err := s.profil(true)
+		if err != nil {
+			return err
+		}
 		dzialal := launcherDziala()
-		nowy, err := s.profil()
+		if zmiana && dzialal && zamknijMinecrafta() {
+			dzialal = false
+		}
+		nowy, err := s.profil(false)
 		if err != nil {
 			return err
 		}
@@ -457,7 +476,7 @@ func (s *Silnik) Napraw() bool {
 			}
 		}
 		os.Remove(s.folder("instalacja.json"))
-		if err := s.zainstaluj(ctx); err != nil {
+		if err := s.zainstaluj(ctx, true); err != nil {
 			return err
 		}
 		s.zmien(func(x *Stan) { x.Etap, x.Co = "gotowy", "naprawione" })
@@ -469,7 +488,7 @@ func (s *Silnik) Napraw() bool {
 func (s *Silnik) Usun() bool {
 	return s.praca(func(context.Context) error {
 		for _, plik := range plikiProfili(s.mc) {
-			if _, err := zmienProfile(plik, nil); err != nil {
+			if _, err := zmienProfile(plik, nil, false); err != nil {
 				return blad("zapis", err)
 			}
 		}
@@ -506,11 +525,22 @@ func (s *Silnik) wybrane() (d []Dodatek, id []string) {
 	return
 }
 
-func (s *Silnik) zainstaluj(ctx context.Context) error {
+func (s *Silnik) zainstaluj(ctx context.Context, dokladnie bool) error {
 	s.zmien(func(*Stan) { s.odczytajDysk() })
-	if len(plikiProfili(s.mc)) == 0 {
-		return blad("minecraft", errors.New("nie ma launcher_profiles.json w "+s.mc))
+	if err := s.zainstalujLauncher(ctx); err != nil {
+		return err
 	}
+	if err := s.zalozPlikiProfili(); err != nil {
+		return err
+	}
+	s.zmien(func(x *Stan) { x.Etap, x.Co, x.Postep, x.Minecraft = "sprawdzam", "", 0, true })
+	if err := s.zainstalujMody(ctx); err != nil {
+		return err
+	}
+	return s.pobierzMinecrafta(ctx, dokladnie)
+}
+
+func (s *Silnik) zainstalujMody(ctx context.Context) error {
 	mods := s.folder("mods")
 	for _, f := range []string{mods, s.folder("moje")} {
 		if err := os.MkdirAll(f, 0o755); err != nil {
@@ -689,7 +719,8 @@ func plikiProfili(mc string) (l []string) {
 	return
 }
 
-func (s *Silnik) profil() (nowy bool, err error) {
+// profil dopisuje nas do launchera Minecrafta. Na probe tylko mowi, czy bylaby zmiana.
+func (s *Silnik) profil(naProbe bool) (nowy bool, err error) {
 	s.mu.Lock()
 	ram := s.stan.Ust.Ram
 	s.mu.Unlock()
@@ -701,7 +732,7 @@ func (s *Silnik) profil() (nowy bool, err error) {
 		"javaArgs": "-Xmx" + strconv.Itoa(ram) + "G -XX:+UnlockExperimentalVMOptions -XX:+UseG1GC -XX:G1NewSizePercent=20 -XX:G1ReservePercent=20 -XX:MaxGCPauseMillis=50 -XX:G1HeapRegionSize=32M",
 	}
 	for _, plik := range plikiProfili(s.mc) {
-		z, err := zmienProfile(plik, p)
+		z, err := zmienProfile(plik, p, naProbe)
 		if err != nil {
 			return false, blad("profil", err)
 		}
@@ -711,7 +742,7 @@ func (s *Silnik) profil() (nowy bool, err error) {
 }
 
 // zmienProfile dopisuje albo usuwa (nil) tylko nasz wpis. Mowi, czy zmienilo sie cos waznego.
-func zmienProfile(plik string, p map[string]any) (bool, error) {
+func zmienProfile(plik string, p map[string]any, naProbe bool) (bool, error) {
 	b, err := os.ReadFile(plik)
 	if err != nil {
 		return false, err
@@ -754,6 +785,9 @@ func zmienProfile(plik string, p map[string]any) (bool, error) {
 		profile["skip-client"] = nowy
 	}
 	w["profiles"] = profile
+	if naProbe {
+		return zmiana, nil
+	}
 	kopia := strings.TrimSuffix(plik, ".json") + ".skip-kopia.json"
 	if _, err := os.Stat(kopia); os.IsNotExist(err) {
 		if err := os.WriteFile(kopia, b, 0o644); err != nil {

@@ -21,8 +21,21 @@ func otworz(co, arg string) error {
 }
 func otworzMinecrafta(mc string) error { return otworz("minecraft", "") }
 func komunikat(t string)               { log.Println(t) }
-func pokazPlik(p string) error         { return otworz(p, "") }
-func plikDoSchowka(p string) error     { return otworz("schowek", p) }
+func maLauncher(mc string) bool {
+	return len(plikiProfili(mc)) > 0 || istnieje(filepath.Join(filepath.Dir(mc), "launcher-jest"))
+}
+func nazwyProfili() []string    { return []string{"launcher_profiles.json"} }
+func zamknijMinecrafta() bool   { return false }
+func wolneMiejsce(string) int64 { return -1 }
+func podpis(p string) (string, error) {
+	b, err := os.ReadFile(p)
+	return string(b), err
+}
+func uruchomInstalator(string) error {
+	return zapiszBajty(filepath.Join(os.Getenv("APPDATA"), "launcher-jest"), []byte("1"))
+}
+func pokazPlik(p string) error     { return otworz(p, "") }
+func plikDoSchowka(p string) error { return otworz("schowek", p) }
 func doKosza(p, dane string) error {
 	k := filepath.Join(dane, "kosz")
 	_ = os.MkdirAll(k, 0o755)
