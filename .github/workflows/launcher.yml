@@ -52,6 +52,8 @@ jobs:
         shell: bash
         run: |
           pip install -q playwright
+          # programowi z prawami administratora WebView2 nie pozwala ustawic tego zmienna, tylko polityka
+          powershell -NoProfile -Command "New-Item -Force HKLM:/Software/Policies/Microsoft/Edge/WebView2/AdditionalBrowserArguments | New-ItemProperty -Name Skip-Launcher.exe -Value '--remote-debugging-port=9333' | Out-Null"
           PYTHONUTF8=1 python launcher/proba_okna.py exe/Skip-Launcher.exe wyniki
       - name: update itself
         shell: bash
