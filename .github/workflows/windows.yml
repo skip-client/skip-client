@@ -1,0 +1,49 @@
+# Wydany Skip Launcher na prawdziwym Windowsie, a potem gra z jego profilu. Tylko galaz proba-windows.
+name: windows
+on:
+  push:
+    branches: [proba-windows]
+jobs:
+  jar:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with: { java-version: '25', distribution: microsoft }
+      - uses: gradle/actions/setup-gradle@v6
+        with: { gradle-version: '9.4.0' }
+      - working-directory: wersje/1.8.9
+        run: bash ../zbuduj.sh gradle -Pproba jaryProby --no-configuration-cache
+      - uses: actions/upload-artifact@v7
+        with: { name: proba, path: 'wersje/1.8.9/build/proba/*-proba.jar' }
+  gra:
+    needs: jar
+    runs-on: windows-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix: { mc: [1.8.9, 1.21.11, 1.20.1, 26.4.1] }
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v8
+        with: { name: proba, path: proba }
+      - name: run the game
+        shell: bash
+        run: |
+          pip install -q pillow
+          powershell -NoProfile -Command "Set-DisplayResolution -Width 1920 -Height 1080 -Force" || true
+          curl -sfL https://github.com/skip-client/skip-client/releases/download/launcher-v2.3.0/Skip-Launcher.exe -o Skip-Launcher.exe
+          url=$(curl -sf -H "Authorization: Bearer ${{ github.token }}" https://api.github.com/repos/pal1000/mesa-dist-win/releases/latest | jq -r '.assets[].browser_download_url | select(test("release-msvc.7z$"))')
+          curl -sfL "$url" -o mesa.7z && 7z x -y -omesa mesa.7z > /dev/null; ls mesa mesa/x64
+          mkdir -p wyniki
+          jar=; [ ${{ matrix.mc }} = 1.8.9 ] && jar=$(ls proba/*.jar)
+          PYTHONUTF8=1 python wersje/windows.py Skip-Launcher.exe ${{ matrix.mc }} wyniki $jar 2>&1 | tee wyniki/przebieg.txt
+      - name: save the results
+        if: always()
+        shell: bash
+        run: |
+          cd wyniki && echo '{"git":{"deploymentEnabled":false}}' > vercel.json && git init -q -b wyniki && git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add -A && git commit -qm "Windows ${{ matrix.mc }}, ${{ github.run_number }}" --allow-empty
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "wyniki:proba-windows-${{ matrix.mc }}"
