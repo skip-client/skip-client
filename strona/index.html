@@ -334,7 +334,7 @@ requestAnimationFrame(klatka);
 
 /* ---------- pobieranie: jar i paczka z najnowszego wydania na GitHubie, repo.json robi vercel.sh ---------- */
 function stan(){
-	const s=$('stan');s.textContent=wersja?T(`Wersja ${wersja.wersja}, ${mb(wersja.jarB)}, z ${data()}.`,`Version ${wersja.wersja}, ${mb(wersja.jarB)}, from ${data()}.`):T('Wersja 2.4.0','Version 2.4.0');
+	const s=$('stan');s.textContent=wersja?T(`Wersja ${wersja.wersja}, ${mb(wersja.jarB)}, z ${data()}.`,`Version ${wersja.wersja}, ${mb(wersja.jarB)}, from ${data()}.`):'Minecraft 1.21.11, Fabric';
 	if(repo){const git='https://github.com/'+repo;$('kod').hidden=false;$('kod').href=git;$('zglos').hidden=false;$('zglos').replaceChildren(el('a',{href:git+'/issues',textContent:T('Zgłoś błąd na GitHubie','Report it on GitHub')}))}
 	if(!wersja){if(zapas)document.querySelectorAll('[data-plik]').forEach(a=>a.href=zapas);return}
 	document.querySelectorAll('[data-plik]').forEach(a=>a.href=wersja[a.dataset.plik]);

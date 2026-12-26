@@ -3,8 +3,8 @@ package com.skipclient.proba;
 import com.skipclient.client.Config;
 import com.skipclient.client.Lang;
 import com.skipclient.client.SkipClientClient;
+import com.skipclient.client.Via;
 import com.skipclient.client.gui.ClickGuiScreen;
-import com.skipclient.client.gui.HudEditScreen;
 import com.skipclient.client.gui.MainMenuScreen;
 import com.skipclient.client.module.Module;
 import com.skipclient.client.module.Setting;
@@ -12,6 +12,7 @@ import com.skipclient.client.sky.SkyboxManager;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.gui.screens.TitleScreen;
 import org.lwjgl.glfw.GLFW;
@@ -60,6 +61,12 @@ public class Proba implements FabricClientGameTest {
         f.setInt(null, p);
     }
 
+    private static void zakladka(int t) throws Exception {
+        Field f = ClickGuiScreen.class.getDeclaredField("tab");
+        f.setAccessible(true);
+        f.setInt(null, t);
+    }
+
     private void menu(int p) throws Exception {
         strona(p);
         c.setScreen(ClickGuiScreen::new);
@@ -78,6 +85,13 @@ public class Proba implements FabricClientGameTest {
             foto("start");
             menu(12);
             foto("ustawienia-z-menu");
+            if (FabricLoader.getInstance().isModLoaded("viafabricplus")) {
+                pisz("via: " + c.computeOnClient(mc -> Via.installed() + " " + Via.version()));
+                c.runOnClient(mc -> Via.open(new MainMenuScreen()));
+                c.waitTicks(10);
+                pisz("ekran via: " + c.computeOnClient(mc -> String.valueOf(mc.screen)));
+                foto("inne-wersje");
+            }
         });
         ustaw(false, "Main Menu");
         c.setScreen(TitleScreen::new);
@@ -100,6 +114,10 @@ public class Proba implements FabricClientGameTest {
                 int q = p;
                 faza("strona menu " + p, () -> { menu(q); foto("menu-" + q); });
             }
+            faza("zakladki muzyki", () -> {
+                for (int t = 1; t < 4; t++) { zakladka(t); menu(7); foto("muzyka-" + t); }
+                zakladka(0);
+            });
             faza("edycja hudu", () -> {
                 c.setScreen(() -> null);
                 c.waitTicks(3);

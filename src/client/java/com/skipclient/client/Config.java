@@ -22,10 +22,12 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Base64;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
+import java.util.Set;
 import java.util.zip.GZIPInputStream;
 import java.util.zip.GZIPOutputStream;
 
@@ -45,7 +47,7 @@ public class Config {
     /** Ostatni serwer, na ktorym grales, do przycisku na ekranie startowym. */
     public static String lastServer() { return lastServer; }
 
-    /** Zestawy zmieniaja tylko to, co wymienione. Reszta, np. ulozenie HUD-u, zostaje. */
+    /** Zestawy zmieniaja tylko to, co wymienione, a z HUD-u gasza tez to, co wlaczyly inne zestawy. Ulozenie HUD-u zostaje. */
     public static final Map<String, String[]> PRESETS = new LinkedHashMap<>();
 
     private static final String CALM = "Motion Blur=false;Ambient=false;Ambient Particles=false;Speed Lines=false;Beat FOV=false;Music Glow=false;Cinema Bars=false;Vignette=false;Custom Skybox=false;Weather Changer=false";
@@ -305,6 +307,12 @@ public class Config {
     public static void preset(String name) {
         remember();
         Properties p = new Properties();
+        Set<String> hud = new HashSet<>();
+        for (Module m : SkipClientClient.MODULES.getModules()) if (m instanceof HudWidget) hud.add(m.name);
+        hud.removeAll(Set.of("FPS", "Coordinates", "Keystrokes", "Now Playing", "Active Modules", "Notifications"));
+        if (!name.endsWith("FPS")) for (String[] other : PRESETS.values()) for (String s : other) {
+            if (s.endsWith("=true") && hud.contains(s.substring(0, s.length() - 5))) p.setProperty(s.substring(0, s.length() - 5), "false");
+        }
         for (String s : PRESETS.get(name)) {
             int i = s.indexOf('=');
             p.setProperty(s.substring(0, i), s.substring(i + 1));

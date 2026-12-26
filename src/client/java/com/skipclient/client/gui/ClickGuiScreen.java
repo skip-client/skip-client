@@ -555,12 +555,15 @@ public class ClickGuiScreen extends Screen {
 
     private MusicHud.PlayerLink link() { return SkipClientClient.MODULES.get(MusicHud.PlayerLink.class); }
 
-    private void tabs(GuiGraphics g, int cx) {
+    private void tabs(GuiGraphics g, int cx, int cw) {
+        int text = 0;
+        for (String s : TABS) text += this.font.width(s);
+        int pad = Math.max(6, Math.min(18, (cw - 88 - 15 - text) / TABS.length)); // zeby nie wjechac na przycisk z prawej
         for (int i = 0, tx = cx; i < TABS.length; i++) {
-            int w = this.font.width(TABS[i]) + 18, id = i;
+            int w = this.font.width(TABS[i]) + pad, id = i;
             float a = Math.max(anim("tab" + i, hover(tx, y + 16, w, 18), 14) * 0.5f, tab == i ? 1 : 0);
             Draw.round(g, tx, y + 16, w, 18, 7, Draw.alpha(Theme.lerp(0x1C1C28, Theme.a(), a * 0.6f), 0.95f));
-            text(g, TABS[i], tx + 9, y + 21, 0xFF000000 | Theme.lerp(0x9A9AB0, 0xFFFFFF, a));
+            text(g, TABS[i], tx + pad / 2, y + 21, 0xFF000000 | Theme.lerp(0x9A9AB0, 0xFFFFFF, a));
             hit(tx, y + 16, w, 18, b -> {
                 tab = id;
                 field = note = "";
@@ -611,7 +614,7 @@ public class ClickGuiScreen extends Screen {
         boolean s = tab == 1 || tab == 2, mine = link.isEnabled() && (link.source() == 2 || link.source() == tab - 1), ready = s ? mine && sp.ready() : p.current() != null,
                 playing = s ? ready && sp.playing : p.isPlaying(), shown = Media.isSpotify() == s && ready;
         Track t = p.current();
-        tabs(g, cx);
+        tabs(g, cx, cw);
         if (s) button(g, mine ? "Disconnect" : "Connect", cx + cw - 80, y + 16, 80, 18, () -> {
             if (mine) link.setEnabled(false); else link.connect(tab - 1);
         });

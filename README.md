@@ -23,7 +23,7 @@ Potrzebna Java 25 (JDK).
 Gotowy jar: `gradlew build`, plik laduje w `build/libs/`.
 
 ## Instalacja jara
-Fabric Loader dla 1.21.11, a do folderu `mods` dwa pliki: Fabric API i `skip-client-2.4.0.jar`.
+Fabric Loader dla 1.21.11, a do folderu `mods` dwa pliki: Fabric API i jar Skip Client.
 
 ## Klawisze
 | Klawisz | Co robi |
