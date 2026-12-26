@@ -31,6 +31,7 @@ with sync_playwright() as w:
         print(open(dane + '\\log.txt', encoding='utf-8').read() if os.path.exists(dane) else os.listdir(folder))
         subprocess.run(['powershell', '-NoProfile', '-Command', "Add-Type -AssemblyName System.Windows.Forms,System.Drawing; $b=New-Object System.Drawing.Bitmap 1024,768; [System.Drawing.Graphics]::FromImage($b).CopyFromScreen(0,0,0,0,$b.Size); $b.Save('" + wyniki + "\\okno-start.png')"])
         raise SystemExit('okno nie odpowiada')
+    while not (b.contexts and b.contexts[0].pages): time.sleep(.3)
     g = b.contexts[0].pages[0]
     konsola = []
     g.on('pageerror', lambda e: konsola.append(str(e))); g.on('console', lambda m: konsola.append(m.text + ' ' + m.location.get('url', '')) if m.type == 'error' and 'api/ikona' not in m.location.get('url', '') else None) # ikona, ktorej nie ma, zamienia sie w zastepcza

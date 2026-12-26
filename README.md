@@ -2,7 +2,7 @@
 
 Pobieranie: **https://skip-client.vercel.app**
 
-- **Windows 10 i 11**: Skip Launcher. Klikasz Graj, a on instaluje Fabrica, moda i dodatki i otwiera zwykly launcher Minecrafta z gotowym profilem. Ma tez mody, paczki i shadery z Modrinth, serwery na zywo, screeny, motywy, kopie ustawien i pomoc po crashu. Kod i opis sa w folderze `launcher`.
+- **Windows 10 i 11**: Skip Launcher. Klikasz Graj, a on pobiera Minecrafta 1.21.11, Fabrica, moda i dodatki i otwiera zwykly launcher Minecrafta z gotowym profilem (jak go nie masz, to tez go instaluje). Ma tez mody, paczki i shadery z Modrinth, serwery na zywo, screeny, motywy, kopie ustawien i pomoc po crashu. Kod i opis sa w folderze `launcher`.
 - **Linux, macOS albo recznie**: paczka `skip-client-...-mods.zip` z [Releases](../../releases), trzy jary do folderu `mods`.
 
 ## Strona z pobieraniem

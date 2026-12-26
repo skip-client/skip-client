@@ -3,6 +3,8 @@
 Maly program na Windowsa 10 i 11 (64-bit). Instaluje Skip Client z dodatkami, zaklada profil w zwyklym launcherze Minecrafta i go otwiera. Nie loguje i nie widzi hasla.
 
 - Mody leza w `.minecraft/skip-launcher/mods`, wlasne mody gracza w `.minecraft/skip-launcher/moje`. Zwykly folder `mods` nie jest ruszany.
+- Gdy brakuje launchera Minecrafta, pobiera oficjalny instalator z launcher.mojang.com, sprawdza jego podpis (Microsoft) i go uruchamia. Windows pyta wtedy o zgode.
+- Minecrafta 1.21.11 pobiera od Mojangu do zwyklego `.minecraft`, tylko te pliki, ktorych brakuje (`minecraft.go`). Gre wlacza launcher Minecrafta, bo to on sprawdza konto.
 - Skip Client bierze z Releases na GitHubie, reszte z Modrinth, Fabrica z meta.fabricmc.net. Kazdy plik ma sprawdzana sume.
 - Karta Mody szuka na Modrinth modow, paczek zasobow i shaderow na 1.21.11, dociaga to, czego potrzebuja, i pilnuje aktualizacji (`biblioteka.go`). Mozna tez przeciagnac plik na okno.
 - Serwery z gry i dopisane w launcherze sa odpytywane jak na liscie w grze. Przycisk Wejdz zostawia modowi `skip-client/wejdz.txt` z adresem.
