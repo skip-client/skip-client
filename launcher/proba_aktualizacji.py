@@ -38,6 +38,12 @@ def czekaj(co, ile=40):
             if w := co(): return w
         except (OSError, ValueError): pass
         time.sleep(.25)
+    # co sie dzieje: log launchera, pliki, stan, procesy
+    try: print('stan:', {k: v for k, v in stan(adres_okna()).items() if k in ('etap', 'co', 'postep', 'blad', 'szczegol', 'launcher', 'nowyLauncher')})
+    except Exception as e: print('stan:', e)
+    print('stary proces:', p.poll(), os.listdir(folder), os.listdir(os.path.dirname(plik)))
+    print(open(os.path.dirname(plik) + '\\log.txt', encoding='utf-8').read())
+    print(subprocess.run(['powershell', '-NoProfile', '-Command', 'Get-Process | Where-Object { $_.ProcessName -like "Skip-Launcher*" } | Format-Table Id, StartTime, MainWindowTitle'], capture_output=True, text=True).stdout)
     raise SystemExit('Nie doczekalem sie: ' + co.__name__)
 
 
