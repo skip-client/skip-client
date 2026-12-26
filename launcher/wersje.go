@@ -14,15 +14,18 @@ import (
 	"time"
 )
 
-// Wersje gry. Skip Client dziala na jednej i ta korzysta ze zwyklego .minecraft.
+// Wersje gry. Glowna korzysta ze zwyklego .minecraft.
 // Kazda inna ma swoj folder (swiaty, ustawienia, mody), bo starsza gra potrafi zepsuc swiat i ustawienia z nowszej.
 
 const WersjaSkipa = "1.21.11"
 
+// Na te wersje sa jary Skip Clienta w wydaniu na GitHubie. 1.8.9 ma osobnego Fabrica (Legacy Fabric) i osobne mody.
+const WersjaStara = "1.8.9"
+
 var (
 	wersjaTeraz atomic.Value
 	dobraWersja = regexp.MustCompile(`^\d{1,2}(\.\d{1,2}){1,2}$`)
-	polecaneGry = []string{WersjaSkipa, "26.4.1", "1.20.1", "1.8.9"}
+	polecaneGry = []string{WersjaSkipa, "26.4.1", "1.20.1", WersjaStara}
 )
 
 func Gra() string {
@@ -32,18 +35,21 @@ func Gra() string {
 	return WersjaSkipa
 }
 
-func zeSkipem() bool { return Gra() == WersjaSkipa }
+func glowna() bool               { return Gra() == WersjaSkipa }
+func stara() bool                { return Gra() == WersjaStara }
+func maSkipa(wersja string) bool { return slices.Contains(polecaneGry, wersja) }
+func zeSkipem() bool             { return maSkipa(Gra()) }
 
 // idWersji: nasza wersja z Fabricem w folderze versions.
 func idWersji() string {
-	if zeSkipem() {
+	if glowna() {
 		return "skip-client-" + WersjaSkipa
 	}
 	return "skip-fabric-" + Gra()
 }
 
 func kluczProfilu() string {
-	if zeSkipem() {
+	if glowna() {
 		return "skip-client"
 	}
 	return "skip-gra-" + Gra()
@@ -55,7 +61,7 @@ func nasz(profil string) bool {
 
 // gra to folder, w ktorym dziala wybrana wersja.
 func (s *Silnik) gra() string {
-	if zeSkipem() {
+	if glowna() {
 		return s.mc
 	}
 	return filepath.Join(s.mc, folderLaunchera, "wersje", Gra())
@@ -142,7 +148,7 @@ func (s *Silnik) Wersje(ctx context.Context) ([]WersjaDoWyboru, error) {
 	}
 	l := []WersjaDoWyboru{}
 	dodaj := func(id string, polecana bool) {
-		l = append(l, WersjaDoWyboru{id, id == WersjaSkipa, slices.Contains(w.Fabric, id), istnieje(s.wGrze("versions/" + id + "/" + id + ".jar")), polecana})
+		l = append(l, WersjaDoWyboru{id, maSkipa(id), maSkipa(id) || slices.Contains(w.Fabric, id), istnieje(s.wGrze("versions/" + id + "/" + id + ".jar")), polecana})
 	}
 	polecane := slices.Clone(polecaneGry)
 	if !slices.Contains(polecane, w.Gry[0]) { // zawsze widac najnowsza
@@ -166,7 +172,7 @@ func (s *Silnik) WybierzWersje(ctx context.Context, id string) error {
 	if !dobraWersja.MatchString(id) {
 		return blad("brak", errors.New("zla wersja: "+id))
 	}
-	fabric := id == WersjaSkipa
+	fabric := maSkipa(id)
 	if !fabric {
 		w, err := s.wezSpis(ctx)
 		if err != nil {
@@ -209,8 +215,11 @@ func (s *Silnik) fabric() bool {
 
 // przygotujFolder: nowa wersja dostaje liste serwerow, a nowsza od naszej takze ustawienia. Starsza by ich nie zrozumiala.
 func (s *Silnik) przygotujFolder() error {
-	if zeSkipem() {
+	if glowna() {
 		return nil
+	}
+	if zeSkipem() {
+		s.skopiujSkipa()
 	}
 	nowy := !istnieje(s.gra())
 	if err := os.MkdirAll(s.gra(), 0o755); err != nil {
@@ -229,4 +238,37 @@ func (s *Silnik) przygotujFolder() error {
 		}
 	}
 	return nil
+}
+
+// skopiujSkipa: za pierwszym razem ustawienia Skip Clienta sa takie same jak na glownej wersji. Muzyki nie kopiujemy, bo potrafi zajac kilka GB.
+func (s *Silnik) skopiujSkipa() {
+	cel := filepath.Join(s.gra(), "config", "skip-client.properties")
+	b, err := os.ReadFile(filepath.Join(s.mc, "config", "skip-client.properties"))
+	if err != nil || istnieje(cel) {
+		return
+	}
+	skad := filepath.Join(s.mc, "skip-client")
+	_ = filepath.WalkDir(skad, func(p string, d os.DirEntry, err error) error {
+		if err != nil {
+			return nil
+		}
+		n, _ := filepath.Rel(skad, p)
+		if d.IsDir() {
+			if n == "music" {
+				return filepath.SkipDir
+			}
+			return nil
+		}
+		i, err := d.Info()
+		if err != nil || !i.Mode().IsRegular() || i.Size() > 20<<20 || n == "czas.txt" || n == "wejdz.txt" || istnieje(filepath.Join(s.gra(), "skip-client", n)) {
+			return nil
+		}
+		if t, err := os.ReadFile(p); err == nil {
+			_ = zapiszBajty(filepath.Join(s.gra(), "skip-client", n), t)
+		}
+		return nil
+	})
+	if err := zapiszBajty(cel, b); err != nil {
+		log.Println("kopia ustawien Skip Clienta:", err)
+	}
 }

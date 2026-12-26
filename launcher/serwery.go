@@ -90,7 +90,7 @@ func (s *Silnik) wejdz(adres string) error {
 	if !zeSkipem() {
 		return nil // karteczke czyta Skip Client
 	}
-	p := filepath.Join(s.mc, "skip-client", "wejdz.txt")
+	p := filepath.Join(s.gra(), "skip-client", "wejdz.txt")
 	if adres == "" {
 		os.Remove(p)
 		return nil

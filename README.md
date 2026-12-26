@@ -1,9 +1,9 @@
-# Skip Client (Minecraft 1.21.11, Fabric)
+# Skip Client (Fabric: 1.21.11, 26.4.1, 1.20.1 i 1.8.9)
 
 Pobieranie: **https://skip-client.vercel.app**
 
-- **Windows 10 i 11**: Skip Launcher. Klikasz Graj, a on pobiera Minecrafta 1.21.11, Fabrica, moda i dodatki i otwiera zwykly launcher Minecrafta z gotowym profilem. Wlaczysz nim tez inne wersje (np. 26.4.1, 1.20.1, 1.8.9), ale bez Skip Clienta, bo ten jest tylko na 1.21.11. Ma mody, paczki i shadery z Modrinth, serwery na zywo, screeny, motywy, kopie ustawien i pomoc po crashu. Kod i opis sa w folderze `launcher`.
-- **Linux, macOS albo recznie**: paczka `skip-client-...-mods.zip` z [Releases](../../releases), trzy jary do folderu `mods`.
+- **Windows 10 i 11**: Skip Launcher. Wybierasz wersje (1.21.11, 26.4.1, 1.20.1 albo 1.8.9), klikasz Graj, a on pobiera gre, Fabrica, moda i dodatki i otwiera zwykly launcher Minecrafta z gotowym profilem. Ma mody, paczki i shadery z Modrinth, serwery na zywo, screeny, motywy, kopie ustawien i pomoc po crashu. Kod i opis sa w folderze `launcher`.
+- **Linux, macOS albo recznie**: paczka `skip-client-...-mods.zip` z [Releases](../../releases), trzy jary do folderu `mods`. To zestaw na 1.21.11, na inne wersje gry jest osobny jar `skip-client-mc<wersja>-...`.
 
 ## Strona z pobieraniem
 Folder `strona` to gotowa strona. Po kazdym udanym buildzie GitHub wrzuca jara i paczke zip (Skip Client, Fabric API, ViaFabricPlus) do **Releases**, a strona sama pokazuje najnowsze wydanie.
@@ -30,7 +30,16 @@ Potrzebna Java 25 (JDK).
 Gotowy jar: `gradlew build`, plik laduje w `build/libs/`.
 
 ## Instalacja jara
-Fabric Loader dla 1.21.11, a do folderu `mods` dwa pliki: Fabric API i jar Skip Client.
+Fabric Loader dla Twojej wersji gry, a do folderu `mods` dwa pliki: Fabric API i jar Skip Client na te wersje. Na 1.8.9 zamiast Fabrica jest [Legacy Fabric](https://legacyfabric.net), bez zadnego API.
+
+## Inne wersje Minecrafta
+Kod jest jeden, w `src`. Folder `wersje` ma dla kazdej innej wersji gry tylko roznice:
+
+- `zamiany.txt` - nazwy, ktore gra zmienila, `java` i `zasoby` - pliki, ktore musza byc inne, `pomin.txt` - te, ktorych tam nie ma,
+- caly kontakt z gra idzie przez paczke `com.skipclient.client.mc`, wiec modul napisany raz dziala wszedzie,
+- 1.8.9 to Legacy Fabric i Java 8. Kod jest pisany w Javie 21, a na koncu JvmDowngrader przerabia jara na Jave 8.
+
+Budowanie: `gradle build` w folderze wersji (1.8.9 potrzebuje Gradle 9.4). Probe w prawdziwej grze robi `wersje.yml`: wypchnij galaz `proba-wersje`, zrzuty laduja w `proba-wersja-...`. Gotowe jary doklada do wydania `build.yml`.
 
 ## Klawisze
 | Klawisz | Co robi |
@@ -94,7 +103,7 @@ Microsoft i Mojang wpuszczaja tylko zgloszone aplikacje, wiec przycisk **Add Mic
 Menu, Settings: English (US), Polski, Deutsch, Espanol. Auto bierze jezyk z Minecrafta. Nazwy modulow sa wszedzie takie same, zeby configi pasowaly do siebie.
 
 ## Inne wersje serwerow
-Robi to osobny mod [ViaFabricPlus](https://modrinth.com/mod/viafabricplus) (jest w folderze `mods` z GitHuba). Wersje wybierasz przyciskiem na ekranie startowym albo w Settings.
+Robi to osobny mod [ViaFabricPlus](https://modrinth.com/mod/viafabricplus) (jest w folderze `mods` z GitHuba). Wersje wybierasz przyciskiem na ekranie startowym albo w Settings. Na 1.8.9 takiego moda nie ma.
 
 ## Kosmetyki online
 Zeby inni gracze ze Skip Client widzieli Twoje kosmetyki i ikone przy nicku (a Ty ich), potrzebny jest maly serwer. Jest gotowy w folderze `server` i dziala za darmo na Cloudflare:

@@ -18,7 +18,7 @@ import (
 )
 
 const (
-	WersjaLaunchera = "2.2.0"
+	WersjaLaunchera = "2.3.0"
 	RepoModa        = "skip-client/skip-client"
 	folderLaunchera = "skip-launcher"
 )
@@ -34,6 +34,7 @@ type Dodatek struct {
 	Domyslny bool      `json:"-"`
 	Wymaga   string    `json:"wymaga,omitempty"`
 	Dociaga  string    `json:"-"` // potrzebny mod, ktorego gracz nie musi widziec
+	Stary    bool      `json:"-"` // tylko na 1.8.9, a reszta wszedzie poza nia
 }
 
 var fabricAPI = Dodatek{ID: "fabric-api", Nazwa: "Fabric API"}
@@ -44,6 +45,7 @@ var katalog = []Dodatek{
 	{ID: "ferrite-core", Nazwa: "FerriteCore", Grupa: "fps", Domyslny: true, Opis: [2]string{"Gra zajmuje mniej pamięci RAM.", "The game uses less RAM."}},
 	{ID: "entityculling", Nazwa: "Entity Culling", Grupa: "fps", Domyslny: true, Opis: [2]string{"Nie rysuje mobów i skrzyń, których nie widać.", "Skips mobs and chests you cannot see."}},
 	{ID: "immediatelyfast", Nazwa: "ImmediatelyFast", Grupa: "fps", Domyslny: true, Opis: [2]string{"Szybszy HUD, tekst i cząsteczki.", "Faster HUD, text and particles."}},
+	{ID: "phosphor-legacy", Nazwa: "Phosphor", Grupa: "fps", Domyslny: true, Stary: true, Opis: [2]string{"Szybsze liczenie światła w świecie.", "Faster world lighting."}},
 	{ID: "iris", Nazwa: "Iris", Grupa: "wyglad", Wymaga: "sodium", Opis: [2]string{"Shadery. Włącza też Sodium.", "Shaders. Turns Sodium on too."}},
 	{ID: "viafabricplus", Nazwa: "ViaFabricPlus", Grupa: "gra", Domyslny: true, Opis: [2]string{"Wejdziesz na serwery w innych wersjach.", "Join servers on other versions."}},
 	{ID: "simple-voice-chat", Nazwa: "Simple Voice Chat", Grupa: "gra", Opis: [2]string{"Rozmowy głosowe na serwerach, które to mają.", "Voice chat on servers that support it."}},
@@ -88,7 +90,7 @@ type Stan struct {
 	Nowa         string            `json:"nowa"`  // wersja w sieci
 	Wersje       map[string]string `json:"wersje"`
 	Gra          string            `json:"gra"`
-	ZeSkipem     bool              `json:"zeSkipem"` // Skip Client jest tylko na jedna wersje
+	ZeSkipem     bool              `json:"zeSkipem"` // czy na te wersje jest Skip Client
 	Fabric       bool              `json:"fabric"`
 	Gotowa       bool              `json:"gotowa"` // wybrana wersja jest juz na dysku
 	Launcher     string            `json:"launcher"`
@@ -190,10 +192,10 @@ func (s *Silnik) odczytajDysk() {
 			s.stan.Skip = p.Wersja
 		}
 	}
-	s.stan.Gra, s.stan.ZeSkipem, s.stan.Fabric = Gra(), zeSkipem(), zeSkipem() || s.stan.Ust.Fabric
-	s.stan.Gotowa = s.stan.Skip != ""
-	if !zeSkipem() {
-		s.stan.Gotowa = istnieje(s.wGrze("versions/"+Gra()+"/"+Gra()+".jar")) && (!s.stan.Fabric || istnieje(s.wGrze("versions/"+idWersji()+"/"+idWersji()+".json")))
+	s.stan.Gra, s.stan.ZeSkipem, s.stan.Fabric, s.stan.Dodatki = Gra(), zeSkipem(), zeSkipem() || s.stan.Ust.Fabric, dodatkiGry()
+	s.stan.Gotowa = s.stan.Skip != "" || !zeSkipem()
+	if !glowna() {
+		s.stan.Gotowa = s.stan.Gotowa && istnieje(s.wGrze("versions/"+Gra()+"/"+Gra()+".jar")) && (!s.stan.Fabric || istnieje(s.wGrze("versions/"+idWersji()+"/"+idWersji()+".json")))
 	}
 	s.stan.NaStale = s.maSkrot()
 	s.stan.Czas, s.stan.Serwer = s.zGry()
@@ -201,7 +203,7 @@ func (s *Silnik) odczytajDysk() {
 
 // zGry czyta to, co Skip Client zapisal po graniu: ile czasu i na jakim serwerze.
 func (s *Silnik) zGry() (czas int, serwer string) {
-	b, _ := os.ReadFile(filepath.Join(s.mc, "skip-client", "czas.txt"))
+	b, _ := os.ReadFile(filepath.Join(s.gra(), "skip-client", "czas.txt"))
 	for _, l := range strings.Split(string(b), "\n") {
 		k, v, _ := strings.Cut(strings.TrimSpace(l), "=")
 		switch k {
@@ -548,11 +550,23 @@ func (s *Silnik) Usun() bool {
 	})
 }
 
+// dodatkiGry: to z katalogu, co jest na wybrana wersje.
+func dodatkiGry() (l []Dodatek) {
+	for _, d := range katalog {
+		if d.Stary == stara() {
+			l = append(l, d)
+		}
+	}
+	return
+}
+
 func (s *Silnik) wybrane() (d []Dodatek, id []string) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	d = append(d, fabricAPI)
-	for _, k := range katalog {
+	if !stara() { // Skip Client na 1.8.9 ma wszystko w sobie
+		d = append(d, fabricAPI)
+	}
+	for _, k := range dodatkiGry() {
 		if s.stan.Ust.Dodatki[k.ID] {
 			d, id = append(d, k), append(id, k.ID)
 			if k.Dociaga != "" {
@@ -580,7 +594,7 @@ func (s *Silnik) zainstaluj(ctx context.Context, dokladnie bool) error {
 
 func (s *Silnik) zainstalujMody(ctx context.Context) error {
 	if !s.fabric() {
-		return nil // np. 1.8.9: sam Minecraft
+		return nil // sam Minecraft
 	}
 	mods := s.folder("mods")
 	for _, f := range []string{mods, s.folder("moje")} {
@@ -708,6 +722,9 @@ func (s *Silnik) sprawdzSiec(ctx context.Context, wybrane []Dodatek) ([]Plik, st
 	return append(pliki, reszta...), loader, nil
 }
 
+// Sciezki sa wzgledem folderu gry, wiec spacje i polskie litery w nazwie konta nic nie psuja.
+var folderyModow = []string{"-Dfabric.modsFolder=" + folderLaunchera + "/mods", "-Dfabric.addMods=" + folderLaunchera + "/moje"}
+
 // wersjaFabric zapisuje wlasna wersje gry: Fabric, ktory czyta mody z naszego folderu, a nie ze zwyklego mods.
 func (s *Silnik) wersjaFabric(ctx context.Context) (string, error) {
 	var l []struct {
@@ -716,7 +733,11 @@ func (s *Silnik) wersjaFabric(ctx context.Context) (string, error) {
 			Stable  bool   `json:"stable"`
 		} `json:"loader"`
 	}
-	baza := adresFabric + "/v2/versions/loader/" + Gra()
+	baza := adresFabric
+	if stara() {
+		baza = adresStary
+	}
+	baza += "/v2/versions/loader/" + Gra()
 	if err := pobierzJSON(ctx, baza, &l); err != nil {
 		return "", err
 	}
@@ -738,14 +759,18 @@ func (s *Silnik) wersjaFabric(ctx context.Context) (string, error) {
 		return "", blad("serwer", errors.New("dziwna odpowiedz Fabrica"))
 	}
 	w["id"] = idWersji()
-	arg, _ := w["arguments"].(map[string]any)
-	if arg == nil {
-		arg = map[string]any{}
+	if !stara() { // tak stara gra nie zna jeszcze "arguments", wiec tam foldery ida w profilu
+		arg, _ := w["arguments"].(map[string]any)
+		if arg == nil {
+			arg = map[string]any{}
+		}
+		jvm, _ := arg["jvm"].([]any)
+		for _, f := range folderyModow {
+			jvm = append(jvm, f)
+		}
+		arg["jvm"] = jvm
+		w["arguments"] = arg
 	}
-	jvm, _ := arg["jvm"].([]any)
-	// Sciezki sa wzgledem folderu gry, wiec spacje i polskie litery w nazwie konta nic nie psuja.
-	arg["jvm"] = append(jvm, "-Dfabric.modsFolder="+folderLaunchera+"/mods", "-Dfabric.addMods="+folderLaunchera+"/moje")
-	w["arguments"] = arg
 	if err := zapisz(filepath.Join(s.mc, "versions", idWersji(), idWersji()+".json"), w); err != nil {
 		return "", blad("zapis", err)
 	}
@@ -776,8 +801,14 @@ func (s *Silnik) profil(naProbe bool) (nowy bool, err error) {
 		// jak domyslne w launcherze, tylko z wybrana pamiecia
 		"javaArgs": "-Xmx" + strconv.Itoa(ram) + "G -XX:+UnlockExperimentalVMOptions -XX:+UseG1GC -XX:G1NewSizePercent=20 -XX:G1ReservePercent=20 -XX:MaxGCPauseMillis=50 -XX:G1HeapRegionSize=32M",
 	}
-	if !zeSkipem() {
+	if !glowna() {
 		p["name"], p["gameDir"] = "Minecraft "+Gra(), s.gra()
+		if zeSkipem() {
+			p["name"] = "Skip Client " + Gra()
+		}
+		if stara() {
+			p["javaArgs"] = p["javaArgs"].(string) + " " + strings.Join(folderyModow, " ")
+		}
 		if !s.fabric() {
 			p["lastVersionId"] = Gra()
 		}

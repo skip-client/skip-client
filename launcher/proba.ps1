@@ -49,8 +49,9 @@ foreach ($w in '26.4.1', '1.20.1', '1.8.9') {
   "{""nazwa"":""$w""}" | Set-Content -Encoding utf8NoBOM w.json; $o = curl.exe -s -X POST "${u}api/wersja" --data-binary '@w.json' | ConvertFrom-Json
   if (-not $o.ok) { throw "Wersja $w odrzucona: $($o.blad) $($o.szczegol)" }
   $czas = Get-Date; $s = Graj; $m = @(Get-ChildItem "$mc\skip-launcher\wersje\$w\skip-launcher\mods" -ErrorAction SilentlyContinue)
-  "$w`: fabric $($s.fabric), modow $($m.Count), $([int]((Get-Date) - $czas).TotalSeconds) s, uwagi: $($s.uwagi -join ', ') | $($m.Name -join ' ')" | Tee-Object -Append wyniki/gra.txt
-  if (-not $s.gotowa -or ($s.fabric -and $m.Count -lt 4) -or ($w -eq '1.8.9' -and $s.fabric)) { throw "Cos nie tak z $w" }
+  "$w`: Skip Client $($s.skip), fabric $($s.fabric), modow $($m.Count), $([int]((Get-Date) - $czas).TotalSeconds) s, uwagi: $($s.uwagi -join ', ') | $($m.Name -join ' ')" | Tee-Object -Append wyniki/gra.txt
+  if (-not $s.gotowa -or -not $s.fabric -or -not $s.skip -or -not ($m.Name -like "skip-client-mc$w-*.jar") -or ($w -ne '1.8.9' -and $m.Count -lt 5)) { throw "Cos nie tak z $w" }
+  Copy-Item "$mc\versions\skip-fabric-$w\skip-fabric-$w.json" wyniki
 }
 Start-Sleep 25; Zdjecie 'minecraft-launcher-3'
 taskkill /im MinecraftLauncher.exe | Out-Null; Start-Sleep 5

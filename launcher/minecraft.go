@@ -24,7 +24,7 @@ var (
 	adresZasobow     = "https://resources.download.minecraft.net/"
 	adresInstalatora = "https://launcher.mojang.com/download/MinecraftInstaller.msi"
 	zrodlaMojang     = []string{"https://piston-meta.mojang.com/", "https://piston-data.mojang.com/", "https://launchermeta.mojang.com/", "https://launcher.mojang.com/",
-		"https://libraries.minecraft.net/", "https://resources.download.minecraft.net/", "https://maven.fabricmc.net/"}
+		"https://libraries.minecraft.net/", "https://resources.download.minecraft.net/", "https://maven.fabricmc.net/", "https://maven.legacyfabric.net/"}
 )
 
 // PlikGry: gdzie ma lezec w .minecraft i skad go wziac.
@@ -174,7 +174,7 @@ func (s *Silnik) sciagnijGry(ctx context.Context, p PlikGry, postep func(int64))
 	return err
 }
 
-// plikiGry: wszystko, czego potrzebuje 1.21.11 z Fabricem.
+// plikiGry: wszystko, czego potrzebuje wybrana wersja z Fabricem.
 func (s *Silnik) plikiGry(ctx context.Context, dokladnie bool) (l []PlikGry, err error) {
 	w, err := s.opisGry(ctx, dokladnie)
 	if err != nil {

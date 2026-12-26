@@ -25,6 +25,7 @@ import (
 // Adresy, z ktorych launcher cokolwiek pobiera. Podmienia je tylko wersja testowa (proba.go).
 var (
 	adresFabric   = "https://meta.fabricmc.net"
+	adresStary    = "https://meta.legacyfabric.net" // Fabric na 1.8.9
 	adresModrinth = "https://api.modrinth.com"
 	adresGithub   = "https://api.github.com"
 	zrodlaPlikow  = []string{"https://cdn.modrinth.com/", "https://github.com/" + RepoModa + "/releases/download/"}
@@ -250,12 +251,16 @@ func najnowszySkip(ctx context.Context) (Plik, [2][]string, error) {
 		return Plik{}, [2][]string{}, err
 	}
 	wersja := strings.TrimPrefix(w.Tag, "v")
+	nazwa := "skip-client-" + wersja + ".jar"
+	if !glowna() {
+		nazwa = "skip-client-mc" + Gra() + "-" + wersja + ".jar"
+	}
 	for _, a := range w.Assets {
-		if a.Name == "skip-client-"+wersja+".jar" && strings.HasPrefix(a.Digest, "sha256:") {
+		if a.Name == nazwa && strings.HasPrefix(a.Digest, "sha256:") {
 			return Plik{"skip-client", "Skip Client", wersja, a.Name, a.URL, a.Digest, a.Size}, zmianyZOpisu(w.Opis), nil
 		}
 	}
-	return Plik{}, [2][]string{}, blad("brak", errors.New("w wydaniu "+w.Tag+" nie ma jara"))
+	return Plik{}, [2][]string{}, blad("brak", errors.New("w wydaniu "+w.Tag+" nie ma pliku "+nazwa))
 }
 
 // zmianyZOpisu wyciaga z opisu wydania listy "Co nowego" i "What's new".
@@ -307,7 +312,7 @@ type wersjaModrinth struct {
 func (w wersjaModrinth) pasuje() bool { return w.pasujeDo("mod") }
 
 func (w wersjaModrinth) pasujeDo(typ string) bool {
-	return slices.Contains(w.Gry, Gra()) && slices.Contains(w.Loadery, loadery[typ][0]) && len(w.Pliki) > 0
+	return slices.Contains(w.Gry, Gra()) && slices.Contains(w.Loadery, loader(typ)) && len(w.Pliki) > 0
 }
 
 func (w wersjaModrinth) plik(tytul string) Plik { return w.plikTypu(tytul, ".jar") }
@@ -328,7 +333,7 @@ func najnowszaModrinth(ctx context.Context, projekt string) (wersjaModrinth, err
 }
 
 func najnowszaTypu(ctx context.Context, projekt, typ string) (wersjaModrinth, error) {
-	q := url.Values{"loaders": {`["` + loadery[typ][0] + `"]`}, "game_versions": {`["` + Gra() + `"]`}}
+	q := url.Values{"loaders": {`["` + loader(typ) + `"]`}, "game_versions": {`["` + Gra() + `"]`}}
 	var l []wersjaModrinth
 	if err := pobierzJSON(ctx, adresModrinth+"/v2/project/"+url.PathEscape(projekt)+"/version?"+q.Encode(), &l); err != nil {
 		return wersjaModrinth{}, err

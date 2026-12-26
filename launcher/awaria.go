@@ -68,7 +68,7 @@ func (s *Silnik) sprawdzAwarie(moje []Moj) *Awaria {
 	p, kiedy := ostatniRaport(s.gra())
 	t := ""
 	if kiedy.After(od) {
-		if t = czytajDo(p, 2<<20); zeSkipem() && !strings.Contains(t, "skip-client") {
+		if t = czytajDo(p, 2<<20); glowna() && !strings.Contains(t, "skip-client") {
 			t = "" // to z innej wersji gry
 		}
 	}

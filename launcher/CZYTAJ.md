@@ -3,7 +3,7 @@
 Maly program na Windowsa 10 i 11 (64-bit). Instaluje Skip Client z dodatkami, zaklada profil w zwyklym launcherze Minecrafta i go otwiera. Nie loguje i nie widzi hasla.
 
 - Mody leza w `.minecraft/skip-launcher/mods`, wlasne mody gracza w `.minecraft/skip-launcher/moje`. Zwykly folder `mods` nie jest ruszany.
-- Na ekranie Graj wybiera sie wersje gry (`wersje.go`). Skip Client jest tylko na 1.21.11 i ta gra w zwyklym `.minecraft`. Kazda inna ma folder `.minecraft/skip-launcher/wersje/<wersja>` i wlasny profil. Gdzie jest Fabric, dochodza mody na FPS, ktore maja te wersje, a np. 1.8.9 to zwykly Minecraft.
+- Na ekranie Graj wybiera sie wersje gry (`wersje.go`). Glowna, 1.21.11, gra w zwyklym `.minecraft`. Kazda inna ma folder `.minecraft/skip-launcher/wersje/<wersja>` i wlasny profil. Na 26.4.1, 1.20.1 i 1.8.9 launcher tez dodaje Skip Clienta (jar `skip-client-mc<wersja>-...` z tego samego wydania), a na pozostalych jest Fabric i mody na FPS albo zwykly Minecraft. 1.8.9 korzysta z Legacy Fabric.
 - Launchera Minecrafta sam z siebie nie instaluje. Gdy go brakuje, po pobraniu gry pokazuje przycisk: bierze wtedy oficjalny instalator z launcher.mojang.com, sprawdza jego podpis (Microsoft) i go uruchamia.
 - Minecrafta 1.21.11 pobiera od Mojangu do zwyklego `.minecraft`, tylko te pliki, ktorych brakuje (`minecraft.go`). Gre wlacza launcher Minecrafta, bo to on sprawdza konto.
 - Skip Client bierze z Releases na GitHubie, reszte z Modrinth, Fabrica z meta.fabricmc.net. Kazdy plik ma sprawdzana sume.

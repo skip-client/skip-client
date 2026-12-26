@@ -49,7 +49,19 @@ type Biblioteka struct {
 }
 
 var koncowki = map[string]string{"mod": ".jar", "resourcepack": ".zip", "shader": ".zip"}
-var loadery = map[string][]string{"mod": {"fabric"}, "resourcepack": {"minecraft"}, "shader": {"iris"}}
+
+// loader: nazwa, pod ktora Modrinth trzyma pliki tego rodzaju na wybrana wersje gry.
+func loader(typ string) string {
+	switch {
+	case typ == "resourcepack":
+		return "minecraft"
+	case typ == "shader":
+		return "iris"
+	case stara():
+		return "legacy-fabric"
+	}
+	return "fabric"
+}
 
 func (b *Biblioteka) folder(typ string) string {
 	switch typ {
@@ -142,7 +154,7 @@ func (b *Biblioteka) Szukaj(ctx context.Context, typ, co string, od int) (any, e
 	}
 	f := [][]string{{"project_type:" + typ}, {"versions:" + Gra()}}
 	if typ != "resourcepack" {
-		f = append(f, []string{"categories:" + loadery[typ][0]})
+		f = append(f, []string{"categories:" + loader(typ)})
 	}
 	if typ == "mod" { // mody tylko na serwer nic by graczowi nie daly
 		f = append(f, []string{"client_side:required", "client_side:optional"})
@@ -521,7 +533,7 @@ func (b *Biblioteka) Sprawdz(ctx context.Context) error {
 			continue
 		}
 		var o map[string]wersjaModrinth
-		if err := zapytajJSON(ctx, adresModrinth+"/v2/version_files/update", map[string]any{"hashes": l, "algorithm": "sha512", "loaders": loadery[typ], "game_versions": []string{Gra()}}, &o); err != nil {
+		if err := zapytajJSON(ctx, adresModrinth+"/v2/version_files/update", map[string]any{"hashes": l, "algorithm": "sha512", "loaders": []string{loader(typ)}, "game_versions": []string{Gra()}}, &o); err != nil {
 			return err
 		}
 		for suma, w := range o {
