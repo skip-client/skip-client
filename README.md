@@ -74,12 +74,12 @@ Menu, Accounts, albo przycisk z nickiem na ekranie startowym. Konto zmieniasz ty
 
 - **Z launchera** - to, na ktorym odpaliles gre. Zawsze mozna do niego wrocic.
 - **Offline** - sam nick. Dziala w trybie jednoosobowym i na serwerach z `online-mode=false`. Na zwykle serwery nim nie wejdziesz.
-- **Microsoft** - drugie konto z kupionym Minecraftem. Logujesz sie w przegladarce, wiec klient nie widzi hasla. Dostep trzyma tylko w pamieci gry, po restarcie logujesz sie od nowa.
+- **Microsoft** (na razie wylaczone, nizej) - drugie konto z kupionym Minecraftem. Logujesz sie w przegladarce, wiec klient nie widzi hasla. Dostep trzyma tylko w pamieci gry, po restarcie logujesz sie od nowa.
 
 W pliku `skip-client/accounts.txt` sa same nicki i numery kont.
 
 ### Logowanie Microsoft
-Microsoft i Mojang wpuszczaja tylko zgloszone aplikacje, wiec przycisk **Add Microsoft** ruszy, gdy klient dostanie wlasny numer:
+Microsoft i Mojang wpuszczaja tylko zgloszone aplikacje, wiec przycisk **Add Microsoft** jest schowany i pojawi sie sam, gdy klient dostanie wlasny numer. Do tego czasu na koncie premium grasz, logujac sie w launcherze Minecrafta.
 
 1. Wejdz na [portal.azure.com](https://portal.azure.com) (darmowe konto, Microsoft moze poprosic o karte do weryfikacji), wyszukaj **App registrations** i kliknij **New registration**.
 2. Nazwa: `Skip Client`. Supported account types: **Personal Microsoft accounts only**. Kliknij **Register**.

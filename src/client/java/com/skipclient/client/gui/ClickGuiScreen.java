@@ -817,7 +817,7 @@ public class ClickGuiScreen extends Screen {
         List<Accounts.Account> all = List.copyOf(Accounts.all());
         header(g, cx, "Accounts", t("Playing as %s", Accounts.active().name));
         boolean busy = Microsoft.busy();
-        button(g, busy ? "Cancel" : "Add Microsoft", cx + cw - 96, y + 16, 96, 18, busy ? Microsoft::cancel : Microsoft::login);
+        if (Microsoft.available()) button(g, busy ? "Cancel" : "Add Microsoft", cx + cw - 96, y + 16, 96, 18, busy ? Microsoft::cancel : Microsoft::login);
         int top = y + 44;
         input(g, "Nick for an offline account...", cx, top, cw - 102);
         button(g, "Add offline", cx + cw - 96, top, 96, 20, this::submit);
