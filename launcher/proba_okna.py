@@ -24,7 +24,13 @@ ps = lambda c: subprocess.run(['powershell', '-NoProfile', '-Command', c], captu
 with sync_playwright() as w:
     for _ in range(60):
         try: b = w.chromium.connect_over_cdp('http://127.0.0.1:9333'); break
-        except Exception: time.sleep(.5)
+        except Exception as e: blad = e; time.sleep(.5)
+    else:
+        print(blad, p.poll(), ps('netstat -ano | Select-String 9333'))
+        print(ps("Get-CimInstance Win32_Process -Filter \"Name='msedgewebview2.exe'\" | ForEach-Object { $_.CommandLine } | Select-Object -First 2"))
+        print(open(dane + '\\log.txt', encoding='utf-8').read() if os.path.exists(dane) else os.listdir(folder))
+        subprocess.run(['powershell', '-NoProfile', '-Command', "Add-Type -AssemblyName System.Windows.Forms,System.Drawing; $b=New-Object System.Drawing.Bitmap 1024,768; [System.Drawing.Graphics]::FromImage($b).CopyFromScreen(0,0,0,0,$b.Size); $b.Save('" + wyniki + "\\okno-start.png')"])
+        raise SystemExit('okno nie odpowiada')
     g = b.contexts[0].pages[0]
     konsola = []
     g.on('pageerror', lambda e: konsola.append(str(e))); g.on('console', lambda m: konsola.append(m.text) if m.type == 'error' else None)
