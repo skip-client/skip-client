@@ -45,6 +45,6 @@ jobs:
         run: |
           mkdir -p wyniki && cp proba.log wyniki/ && ls -la proba-mody > wyniki/mody.txt
           for d in screenshots crash-reports logs; do cp -r "build/run/proba/$d" wyniki/ 2>/dev/null || true; done
-          cd wyniki && git init -q -b wyniki && git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          cd wyniki && echo '{"git":{"deploymentEnabled":false}}' > vercel.json && git init -q -b wyniki && git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
           git add -A && git commit -qm "Wyniki proby ${{ github.run_number }}, ${{ matrix.nazwa }}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "wyniki:proba-wyniki-${{ matrix.nazwa }}"

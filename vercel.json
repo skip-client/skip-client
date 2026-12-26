@@ -3,5 +3,11 @@
 	"framework": null,
 	"installCommand": "",
 	"buildCommand": "sh strona/vercel.sh",
-	"outputDirectory": "_site"
+	"outputDirectory": "_site",
+	"git": {
+		"deploymentEnabled": {
+			"proba": false,
+			"proba-*": false
+		}
+	}
 }
