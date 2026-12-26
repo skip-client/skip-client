@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Skip Client</title>
-<meta name="claude:search" content="Download page for Skip Client, a free Minecraft PvP client mod for Fabric 1.21.11. Visitors download the jar, dress a rotating 3D blocky character in wings, capes, weapons and pets, look at the in-game menu, follow three install steps and search a list of 181 modules. Pixel sunset look, Polish and English. Similar to a Lunar Client style landing page.">
+<meta name="claude:search" content="Download page for Skip Client, a free Minecraft PvP client mod for Fabric 1.21.11. Visitors download the Windows launcher or the jar, dress a rotating 3D blocky character in wings, capes, weapons and pets, look at the in-game menu, follow three install steps (with the launcher or by hand) and search a list of 181 modules. Pixel sunset look, Polish and English. Similar to a Lunar Client style landing page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Darmowy mod do PvP na Minecraft 1.21.11: 181 modułów, własne menu, muzyka w grze i kosmetyki.">
 <meta property="og:title" content="Skip Client">
@@ -48,7 +48,7 @@ nav button{min-width:48px;min-height:44px;background:rgba(27,20,64,.65);clip-pat
 h1{font-size:clamp(76px,10.4vw,150px);line-height:.8}
 .dwa .opis{font-size:clamp(17px,1.5vw,20px);margin:22px 0 28px;max-width:44ch}
 .rzad{display:flex;flex-wrap:wrap;gap:14px}
-#stan{margin-top:20px;font-weight:500}#stan+p{color:var(--cichy);font-size:15px;max-width:54ch}
+#stan{margin-top:20px;font-weight:500}#stan+p{color:var(--cichy);font-size:15px;max-width:54ch}#stan+p a{display:inline-block;padding:3px 0;color:var(--jasny);text-underline-offset:4px}
 @media(max-width:640px){nav a:not(.znak){display:none}.guzik{flex:1 1 220px}}
 @media(max-width:820px){.dwa{grid-template-columns:minmax(0,1fr);padding:22px 0 90px;min-height:0}}
 
@@ -81,11 +81,11 @@ h1{font-size:clamp(76px,10.4vw,150px);line-height:.8}
 			<h1>Skip Client</h1>
 			<p class="opis" data-en="A free PvP mod for Minecraft 1.21.11 with 181 modules, its own menu, music in game and cosmetics. Try a few on right here.">Darmowy mod do PvP na Minecraft 1.21.11: 181 modułów, własne menu, muzyka w grze i kosmetyki. Kilka przymierzysz od razu tutaj.</p>
 			<div class="rzad">
-				<a class="guzik" data-plik="jar" href="#gora" data-en="Download the jar">Pobierz jara</a>
-				<a class="guzik drugi" data-plik="zip" href="#gora" data-en="Pack with Fabric API">Paczka z Fabric API</a>
+				<a class="guzik" id="exe" data-plik="exe" href="#gora" data-en="Launcher for Windows" hidden>Launcher na Windowsa</a>
+				<a class="guzik drugi" id="jar" data-plik="jar" href="#gora" data-en="Download the jar">Pobierz jara</a>
 			</div>
 			<p id="stan" role="status"></p>
-			<p id="dopisek" data-en="The jar on its own also needs Fabric API. The pack already has it.">Do samego jara potrzebujesz jeszcze Fabric API. W paczce już jest.</p>
+			<p id="dopisek"><span id="samo" data-en="The launcher installs Fabric and the mods for you. " hidden>Launcher sam instaluje Fabrica i mody. </span><span data-en="The jar on its own also needs Fabric API, which is already in the ">Do samego jara potrzebujesz jeszcze Fabric API, jest już </span><a data-plik="zip" href="#gora" data-en="full pack">w paczce</a>.</p>
 		</div>
 		<div class="szafa">
 			<div class="scena" id="scena" tabindex="0" role="img" aria-label="Postać w kosmetykach Skip Client. Obracasz strzałkami w lewo i w prawo."><canvas id="postac"></canvas></div>
@@ -119,7 +119,8 @@ kbd{display:inline-block;min-width:44px;text-align:center;padding:9px 14px 14px;
 			<button role="tab" data-img="hud"><strong>HUD</strong><span data-en="FPS, CPS, keystrokes, compass, armor and dozens more, each where you want it.">FPS, CPS, klawisze, kompas, zbroja i dziesiątki innych, każdy tam, gdzie chcesz.</span></button>
 			<button role="tab" data-img="kosmetyki"><strong data-en="Cosmetics">Kosmetyki</strong><span data-en="Wings, capes, hats, pets and weapon skins, with your own sky above.">Skrzydła, peleryny, czapki, zwierzaki i skiny broni, a nad tym własne niebo.</span></button>
 			<button role="tab" data-img="muzyka"><strong data-en="Music">Muzyka</strong><span data-en="Your MP3s, radio, Spotify and YouTube, controlled from the game.">Twoje MP3, radio, Spotify i YouTube, sterowane z gry.</span></button>
-			<button role="tab" data-img="start"><strong data-en="Main screen">Ekran startowy</strong><span data-en="Its own sky and a button to your last server.">Własne niebo i przycisk do ostatniego serwera.</span></button>
+			<button role="tab" data-img="launcher" id="kartal" hidden><strong>Launcher</strong><span data-en="One Play button and a list of add-ons to tick.">Jeden przycisk Graj i lista dodatków do zaznaczenia.</span></button>
+			<button role="tab" data-img="start"><strong data-en="Main screen">Ekran startowy</strong><span data-en="Its own sky, your last server and a quick account switch.">Własne niebo, ostatni serwer i szybka zmiana konta.</span></button>
 		</div>
 		<div class="rama" role="tabpanel"><img id="okno" src="img/menu-pl.webp" width="1600" height="900" alt="Menu Skip Client"></div>
 	</div>
@@ -139,8 +140,8 @@ kbd{display:inline-block;min-width:44px;text-align:center;padding:9px 14px 14px;
 .kroki li{display:grid;grid-template-rows:auto auto 1fr;gap:12px;align-content:start}
 .kroki .nr{font:400 131px/.8 Jersey,sans-serif;color:#d4691c}.kroki h3{font-size:33px}
 .kroki .guzik{background:var(--noc);color:var(--jasny);box-shadow:inset 0 -6px 0 #0c0824;font-size:19px;margin-top:18px}.kroki .guzik:hover{background:var(--sliwka)}.kroki .guzik:focus-visible{outline-color:var(--lod)}
-.kroki kbd{background:var(--noc);color:var(--jasny);box-shadow:inset 0 -6px 0 #0c0824}.sciezka{margin-top:22px;display:grid;gap:8px}.sciezka .chip{background:rgba(27,20,64,.14);color:var(--noc)}.sciezka .chip[aria-pressed=true]{background:var(--noc);color:var(--jasny)}
-.sciezka .chip:focus-visible{outline-color:var(--roz)!important}
+.kroki kbd{background:var(--noc);color:var(--jasny);box-shadow:inset 0 -6px 0 #0c0824}.sciezka{margin-top:22px;display:grid;gap:8px}.instal .chip{background:rgba(27,20,64,.14);color:var(--noc)}.instal .chip[aria-pressed=true]{background:var(--noc);color:var(--jasny)}
+.instal .chip:focus-visible{outline-color:var(--roz)!important}
 .sciezka code{display:block;padding:14px 16px;background:var(--noc);color:var(--jasny);clip-path:var(--naroza);font:15px/1.45 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .instal :focus-visible{outline-color:var(--roz)}
 @media(max-width:900px){.kroki{grid-template-columns:minmax(0,1fr)}.kroki li{grid-template-columns:84px minmax(0,1fr);grid-template-rows:auto auto;column-gap:16px}.kroki .nr{grid-row:1/3;font-size:92px}.kroki li>*:not(.nr){grid-column:2}}
@@ -149,7 +150,18 @@ kbd{display:inline-block;min-width:44px;text-align:center;padding:9px 14px 14px;
 <div class="schodki" style="background:var(--slonce)"></div>
 <section class="instal" id="instalacja"><div class="w">
 	<h2 data-en="Three steps to install">Instalacja w trzech krokach</h2>
-	<ol class="kroki">
+	<div class="rzad" id="sposoby" style="gap:8px;margin-top:26px" hidden></div>
+	<ol class="kroki" id="kroki-exe" hidden>
+		<li><span class="nr" aria-hidden="true">1</span><h3 data-en="Download the launcher">Pobierz launcher</h3>
+			<div><p data-en="It runs on Windows 10 and 11. If a blue window says that Windows protected your PC, click More info, then Run anyway.">Działa na Windowsie 10 i 11. Gdy wyskoczy niebieskie okno, że system Windows ochronił komputer, kliknij Więcej informacji, potem Uruchom mimo to.</p>
+			<a class="guzik" data-plik="exe" href="#gora" data-en="Download the launcher">Pobierz launcher</a></div></li>
+		<li><span class="nr" aria-hidden="true">2</span><h3 data-en="Click Play">Kliknij Graj</h3>
+			<div><p data-en="It installs Fabric, Skip Client, Sodium and the add-ons you ticked. Your own mods folder stays as it is.">Launcher wgra Fabrica, Skip Client, Sodium i dodatki, które zaznaczysz. Twojego folderu mods nie rusza.</p></div></li>
+		<li><span class="nr" aria-hidden="true">3</span><h3 data-en="Start the game">Włącz grę</h3>
+			<div><p data-en="The regular Minecraft launcher opens with the Skip Client profile already chosen. Press Play there, and in game press this key:">Otworzy się zwykły launcher Minecrafta z wybranym profilem Skip Client. Kliknij w nim Graj, a w grze wciśnij ten klawisz:</p>
+			<p style="margin-top:20px"><kbd data-en="Right Shift">Prawy Shift</kbd></p></div></li>
+	</ol>
+	<ol class="kroki" id="kroki-recznie">
 		<li><span class="nr" aria-hidden="true">1</span><h3 data-en="Install Fabric">Zainstaluj Fabric</h3>
 			<div><p data-en="Open the installer, choose version 1.21.11 and click Install. Run the plain game once before that if you never played this version.">Odpal instalator, wybierz wersję 1.21.11 i kliknij Install. Jeśli nie grałeś jeszcze na tej wersji, włącz ją najpierw raz bez modów.</p>
 			<a class="guzik" href="https://fabricmc.net/use/installer/" data-en="Go to fabricmc.net">Otwórz fabricmc.net</a></div></li>
@@ -201,8 +213,11 @@ footer{background:#120c2e;padding:44px 0 60px;color:var(--cichy);font-size:15px}
 		<details><summary data-en="Can I get banned?">Czy mogę dostać bana?</summary><p data-en="The mod does not play for you, but every server has its own rules. Check the list of allowed mods before you join, and turn off what a server does not accept.">Mod nie gra za Ciebie, ale każdy serwer ma swoje zasady. Zanim wejdziesz, sprawdź listę dozwolonych modów i wyłącz to, czego serwer nie akceptuje.</p></details>
 		<details><summary data-en="Will other players see my cosmetics?">Czy inni zobaczą moje kosmetyki?</summary><p id="online" data-en="For now only you see them. Once the Skip Online server is up, other Skip Client players will see them too.">Na razie widzisz je tylko Ty. Gdy ruszy serwer Skip Online, zobaczą je też inni gracze ze Skip Client.</p></details>
 		<details><summary data-en="My server runs another version">Mój serwer jest na innej wersji</summary><p data-en="Use ViaFabricPlus, which comes in the pack. You pick the server version in Skip Client, under Settings.">Użyj ViaFabricPlus, jest w paczce. Wersję serwera wybierasz w Skip Client, w Ustawieniach.</p></details>
-		<details><summary data-en="How do I know the file is safe?">Skąd mam wiedzieć, że plik jest bezpieczny?</summary><p data-en="GitHub builds the jar straight from the code and puts it here, nobody uploads it by hand.">Jar buduje GitHub prosto z kodu i sam go tu wstawia, nikt nie wrzuca go ręcznie.</p><p id="suma" hidden></p></details>
-		<details><summary data-en="The game does not start">Gra się nie włącza</summary><p data-en="Check three things: the launcher runs the Fabric 1.21.11 profile, Fabric API is in the mods folder, and there is only one Skip Client jar in it. If it still fails, report it and attach latest.log from the logs folder.">Sprawdź trzy rzeczy: czy launcher odpala profil Fabric 1.21.11, czy w folderze mods jest Fabric API i czy leży tam tylko jeden jar Skip Client. Jak dalej nic, zgłoś błąd i dołącz plik latest.log z folderu logs.</p><p id="zglos" hidden></p></details>
+		<details data-exe hidden><summary data-en="Why does Windows warn me about the launcher?">Czemu Windows ostrzega przed launcherem?</summary><p data-en="Windows shows that blue window for every new program without a paid signature. Click More info, then Run anyway. If you would rather not run an exe, install the pack by hand.">Windows pokazuje to niebieskie okno przy każdym nowym programie bez płatnego podpisu. Kliknij Więcej informacji, potem Uruchom mimo to. Jeśli wolisz nie uruchamiać exe, wgraj paczkę ręcznie.</p></details>
+		<details data-exe hidden><summary data-en="Does the launcher see my password?">Czy launcher widzi moje hasło?</summary><p data-en="No. You sign in to the regular Minecraft launcher as always. Skip Launcher only installs the mods and adds a profile there.">Nie. Logujesz się jak zawsze w zwykłym launcherze Minecrafta. Skip Launcher tylko wgrywa mody i dodaje w nim profil.</p></details>
+		<details><summary data-en="Can I switch accounts in game?">Czy mogę zmieniać konta w grze?</summary><p id="konta" data-en="Yes, on the Accounts page in the menu. For now you add offline accounts there, which work in singleplayer and on servers in offline mode. Signing in with Microsoft comes later, so pick your premium account in the Minecraft launcher.">Tak, na stronie Konta w menu. Na razie dodasz tam konta offline, które działają w trybie jednoosobowym i na serwerach w trybie offline. Logowanie Microsoft dojdzie później, więc konto premium wybierasz w launcherze Minecrafta.</p></details>
+		<details><summary data-en="How do I know the files are safe?">Skąd mam wiedzieć, że pliki są bezpieczne?</summary><p data-en="GitHub builds the jar and the launcher straight from the code and puts them here, nobody uploads them by hand.">Jara i launcher buduje GitHub prosto z kodu i sam je tu wstawia, nikt nie wrzuca ich ręcznie.</p><p id="suma" hidden></p></details>
+		<details><summary data-en="The game does not start">Gra się nie włącza</summary><p data-en="With Skip Launcher, open Settings there and click Repair. If you installed by hand, check that the Minecraft launcher runs the Fabric 1.21.11 profile, Fabric API is in the mods folder, and there is only one Skip Client jar in it. If it still fails, report it and attach latest.log from the logs folder.">Masz Skip Launcher? Wejdź w nim w Ustawienia i kliknij Napraw. Przy ręcznej instalacji sprawdź, czy launcher Minecrafta odpala profil Fabric 1.21.11, czy w folderze mods jest Fabric API i czy leży tam tylko jeden jar Skip Client. Jak dalej nic, zgłoś błąd i dołącz plik latest.log z folderu logs.</p><p id="zglos" hidden></p></details>
 	</div>
 </div></section>
 <footer><div class="w">
@@ -254,7 +269,7 @@ function maluj(t){t/=1000;
 		for(let r=0;r<4;r++){const a=[4,0,2,7][r],o=dl-[9,3,0,5][r];for(let c=a;c<o;c++){const x=X+c,i=(Y+r)*K+x;if(x>=0&&x<K&&!maska[i]&&baza[i]>5.2){const v=baza[i]+(r<2?2.3:1.5);piks[i]=PAL[v<1?1:v>10?10:v|0]}}}}
 	g2.putImageData(obraz,0,0)}
 let widac=true,ost=0;const oko=new IntersectionObserver(e=>widac=e[0].isIntersecting);oko.observe(niebo);
-const roz=new ResizeObserver(rozmiar);roz.observe(niebo);
+const roz=new ResizeObserver(rozmiar);roz.observe(niebo);roz.observe($('napis'));
 
 /* ---------- postac: maly renderer WebGL, 1 jednostka = 1 piksel skina ---------- */
 const mul=(a,b)=>{const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)for(let k=0;k<4;k++)o[c*4+r]+=a[k*4+r]*b[c*4+k];return o};
@@ -333,32 +348,42 @@ if(!gotuj())gl0.replaceWith(el('img',{id:'postac',src:'img/postac.webp',alt:''})
 gl0.addEventListener('webglcontextlost',e=>e.preventDefault());gl0.addEventListener('webglcontextrestored',gotuj);
 requestAnimationFrame(klatka);
 
-/* ---------- pobieranie: jar i paczka z najnowszego wydania na GitHubie, repo.json robi vercel.sh ---------- */
+/* ---------- pobieranie: jar, paczka i launcher z wydan na GitHubie, repo.json robi vercel.sh ---------- */
+const okienka=/Windows/.test(navigator.userAgent);let sposob=okienka?'exe':'recznie';
 function stan(){
-	const s=$('stan');s.textContent=wersja?T(`Wersja ${wersja.wersja}, ${mb(wersja.jarB)}, z ${data()}.`,`Version ${wersja.wersja}, ${mb(wersja.jarB)}, from ${data()}.`):'Minecraft 1.21.11, Fabric';
+	const l=wersja&&wersja.exe;$('stan').textContent=wersja?T(`Wersja ${wersja.wersja} z ${data()}. `,`Version ${wersja.wersja} from ${data()}. `)+(l?`Launcher ${mb(wersja.exeB)}, jar`:'Jar')+` ${mb(wersja.jarB)}.`:'Minecraft 1.21.11, Fabric';
 	if(repo){const git='https://github.com/'+repo;$('kod').hidden=false;$('kod').href=git;$('zglos').hidden=false;$('zglos').replaceChildren(el('a',{href:git+'/issues',textContent:T('Zgłoś błąd na GitHubie','Report it on GitHub')}))}
+	for(const e of[$('exe'),$('samo'),$('kartal'),$('sposoby'),...document.querySelectorAll('[data-exe]')])e.hidden=!l;
+	const pierwszy=l&&okienka?'exe':'jar';$('exe').classList.toggle('drugi',pierwszy!=='exe');$('jar').classList.toggle('drugi',pierwszy!=='jar');$('exe').style.order=pierwszy==='exe'?0:1;
+	$('kroki-exe').hidden=!l||sposob!=='exe';$('kroki-recznie').hidden=!$('kroki-exe').hidden;
+	$('sposoby').replaceChildren(...[['exe',T('Z launcherem','With the launcher')],['recznie',T('Ręcznie','By hand')]].map(([k,n],i)=>el('button',{className:'chip',textContent:n,'aria-pressed':sposob===k,onclick(){sposob=k;stan();$('sposoby').children[i].focus()}})));
 	if(!wersja){if(zapas)document.querySelectorAll('[data-plik]').forEach(a=>a.href=zapas);return}
-	document.querySelectorAll('[data-plik]').forEach(a=>a.href=wersja[a.dataset.plik]);
-	if(!wersja.mody.includes('fabric-api'))document.querySelectorAll('[data-plik=zip]').forEach(a=>{a.href='https://modrinth.com/mod/fabric-api';a.textContent=T('Fabric API z Modrinth','Fabric API on Modrinth');$('dopisek').textContent=T('Do jara potrzebujesz jeszcze Fabric API.','The jar also needs Fabric API.')});
-	$('suma').hidden=!wersja.sha256;$('suma').replaceChildren('SHA-256: ',el('code',{textContent:wersja.sha256}));
-	if(wersja.online)$('online').textContent=T('Tak, ci, którzy też grają na Skip Client. Wyłączysz to modułem Skip Online.','Yes, those who also play on Skip Client. The Skip Online module turns it off.')}
+	document.querySelectorAll('[data-plik]').forEach(a=>a.href=wersja[a.dataset.plik]||wersja.jar);
+	$('suma').hidden=!wersja.sha256;$('suma').replaceChildren('SHA-256, jar: ',el('code',{textContent:wersja.sha256}),...(wersja.exeS?[el('br'),'SHA-256, launcher: ',el('code',{textContent:wersja.exeS})]:[]));
+	if(wersja.online)$('online').textContent=T('Tak, ci, którzy też grają na Skip Client. Wyłączysz to modułem Skip Online.','Yes, those who also play on Skip Client. The Skip Online module turns it off.');
+	if(wersja.microsoft)$('konta').textContent=T('Tak, na stronie Konta w menu. Dodasz tam konto Microsoft, logując się w przeglądarce, albo konto offline, które działa w trybie jednoosobowym i na serwerach w trybie offline.','Yes, on the Accounts page in the menu. Add a Microsoft account by signing in through your browser, or an offline one, which works in singleplayer and on servers in offline mode.')}
 const mb=b=>(b/1048576).toLocaleString(en?'en-US':'pl-PL',{maximumFractionDigits:1})+' MB';
 const data=()=>new Date(wersja.data).toLocaleDateString(en?'en-US':'pl-PL',{day:'numeric',month:'long',year:'numeric'});
 document.querySelectorAll('[data-plik]').forEach(a=>a.addEventListener('click',e=>{if(wersja||zapas)return;e.preventDefault();$('stan').textContent=T('Pliku jeszcze tu nie ma. Pojawi się sam po pierwszym udanym buildzie na GitHubie.','The file is not here yet. It appears by itself after the first successful build on GitHub.');$('stan').scrollIntoView({block:'center'})}));
 (async()=>{
 	const o=await fetch('repo.json',{cache:'no-cache'});if(!o.ok)return;const n=(await o.json()).repo;if(!/^[\w.-]+\/[\w.-]+$/.test(n))return;repo=n;
-	try{const w=await fetch(`https://api.github.com/repos/${repo}/releases/latest`);
-		if(w.ok){const j=await w.json(),plik=k=>j.assets.find(a=>k.test(a.name)&&a.browser_download_url.startsWith('https://github.com/')),jar=plik(/^skip-client-.*\.jar$/),zip=plik(/-mods\.zip$/);let d={};
-			try{d=JSON.parse(j.body.match(/<!--skip (\{.*\}) -->/)[1])}catch{}
-			if(jar)wersja={wersja:j.tag_name.replace(/^v/,''),jar:jar.browser_download_url,jarB:jar.size,zip:zip?zip.browser_download_url:'',data:jar.updated_at,sha256:d.sha256||'',mody:zip?d.mody||['fabric-api']:[],online:!!d.online}}
-		else if(w.status!==404)zapas=`https://github.com/${repo}/releases/latest`}
-	catch{zapas=`https://github.com/${repo}/releases/latest`}
+	const nr=t=>t.split('.').map(Number),nowsze=(a,b)=>{for(let i=0;i<3;i++)if((b[i]||0)!==(a[i]||0))return(b[i]||0)-(a[i]||0);return 0};
+	try{const w=await fetch(`https://api.github.com/repos/${repo}/releases?per_page=50`);
+		if(w.ok){const wyd=(await w.json()).filter(j=>!j.draft&&!j.prerelease),
+			plik=(j,k)=>j.assets.find(a=>k.test(a.name)&&a.browser_download_url.startsWith('https://github.com/')),
+			naj=(t,k)=>wyd.filter(j=>t.test(j.tag_name)&&plik(j,k)).sort((a,b)=>nowsze(nr(a.tag_name.replace(/^\D+/,'')),nr(b.tag_name.replace(/^\D+/,''))))[0],
+			j=naj(/^v\d/,/^skip-client-.*\.jar$/),l=naj(/^launcher-v\d/,/^Skip-Launcher\.exe$/);
+			if(j){const jar=plik(j,/^skip-client-.*\.jar$/),zip=plik(j,/-mods\.zip$/),exe=l&&plik(l,/\.exe$/);let d={};
+				try{d=JSON.parse(j.body.match(/<!--skip (\{.*\}) -->/)[1])}catch{}
+				wersja={wersja:j.tag_name.slice(1),jar:jar.browser_download_url,jarB:jar.size,zip:zip?zip.browser_download_url:'',exe:exe?exe.browser_download_url:'',exeB:exe?exe.size:0,exeS:exe&&exe.digest?exe.digest.replace('sha256:',''):'',data:jar.updated_at,sha256:d.sha256||'',online:!!d.online,microsoft:!!d.microsoft}}}
+		else if(w.status!==404)zapas=`https://github.com/${repo}/releases`}
+	catch{zapas=`https://github.com/${repo}/releases`}
 	stan()})().catch(()=>{});
 
 /* ---------- zrzuty menu ---------- */
 const karty=[...$('karty').children];let karta=0;
-function pokaz(n,f){karta=n;karty.forEach((k,i)=>{k.setAttribute('aria-selected',i===n);k.tabIndex=i===n?0:-1});const o=karty[n].dataset.img;$('okno').src=`img/${o==='menu'?'menu-'+T('pl','en'):o}.webp`;$('okno').alt='Skip Client: '+karty[n].querySelector('strong').textContent;if(f)karty[n].focus()}
-karty.forEach((k,i)=>{k.onclick=()=>pokaz(i);k.onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();pokaz((i+d+karty.length)%karty.length,1)}}});
+function pokaz(n,f){karta=n;karty.forEach((k,i)=>{k.setAttribute('aria-selected',i===n);k.tabIndex=i===n?0:-1});const o=karty[n].dataset.img;$('okno').src=`img/${/^(menu|launcher)$/.test(o)?o+'-'+T('pl','en'):o}.webp`;$('okno').alt='Skip Client: '+karty[n].querySelector('strong').textContent;if(f)karty[n].focus()}
+karty.forEach((k,i)=>{k.onclick=()=>pokaz(i);k.onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();let n=i;do n=(n+d+karty.length)%karty.length;while(karty[n].hidden);pokaz(n,1)}}});
 
 /* ---------- folder mods ---------- */
 const SCIEZKI={Windows:'%appdata%\\.minecraft\\mods',Linux:'~/.minecraft/mods',macOS:'~/Library/Application Support/minecraft/mods'};
