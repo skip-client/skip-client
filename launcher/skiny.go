@@ -136,16 +136,28 @@ func skin64(d []byte) ([]byte, error) {
 			lustro(x+12, y+4, 4, 12, nx+12, ny+4)
 		}
 	}
-	for y := 0; y < 32; y++ { // glowa, tulow i konczyny pod spodem sa zawsze pelne
-		for x := 0; x < 64; x++ {
-			if y >= 16 || x < 32 {
-				if c := m.NRGBAAt(x, y); c.A > 0 {
-					c.A = 255
-					m.SetNRGBA(x, y, c)
-				}
+	alfa := func(x0, y0, x1, y1 int, a uint8) {
+		for y := y0; y < y1; y++ {
+			for x := x0; x < x1; x++ {
+				c := m.NRGBAAt(x, y)
+				c.A = a
+				m.SetNRGBA(x, y, c)
 			}
 		}
 	}
+	// Najstarsze skiny (np. Notcha) maja czarne tlo tam, gdzie potem doszla czapka. Gra tez je wtedy wymazuje.
+	if pelne := r.Dy() == 32; pelne {
+		for i := 0; i < 32*32 && pelne; i++ {
+			pelne = m.NRGBAAt(32+i%32, i/32).A >= 128
+		}
+		if pelne {
+			alfa(32, 0, 64, 32, 0)
+		}
+	}
+	// cialo pod spodem jest zawsze pelne
+	alfa(0, 0, 32, 16, 255)
+	alfa(0, 16, 64, 32, 255)
+	alfa(16, 48, 48, 64, 255)
 	var b bytes.Buffer
 	err = png.Encode(&b, m)
 	return b.Bytes(), err
