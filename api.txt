@@ -1,0 +1,325 @@
+=== com.mojang.authlib.minecraft.UserApiService
+NIE MA. Podobne:
+=== com.mojang.authlib.yggdrasil.ProfileResult
+NIE MA. Podobne:
+=== com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService
+public class com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService extends com.mojang.authlib.HttpAuthenticationService {
+  public com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService(java.net.Proxy, java.lang.String);
+  public com.mojang.authlib.UserAuthentication createUserAuthentication(com.mojang.authlib.Agent);
+  public com.mojang.authlib.minecraft.MinecraftSessionService createMinecraftSessionService();
+  public com.mojang.authlib.GameProfileRepository createProfileRepository();
+  protected <T extends com.mojang.authlib.yggdrasil.response.Response> T makeRequest(java.net.URL, java.lang.Object, java.lang.Class<T>) throws com.mojang.authlib.exceptions.AuthenticationException;
+  public java.lang.String getClientToken();
+}
+=== com.mojang.blaze3d.buffers.GpuBuffer
+NIE MA. Podobne:
+=== com.mojang.blaze3d.buffers.Std140Builder
+NIE MA. Podobne:
+=== com.mojang.blaze3d.platform.InputConstants
+NIE MA. Podobne:
+=== com.mojang.blaze3d.platform.NativeImage
+NIE MA. Podobne:
+=== com.mojang.blaze3d.systems.RenderSystem
+NIE MA. Podobne:
+=== com.mojang.blaze3d.textures.FilterMode
+NIE MA. Podobne:
+=== com.mojang.blaze3d.vertex.BufferBuilder
+NIE MA. Podobne:
+net.minecraft.client.render.BufferBuilder
+=== com.mojang.blaze3d.vertex.DefaultVertexFormat
+NIE MA. Podobne:
+=== com.mojang.blaze3d.vertex.PoseStack
+NIE MA. Podobne:
+=== com.mojang.blaze3d.vertex.Tesselator
+NIE MA. Podobne:
+=== com.mojang.blaze3d.vertex.VertexConsumer
+NIE MA. Podobne:
+=== com.mojang.blaze3d.vertex.VertexFormat
+NIE MA. Podobne:
+net.minecraft.client.render.VertexFormat
+=== com.mojang.math.Axis
+NIE MA. Podobne:
+=== net.fabricmc.api.ClientModInitializer
+public interface net.fabricmc.api.ClientModInitializer {
+  public abstract void onInitializeClient();
+}
+=== net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents
+NIE MA. Podobne:
+=== net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
+NIE MA. Podobne:
+=== net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper
+NIE MA. Podobne:
+=== net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents
+NIE MA. Podobne:
+=== net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents
+NIE MA. Podobne:
+=== net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback
+NIE MA. Podobne:
+=== net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback
+NIE MA. Podobne:
+=== net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry
+NIE MA. Podobne:
+=== net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements
+NIE MA. Podobne:
+=== net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents
+NIE MA. Podobne:
+=== net.fabricmc.fabric.api.event.player.AttackEntityCallback
+NIE MA. Podobne:
+=== net.fabricmc.loader.api.FabricLoader
+public interface net.fabricmc.loader.api.FabricLoader {
+  public static net.fabricmc.loader.api.FabricLoader getInstance();
+  public abstract <T> java.util.List<T> getEntrypoints(java.lang.String, java.lang.Class<T>);
+  public abstract <T> java.util.List<net.fabricmc.loader.api.entrypoint.EntrypointContainer<T>> getEntrypointContainers(java.lang.String, java.lang.Class<T>);
+  public abstract <T> void invokeEntrypoints(java.lang.String, java.lang.Class<T>, java.util.function.Consumer<? super T>);
+  public abstract net.fabricmc.loader.api.ObjectShare getObjectShare();
+  public abstract net.fabricmc.loader.api.MappingResolver getMappingResolver();
+  public abstract java.util.Optional<net.fabricmc.loader.api.ModContainer> getModContainer(java.lang.String);
+  public abstract java.util.Collection<net.fabricmc.loader.api.ModContainer> getAllMods();
+  public abstract boolean isModLoaded(java.lang.String);
+  public abstract boolean isDevelopmentEnvironment();
+  public abstract net.fabricmc.api.EnvType getEnvironmentType();
+  public abstract java.lang.String getRawGameVersion();
+  public abstract java.lang.Object getGameInstance();
+  public abstract java.nio.file.Path getGameDir();
+  public abstract java.io.File getGameDirectory();
+  public abstract java.nio.file.Path getConfigDir();
+  public abstract java.io.File getConfigDirectory();
+  public abstract java.lang.String[] getLaunchArguments(boolean);
+}
+=== net.minecraft.client.Camera
+NIE MA. Podobne:
+net.minecraft.client.render.Camera
+=== net.minecraft.client.KeyMapping
+NIE MA. Podobne:
+=== net.minecraft.client.Minecraft
+NIE MA. Podobne:
+=== net.minecraft.client.OptionInstance
+NIE MA. Podobne:
+=== net.minecraft.client.Options
+NIE MA. Podobne:
+=== net.minecraft.client.User
+NIE MA. Podobne:
+com.mojang.authlib.yggdrasil.response.User
+=== net.minecraft.client.gui.GuiGraphics
+NIE MA. Podobne:
+=== net.minecraft.client.gui.components.ChatComponent
+NIE MA. Podobne:
+=== net.minecraft.client.gui.components.PlayerFaceRenderer
+NIE MA. Podobne:
+=== net.minecraft.client.gui.components.PlayerTabOverlay
+NIE MA. Podobne:
+=== net.minecraft.client.gui.screens.ConnectScreen
+NIE MA. Podobne:
+net.minecraft.client.gui.screen.ConnectScreen
+=== net.minecraft.client.gui.screens.Screen
+NIE MA. Podobne:
+net.minecraft.client.gui.screen.Screen
+=== net.minecraft.client.gui.screens.TitleScreen
+NIE MA. Podobne:
+net.minecraft.client.gui.screen.TitleScreen
+=== net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen
+NIE MA. Podobne:
+=== net.minecraft.client.gui.screens.options.OptionsScreen
+NIE MA. Podobne:
+=== net.minecraft.client.gui.screens.social.PlayerSocialManager
+NIE MA. Podobne:
+=== net.minecraft.client.gui.screens.worldselection.SelectWorldScreen
+NIE MA. Podobne:
+net.minecraft.client.gui.screen.world.SelectWorldScreen
+=== net.minecraft.client.input.CharacterEvent
+NIE MA. Podobne:
+=== net.minecraft.client.input.KeyEvent
+NIE MA. Podobne:
+=== net.minecraft.client.input.MouseButtonEvent
+NIE MA. Podobne:
+=== net.minecraft.client.model.player.PlayerModel
+NIE MA. Podobne:
+=== net.minecraft.client.multiplayer.ClientLevel
+NIE MA. Podobne:
+=== net.minecraft.client.multiplayer.ClientPacketListener
+NIE MA. Podobne:
+=== net.minecraft.client.multiplayer.PlayerInfo
+NIE MA. Podobne:
+com.mojang.realmsclient.dto.PlayerInfo
+=== net.minecraft.client.multiplayer.ProfileKeyPairManager
+NIE MA. Podobne:
+=== net.minecraft.client.multiplayer.ServerData
+NIE MA. Podobne:
+=== net.minecraft.client.multiplayer.chat.report.ReportEnvironment
+NIE MA. Podobne:
+=== net.minecraft.client.multiplayer.chat.report.ReportingContext
+NIE MA. Podobne:
+=== net.minecraft.client.multiplayer.resolver.ServerAddress
+NIE MA. Podobne:
+net.minecraft.network.ServerAddress
+=== net.minecraft.client.player.AbstractClientPlayer
+NIE MA. Podobne:
+=== net.minecraft.client.renderer.GameRenderer
+NIE MA. Podobne:
+net.minecraft.client.render.GameRenderer
+=== net.minecraft.client.renderer.ItemInHandRenderer
+NIE MA. Podobne:
+=== net.minecraft.client.renderer.LightTexture
+NIE MA. Podobne:
+=== net.minecraft.client.renderer.MultiBufferSource
+NIE MA. Podobne:
+=== net.minecraft.client.renderer.PostChain
+NIE MA. Podobne:
+=== net.minecraft.client.renderer.PostPass
+NIE MA. Podobne:
+=== net.minecraft.client.renderer.RenderPipelines
+NIE MA. Podobne:
+=== net.minecraft.client.renderer.ScreenEffectRenderer
+NIE MA. Podobne:
+=== net.minecraft.client.renderer.SkyRenderer
+NIE MA. Podobne:
+=== net.minecraft.client.renderer.SubmitNodeCollector
+NIE MA. Podobne:
+=== net.minecraft.client.renderer.entity.EntityRenderer
+NIE MA. Podobne:
+net.minecraft.client.render.entity.EntityRenderer
+=== net.minecraft.client.renderer.entity.LivingEntityRenderer
+NIE MA. Podobne:
+net.minecraft.client.render.entity.LivingEntityRenderer
+=== net.minecraft.client.renderer.entity.RenderLayerParent
+NIE MA. Podobne:
+=== net.minecraft.client.renderer.entity.layers.ItemInHandLayer
+NIE MA. Podobne:
+=== net.minecraft.client.renderer.entity.layers.RenderLayer
+NIE MA. Podobne:
+net.minecraft.client.render.RenderLayer
+=== net.minecraft.client.renderer.entity.player.AvatarRenderer
+NIE MA. Podobne:
+=== net.minecraft.client.renderer.entity.state.ArmedEntityRenderState
+NIE MA. Podobne:
+=== net.minecraft.client.renderer.entity.state.AvatarRenderState
+NIE MA. Podobne:
+=== net.minecraft.client.renderer.item.ItemStackRenderState
+NIE MA. Podobne:
+=== net.minecraft.client.renderer.rendertype.RenderSetup
+NIE MA. Podobne:
+=== net.minecraft.client.renderer.rendertype.RenderType
+NIE MA. Podobne:
+=== net.minecraft.client.renderer.rendertype.RenderTypes
+NIE MA. Podobne:
+=== net.minecraft.client.renderer.texture.DynamicTexture
+NIE MA. Podobne:
+=== net.minecraft.client.renderer.texture.OverlayTexture
+NIE MA. Podobne:
+=== net.minecraft.client.renderer.texture.TextureAtlasSprite
+NIE MA. Podobne:
+=== net.minecraft.client.resources.DefaultPlayerSkin
+NIE MA. Podobne:
+=== net.minecraft.client.resources.sounds.SimpleSoundInstance
+NIE MA. Podobne:
+=== net.minecraft.core.BlockPos
+NIE MA. Podobne:
+net.minecraft.util.math.BlockPos
+=== net.minecraft.core.Direction
+NIE MA. Podobne:
+net.minecraft.util.math.Direction
+=== net.minecraft.core.UUIDUtil
+NIE MA. Podobne:
+=== net.minecraft.core.particles.ParticleOptions
+NIE MA. Podobne:
+=== net.minecraft.core.particles.ParticleTypes
+NIE MA. Podobne:
+=== net.minecraft.network.chat.Component
+NIE MA. Podobne:
+=== net.minecraft.network.chat.FontDescription
+NIE MA. Podobne:
+=== net.minecraft.network.chat.MutableComponent
+NIE MA. Podobne:
+=== net.minecraft.network.protocol.game.ClientboundEntityEventPacket
+NIE MA. Podobne:
+=== net.minecraft.network.protocol.game.ClientboundSoundPacket
+NIE MA. Podobne:
+=== net.minecraft.resources.Identifier
+NIE MA. Podobne:
+net.minecraft.util.Identifier
+=== net.minecraft.server.level.ParticleStatus
+NIE MA. Podobne:
+=== net.minecraft.sounds.SoundEvent
+NIE MA. Podobne:
+=== net.minecraft.sounds.SoundEvents
+NIE MA. Podobne:
+=== net.minecraft.sounds.SoundSource
+NIE MA. Podobne:
+=== net.minecraft.tags.ItemTags
+NIE MA. Podobne:
+=== net.minecraft.world.InteractionHand
+NIE MA. Podobne:
+=== net.minecraft.world.InteractionResult
+NIE MA. Podobne:
+=== net.minecraft.world.effect.MobEffectInstance
+NIE MA. Podobne:
+=== net.minecraft.world.entity.Entity
+NIE MA. Podobne:
+net.minecraft.entity.Entity
+=== net.minecraft.world.entity.EquipmentSlot
+NIE MA. Podobne:
+=== net.minecraft.world.entity.HumanoidArm
+NIE MA. Podobne:
+=== net.minecraft.world.entity.LivingEntity
+NIE MA. Podobne:
+net.minecraft.entity.LivingEntity
+=== net.minecraft.world.entity.item.PrimedTnt
+NIE MA. Podobne:
+=== net.minecraft.world.entity.player.PlayerSkin
+NIE MA. Podobne:
+=== net.minecraft.world.entity.player.ProfileKeyPair
+NIE MA. Podobne:
+=== net.minecraft.world.item.Item
+NIE MA. Podobne:
+net.minecraft.item.Item
+=== net.minecraft.world.item.ItemDisplayContext
+NIE MA. Podobne:
+=== net.minecraft.world.item.ItemStack
+NIE MA. Podobne:
+net.minecraft.item.ItemStack
+=== net.minecraft.world.item.Items
+NIE MA. Podobne:
+net.minecraft.item.Items
+=== net.minecraft.world.level.Level
+NIE MA. Podobne:
+org.spongepowered.asm.logging.Level
+=== net.minecraft.world.level.LightLayer
+NIE MA. Podobne:
+=== net.minecraft.world.level.MoonPhase
+NIE MA. Podobne:
+=== net.minecraft.world.phys.AABB
+NIE MA. Podobne:
+=== net.minecraft.world.phys.BlockHitResult
+NIE MA. Podobne:
+net.minecraft.util.hit.BlockHitResult
+=== net.minecraft.world.phys.EntityHitResult
+NIE MA. Podobne:
+=== net.minecraft.world.phys.HitResult
+NIE MA. Podobne:
+=== org.joml.Matrix4f
+NIE MA. Podobne:
+net.minecraft.client.util.math.Matrix4f
+org.lwjgl.util.vector.Matrix4f
+=== net.minecraft.client.renderer.state.CameraRenderState
+NIE MA. Podobne:
+=== net.minecraft.client.Camera
+NIE MA. Podobne:
+net.minecraft.client.render.Camera
+=== net.minecraft.client.gui.Gui
+NIE MA. Podobne:
+=== net.minecraft.client.gui.Font
+NIE MA. Podobne:
+=== net.minecraft.client.renderer.LevelRenderer
+NIE MA. Podobne:
+=== net.minecraft.client.player.LocalPlayer
+NIE MA. Podobne:
+=== net.minecraft.client.Window
+NIE MA. Podobne:
+net.minecraft.client.util.Window
+=== com.mojang.blaze3d.platform.Window
+NIE MA. Podobne:
+net.minecraft.client.util.Window
+=== net.minecraft.client.MouseHandler
+NIE MA. Podobne:
+=== net.minecraft.client.multiplayer.MultiPlayerGameMode
+NIE MA. Podobne:
