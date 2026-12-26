@@ -34,10 +34,15 @@ with sync_playwright() as w:
     g = b.contexts[0].pages[0]
     konsola = []
     g.on('pageerror', lambda e: konsola.append(str(e))); g.on('console', lambda m: konsola.append(m.text) if m.type == 'error' else None)
+    def czekaj(js, sek=30): # bez wait_for_function, bo strona nie pozwala na eval
+        for _ in range(sek * 4):
+            if g.evaluate(js): return
+            g.wait_for_timeout(250)
+        raise AssertionError('nie doczekalem sie: ' + js)
     zdj = lambda n: (g.wait_for_timeout(500), g.screenshot(path=f'{wyniki}/okno-{n}.png'))
     karta = lambda i: g.click(f'#karty button:nth-child({i})')
     moje = lambda: json.loads(g.evaluate("wez('moje').then(JSON.stringify)"))
-    g.wait_for_function("typeof gotowe!=='undefined'&&gotowe"); g.wait_for_timeout(2500)
+    czekaj("typeof gotowe!=='undefined'&&gotowe"); g.wait_for_timeout(2500)
 
     def dodaj(typ, szukaj):
         g.click(f'[data-w={typ}]'); g.fill('#szukaj', szukaj); g.wait_for_timeout(2500)
@@ -53,8 +58,8 @@ with sync_playwright() as w:
     n = dodaj('shader', 'complementary'); ok('shader', any(x['typ'] == 'shader' and x['wlaczony'] for x in moje()) and g.evaluate('stan.ust.dodatki.iris'), moje())
     g.click('[data-w=moje]'); g.wait_for_timeout(2500); zdj('moje')
 
-    karta(5); g.fill('#nick', 'Notch'); g.click('#wezSkin'); g.wait_for_function("stan.ust.nick==='Notch'", timeout=30000); ok('skin z Mojangu', True)
-    g.click('#naStale'); g.wait_for_function('stan.naStale', timeout=20000)
+    karta(5); g.fill('#nick', 'Notch'); g.click('#wezSkin'); czekaj("stan.ust.nick==='Notch'", 30); ok('skin z Mojangu', True)
+    g.click('#naStale'); czekaj('stan.naStale', 20)
     lnk = ps("$s=(New-Object -ComObject WScript.Shell).CreateShortcut([Environment]::GetFolderPath('Desktop')+'\\Skip Launcher.lnk'); $s.TargetPath")
     ok('skrot na pulpicie', lnk.endswith('SkipLauncher\\Skip-Launcher.exe'), lnk)
     ok('skrot w menu Start', ps("Test-Path ([Environment]::GetFolderPath('Programs')+'\\Skip Launcher.lnk')") == 'True')
@@ -69,7 +74,7 @@ with sync_playwright() as w:
     g.wait_for_timeout(9000); zdj('serwery'); print('serwery:', [t.replace('\n', ' | ') for t in g.locator('.serw').all_inner_texts()])
     karta(1); zdj('graj')
     ok('skroty do serwerow', g.locator('.chip').count() >= 1)
-    g.locator('.chip').first.click(); g.wait_for_function("['blad','odpalone'].includes(stan.etap)", timeout=180000); zdj('po-graj')
+    g.locator('.chip').first.click(); czekaj("['blad','odpalone'].includes(stan.etap)", 180); zdj('po-graj')
     ok('zainstalowane', g.evaluate('stan.blad') == 'start' and len(os.listdir(mc + '\\skip-launcher\\mods')) > 8, g.evaluate('stan.blad+" "+stan.szczegol'), os.listdir(mc + '\\skip-launcher\\mods'))
     ok('karteczka dla gry', open(mc + '\\skip-client\\wejdz.txt').read().startswith('mc.hypixel.net\n'))
     for m in ('aurora', 'nether'): g.evaluate(f"api('ustaw',{{motyw:'{m}'}})"); zdj('motyw-' + m)
