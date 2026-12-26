@@ -6,6 +6,7 @@ import com.skipclient.client.SkipClientClient;
 import com.skipclient.client.Via;
 import com.skipclient.client.gui.ClickGuiScreen;
 import com.skipclient.client.gui.MainMenuScreen;
+import com.skipclient.client.module.HudWidget;
 import com.skipclient.client.module.Module;
 import com.skipclient.client.module.Setting;
 import com.skipclient.client.sky.SkyboxManager;
@@ -216,6 +217,43 @@ public class Proba implements FabricClientGameTest {
                 foto("preset-" + p.toLowerCase(java.util.Locale.ROOT).replaceAll("[^a-z0-9]+", "-"));
             });
 
+            faza("zrzuty na strone", () -> {
+                c.runOnClient(mc -> {
+                    Config.reset();
+                    mc.options.guiScale().set(2);
+                    mc.gui.getChat().clearMessages(false);
+                });
+                c.getInput().resizeWindow(1600, 900);
+                ustaw(false, "Main Menu", "Notifications");
+                for (String x : new String[]{"clear @a", "effect clear @a", "kill @e[type=!player]", "item replace entity @a weapon.mainhand with diamond_sword", "item replace entity @a armor.head with netherite_helmet",
+                        "item replace entity @a armor.chest with netherite_chestplate", "item replace entity @a armor.legs with netherite_leggings", "item replace entity @a armor.feet with netherite_boots",
+                        "item replace entity @a hotbar.1 with golden_apple 16", "item replace entity @a hotbar.2 with ender_pearl 16", "item replace entity @a hotbar.3 with totem_of_undying",
+                        "effect give @a speed 600 1 true", "effect give @a strength 600 1 true", "gamemode survival @a", "tp @a 0 -60 0 0 -18"}) swiat.getServer().runCommand(x);
+                c.runOnClient(mc -> { Lang.index = 2; SkyboxManager.selected = "Aurora"; });
+                ustaw(true, "Custom Skybox", "World Time", "Compass", "Armor", "Potions", "CPS", "Ping", "Combo", "Item Counter", "Weapon Skins", "Wings", "Cape", "Halo");
+                c.runOnClient(mc -> { for (Module m : wszystkie) if (m.isEnabled() && m instanceof HudWidget w) w.settle(); mc.gui.getChat().clearMessages(false); });
+                c.waitTicks(260);
+                foto("strona-hud");
+                menu(5);
+                foto("strona-menu-pl");
+                zakladka(2);
+                menu(7);
+                foto("strona-muzyka");
+                zakladka(0);
+                c.runOnClient(mc -> Lang.index = 1);
+                menu(5);
+                foto("strona-menu-en");
+                c.setScreen(() -> null);
+                c.runOnClient(mc -> { Lang.index = 2; SkyboxManager.selected = "Sunset"; mc.options.hideGui = true; mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); });
+                swiat.getServer().runCommand("clear @a armor");
+                for (String x : new String[]{"head", "chest", "legs", "feet"}) swiat.getServer().runCommand("item replace entity @a armor." + x + " with air");
+                swiat.getServer().runCommand("tp @a 0 -60 0 0 4");
+                c.waitTicks(40);
+                foto("strona-kosmetyki");
+                c.runOnClient(mc -> { mc.options.hideGui = false; mc.options.setCameraType(CameraType.FIRST_PERSON); });
+                swiat.getServer().runCommand("gamemode creative @a");
+            });
+
             faza("wszystko naraz", () -> {
                 c.runOnClient(mc -> { for (Module m : wszystkie) if (!m.name.startsWith("Quick Chat") && !m.name.equals("Next Config") && !m.name.equals("Main Menu")) m.setEnabled(true); });
                 c.waitTicks(40);
@@ -249,6 +287,9 @@ public class Proba implements FabricClientGameTest {
             c.waitTicks(20);
             if (!c.computeOnClient(mc -> mc.screen instanceof MainMenuScreen)) throw new AssertionError("po wyjsciu ze swiata nie ma wlasnego menu");
             foto("po-wyjsciu");
+            c.runOnClient(mc -> { Config.reset(); Lang.index = 2; SkyboxManager.selected = "Galaxy"; });
+            c.waitTicks(20);
+            foto("strona-start");
         });
         ustaw(false, "Main Menu");
         c.setScreen(TitleScreen::new);
