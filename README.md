@@ -14,6 +14,9 @@ Folder `strona` to gotowa strona. Po kazdym udanym buildzie GitHub wrzuca jara i
 
 Teksty zmieniasz w `strona/index.html`: polski jest w srodku znacznika, angielski w `data-en`. Lista modulow jest w `strona/moduly.js`.
 
+## Proba w prawdziwej grze
+W zakladce **Actions** wybierz **proba** i kliknij **Run workflow**. GitHub odpali Minecrafta 1.21.11 z modem w trzech zestawach (sam mod, z ViaFabricPlus, z Sodium i Iris), wlaczy po kolei kazdy modul i zapisze zrzuty ekranu w galeziach `proba-wyniki-...`. Czerwone = cos sie wywala.
+
 ## Na komputerze
 Potrzebna Java 25 (JDK).
 

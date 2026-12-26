@@ -98,9 +98,9 @@ h1{font-size:clamp(76px,10.4vw,150px);line-height:.8}
 <style>
 .menu{padding:70px 0 120px}
 .menu .w>p{margin:16px 0 34px;font-size:19px;color:var(--cichy)}
-.okna{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:start}
-.okna [role=tablist]{display:grid;gap:8px}
-.okna [role=tab]{text-align:left;padding:16px 20px;clip-path:var(--naroza)}
+.okna{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:center}
+.okna [role=tablist]{display:grid;gap:2px}
+.okna [role=tab]{text-align:left;padding:11px 20px;clip-path:var(--naroza)}
 .okna [role=tab] strong{display:block;font:400 27px/1.1 Jersey,sans-serif}.okna [role=tab] span{display:block;margin-top:6px;font-size:16px;line-height:1.45;color:var(--cichy)}
 .okna [role=tab]:hover{background:var(--noc2)}.okna [role=tab]:focus-visible{outline-offset:-8px}
 .okna [aria-selected=true]{background:var(--sliwka)!important}
@@ -117,6 +117,7 @@ kbd{display:inline-block;min-width:44px;text-align:center;padding:9px 14px 14px;
 		<div role="tablist" id="karty">
 			<button role="tab" data-img="menu"><strong>Menu</strong><span data-en="Search, 17 themes and an animated aura behind it.">Wyszukiwarka, 17 motywów i ruszająca się aura w tle.</span></button>
 			<button role="tab" data-img="hud"><strong>HUD</strong><span data-en="FPS, CPS, keystrokes, compass, armor and dozens more, each where you want it.">FPS, CPS, klawisze, kompas, zbroja i dziesiątki innych, każdy tam, gdzie chcesz.</span></button>
+			<button role="tab" data-img="kosmetyki"><strong data-en="Cosmetics">Kosmetyki</strong><span data-en="Wings, capes, hats, pets and weapon skins, with your own sky above.">Skrzydła, peleryny, czapki, zwierzaki i skiny broni, a nad tym własne niebo.</span></button>
 			<button role="tab" data-img="muzyka"><strong data-en="Music">Muzyka</strong><span data-en="Your MP3s, radio, Spotify and YouTube, controlled from the game.">Twoje MP3, radio, Spotify i YouTube, sterowane z gry.</span></button>
 			<button role="tab" data-img="start"><strong data-en="Main screen">Ekran startowy</strong><span data-en="Its own sky and a button to your last server.">Własne niebo i przycisk do ostatniego serwera.</span></button>
 		</div>
