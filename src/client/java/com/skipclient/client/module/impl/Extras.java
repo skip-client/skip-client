@@ -2,13 +2,13 @@ package com.skipclient.client.module.impl;
 
 import com.skipclient.client.Config;
 import com.skipclient.client.Theme;
+import com.skipclient.client.mc.Game;
+import com.skipclient.client.mc.Hooks;
 import com.skipclient.client.module.Module;
 import com.skipclient.client.module.Notifier;
 import com.skipclient.client.module.Setting;
 import com.skipclient.client.util.Sfx;
-import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 import net.minecraft.client.Minecraft;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -45,10 +45,10 @@ public class Extras {
         AutoGG() {
             super("Auto GG", Category.GAMEPLAY, "Pisze gg, gdy skończy się gra");
             listed = false;
-            ClientReceiveMessageEvents.GAME.register((text, overlay) -> {
+            Hooks.serverChat(line -> {
                 long now = System.currentTimeMillis();
-                if (!isEnabled() || overlay || send > 0 || now - last < 30_000) return;
-                String s = text.getString().toLowerCase(Locale.ROOT);
+                if (!isEnabled() || send > 0 || now - last < 30_000) return;
+                String s = line.toLowerCase(Locale.ROOT);
                 for (String w : words.value.toLowerCase(Locale.ROOT).split(",")) if (w.trim().length() > 2 && s.contains(w.trim())) {
                     send = now + Math.round(delay.value * 1000);
                     return;
@@ -75,12 +75,12 @@ public class Extras {
         }
     }
 
-    /** Wiadomosc z godzina albo bez zmian. */
-    public static Component chatTime(Component c) {
-        if (chat == null || !chat.isEnabled() || c == null) return c;
-        String time = LocalTime.now().format(DateTimeFormatter.ofPattern(chat.format.get(), Locale.ENGLISH));
-        return Component.empty().append(Component.literal(time + " ").withStyle(s -> s.withColor(Theme.lerp(Theme.a(), 0xFFFFFF, 0.35f)))).append(c);
+    /** Godzina przed wiadomosc albo null, gdy ma zostac bez zmian. Dokleja ja ChatComponentMixin. */
+    public static String chatTime() {
+        return chat == null || !chat.isEnabled() ? null : LocalTime.now().format(DateTimeFormatter.ofPattern(chat.format.get(), Locale.ENGLISH));
     }
+
+    public static int chatTimeColor() { return Theme.lerp(Theme.a(), 0xFFFFFF, 0.35f); }
 
     static class OwnName extends Module {
         OwnName() {
@@ -90,13 +90,13 @@ public class Extras {
     }
 
     public static boolean ownName(LivingEntity e) {
-        return own != null && own.isEnabled() && e == MC.player && MC.screen == null && !MC.options.hideGui && !MC.options.getCameraType().isFirstPerson();
+        return own != null && own.isEnabled() && e == MC.player && Game.screen() == null && !Game.hudHidden() && !MC.options.getCameraType().isFirstPerson();
     }
 
     static class ToggleSneak extends Module {
         ToggleSneak() { super("Toggle Sneak", Category.GAMEPLAY, "Kucanie bez trzymania, ustaw klawisz"); }
 
-        @Override public void onTick() { if (MC.player != null && MC.screen == null) MC.options.keyShift.setDown(true); }
+        @Override public void onTick() { if (MC.player != null && Game.screen() == null) MC.options.keyShift.setDown(true); }
         @Override protected void onDisable() { MC.options.keyShift.setDown(false); }
     }
 
@@ -201,7 +201,7 @@ public class Extras {
             for (MobEffectInstance e : MC.player.getActiveEffects()) {
                 int s = e.getDuration() / 20;
                 if (e.isInfiniteDuration() || s > left.value || s < 1) continue;
-                String n = e.getEffect().value().getDisplayName().getString();
+                String n = Game.effectName(e);
                 now.add(n);
                 if (!told.contains(n)) warn(n + " " + s + " s", Theme.b());
             }

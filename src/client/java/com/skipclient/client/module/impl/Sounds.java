@@ -1,17 +1,15 @@
 package com.skipclient.client.module.impl;
 
+import com.skipclient.client.mc.Game;
+import com.skipclient.client.mc.Hooks;
+import com.skipclient.client.mc.Opts;
 import com.skipclient.client.module.Module;
 import com.skipclient.client.module.Notifier;
 import com.skipclient.client.module.Setting;
 import com.skipclient.client.music.MusicPlayer;
 import com.skipclient.client.util.Files2;
 import com.skipclient.client.util.Sfx;
-import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -46,16 +44,7 @@ public class Sounds {
     }
 
     public static void play(String name, float volume, float pitch) {
-        SoundEvent s = switch (name) {
-            case "Orb" -> SoundEvents.EXPERIENCE_ORB_PICKUP;
-            case "Level Up" -> SoundEvents.PLAYER_LEVELUP;
-            case "Anvil" -> SoundEvents.ANVIL_HIT;
-            case "Cat" -> SoundEvents.CAT_AMBIENT;
-            case "Arrow" -> SoundEvents.ARROW_HIT_PLAYER;
-            default -> null;
-        };
-        if (s == null) Sfx.play(name, volume, pitch);
-        else if (volume > 0) MC.getSoundManager().play(SimpleSoundInstance.forUI(s, pitch, volume * Sfx.master));
+        if (!Game.sound(name, pitch, volume * Sfx.master)) Sfx.play(name, volume, pitch);
     }
 
     /** Modul z jednym dzwiekiem, glosnoscia i wysokoscia. */
@@ -157,7 +146,7 @@ public class Sounds {
         Miss() {
             super("Miss Sound", "Cichy świst, gdy machniesz w powietrze", "Slash", 20, 1.3);
             HudWidgets.Clicks.LEFT.add(() -> {
-                if (isEnabled() && MC.player != null && MC.screen == null && HudWidgets.aimsAtNothing() && System.currentTimeMillis() - click > 120) {
+                if (isEnabled() && MC.player != null && Game.screen() == null && HudWidgets.aimsAtNothing() && System.currentTimeMillis() - click > 120) {
                     click = System.currentTimeMillis();
                     play(1);
                 }
@@ -201,8 +190,8 @@ public class Sounds {
 
         Mention() {
             super("Mention Sound", "Dźwięk, gdy ktoś napisze Twój nick na czacie", "Pop", 60, 1);
-            ClientReceiveMessageEvents.GAME.register((message, overlay) -> { if (!overlay) check(message.getString()); });
-            ClientReceiveMessageEvents.CHAT.register((message, signed, sender, params, time) -> check(message.getString()));
+            Hooks.serverChat(this::check);
+            Hooks.playerChat(this::check);
         }
 
         private void check(String line) {
@@ -257,8 +246,8 @@ public class Sounds {
 
         @Override
         public void onTick() {
-            boolean active = MC.isWindowActive();
-            var o = MC.options.getSoundSourceOptionInstance(SoundSource.MASTER);
+            boolean active = Game.active();
+            var o = Opts.MASTER_VOLUME;
             if (!active && old == null) {
                 old = o.get();
                 o.set(0.0);
@@ -271,7 +260,7 @@ public class Sounds {
 
         @Override
         protected void onDisable() {
-            if (old != null) MC.options.getSoundSourceOptionInstance(SoundSource.MASTER).set(old);
+            if (old != null) Opts.MASTER_VOLUME.set(old);
             old = null;
             if (paused && !MusicPlayer.INSTANCE.isPlaying()) MusicPlayer.INSTANCE.togglePause();
             paused = false;
@@ -288,14 +277,14 @@ public class Sounds {
 
         @Override
         protected void onEnable() {
-            var o = MC.options.getSoundSourceOptionInstance(SoundSource.MUSIC);
+            var o = Opts.MUSIC_VOLUME;
             old = o.get();
             o.set(0.0);
         }
 
         @Override
         protected void onDisable() {
-            if (old != null) MC.options.getSoundSourceOptionInstance(SoundSource.MUSIC).set(old);
+            if (old != null) Opts.MUSIC_VOLUME.set(old);
             old = null;
         }
     }

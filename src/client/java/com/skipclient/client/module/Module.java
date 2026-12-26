@@ -22,7 +22,7 @@ public abstract class Module {
     public boolean silent = false;
     private final List<Setting> settings = new ArrayList<>();
     private boolean enabled;
-    /** Wlasny klawisz (kod GLFW), 0 = brak. */
+    /** Wlasny klawisz (kod z Keys), 0 = brak. */
     public int key = 0;
     private boolean keyWasDown = false;
 

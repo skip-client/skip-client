@@ -8,7 +8,7 @@ import java.nio.charset.StandardCharsets;
 
 /** Proste zapytania HTTP. Zawsze poza watkiem gry. */
 public class Net {
-    public static final String AGENT = "SkipClient/2.5";
+    public static final String AGENT = "SkipClient/" + com.skipclient.client.SkipClientClient.VERSION;
 
     /** Otwiera adres i idzie za przekierowaniami, takze z http na https. */
     public static HttpURLConnection open(String address, String... headers) throws IOException {

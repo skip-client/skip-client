@@ -1,0 +1,34 @@
+# nazwy, ktore zmienily sie miedzy 1.20.1 a 1.21.11
+\bIdentifier\.fromNamespaceAndPath\( => new ResourceLocation(
+net\.minecraft\.resources\.Identifier\b => net.minecraft.resources.ResourceLocation
+\bIdentifier\b => ResourceLocation
+\.identifier\(\) => .location()
+net\.minecraft\.network\.chat\.FontDescription\b => net.minecraft.resources.ResourceLocation
+new FontDescription\.Resource\( => (
+\bFontDescription\b => ResourceLocation
+net\.minecraft\.client\.gui\.GuiGraphics\b => com.skipclient.client.mc.GuiGraphics
+net\.minecraft\.client\.renderer\.SubmitNodeCollector\b => com.skipclient.client.mc.SubmitNodeCollector
+net\.minecraft\.client\.renderer\.entity\.state\.AvatarRenderState\b => com.skipclient.client.mc.AvatarRenderState
+net\.minecraft\.client\.renderer\.entity\.layers\.RenderLayer\b => com.skipclient.client.mc.RenderLayer
+com\.mojang\.blaze3d\.vertex\.VertexConsumer\b => com.skipclient.client.mc.VertexConsumer
+\bRenderLayer<AvatarRenderState, PlayerModel> => RenderLayer
+RenderLayerParent<AvatarRenderState, PlayerModel> => RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>>
+net\.minecraft\.client\.renderer\.rendertype\.RenderTypes?\b => net.minecraft.client.renderer.RenderType
+\bRenderTypes\b => RenderType
+net\.minecraft\.client\.model\.player\.PlayerModel\b => net.minecraft.client.model.PlayerModel
+net\.minecraft\.world\.entity\.player\.PlayerSkin\b => net.minecraft.resources.ResourceLocation
+\bPlayerSkin\b => ResourceLocation
+getProfile\(\)\.id\(\) => getProfile().getId()
+getProfile\(\)\.name\(\) => getProfile().getName()
+\b(\w+)\.is\(Items\.MACE\) => false
+ParticleTypes\.FIREFLY\b => ParticleTypes.GLOW
+import net\.minecraft\.client\.renderer\.RenderPipelines; => 
+g\.blit\(RenderPipelines\.GUI_TEXTURED, => g.blit(
+g=1\.21\.11&l=fabric => g=1.20.1&l=fabric
+
+[cosmetic/Weapons.java]
+mace = add\((new Setting\.Choice\("Mace Skin", .*\))\); => mace = $1;
+
+[proba/Proba.java]
+mc\.getGameProfile\(\)\.name\(\) => mc.getUser().getName()
+getGameProfile\(\)\.name\(\) => getGameProfile().getName()

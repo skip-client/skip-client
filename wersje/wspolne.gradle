@@ -1,0 +1,88 @@
+// Ten sam kod Skip Clienta (../../src) zlozony pod inna wersje gry:
+//  1. zamiany.txt: proste zmiany nazw, "regex => zamiana", linia po linii. Pod "[mc/Game.java]" sa zmiany tylko w tym pliku
+//  2. java/ i zasoby/: pliki, ktore w tej wersji sa inne w calosci. Maja pierwszenstwo przed wspolnymi
+//  3. pomin.txt: wspolne pliki, ktorych tu nie ma
+def korzen = projectDir.parentFile.parentFile
+def linie = { n -> file(n).exists() ? file(n).readLines('UTF-8').findAll { it.trim() && !it.startsWith('#') } : [] }
+def zamiany = [], gdzie = null
+linie('zamiany.txt').each {
+	if (it ==~ /\[.*\]/) { gdzie = it[1..-2]; return }
+	def p = it.split(' => ', -1)
+	zamiany << [java.util.regex.Pattern.compile(p[0]), p.length > 1 ? p[1] : '', gdzie]
+}
+def pomin = linie('pomin.txt')
+
+def zloz = { String nazwa, List<String> skad, String nakladka, boolean kod = nakladka == 'java' ->
+	tasks.register(nazwa, Sync) {
+		inputs.files(fileTree('.') { include 'zamiany.txt', 'pomin.txt' })
+		def swoje = fileTree(nakladka).matching { include '**/*' }.files.collect { file(nakladka).toPath().relativize(it.toPath()).toString().replace('\\', '/') } as Set
+		skad.each { z ->
+			from("$korzen/$z") {
+				exclude { e -> !e.directory && (e.path in swoje || pomin.any { e.path == it || e.path.startsWith(it + '/') }) }
+				if (kod) eachFile { f ->
+					def r = zamiany.findAll { it[2] == null || f.path.endsWith('/' + it[2]) }
+					f.filter { l -> r.each { x -> l = x[0].matcher(l).replaceAll(x[1]) }; l }
+				}
+			}
+		}
+		from(nakladka)
+		into layout.buildDirectory.dir(nazwa)
+	}
+}
+def java = zloz('zlozJave', ['src/client/java'], 'java')
+def zasoby = zloz('zlozZasoby', ['src/main/resources', 'src/client/resources'], 'zasoby')
+sourceSets.main.java.srcDirs = [java]
+sourceSets.main.resources.srcDirs = [zasoby]
+
+group = 'com.skipclient'
+version = file("$korzen/gradle.properties").readLines().find { it.startsWith('version=') }.substring(8).trim()
+base { archivesName = "skip-client-mc${project.minecraft_version}" }
+processResources {
+	inputs.property 'version', project.version
+	filesMatching('fabric.mod.json') { expand 'version': project.version }
+}
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+	options.compilerArgs += ['-Xmaxerrs', '3000', '-Xlint:-options']
+}
+// Proba w prawdziwej grze, ta sama co dla wersji glownej: gradle -Pproba runProba. proba/ to nakladka na src/gametest/java.
+// Starsze gry nie maja Client GameTest API, wiec w nakladce lezy wlasne, z tymi samymi nazwami. 1.8.9 odpala wersje/odpal.py, tu powstaje tylko jar.
+if (providers.gradleProperty('proba').isPresent()) {
+	def kodProby = zloz('zlozProbe', ['src/gametest/java'], 'proba', true), gametestApi = !file('proba-zasoby').exists()
+	if (gametestApi) fabricApi.configureTests {
+		createSourceSet = true
+		modId = 'skip-client-proba'
+		enableGameTests = false
+		eula = true
+	} else sourceSets.create('gametest') {
+		compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+	}
+	sourceSets.gametest.java.srcDirs = [kodProby]
+	sourceSets.gametest.resources.srcDirs = [gametestApi ? "$korzen/src/gametest/resources" : 'proba-zasoby']
+	def probaJar = tasks.register('probaJar', Jar) {
+		from sourceSets.gametest.output
+		archiveClassifier = 'proba-dev'
+		destinationDirectory = layout.buildDirectory.dir('proba')
+	}
+	def gotowa = !project.ext.has('RemapTask') ? probaJar : tasks.register('remapProbaJar', RemapTask) {
+		inputFile = probaJar.flatMap { it.archiveFile }
+		classpath.from sourceSets.gametest.compileClasspath
+		archiveClassifier = 'proba'
+		addNestedDependencies = false
+		destinationDirectory = layout.buildDirectory.dir('proba')
+	}
+	if (project.ext.has('ProbaTask')) {
+		dependencies {
+			productionRuntimeMods "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+			if (gametestApi) productionRuntimeMods fabricApi.module('fabric-client-gametest-api-v1', fabric_api_version)
+		}
+		tasks.register('runProba', ProbaTask) {
+			mods.from gotowa
+			mods.from fileTree(layout.buildDirectory.dir('mody')) { include '*.jar' }
+			useXVFB = true
+			runDir = layout.buildDirectory.dir('run/proba')
+			if (project.ext.has('javaGry')) javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(javaGry) }
+			jvmArgs.addAll '-Dfabric.client.gametest', '-Dfabric.client.gametest.disableNetworkSynchronizer=true', '-Xmx3G', '-Dsodium.checks.issue2561=false' // Loom bierze nowszy LWJGL, niz lubi stare Sodium, a w launcherze jest wlasciwy
+		}
+	}
+}

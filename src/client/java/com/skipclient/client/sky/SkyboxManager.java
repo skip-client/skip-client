@@ -1,17 +1,9 @@
 package com.skipclient.client.sky;
 
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.textures.FilterMode;
-import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.blaze3d.vertex.VertexFormat;
+import com.skipclient.client.mc.SkyDraw;
 import com.skipclient.client.util.Files2;
 import com.skipclient.client.util.Tex;
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.rendertype.RenderSetup;
-import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.resources.Identifier;
 import org.joml.Matrix4f;
 
@@ -35,7 +27,6 @@ public class SkyboxManager {
         final Identifier full, thumb;
         volatile boolean cube, fullReady, thumbReady, failed;
         private boolean fullAsked, thumbAsked;
-        private RenderType type;
 
         Sky(String name, File file, int nr) {
             this.name = name;
@@ -93,15 +84,6 @@ public class SkyboxManager {
             }
             return fullReady;
         }
-
-        private RenderType type() {
-            if (type == null) {
-                type = RenderType.create("skip_client_sky", RenderSetup.builder(RenderPipelines.END_SKY)
-                        .withTexture("Sampler0", full, () -> RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR))
-                        .createRenderSetup());
-            }
-            return type;
-        }
     }
 
     public static String selected = "Galaxy";
@@ -152,13 +134,11 @@ public class SkyboxManager {
         long now = System.nanoTime();
         if (last != 0) angle = (angle + (now - last) / 1e9f * speed) % 360f;
         last = now;
-        int c = Math.round(255 * brightness);
-        int color = 0xFF000000 | c << 16 | c << 8 | c;
-        Matrix4f m = new Matrix4f().rotateY((float) Math.toRadians(angle));
-        BufferBuilder b = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
-        if (s.cube) cube(b, m, color); else sphere(b, m, color);
-        s.type().draw(b.buildOrThrow());
+        SkyDraw.draw(s.full, s.cube, angle, brightness);
     }
+
+    /** Czworokaty: pozycja, tekstura, kolor. */
+    public static void shape(VertexConsumer b, boolean cube, Matrix4f m, int color) { if (cube) cube(b, m, color); else sphere(b, m, color); }
 
     static void sphere(VertexConsumer b, Matrix4f m, int color) {
         int cols = 48, rows = 24;

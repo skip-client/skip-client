@@ -5,6 +5,7 @@ import com.skipclient.client.Lang;
 import com.skipclient.client.Theme;
 import com.skipclient.client.gui.Draw;
 import com.skipclient.client.gui.Fonts;
+import com.skipclient.client.mc.Game;
 import com.skipclient.client.module.Module;
 import com.skipclient.client.module.Notifier;
 import com.skipclient.client.module.Setting;
@@ -96,11 +97,11 @@ public class Waypoints extends Module {
     }
 
     private static String place() {
-        var server = MC.getSingleplayerServer();
-        return server != null ? "world:" + server.getWorldData().getLevelName().replaceAll("\\s+", " ") : Config.server();
+        String save = Game.save();
+        return save != null ? "world:" + save.replaceAll("\\s+", " ") : Config.server();
     }
 
-    private static String dimension() { return MC.level.dimension().identifier().getPath(); }
+    private static String dimension() { return Game.dimension(); }
 
     /** Punkty z tego miejsca, od najblizszego. */
     public static List<Point> here() {
@@ -154,13 +155,13 @@ public class Waypoints extends Module {
 
     @Override
     public void onRenderUnder(GuiGraphics g) {
-        if (MC.player == null || MC.level == null || MC.options.hideGui) return;
-        var cam = MC.gameRenderer.getMainCamera();
+        if (MC.player == null || MC.level == null || Game.hudHidden()) return;
+        var cam = Game.camera();
         int w = g.guiWidth(), h = g.guiHeight(), margin = 14;
         for (Point p : here()) {
             double d = p.distance();
             if (!p.shown || range.value > 0 && d > range.value) continue;
-            double[] s = project(p.x + 0.5 - cam.position().x, p.y + 1.2 - cam.position().y, p.z + 0.5 - cam.position().z, cam.yRot(), cam.xRot(), Effects.lastFov, w, h);
+            double[] s = project(p.x + 0.5 - cam.x(), p.y + 1.2 - cam.y(), p.z + 0.5 - cam.z(), cam.yaw(), cam.pitch(), Effects.lastFov, w, h);
             boolean out = s[2] < 0 || s[0] < margin || s[0] > w - margin || s[1] < margin || s[1] > h - margin;
             if (out && !edge.value) continue;
             if (out) { // znacznik na krawedzi, w strone punktu

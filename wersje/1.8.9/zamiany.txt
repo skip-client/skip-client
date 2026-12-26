@@ -1,0 +1,39 @@
+# 1.8.9 nie ma nic wspolnego z nowym API, wiec klasy z gry o tych samych nazwach leza w com.skipclient.client.mc.
+# Zostaja tylko te, ktore naprawde sa takie same: Identifier i Screen.
+import net\.minecraft\.client\.renderer\.RenderPipelines; => 
+import net\.minecraft\.client\.renderer\.entity\.RenderLayerParent; => 
+g\.blit\(RenderPipelines\.GUI_TEXTURED, => g.blit(
+\bRenderLayer<AvatarRenderState, PlayerModel> => RenderLayer
+RenderLayerParent<AvatarRenderState, PlayerModel> => net.minecraft.client.render.entity.PlayerEntityRenderer
+\bIdentifier\.fromNamespaceAndPath\( => new Identifier(
+import net\.minecraft\.resources\.Identifier; => import net.minecraft.util.Identifier;
+import net\.minecraft\.world\.entity\.player\.PlayerSkin; => import net.minecraft.util.Identifier;
+\bPlayerSkin\b => Identifier
+import net\.minecraft\.client\.gui\.screens\.(\w+); => import net.minecraft.client.gui.screen.$1;
+\bRenderTypes\b => RenderType
+import net\.minecraft\.(?!util\.Identifier;|client\.gui\.screen\.)[\w.]*?\.?(\w+); => import com.skipclient.client.mc.$1;
+import com\.mojang\.[\w.]*\.(\w+); => import com.skipclient.client.mc.$1;
+net\.minecraft\.client\.Minecraft\.getInstance => com.skipclient.client.mc.Minecraft.getInstance
+# pola, ktore tu sa pod metodami
+\b(MC|mc|this\.minecraft|Minecraft\.getInstance\(\))\.(player|level|options)\b(?!\() => $1.$2()
+\.(xo|yo|zo|hurtTime|fallDistance|experienceLevel|experienceProgress)\b(?!\() => .$1()
+g=1\.21\.11&l=fabric => g=1.8.9&l=fabric
+"Hide Effects",  => 
+
+[impl/HudWidgets.java]
+Items\.TOTEM_OF_UNDYING, Items\.GOLDEN_APPLE => Items.GOLDEN_APPLE
+Items\.END_CRYSTAL,  => 
+"Totems", "Golden Apples" => "Golden Apples"
+"Crystals", "Obsidian" => "Obsidian"
+\(NAMES\[i\], i < 5\) => (NAMES[i], i < 4)
+
+[cosmetic/Weapons.java]
+mace = add\((new Setting\.Choice\("Mace Skin", .*\))\); => mace = $1;
+
+[proba/Proba.java]
+"Totem Pop", "Totem Skin",  => 
+import com\.skipclient\.client\.mc\.UUIDUtil; => 
+UUIDUtil\.createOfflinePlayerUUID\("Proba_123"\) => java.util.UUID.nameUUIDFromBytes("OfflinePlayer:Proba_123".getBytes())
+mc\.getGameProfile\(\)\.name\(\) => mc.getUser().getName()
+getGameProfile\(\)\.name\(\) => getGameProfile().getName()
+mc\.gui\.getChat\(\)\.clearMessages\(false\) => net.minecraft.client.MinecraftClient.getInstance().inGameHud.getChatHud().clear()

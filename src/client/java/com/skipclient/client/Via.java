@@ -11,6 +11,8 @@ import java.lang.reflect.Method;
  * Wywolania przez nazwe, wiec bez tego moda wszystko dziala normalnie.
  */
 public class Via {
+    /** Czy na te wersje gry jest taki mod. */
+    public static final boolean EXISTS = true;
     private static final String PAGE = "https://modrinth.com/mod/viafabricplus/versions?g=1.21.11&l=fabric";
     private static String version = "";
     private static long asked = 0;

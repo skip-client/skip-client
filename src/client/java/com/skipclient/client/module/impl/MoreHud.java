@@ -4,6 +4,7 @@ import com.skipclient.client.SkipClientClient;
 import com.skipclient.client.Theme;
 import com.skipclient.client.gui.Draw;
 import com.skipclient.client.gui.Fonts;
+import com.skipclient.client.mc.Game;
 import com.skipclient.client.module.HudWidget;
 import com.skipclient.client.module.Module;
 import com.skipclient.client.module.Setting;
@@ -13,15 +14,8 @@ import com.skipclient.client.util.Sfx;
 import com.skipclient.client.util.Tex;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.item.PrimedTnt;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LightLayer;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.HitResult;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
@@ -45,30 +39,26 @@ public class MoreHud {
         return List.of(
                 // swiat
                 line("Nether Coords", "Przeliczone na Nether albo z powrotem", 1, 50, () -> {
-                    boolean nether = MC.level.dimension() == Level.NETHER;
+                    boolean nether = Game.dimension().equals("the_nether");
                     double k = nether ? 8 : 0.125;
                     return f("%s %.0f  %.0f", nether ? "Overworld" : "Nether", MC.player.getX() * k, MC.player.getZ() * k);
                 }),
-                line("Dimension", "W jakim wymiarze jesteś", 1, 57, () -> title(MC.level.dimension().identifier().getPath())),
+                line("Dimension", "W jakim wymiarze jesteś", 1, 57, () -> title(Game.dimension())),
                 line("Chunk", "Chunk i miejsce w chunku", 1, 64, () -> {
-                    BlockPos p = MC.player.blockPosition();
-                    return f("Chunk %d %d  [%d %d]", p.getX() >> 4, p.getZ() >> 4, p.getX() & 15, p.getZ() & 15);
+                    int x = (int) Math.floor(MC.player.getX()), z = (int) Math.floor(MC.player.getZ());
+                    return f("Chunk %d %d  [%d %d]", x >> 4, z >> 4, x & 15, z & 15);
                 }),
-                line("Biome", "Nazwa biomu", 99, 71, () -> MC.level.getBiome(MC.player.blockPosition()).unwrapKey().map(k -> title(k.identifier().getPath())).orElse("?")),
-                line("Light Level", "Światło w miejscu, gdzie stoisz", 99, 64, () -> {
-                    BlockPos p = MC.player.blockPosition();
-                    return f("Light %d  Sky %d", MC.level.getBrightness(LightLayer.BLOCK, p), MC.level.getBrightness(LightLayer.SKY, p));
-                }),
+                line("Biome", "Nazwa biomu", 99, 71, () -> title(Game.biome())),
+                line("Light Level", "Światło w miejscu, gdzie stoisz", 99, 64, () -> f("Light %d  Sky %d", Game.light(false), Game.light(true))),
                 line("Day Counter", "Który to dzień świata", 99, 57, () -> "Day " + (Visuals.realTime() / 24000 + 1)),
                 line("World Clock", "Prawdziwa godzina w grze", 99, 50, () -> {
                     long t = (Visuals.realTime() + 6000) % 24000;
                     return f("%02d:%02d ingame", t / 1000, t % 1000 * 60 / 1000);
                 }),
-                line("Weather", "Jaka jest pogoda", 99, 43, () -> MC.level.getThunderLevel(1) > 0.5f ? "Thunder" : MC.level.getRainLevel(1) > 0.2f ? "Rain" : "Clear"),
-                line("Block Info", "Na jaki blok patrzysz", 50, 8, () -> MC.hitResult instanceof BlockHitResult b && b.getType() == HitResult.Type.BLOCK
-                        ? MC.level.getBlockState(b.getBlockPos()).getBlock().getName().getString() : null),
-                line("Entities", "Ile stworzeń jest w pobliżu", 99, 36, () -> MC.level.getEntityCount() + " entities"),
-                line("Players Online", "Ilu graczy jest na serwerze", 50, 15, () -> (MC.getConnection() == null ? 1 : MC.getConnection().getOnlinePlayers().size()) + " online"),
+                line("Weather", "Jaka jest pogoda", 99, 43, () -> Game.thunder() > 0.5f ? "Thunder" : Game.rain() > 0.2f ? "Rain" : "Clear"),
+                line("Block Info", "Na jaki blok patrzysz", 50, 8, Game::aimedBlock),
+                line("Entities", "Ile stworzeń jest w pobliżu", 99, 36, () -> Game.entities() + " entities"),
+                line("Players Online", "Ilu graczy jest na serwerze", 50, 15, () -> Game.players().size() + " online"),
                 line("Last Death", "Gdzie ostatnio zginąłeś", 1, 71, () -> Combat.death == null ? null : f("Death %d %d %d", Combat.death[0], Combat.death[1], Combat.death[2])),
                 line("Odometer", "Ile kratek już przeszedłeś", 1, 78, Odometer::text),
                 // postac
@@ -76,7 +66,7 @@ public class MoreHud {
                 line("Saturation", "Ukryte najedzenie", 62, 86, () -> f("%.1f sat", MC.player.getFoodData().getSaturationLevel())),
                 line("XP Level", "Poziom i postęp", 50, 86, () -> f("%d lvl  %.0f%%", MC.player.experienceLevel, MC.player.experienceProgress * 100)),
                 line("Held Item", "Nazwa, ilość i wytrzymałość", 50, 78, () -> {
-                    ItemStack s = MC.player.getInventory().getSelectedItem();
+                    ItemStack s = Game.held();
                     if (s.isEmpty()) return null;
                     String n = s.getHoverName().getString() + (s.getCount() > 1 ? " x" + s.getCount() : "");
                     return s.isDamageableItem() ? n + "  " + (s.getMaxDamage() - s.getDamageValue()) : n;
@@ -90,9 +80,7 @@ public class MoreHud {
                 }),
                 line("Skip Users", "Ilu graczy na serwerze ma Skip Client", 50, 22, () -> {
                     int n = 1;
-                    if (MC.getConnection() != null) for (var p : MC.getConnection().getOnlinePlayers()) {
-                        if (!p.getProfile().id().equals(MC.player.getUUID()) && Online.look(p.getProfile().id(), p.getProfile().name()) != null) n++;
-                    }
+                    for (Game.Player p : Game.players()) if (!p.id().equals(MC.player.getUUID()) && Online.look(p.id(), p.name()) != null) n++;
                     return n + " on Skip Client";
                 }),
                 line("Nearest Waypoint", "Najbliższy zapisany punkt", 50, 29, () -> {
@@ -101,12 +89,7 @@ public class MoreHud {
                 }),
                 // walka
                 line("TNT Timer", "Za ile wybuchnie najbliższe TNT", 50, 43, () -> {
-                    int fuse = -1;
-                    double best = 20 * 20;
-                    for (Entity e : MC.level.entitiesForRendering()) if (e instanceof PrimedTnt t && e.distanceToSqr(MC.player) < best) {
-                        best = e.distanceToSqr(MC.player);
-                        fuse = t.getFuse();
-                    }
+                    int fuse = Game.tnt(20);
                     return fuse < 0 ? null : f("TNT %.1f s", fuse / 20f);
                 }),
                 new Cooldown(), new Cooldowns(),
@@ -115,7 +98,7 @@ public class MoreHud {
                 line("Totem Pops", "Ile totemów Ci pękło", 62, 92, () -> Combat.pops + " pops"),
                 // sprzet
                 new Lows(), new Cpu(),
-                line("Frame Time", "Milisekundy na klatkę", 14, 1, () -> f("%.1f ms", 1000f / Math.max(1, MC.getFps()))),
+                line("Frame Time", "Milisekundy na klatkę", 14, 1, () -> f("%.1f ms", 1000f / Math.max(1, Game.fps()))),
                 new HudWidgets.Graph("Ping Graph", "Wykres opóźnienia", 25, 95, HudWidgets::ping),
                 new HudWidgets.Graph("CPS Graph", "Wykres klikania", 75, 95, HudWidgets.Clicks::left),
                 new HudWidgets.Graph("Speed Graph", "Wykres prędkości", 75, 80, () -> {
@@ -177,7 +160,7 @@ public class MoreHud {
         }
 
         private void add(List<ItemStack> l, ItemStack s) {
-            if (s.isEmpty() || MC.player.getCooldowns().getCooldownPercent(s, 0) <= 0) return;
+            if (s.isEmpty() || Game.cooldown(s) <= 0) return;
             for (ItemStack x : l) if (x.is(s.getItem())) return;
             l.add(s);
         }
@@ -190,7 +173,7 @@ public class MoreHud {
             int x = 0;
             for (ItemStack s : items()) {
                 g.renderItem(s, x + 1, 0);
-                Draw.bar(g, x + 1, 17, 16, 3, MC.player.getCooldowns().getCooldownPercent(s, 0));
+                Draw.bar(g, x + 1, 17, 16, 3, Game.cooldown(s));
                 x += 18;
             }
             if (x == 0) Fonts.draw(g, "Cooldowns", 4, 6, WHITE, true);
@@ -363,7 +346,7 @@ public class MoreHud {
         CustomText() { this(new Setting.Text("Text", "Skip Client")); }
 
         private CustomText(Setting.Text text) {
-            super("Custom Text", "Dowolny napis na ekranie", 50, 36, () -> text.value.replace("{fps}", String.valueOf(MC.getFps())).replace("{ping}", String.valueOf(HudWidgets.ping()))
+            super("Custom Text", "Dowolny napis na ekranie", 50, 36, () -> text.value.replace("{fps}", String.valueOf(Game.fps())).replace("{ping}", String.valueOf(HudWidgets.ping()))
                     .replace("{name}", MC.player.getName().getString()).replace("{x}", f("%.0f", MC.player.getX())).replace("{y}", f("%.0f", MC.player.getY())).replace("{z}", f("%.0f", MC.player.getZ())));
             add(text);
         }
@@ -375,7 +358,7 @@ public class MoreHud {
 
         Watermark() { super("Watermark", "Logo klienta na ekranie", 0, 0); }
 
-        private String rest() { return info.value ? "  " + MC.getFps() + " fps  " + HudWidgets.ping() + " ms" : ""; }
+        private String rest() { return info.value ? "  " + Game.fps() + " fps  " + HudWidgets.ping() + " ms" : ""; }
 
         @Override public int width() { return Fonts.width(name.value) + Fonts.width(rest()) + 2; }
         @Override public int height() { return 10; }

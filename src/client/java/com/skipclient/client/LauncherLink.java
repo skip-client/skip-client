@@ -1,12 +1,8 @@
 package com.skipclient.client;
 
 import com.skipclient.client.gui.MainMenuScreen;
+import com.skipclient.client.mc.Game;
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.ConnectScreen;
-import net.minecraft.client.gui.screens.TitleScreen;
-import net.minecraft.client.multiplayer.ServerData;
-import net.minecraft.client.multiplayer.resolver.ServerAddress;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -34,15 +30,15 @@ public class LauncherLink {
         }
     }
 
-    static void tick(Minecraft mc) {
+    static void tick() {
         long now = System.nanoTime();
         double d = (now - last) / 1e9;
         last = now;
         if (d < 60) seconds += d; // dluzsza przerwa to uspiony komputer
         if (now - saved > 60_000_000_000L) save();
-        if (!checked && mc.getOverlay() == null && (mc.screen instanceof TitleScreen || mc.screen instanceof MainMenuScreen)) {
+        if (!checked && !Game.loading() && (Game.onTitle() || Game.screen() instanceof MainMenuScreen)) {
             checked = true;
-            join(mc);
+            join();
         }
     }
 
@@ -57,7 +53,7 @@ public class LauncherLink {
     }
 
     /** Wchodzi na serwer wybrany w launcherze. Karteczka znika od razu, wiec nastepne odpalenie jest juz zwykle. */
-    public static boolean join(Minecraft mc) {
+    public static boolean join() {
         try {
             Path f = file("wejdz.txt");
             if (!Files.exists(f)) return false;
@@ -66,7 +62,7 @@ public class LauncherLink {
             String address = l.get(0).trim();
             if (Math.abs(System.currentTimeMillis() - Long.parseLong(l.get(1).trim())) > FRESH) return false;
             if (address.isEmpty() || address.length() > 210 || address.chars().anyMatch(c -> c <= ' ')) return false;
-            ConnectScreen.startConnecting(mc.screen, mc, ServerAddress.parseString(address), new ServerData(address, address, ServerData.Type.OTHER), false, null);
+            Game.connect(Game.screen(), address);
             return true;
         } catch (IOException | RuntimeException e) {
             System.out.println("[Skip Client] wejdz.txt: " + e);

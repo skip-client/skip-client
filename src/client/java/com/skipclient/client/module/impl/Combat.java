@@ -1,10 +1,7 @@
 package com.skipclient.client.module.impl;
 
-import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
+import com.skipclient.client.mc.Hooks;
 import net.minecraft.client.Minecraft;
-import net.minecraft.network.protocol.game.ClientboundEntityEventPacket;
-import net.minecraft.network.protocol.game.ClientboundSoundPacket;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 
@@ -30,14 +27,11 @@ public class Combat {
     private static boolean dead = false;
 
     static void init() {
-        AttackEntityCallback.EVENT.register((player, world, hand, entity, hit) -> {
-            if (world.isClientSide() && player == MC.player) {
-                hits++;
-                target = entity;
-                targetAt = System.currentTimeMillis();
-                HIT.forEach(h -> h.accept(entity));
-            }
-            return InteractionResult.PASS;
+        Hooks.attack(entity -> {
+            hits++;
+            target = entity;
+            targetAt = System.currentTimeMillis();
+            HIT.forEach(h -> h.accept(entity));
         });
     }
 
@@ -65,23 +59,19 @@ public class Combat {
     }
 
     /** true = zajelismy sie tym sami, gra ma juz nic nie robic. */
-    public static boolean entityEvent(ClientboundEntityEventPacket p) {
-        if (MC.level == null || MC.player == null || !MC.isSameThread()) return false;
-        Entity e = p.getEntity(MC.level);
-        if (e == null) return false;
-        if (p.getEventId() == DEATH) killed(e);
-        if (p.getEventId() != TOTEM || e != MC.player) return false;
+    public static boolean entityEvent(Entity e, byte event) {
+        if (MC.player == null || e == null) return false;
+        if (event == DEATH) killed(e);
+        if (event != TOTEM || e != MC.player) return false;
         pops++;
         lastPop = System.currentTimeMillis();
         return Effects.totemPop();
     }
 
     /** true = dzwiek gry zastapiony naszym. */
-    public static boolean sound(ClientboundSoundPacket p) {
-        if (MC.player == null || !MC.isSameThread()) return false;
-        String id = p.getSound().unwrapKey().map(k -> k.identifier().getPath()).orElse("");
-        if (!id.startsWith("entity.player.attack.")) return false;
-        double x = p.getX() - MC.player.getX(), y = p.getY() - MC.player.getY(), z = p.getZ() - MC.player.getZ();
+    public static boolean sound(String id, double atX, double atY, double atZ) {
+        if (MC.player == null || !id.startsWith("entity.player.attack.")) return false;
+        double x = atX - MC.player.getX(), y = atY - MC.player.getY(), z = atZ - MC.player.getZ();
         return x * x + y * y + z * z < 6 && System.currentTimeMillis() - targetAt < 1500 && Sounds.attack(id.substring(21));
     }
 }

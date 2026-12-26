@@ -7,6 +7,9 @@ import com.skipclient.client.Theme;
 import com.skipclient.client.Via;
 import com.skipclient.client.account.Accounts;
 import com.skipclient.client.account.Microsoft;
+import com.skipclient.client.mc.Game;
+import com.skipclient.client.mc.Keys;
+import com.skipclient.client.mc.SkipScreen;
 import com.skipclient.client.module.HudWidget;
 import com.skipclient.client.module.Module;
 import com.skipclient.client.module.Setting;
@@ -25,15 +28,8 @@ import com.skipclient.client.music.Track;
 import com.skipclient.client.online.Online;
 import com.skipclient.client.sky.SkyboxManager;
 import com.skipclient.client.util.Files2;
-import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.PlayerFaceRenderer;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.input.CharacterEvent;
-import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -45,7 +41,7 @@ import java.util.function.IntConsumer;
 
 import static com.skipclient.client.Lang.t;
 
-public class ClickGuiScreen extends Screen {
+public class ClickGuiScreen extends SkipScreen {
     private static final int SIDE = 104, TEXT = 0xFFFFFFFF, DIM = 0xFFAFAFC4, FAINT = 0xFF8E8EA6;
     private static final String[] PAGES = {"All", "HUD", "FPS", "Gameplay", "Visuals", "Cosmetics", "Sounds", "Music", "Skybox", "Themes", "Waypoints", "Configs", "Accounts", "Settings"};
     private static final int MUSIC = 7, SKYBOX = 8, THEMES = 9, WAYPOINTS = 10, CONFIGS = 11, ACCOUNTS = 12, SETTINGS = 13;
@@ -80,14 +76,14 @@ public class ClickGuiScreen extends Screen {
 
     /** parent = ekran, do ktorego wracamy, np. ekran startowy. */
     public ClickGuiScreen(Screen parent) {
-        super(Component.literal("Skip Client"));
+        super("Skip Client");
         this.parent = parent;
     }
 
-    @Override public void onClose() { this.minecraft.setScreen(parent); }
+    @Override protected Screen back() { return parent; }
 
     @Override
-    protected void init() {
+    protected void opened() {
         SkyboxManager.rescan();
         MusicPlayer.INSTANCE.rescan();
     }
@@ -172,8 +168,8 @@ public class ClickGuiScreen extends Screen {
     // ---------- rysowanie ----------
 
     @Override
-    public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
-        if (this.minecraft.options.hideGui || this.minecraft.level == null) Draw.frame(); // bez HUD-u nikt nie liczy czasu za nas
+    protected void draw(GuiGraphics g, int mouseX, int mouseY) {
+        if (Game.hudHidden() || this.minecraft.level == null) Draw.frame(); // bez HUD-u nikt nie liczy czasu za nas
         if (this.minecraft.level == null) g.fill(0, 0, this.width, this.height, 0xFF07070D);
         mx = mouseX;
         my = mouseY;
@@ -268,7 +264,7 @@ public class ClickGuiScreen extends Screen {
             Draw.bar(g, sx + 10, my0 + 20, SIDE - 20, 2, Media.progress());
         }
         button(g, "Edit HUD", sx + 8, y + h - 34, SIDE - 16, 18, () -> {
-            if (this.minecraft.player != null) this.minecraft.setScreen(new HudEditScreen());
+            if (this.minecraft.player != null) Game.open(new HudEditScreen());
         });
     }
 
@@ -437,7 +433,7 @@ public class ClickGuiScreen extends Screen {
         int ry = top + i++ * (rh + 6) - Math.round(scroll);
         Draw.round(g, cx, ry, cw, rh, 7, 0xC814141F);
         text(g, t("Keybind"), cx + 10, ry + 11, TEXT);
-        String key = binding ? t("Press a key...") : m.key == 0 ? t("None") : InputConstants.Type.KEYSYM.getOrCreate(m.key).getDisplayName().getString();
+        String key = binding ? t("Press a key...") : m.key == 0 ? t("None") : Keys.name(m.key);
         int bx = cx + cw - 118;
         Draw.card(g, bx, ry + 6, 110, 18, 6, binding ? 0xFF000000 | Theme.a() : 0xFF20202E, 0xFF20202E);
         text(g, key, bx + (110 - Fonts.width(key)) / 2, ry + 11, 0xFF000000 | Theme.b());
@@ -832,7 +828,7 @@ public class ClickGuiScreen extends Screen {
             float hv = anim(a, hover(cx, ry, cw, 28), 14);
             Draw.card(g, cx, ry, cw, 28, 8, Draw.alpha(Theme.a(), on ? 1 : 0.15f + 0.4f * hv), 0xFF000000 | Theme.lerp(0x14141F, Theme.a(), on ? 0.32f : 0.10f * hv));
             hit(cx, ry, cw, 28, b -> Accounts.use(a));
-            PlayerFaceRenderer.draw(g, a.skin(), cx + 7, ry + 6, 16);
+            Game.face(g, a.skin(), cx + 7, ry + 6, 16);
             text(g, Draw.fit(a.name, cw - 150), cx + 31, ry + 5, TEXT);
             text(g, Draw.fit(t(switch (a.kind) {
                 case LAUNCHER -> "From the launcher";
@@ -918,12 +914,14 @@ public class ClickGuiScreen extends Screen {
         iconButton(g, "gear", cx + cw - 46, at + 13 - off, 11, false, () -> edit(online, page));
         at += 36;
 
-        text(g, t("Minecraft version"), cx, at - off, DIM);
-        at += 13;
-        Draw.round(g, cx, at - off, cw, 26, 7, 0xC814141F);
-        text(g, Draw.fit(Via.installed() ? t("Joining servers as %s", Via.version()) : t("Install ViaFabricPlus to join other versions"), cw - 110), cx + 10, at + 9 - off, TEXT);
-        button(g, Via.installed() ? "Change" : "Download", cx + cw - 88, at + 4 - off, 80, 18, () -> Via.open(this));
-        at += 36;
+        if (Via.EXISTS) {
+            text(g, t("Minecraft version"), cx, at - off, DIM);
+            at += 13;
+            Draw.round(g, cx, at - off, cw, 26, 7, 0xC814141F);
+            text(g, Draw.fit(Via.installed() ? t("Joining servers as %s", Via.version()) : t("Install ViaFabricPlus to join other versions"), cw - 110), cx + 10, at + 9 - off, TEXT);
+            button(g, Via.installed() ? "Change" : "Download", cx + cw - 88, at + 4 - off, 80, 18, () -> Via.open(this));
+            at += 36;
+        }
 
         for (String s : new String[]{"Main Menu", "Menu Style", "UI Sounds", "Custom Theme"}) {
             Module m = widget(s);
@@ -1016,32 +1014,32 @@ public class ClickGuiScreen extends Screen {
     // ---------- wejscie ----------
 
     @Override
-    public boolean mouseClicked(MouseButtonEvent e, boolean twice) {
-        mx = (int) e.x();
-        my = (int) e.y();
-        if (e.button() <= 1) for (int i = hits.size() - 1; i >= 0; i--) {
+    protected boolean press(double mouseX, double mouseY, int button) {
+        mx = (int) mouseX;
+        my = (int) mouseY;
+        if (button <= 1) for (int i = hits.size() - 1; i >= 0; i--) {
             Hit t = hits.get(i);
-            if (Draw.in(e.x(), e.y(), t.x, t.y, t.w, t.h)) {
+            if (Draw.in(mouseX, mouseY, t.x, t.y, t.w, t.h)) {
                 Setting.Text was = typing;
-                t.click.accept(e.button());
+                t.click.accept(button);
                 if (was != null && typing == was) endTyping();
                 Sounds.ui("click");
                 return true;
             }
         }
-        return super.mouseClicked(e, twice);
+        return false;
     }
 
     @Override
-    public boolean mouseDragged(MouseButtonEvent e, double dx, double dy) {
-        if (drag == null) return super.mouseDragged(e, dx, dy);
-        drag.accept(frac(e.x()));
+    protected boolean drag(double mouseX, double mouseY) {
+        if (drag == null) return false;
+        drag.accept(frac(mouseX));
         return true;
     }
 
     @Override
-    public boolean mouseReleased(MouseButtonEvent e) {
-        if (drag == null) return super.mouseReleased(e);
+    protected boolean release() {
+        if (drag == null) return false;
         drag = null;
         if (seekTo >= 0) { // przewijamy raz, po puszczeniu
             if (tab == 1 || tab == 2) Spotify.INSTANCE.seek(seekTo); else MusicPlayer.INSTANCE.seek(seekTo);
@@ -1051,79 +1049,76 @@ public class ClickGuiScreen extends Screen {
     }
 
     @Override
-    public boolean mouseScrolled(double mouseX, double mouseY, double sx, double sy) {
-        scrollTarget -= (float) sy * 32;
+    protected boolean wheel(double mouseX, double mouseY, double by) {
+        scrollTarget -= (float) by * 32;
         return true;
     }
 
     @Override
-    public boolean charTyped(CharacterEvent e) {
+    protected boolean typed(int c) {
         if (typing != null) {
-            if (e.codepoint() >= 32 && typing.value.length() < 100) typing.value += Character.toString(e.codepoint());
+            if (c >= 32 && typing.value.length() < 100) typing.value += Character.toString(c);
             return true;
         }
         if (page == MUSIC || page == WAYPOINTS || page == ACCOUNTS) {
-            if (e.codepoint() >= 32 && field.length() < 300) field += Character.toString(e.codepoint());
+            if (c >= 32 && field.length() < 300) field += Character.toString(c);
             return true;
         }
         if (page == CONFIGS) {
-            if (e.codepoint() >= 32 && configName.length() < 24) configName += Character.toString(e.codepoint());
+            if (c >= 32 && configName.length() < 24) configName += Character.toString(c);
             return true;
         }
-        if (page >= MUSIC || editing != null || search.length() > 24) return super.charTyped(e);
-        if (e.codepoint() >= 32) search += Character.toString(e.codepoint());
+        if (page >= MUSIC || editing != null || search.length() > 24) return false;
+        if (c >= 32) search += Character.toString(c);
         scrollTarget = 0;
         return true;
     }
 
     @Override
-    public boolean keyPressed(KeyEvent e) {
+    protected boolean key(int key, boolean ctrl) {
         if (binding && editing != null) {
-            editing.key = e.key() == GLFW.GLFW_KEY_ESCAPE || e.key() == GLFW.GLFW_KEY_BACKSPACE || e.key() < 0 ? 0 : e.key();
+            editing.key = key == Keys.ESCAPE || key == Keys.BACKSPACE || key < 0 ? 0 : key;
             binding = false;
             return true;
         }
         if (typing != null) {
-            if (e.key() == GLFW.GLFW_KEY_BACKSPACE && !typing.value.isEmpty()) typing.value = typing.value.substring(0, typing.value.length() - 1);
-            else if (e.key() == GLFW.GLFW_KEY_ESCAPE || e.key() == GLFW.GLFW_KEY_ENTER) {
+            if (key == Keys.BACKSPACE && !typing.value.isEmpty()) typing.value = typing.value.substring(0, typing.value.length() - 1);
+            else if (key == Keys.ESCAPE || key == Keys.ENTER) {
                 endTyping();
             }
             return true;
         }
         if (page == MUSIC && tab >= 2 || page == WAYPOINTS || page == ACCOUNTS) {
-            if (e.key() == GLFW.GLFW_KEY_BACKSPACE && !field.isEmpty()) {
+            if (key == Keys.BACKSPACE && !field.isEmpty()) {
                 field = field.substring(0, field.length() - 1);
                 return true;
             }
-            if (e.key() == GLFW.GLFW_KEY_V && (e.modifiers() & (GLFW.GLFW_MOD_CONTROL | GLFW.GLFW_MOD_SUPER)) != 0) {
+            if (key == Keys.V && ctrl) {
                 field = (field + this.minecraft.keyboardHandler.getClipboard().replaceAll("[\\r\\n\\t]", " ").trim());
                 if (field.length() > 300) field = field.substring(0, 300);
                 return true;
             }
-            if (e.key() == GLFW.GLFW_KEY_ENTER) {
+            if (key == Keys.ENTER) {
                 submit();
                 return true;
             }
         }
-        if (page == CONFIGS && e.key() == GLFW.GLFW_KEY_BACKSPACE && !configName.isEmpty()) {
+        if (page == CONFIGS && key == Keys.BACKSPACE && !configName.isEmpty()) {
             configName = configName.substring(0, configName.length() - 1);
             return true;
         }
-        if (e.key() == GLFW.GLFW_KEY_BACKSPACE && !search.isEmpty()) {
+        if (key == Keys.BACKSPACE && !search.isEmpty()) {
             search = search.substring(0, search.length() - 1);
             return true;
         }
-        if (e.key() == GLFW.GLFW_KEY_RIGHT_SHIFT) {
+        if (key == Keys.RIGHT_SHIFT) {
             this.onClose();
             return true;
         }
-        if (e.key() == GLFW.GLFW_KEY_ESCAPE && editing != null) {
+        if (key == Keys.ESCAPE && editing != null) {
             leave();
             return true;
         }
-        return super.keyPressed(e);
+        return false;
     }
-
-    @Override public boolean isPauseScreen() { return false; }
-    @Override public void removed() { Config.save(); }
 }

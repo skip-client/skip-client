@@ -1,0 +1,24 @@
+{
+	"required": true,
+	"package": "com.skipclient.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"CameraMixin",
+		"ChatComponentMixin",
+		"ClientLevelDataMixin",
+		"ClientPacketListenerMixin",
+		"EntityRendererMixin",
+		"GameRendererMixin",
+		"ItemInHandLayerMixin",
+		"ItemInHandRendererMixin",
+		"LevelMixin",
+		"LivingEntityRendererMixin",
+		"MinecraftAccessor",
+		"PlayerTabOverlayMixin",
+		"ScreenEffectRendererMixin",
+		"SkyRendererMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

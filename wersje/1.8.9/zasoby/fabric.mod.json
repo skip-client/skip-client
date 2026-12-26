@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "skip-client",
+	"version": "${version}",
+	"name": "Skip Client",
+	"description": "Klient PvP: HUD, FPS boost, muzyka, dzwieki, skybox i kosmetyki widoczne dla innych.",
+	"authors": [
+		"Skip"
+	],
+	"license": "CC0-1.0",
+	"icon": "assets/skip-client/icon.png",
+	"environment": "client",
+	"accessWidener": "skip-client.accesswidener",
+	"entrypoints": {
+		"client": [
+			"com.skipclient.client.SkipClientClient"
+		]
+	},
+	"mixins": [
+		{
+			"config": "skip-client.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.16.0",
+		"minecraft": "1.8.9",
+		"java": ">=8"
+	}
+}

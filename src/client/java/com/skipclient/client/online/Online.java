@@ -1,13 +1,13 @@
 package com.skipclient.client.online;
 
 import com.skipclient.client.cosmetic.Look;
+import com.skipclient.client.mc.Login;
 import com.skipclient.client.module.Module;
 import com.skipclient.client.module.Setting;
 import com.skipclient.client.util.Json;
 import com.skipclient.client.util.Net;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.AbstractClientPlayer;
-import net.minecraft.world.entity.player.ProfileKeyPair;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -15,7 +15,6 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
-import java.security.Signature;
 import java.util.Base64;
 import java.util.HashMap;
 import java.util.List;
@@ -23,7 +22,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.TimeUnit;
 
 /**
  * Pokazuje kosmetyki i ikone innych graczy ze Skip Client. Wysyla nick, numer konta i wyglad na serwer z folderu "server",
@@ -236,24 +234,7 @@ public class Online extends Module {
 
     private static Account account() throws Exception {
         if (testAccount != null) return testAccount;
-        ProfileKeyPair k = MC.getProfileKeyPairManager().prepareKeyPair().get(30, TimeUnit.SECONDS).orElse(null);
-        if (k == null || MC.getUser().getProfileId() == null) return null;
-        var data = k.publicKey().data();
-        return new Account() {
-            @Override public String id() { return MC.getUser().getProfileId().toString(); }
-            @Override public String name() { return MC.getUser().getName(); }
-            @Override public long expires() { return data.expiresAt().toEpochMilli(); }
-            @Override public byte[] key() { return data.key().getEncoded(); }
-            @Override public byte[] mojangSignature() { return data.keySignature(); }
-
-            @Override
-            public byte[] sign(byte[] bytes) throws Exception {
-                Signature s = Signature.getInstance("SHA256withRSA");
-                s.initSign(k.privateKey());
-                s.update(bytes);
-                return s.sign();
-            }
-        };
+        return Login.account();
     }
 
     private static String login(String address, Account me) throws Exception {

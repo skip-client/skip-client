@@ -1,0 +1,8 @@
+accessWidener	v2	named
+accessible	method	net/minecraft/client/render/GameRenderer	loadShader	(Lnet/minecraft/util/Identifier;)V
+accessible	field	net/minecraft/client/gl/ShaderEffect	passes	Ljava/util/List;
+accessible	field	net/minecraft/client/MinecraftClient	session	Lnet/minecraft/client/util/Session;
+mutable	field	net/minecraft/client/MinecraftClient	session	Lnet/minecraft/client/util/Session;
+accessible	field	net/minecraft/client/MinecraftClient	ticker	Lnet/minecraft/client/render/ClientTickTracker;
+accessible	field	net/minecraft/client/option/GameOptions	allKeys	[Lnet/minecraft/client/option/KeyBinding;
+mutable	field	net/minecraft/client/option/GameOptions	allKeys	[Lnet/minecraft/client/option/KeyBinding;

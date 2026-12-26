@@ -1,0 +1,27 @@
+{
+	"required": true,
+	"package": "com.skipclient.client.mixin",
+	"compatibilityLevel": "JAVA_8",
+	"client": [
+		"ChatHudMixin",
+		"ClientPlayNetworkHandlerMixin",
+		"ClientPlayerInteractionManagerMixin",
+		"DefaultResourcePackMixin",
+		"EntityMixin",
+		"GameOptionsMixin",
+		"GameRendererMixin",
+		"HeldItemRendererMixin",
+		"InGameHudMixin",
+		"LeavesBlockMixin",
+		"LivingEntityRendererMixin",
+		"MinecraftClientMixin",
+		"PlayerEntityRendererMixin",
+		"PlayerListHudMixin",
+		"TextRendererMixin",
+		"WorldMixin",
+		"WorldRendererMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

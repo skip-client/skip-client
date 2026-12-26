@@ -3,6 +3,7 @@ package com.skipclient.client.module.impl;
 import com.skipclient.client.Theme;
 import com.skipclient.client.gui.Draw;
 import com.skipclient.client.gui.Fonts;
+import com.skipclient.client.mc.Game;
 import com.skipclient.client.module.HudWidget;
 import com.skipclient.client.module.Module;
 import com.skipclient.client.module.Notifier;
@@ -304,7 +305,7 @@ public class MusicHud {
         @Override
         public void onRenderUnder(GuiGraphics g) {
             v = Draw.ease(v, Media.isPlaying() ? Math.min(1, Media.bass() * 1.3f) : 0, 14);
-            if (v < 0.02f || MC.screen != null) return;
+            if (v < 0.02f || Game.screen() != null) return;
             int w = g.guiWidth(), h = g.guiHeight(), n = 6;
             for (int i = 0; i <= n; i++) for (int s = 0; s < 2; s++) {
                 int c = cover.value ? Cover.color(Theme.a()) : Theme.mix(i / (float) n);

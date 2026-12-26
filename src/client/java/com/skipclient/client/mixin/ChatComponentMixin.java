@@ -12,5 +12,8 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 public class ChatComponentMixin {
     @ModifyVariable(method = "addMessage(Lnet/minecraft/network/chat/Component;Lnet/minecraft/network/chat/MessageSignature;Lnet/minecraft/client/GuiMessageTag;)V",
             require = 0, at = @At("HEAD"), argsOnly = true)
-    private Component skip$time(Component message) { return Extras.chatTime(message); }
+    private Component skip$time(Component message) {
+        String time = Extras.chatTime();
+        return time == null || message == null ? message : Component.empty().append(Component.literal(time + " ").withStyle(s -> s.withColor(Extras.chatTimeColor()))).append(message);
+    }
 }

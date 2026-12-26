@@ -1,0 +1,141 @@
+-p -c net.minecraft.client.MinecraftClient
+-p -c net.minecraft.client.font.TextRenderer
+-p -c net.minecraft.client.gl.Framebuffer
+-p -c net.minecraft.client.gl.GlUniform
+-p -c net.minecraft.client.gl.JsonGlProgram
+-p -c net.minecraft.client.gl.PostProcessShader
+-p -c net.minecraft.client.gl.ShaderEffect
+-p -c net.minecraft.client.gui.hud.ChatHud
+-p -c net.minecraft.client.gui.hud.InGameHud
+-p -c net.minecraft.client.gui.hud.PlayerListHud
+-p -c net.minecraft.client.gui.screen.Screen
+-p -c net.minecraft.client.network.ClientPlayNetworkHandler
+-p -c net.minecraft.client.network.ClientPlayerInteractionManager
+-p -c net.minecraft.client.option.GameOptions
+-p -c net.minecraft.client.option.KeyBinding
+-p -c net.minecraft.client.render.BufferBuilder
+-p -c net.minecraft.client.render.Tessellator
+-p -c net.minecraft.client.render.GameRenderer
+-p -c net.minecraft.client.render.WorldRenderer
+-p -c net.minecraft.client.render.entity.EntityRenderer
+-p -c net.minecraft.client.render.entity.EntityRenderDispatcher
+-p -c net.minecraft.client.render.entity.LivingEntityRenderer
+-p -c net.minecraft.client.render.entity.PlayerEntityRenderer
+-p -c net.minecraft.client.render.entity.feature.HeldItemRenderer
+-p -c net.minecraft.client.render.entity.feature.CapeFeatureRenderer
+-p -c net.minecraft.client.render.entity.model.BiPedModel
+-p -c net.minecraft.client.render.entity.model.PlayerEntityModel
+-p -c net.minecraft.client.render.item.HeldItemRenderer
+-p -c net.minecraft.client.render.item.ItemRenderer
+-p -c net.minecraft.client.render.model.ModelPart
+-p -c net.minecraft.client.render.model.json.ModelTransformation
+-p -c net.minecraft.client.render.model.json.Transformation
+-p -c net.minecraft.client.texture.TextureManager
+-p -c net.minecraft.client.texture.NativeImageBackedTexture
+-p -c net.minecraft.client.texture.PlayerSkinProvider
+-p -c net.minecraft.client.texture.TextureUtil
+-p -c net.minecraft.client.util.ScreenshotUtils
+-p -c net.minecraft.client.world.ClientWorld
+-p -c net.minecraft.world.World
+-p -c net.minecraft.entity.player.ClientPlayerEntity
+-p net.minecraft.client.RunArgs
+-p net.minecraft.client.color.world.BiomeColors
+-p net.minecraft.client.gui.DrawableHelper
+-p net.minecraft.client.gui.screen.TitleScreen
+-p net.minecraft.client.gui.screen.ConnectScreen
+-p net.minecraft.client.gui.screen.SettingsScreen
+-p net.minecraft.client.gui.screen.world.SelectWorldScreen
+-p net.minecraft.client.gui.screen.multiplayer.MultiplayerScreen
+-p net.minecraft.client.network.AbstractClientPlayerEntity
+-p net.minecraft.client.network.PlayerListEntry
+-p net.minecraft.client.network.ServerInfo
+-p net.minecraft.client.particle.ParticleType
+-p net.minecraft.client.render.VertexFormat
+-p net.minecraft.client.render.VertexFormats
+-p net.minecraft.client.render.VertexFormatElement
+-p net.minecraft.client.render.DiffuseLighting
+-p net.minecraft.client.render.Camera
+-p net.minecraft.client.render.entity.feature.FeatureRenderer
+-p net.minecraft.client.render.entity.PlayerModelPart
+-p net.minecraft.client.sound.SoundManager
+-p net.minecraft.client.sound.PositionedSoundInstance
+-p net.minecraft.client.sound.AbstractSoundInstance
+-p net.minecraft.client.sound.SoundCategory
+-p net.minecraft.client.sound.SoundInstance
+-p net.minecraft.client.texture.Texture
+-p net.minecraft.client.texture.AbstractTexture
+-p net.minecraft.client.texture.ResourceTexture
+-p net.minecraft.client.util.Session
+-p net.minecraft.client.util.Window
+-p net.minecraft.client.util.DefaultSkinHelper
+-p net.minecraft.client.util.math.Matrix4f
+-p net.minecraft.entity.Entity
+-p net.minecraft.entity.LivingEntity
+-p net.minecraft.entity.TntEntity
+-p net.minecraft.entity.effect.StatusEffect
+-p net.minecraft.entity.effect.StatusEffectInstance
+-p net.minecraft.entity.player.PlayerEntity
+-p net.minecraft.entity.player.PlayerInventory
+-p net.minecraft.entity.player.HungerManager
+-p net.minecraft.entity.player.PlayerAbilities
+-p net.minecraft.item.Item
+-p net.minecraft.item.ItemStack
+-p net.minecraft.item.Items
+-p net.minecraft.item.SwordItem
+-p net.minecraft.item.AxeItem
+-p net.minecraft.item.ToolItem
+-p net.minecraft.util.Identifier
+-p net.minecraft.util.hit.BlockHitResult
+-p net.minecraft.util.math.BlockPos
+-p net.minecraft.util.math.Direction
+-p net.minecraft.util.math.Box
+-p net.minecraft.util.math.Vec3d
+-p net.minecraft.util.math.MathHelper
+-p net.minecraft.util.math.ChunkPos
+-p net.minecraft.block.Block
+-p net.minecraft.block.BlockState
+-p net.minecraft.world.LightType
+-p net.minecraft.world.dimension.Dimension
+-p net.minecraft.world.biome.Biome
+-p net.minecraft.world.level.LevelProperties
+-p net.minecraft.world.level.LevelInfo
+-p net.minecraft.world.level.LevelGeneratorType
+-p net.minecraft.text.Text
+-p net.minecraft.text.LiteralText
+-p net.minecraft.text.Style
+-p net.minecraft.util.Formatting
+-p net.minecraft.util.Util
+-p net.minecraft.network.packet.s2c.play.EntityStatusS2CPacket
+-p net.minecraft.network.packet.s2c.play.ChatMessageS2CPacket
+-p net.minecraft.network.packet.s2c.play.PlaySoundIdS2CPacket
+-p net.minecraft.server.MinecraftServer
+-p net.minecraft.server.integrated.IntegratedServer
+-p net.minecraft.server.command.CommandManager
+-p net.minecraft.command.AbstractCommand
+-p net.minecraft.scoreboard.ScoreboardObjective
+-p net.minecraft.scoreboard.Scoreboard
+-p net.minecraft.client.world.BuiltChunk
+-p com.mojang.blaze3d.platform.GlStateManager
+-p com.mojang.blaze3d.platform.GLX
+-p net.minecraft.client.render.model.json.ModelTransformation$Mode
+-p net.minecraft.util.hit.BlockHitResult$Type
+-p net.minecraft.client.texture.PlayerSkinProvider$SkinTextureAvailableCallback
+-p net.minecraft.client.util.Session$AccountType
+-p net.minecraft.block.LeavesBlock
+-p net.minecraft.client.option.GameOptions$Option
+-p net.minecraft.client.texture.PlayerSkinProvider$class_1890
+-p net.minecraft.client.resource.language.LanguageManager
+-p net.minecraft.client.resource.language.LanguageDefinition
+-p net.minecraft.client.render.entity.model.EntityModel
+-p net.minecraft.block.Blocks
+-p net.minecraft.world.level.LevelInfo$GameMode
+-p net.minecraft.command.AbstractCommand
+-p net.minecraft.server.command.CommandRegistryProvider
+-p net.minecraft.client.MouseInput
+-p net.minecraft.client.gui.screen.GameMenuScreen
+-p -c net.minecraft.client.particle.Particle
+-p -c net.minecraft.client.particle.ParticleManager
+-p -c net.minecraft.resource.DefaultResourcePack
+-p net.minecraft.client.resource.language.I18n
+-p net.minecraft.client.render.ClientTickTracker
+-p net.minecraft.client.render.VertexFormatElement

@@ -1,0 +1,64 @@
+# Skip Client na inne wersje Minecrafta: ten sam kod, zlozony przez wersje/wspolne.gradle. Wyniki w galeziach proba-wersja-*.
+name: wersje
+on:
+  workflow_dispatch:
+  push:
+    branches: [proba-wersje]
+
+jobs:
+  # opis commita wybiera wersje, np. "1.20.1, 1.8.9: poprawki". Bez numeru buduja sie wszystkie. "bez gry" pomija odpalanie gry,
+  # a "z modami" odpala gre z modami, ktore dorzuca launcher
+  ktore:
+    runs-on: ubuntu-24.04
+    outputs: { lista: '${{ steps.x.outputs.lista }}' }
+    steps:
+      - id: x
+        env: { OPIS: '${{ github.event.head_commit.message }}' }
+        run: |
+          wszystkie='[{"mc":"26.4.1","gradle":"9.9.4","proba":"gametest","mody":"iris sodium lithium ferrite-core entityculling immediatelyfast viafabricplus modmenu simple-voice-chat"},{"mc":"1.20.1","gradle":"9.9.4","proba":"wlasna","mody":"iris sodium lithium ferrite-core entityculling immediatelyfast viafabricplus modmenu simple-voice-chat"},{"mc":"1.8.9","gradle":"9.4.0","proba":"odpal","mody":"phosphor-legacy"}]'
+          echo "lista=$(jq -c --arg o "$OPIS" '[.[] | select(.mc as $m | $o | contains($m))] as $w | if $w == [] then . else $w end | {include: .}' <<< "$wszystkie")" >> "$GITHUB_OUTPUT"
+
+  wersja:
+    needs: ktore
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.ktore.outputs.lista) }}
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with: { java-version: '25', distribution: microsoft }
+      - uses: gradle/actions/setup-gradle@v6
+        with: { gradle-version: '${{ matrix.gradle }}' }
+      - name: build
+        working-directory: wersje/${{ matrix.mc }}
+        run: |
+          mkdir -p ../../wyniki
+          set -o pipefail
+          bash ../zbuduj.sh gradle build --no-configuration-cache 2>&1 | tee ../../wyniki/build.log
+      - name: run the game
+        if: matrix.proba && !contains(github.event.head_commit.message, 'bez gry')
+        timeout-minutes: 18
+        working-directory: wersje/${{ matrix.mc }}
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq xvfb libgl1-mesa-dri libglx-mesa0 libegl1 mesa-vulkan-drivers > /dev/null
+          set -o pipefail
+          if ${{ contains(github.event.head_commit.message, 'z modami') }}; then python3 ../mody.py ${{ matrix.mc }} build/mody ${{ matrix.mody }} | tee ../../wyniki/mody.txt; fi
+          if [ "${{ matrix.proba }}" = odpal ]; then
+            sudo apt-get install -yq x11-xserver-utils libopenal1 xdotool > /dev/null
+            gradle -Pproba jaryProby --stacktrace --no-configuration-cache 2>&1 | tee ../../wyniki/proba-build.log
+            python3 ../odpal.py ${{ matrix.mc }} "$(sed -n 's/^loader_version=//p' gradle.properties)" "$JAVA_HOME_8_X64/bin/java" build/run/proba build/libs/*.jar build/proba/*-proba.jar $(ls build/mody/*.jar 2>/dev/null) 2>&1 | tee ../../wyniki/proba.log
+          else
+            gradle -Pproba runProba --stacktrace --no-configuration-cache 2>&1 | tee ../../wyniki/proba.log
+          fi
+      - name: save the results
+        if: always()
+        run: |
+          cd wyniki && echo '{"git":{"deploymentEnabled":false}}' > vercel.json && git init -q -b wyniki && git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          cp ../wersje/${{ matrix.mc }}/build/libs/*.jar . 2>/dev/null || true
+          for d in screenshots crash-reports logs; do cp -r "../wersje/${{ matrix.mc }}/build/run/proba/$d" . 2>/dev/null || true; done
+          git add -A && git commit -qm "Wersja ${{ matrix.mc }}, ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "wyniki:proba-wersja-${{ matrix.mc }}${{ contains(github.event.head_commit.message, 'z modami') && '-mody' || '' }}"

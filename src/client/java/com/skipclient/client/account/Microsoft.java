@@ -120,7 +120,7 @@ public final class Microsoft {
             }
             if (a.code() != 200) throw new IOException("XSTS " + a.code());
             Map<String, Object> x = object(a.body());
-            String hash = x.get("DisplayClaims") instanceof Map<?, ?> d && d.get("xui") instanceof List<?> l && !l.isEmpty() ? Json.str(l.getFirst(), "uhs") : "";
+            String hash = x.get("DisplayClaims") instanceof Map<?, ?> d && d.get("xui") instanceof List<?> l && !l.isEmpty() ? Json.str(l.get(0), "uhs") : "";
 
             a = Net.post(mc + "/authentication/login_with_xbox", "{\"identityToken\":" + Json.quote("XBL3.0 x=" + hash + ";" + Json.str(x, "Token")) + "}", null);
             if (a.code() == 403) throw new Told("Mojang has not approved this app yet");

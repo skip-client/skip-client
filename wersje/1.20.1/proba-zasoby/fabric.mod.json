@@ -1,0 +1,11 @@
+{
+	"schemaVersion": 1,
+	"id": "skip-client-proba",
+	"version": "1.0.0",
+	"name": "Skip Client: proba",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["com.skipclient.proba.Start"]
+	},
+	"depends": { "skip-client": "*" }
+}

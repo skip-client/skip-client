@@ -1,0 +1,13 @@
+assets/minecraft/post_effect/creeper.json
+assets/minecraft/post_effect/blur.json
+assets/minecraft/post_effect/spider.json
+assets/minecraft/shaders/post/blit.fsh
+assets/minecraft/shaders/post/color_convolve.fsh
+assets/minecraft/shaders/post/box_blur.fsh
+assets/minecraft/shaders/post/box_blur.vsh
+assets/minecraft/shaders/core/screentriangle.vsh
+assets/minecraft/shaders/core/position_tex_color.fsh
+assets/minecraft/shaders/core/position_tex_color.vsh
+assets/minecraft/shaders/core/sky.fsh
+assets/minecraft/shaders/core/end_sky.fsh
+assets/minecraft/shaders/include/fullscreen_triangle.glsl

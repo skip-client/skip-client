@@ -4,6 +4,7 @@ import com.skipclient.client.SkipClientClient;
 import com.skipclient.client.gui.Fonts;
 import com.skipclient.client.gui.HudEditScreen;
 import net.minecraft.client.Minecraft;
+import com.skipclient.client.mc.Game;
 import com.skipclient.client.module.impl.HudStyle;
 import net.minecraft.client.gui.GuiGraphics;
 
@@ -35,7 +36,7 @@ public abstract class HudWidget extends Module {
     /** Przy szukaniu miejsca schowane elementy podaja taki rozmiar, jaki beda miec po pokazaniu. */
     private static boolean measuring = false;
 
-    protected boolean editing() { return measuring || MC.screen instanceof HudEditScreen; }
+    protected boolean editing() { return measuring || Game.screen() instanceof HudEditScreen; }
 
     public int boxW() { return Math.round((width() + 8) * scale.getf()); }
     public int boxH() { return Math.round((height() + 6) * scale.getf()); }
@@ -86,7 +87,7 @@ public abstract class HudWidget extends Module {
 
     @Override
     public void onRender(GuiGraphics g) {
-        if (MC.player == null || MC.options.hideGui) return;
+        if (MC.player == null || Game.hudHidden()) return;
         int w = width(), h = height();
         if (w <= 0 || h <= 0) return;
         g.pose().pushMatrix();

@@ -2,35 +2,26 @@ package com.skipclient.client.gui;
 
 import com.skipclient.client.Config;
 import com.skipclient.client.Lang;
+import com.skipclient.client.SkipClientClient;
 import com.skipclient.client.Theme;
 import com.skipclient.client.Via;
 import com.skipclient.client.account.Accounts;
+import com.skipclient.client.mc.Game;
+import com.skipclient.client.mc.SkipScreen;
 import com.skipclient.client.module.impl.Sounds;
 import com.skipclient.client.music.Cover;
 import com.skipclient.client.music.Media;
 import com.skipclient.client.online.Online;
 import com.skipclient.client.sky.SkyboxManager;
-import net.minecraft.client.Options;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.PlayerFaceRenderer;
-import net.minecraft.client.gui.screens.ConnectScreen;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
-import net.minecraft.client.gui.screens.options.OptionsScreen;
-import net.minecraft.client.gui.screens.worldselection.SelectWorldScreen;
-import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.multiplayer.ServerData;
-import net.minecraft.client.multiplayer.resolver.ServerAddress;
-import net.minecraft.network.chat.Component;
 
-import java.lang.reflect.Constructor;
 import java.util.ArrayList;
 import java.util.List;
 
 import static com.skipclient.client.Lang.t;
 
 /** Wlasny ekran startowy: niebo ze Skyboxa plynie w tle, na nim aura i przyciski. */
-public class MainMenuScreen extends Screen {
+public class MainMenuScreen extends SkipScreen {
     private record Hit(int x, int y, int w, int h, Runnable run) {}
 
     private static float spin = 0;
@@ -39,32 +30,11 @@ public class MainMenuScreen extends Screen {
     private float open = 0;
     private int mx, my, n;
 
-    public MainMenuScreen() { super(Component.literal("Skip Client")); }
+    public MainMenuScreen() { super("Skip Client"); }
 
-    @Override protected void init() { SkyboxManager.rescan(); }
-    @Override public boolean shouldCloseOnEsc() { return false; }
-    @Override public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float delta) {}
-
-    /** Ekrany z gry. Konstruktor dopasowany do tego, co akurat przyjmuje: ekran, opcje, ewentualnie wartosc logiczna. */
-    static Screen make(Class<? extends Screen> type, Screen parent) {
-        for (Constructor<?> c : type.getConstructors()) {
-            Class<?>[] p = c.getParameterTypes();
-            Object[] args = new Object[p.length];
-            boolean ok = p.length > 0;
-            for (int i = 0; i < p.length; i++) {
-                if (p[i] == Screen.class) args[i] = parent;
-                else if (p[i] == Options.class) args[i] = net.minecraft.client.Minecraft.getInstance().options;
-                else if (p[i] == boolean.class) args[i] = false;
-                else ok = false;
-            }
-            if (ok) try {
-                return (Screen) c.newInstance(args);
-            } catch (Exception e) {
-                System.out.println("[Skip Client] " + type.getSimpleName() + ": " + e);
-            }
-        }
-        return parent;
-    }
+    @Override protected void opened() { SkyboxManager.rescan(); }
+    @Override protected boolean escapes() { return false; }
+    @Override protected boolean backdrop(GuiGraphics g) { return true; }
 
     private void button(GuiGraphics g, String label, int x, int y, int w, int h, boolean main, Runnable run) {
         int i = n++;
@@ -80,7 +50,7 @@ public class MainMenuScreen extends Screen {
     }
 
     @Override
-    public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
+    protected void draw(GuiGraphics g, int mouseX, int mouseY) {
         Draw.frame();
         mx = mouseX;
         my = mouseY;
@@ -115,31 +85,31 @@ public class MainMenuScreen extends Screen {
         Fonts.logo(g, name, s, i -> Theme.mix((float) (0.5 + 0.5 * Math.sin(time * 1.6 - i * 0.45))), Math.max(0.05f, open));
         g.pose().popMatrix();
 
-        button(g, t("Singleplayer"), x, y, bw, bh, false, () -> this.minecraft.setScreen(make(SelectWorldScreen.class, this)));
+        button(g, t("Singleplayer"), x, y, bw, bh, false, () -> Game.singleplayer(this));
         y += bh + gap;
-        button(g, t("Multiplayer"), x, y, bw, bh, false, () -> this.minecraft.setScreen(make(JoinMultiplayerScreen.class, this)));
+        button(g, t("Multiplayer"), x, y, bw, bh, false, () -> Game.multiplayer(this));
         y += bh + gap;
         if (!last.isEmpty()) {
-            button(g, t("Join %s", last), x, y, bw, bh, false, () -> ConnectScreen.startConnecting(this, this.minecraft, ServerAddress.parseString(last), new ServerData(last, last, ServerData.Type.OTHER), false, null));
+            button(g, t("Join %s", last), x, y, bw, bh, false, () -> Game.connect(this, last));
             y += bh + gap;
         }
-        button(g, t("Skip Menu"), x, y, bw, bh, true, () -> this.minecraft.setScreen(new ClickGuiScreen(this)));
+        button(g, t("Skip Menu"), x, y, bw, bh, true, () -> Game.open(new ClickGuiScreen(this)));
         y += bh + gap;
         int half = (bw - gap) / 2;
-        button(g, t("Options"), x, y, half, bh, false, () -> this.minecraft.setScreen(make(OptionsScreen.class, this)));
+        button(g, t("Options"), x, y, half, bh, false, () -> Game.options(this));
         button(g, t("Quit"), x + half + gap, y, bw - half - gap, bh, false, this.minecraft::stop);
 
         // rogi
         String lang = Lang.index == 0 ? "Auto" : Lang.NAMES[Lang.index], via = Via.installed() ? t("Version") + ": " + Via.version() : t("Other versions");
         int lw = Fonts.width(lang) + 16, vw = Fonts.width(via) + 16;
         button(g, lang, w - lw - 8, 8, lw, 18, false, () -> Lang.index = (Lang.index + 1) % Lang.CODES.length);
-        button(g, via, w - lw - vw - 14, 8, vw, 18, false, () -> Via.open(this));
+        if (Via.EXISTS) button(g, via, w - lw - vw - 14, 8, vw, 18, false, () -> Via.open(this));
         var me = Accounts.active();
         String nick = Draw.fit(me.name, 110);
-        button(g, "", 8, 8, Fonts.width(nick) + 34, 22, false, () -> this.minecraft.setScreen(ClickGuiScreen.accounts(this)));
-        PlayerFaceRenderer.draw(g, me.skin(), 13, 12, 14);
+        button(g, "", 8, 8, Fonts.width(nick) + 34, 22, false, () -> Game.open(ClickGuiScreen.accounts(this)));
+        Game.face(g, me.skin(), 13, 12, 14);
         Fonts.draw(g, nick, 33, 15, Draw.alpha(0xFFFFFF, Math.max(0.05f, open)), false);
-        String info = "Skip Client 2.6  -  Minecraft 1.21.11";
+        String info = "Skip Client " + SkipClientClient.VERSION + "  -  Minecraft " + Game.VERSION;
         Fonts.draw(g, info, w - Fonts.width(info) - 8, h - 14, Draw.alpha(0xB8B8CC, 0.85f * open + 0.05f), false);
         if (Online.state() == Online.State.OK) {
             String on = t("%s playing on Skip Client", Online.count());
@@ -157,14 +127,12 @@ public class MainMenuScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(MouseButtonEvent e, boolean twice) {
-        if (e.button() == 0) for (Hit t : List.copyOf(hits)) if (Draw.in(e.x(), e.y(), t.x, t.y, t.w, t.h)) {
+    protected boolean press(double mouseX, double mouseY, int button) {
+        if (button == 0) for (Hit t : List.copyOf(hits)) if (Draw.in(mouseX, mouseY, t.x, t.y, t.w, t.h)) {
             Sounds.ui("click");
             t.run.run();
             return true;
         }
-        return super.mouseClicked(e, twice);
+        return false;
     }
-
-    @Override public void removed() { Config.save(); }
 }

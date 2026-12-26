@@ -1,8 +1,8 @@
 package com.skipclient.client;
 
+import com.skipclient.client.mc.Game;
 import com.skipclient.client.module.Module;
 import com.skipclient.client.util.Json;
-import net.minecraft.client.Minecraft;
 
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -29,7 +29,7 @@ public class Lang {
         if (now - checked > 1000) {
             checked = now;
             try {
-                game = Minecraft.getInstance().getLanguageManager().getSelected().toLowerCase(Locale.ROOT).split("_")[0];
+                game = Game.language().toLowerCase(Locale.ROOT).split("_")[0];
             } catch (Exception ignored) {
             }
         }

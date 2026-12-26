@@ -9,6 +9,8 @@ import com.skipclient.client.account.Accounts;
 import com.skipclient.client.account.Microsoft;
 import com.skipclient.client.gui.ClickGuiScreen;
 import com.skipclient.client.gui.MainMenuScreen;
+import com.skipclient.client.mc.Game;
+import com.skipclient.client.mc.Keys;
 import com.skipclient.client.module.HudWidget;
 import com.skipclient.client.module.Module;
 import com.skipclient.client.module.Setting;
@@ -20,7 +22,6 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.core.UUIDUtil;
-import org.lwjgl.glfw.GLFW;
 
 import java.lang.reflect.Field;
 import java.util.ArrayList;
@@ -74,7 +75,7 @@ public class Proba implements FabricClientGameTest {
 
     private void menu(int p) throws Exception {
         strona(p);
-        c.setScreen(ClickGuiScreen::new);
+        c.runOnClient(mc -> Game.open(new ClickGuiScreen()));
         c.waitTicks(14);
     }
 
@@ -84,7 +85,7 @@ public class Proba implements FabricClientGameTest {
         c.getInput().resizeWindow(1280, 720);
         c.waitTicks(40);
         faza("ekran startowy", () -> {
-            String s = c.computeOnClient(mc -> String.valueOf(mc.screen));
+            String s = c.computeOnClient(mc -> String.valueOf(Game.screen()));
             pisz("ekran: " + s);
             if (!s.contains("MainMenuScreen")) throw new AssertionError("zamiast wlasnego menu jest " + s);
             foto("start");
@@ -94,7 +95,7 @@ public class Proba implements FabricClientGameTest {
                 pisz("via: " + c.computeOnClient(mc -> Via.installed() + " " + Via.version()));
                 c.runOnClient(mc -> Via.open(new MainMenuScreen()));
                 c.waitTicks(10);
-                pisz("ekran via: " + c.computeOnClient(mc -> String.valueOf(mc.screen)));
+                pisz("ekran via: " + c.computeOnClient(mc -> String.valueOf(Game.screen())));
                 foto("inne-wersje");
             }
         });
@@ -136,9 +137,9 @@ public class Proba implements FabricClientGameTest {
             c.waitTicks(20);
             faza("hud", () -> foto("hud"));
             faza("prawy shift", () -> {
-                c.getInput().pressKey(GLFW.GLFW_KEY_RIGHT_SHIFT);
+                c.getInput().pressKey(Keys.RIGHT_SHIFT);
                 c.waitTicks(4);
-                String s = c.computeOnClient(mc -> String.valueOf(mc.screen));
+                String s = c.computeOnClient(mc -> String.valueOf(Game.screen()));
                 if (!s.contains("ClickGuiScreen")) throw new AssertionError("prawy shift otworzyl " + s);
             });
             for (int p = 0; p < 14; p++) {
@@ -150,15 +151,15 @@ public class Proba implements FabricClientGameTest {
                 zakladka(0);
             });
             faza("edycja hudu", () -> {
-                c.setScreen(() -> null);
+                c.runOnClient(mc -> Game.open(null));
                 c.waitTicks(3);
-                c.getInput().pressKey(GLFW.GLFW_KEY_RIGHT_CONTROL);
+                c.getInput().pressKey(Keys.RIGHT_CONTROL);
                 c.waitTicks(10);
-                String s = c.computeOnClient(mc -> String.valueOf(mc.screen));
+                String s = c.computeOnClient(mc -> String.valueOf(Game.screen()));
                 if (!s.contains("HudEditScreen")) throw new AssertionError("prawy ctrl otworzyl " + s);
                 foto("edycja");
             });
-            c.setScreen(() -> null);
+            c.runOnClient(mc -> Game.open(null));
 
             faza("kazdy modul po kolei", () -> {
                 for (Module m : wszystkie) {
@@ -214,6 +215,7 @@ public class Proba implements FabricClientGameTest {
                     c.runOnClient(mc -> mc.player.setYRot(mc.player.getYRot() + 18));
                     c.waitTick();
                 }
+                c.runOnClient(mc -> mc.player.setYRot(mc.player.getYRot() + 18)); // obrot takze w klatce ze zrzutu
                 c.takeScreenshot(String.format("%02d-motion-blur", nr++));
                 ustaw(false, "Motion Blur");
             });
@@ -223,7 +225,7 @@ public class Proba implements FabricClientGameTest {
                 swiat.getServer().runCommand("tp @a 0 -60 0 0 10");
                 swiat.getServer().runCommand("summon zombie 0 -60 2 {NoAI:1b}");
                 c.waitTicks(10);
-                for (int i = 0; i < 3; i++) { c.getInput().pressMouse(0); c.waitTicks(4); }
+                for (int i = 0; i < 3; i++) { c.getInput().pressKey(o -> o.keyAttack); c.waitTicks(4); }
                 foto("bicie");
                 swiat.getServer().runCommand("kill @e[type=zombie]");
                 swiat.getServer().runCommand("item replace entity @a weapon.offhand with totem_of_undying");
@@ -237,7 +239,7 @@ public class Proba implements FabricClientGameTest {
             });
 
             faza("zoom", () -> {
-                c.getInput().holdKeyFor(GLFW.GLFW_KEY_C, 10);
+                c.getInput().holdKeyFor(Keys.C, 10);
                 c.waitTicks(5);
             });
 
@@ -273,14 +275,14 @@ public class Proba implements FabricClientGameTest {
                 c.runOnClient(mc -> Lang.index = 1);
                 menu(5);
                 foto("strona-menu-en");
-                c.setScreen(() -> null);
-                c.runOnClient(mc -> { Lang.index = 2; SkyboxManager.selected = "Sunset"; mc.options.hideGui = true; mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); });
+                c.runOnClient(mc -> Game.open(null));
+                c.runOnClient(mc -> { Lang.index = 2; SkyboxManager.selected = "Sunset"; Game.hideHud(true); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); });
                 swiat.getServer().runCommand("clear @a armor");
                 for (String x : new String[]{"head", "chest", "legs", "feet"}) swiat.getServer().runCommand("item replace entity @a armor." + x + " with air");
                 swiat.getServer().runCommand("tp @a 0 -60 0 0 4");
                 c.waitTicks(40);
                 foto("strona-kosmetyki");
-                c.runOnClient(mc -> { mc.options.hideGui = false; mc.options.setCameraType(CameraType.FIRST_PERSON); });
+                c.runOnClient(mc -> { Game.hideHud(false); mc.options.setCameraType(CameraType.FIRST_PERSON); });
                 swiat.getServer().runCommand("gamemode creative @a");
             });
 
@@ -289,7 +291,7 @@ public class Proba implements FabricClientGameTest {
                 c.waitTicks(40);
                 foto("wszystko");
                 c.runOnClient(mc -> mc.options.setCameraType(CameraType.THIRD_PERSON_BACK));
-                c.waitTicks(10);
+                c.waitTicks(30);
                 foto("wszystko-plecy");
             });
 
@@ -306,7 +308,7 @@ public class Proba implements FabricClientGameTest {
                     menu(0);
                     foto("jezyk-" + Lang.CODES[i]);
                 }
-                c.setScreen(() -> null);
+                c.runOnClient(mc -> Game.open(null));
             });
             c.runOnClient(mc -> { for (Module m : wszystkie) m.setEnabled(false); mc.options.setCameraType(CameraType.FIRST_PERSON); });
             c.waitTicks(3);
@@ -315,11 +317,11 @@ public class Proba implements FabricClientGameTest {
         faza("wejscie z launchera", () -> {
             var plik = FabricLoader.getInstance().getGameDir().resolve("skip-client/wejdz.txt");
             java.nio.file.Files.writeString(plik, "127.0.0.1:1\n" + (System.currentTimeMillis() - 3_600_000));
-            if (c.computeOnClient(LauncherLink::join) || java.nio.file.Files.exists(plik)) throw new AssertionError("stara karteczka zadzialala");
+            if (c.computeOnClient(mc -> LauncherLink.join()) || java.nio.file.Files.exists(plik)) throw new AssertionError("stara karteczka zadzialala");
             java.nio.file.Files.writeString(plik, "127.0.0.1:1\n" + System.currentTimeMillis());
-            if (!c.computeOnClient(LauncherLink::join)) throw new AssertionError("nie wchodzi na serwer");
+            if (!c.computeOnClient(mc -> LauncherLink.join())) throw new AssertionError("nie wchodzi na serwer");
             c.waitTicks(30);
-            pisz("po karteczce: " + c.computeOnClient(mc -> mc.screen.getClass().getSimpleName()));
+            pisz("po karteczce: " + c.computeOnClient(mc -> Game.screen().getClass().getSimpleName()));
             foto("wejscie-z-launchera");
             c.setScreen(TitleScreen::new);
             pisz("czas.txt: " + java.nio.file.Files.readAllLines(FabricLoader.getInstance().getGameDir().resolve("skip-client/czas.txt")));
@@ -327,7 +329,7 @@ public class Proba implements FabricClientGameTest {
         faza("powrot do menu", () -> {
             ustaw(true, "Main Menu");
             c.waitTicks(20);
-            if (!c.computeOnClient(mc -> mc.screen instanceof MainMenuScreen)) throw new AssertionError("po wyjsciu ze swiata nie ma wlasnego menu");
+            if (!c.computeOnClient(mc -> Game.screen() instanceof MainMenuScreen)) throw new AssertionError("po wyjsciu ze swiata nie ma wlasnego menu");
             foto("po-wyjsciu");
             c.runOnClient(mc -> { Config.reset(); Lang.index = 2; SkyboxManager.selected = "Galaxy"; });
             c.waitTicks(20);

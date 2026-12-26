@@ -1,5 +1,7 @@
 package com.skipclient.client;
 
+import com.skipclient.client.mc.Game;
+import com.skipclient.client.mc.Keys;
 import com.skipclient.client.module.HudWidget;
 import com.skipclient.client.module.Module;
 import com.skipclient.client.module.Notifier;
@@ -89,6 +91,7 @@ public class Config {
             p.setProperty(m.name + ".key", String.valueOf(m.key));
             for (Setting s : m.getSettings()) if (!(s instanceof Setting.Action)) p.setProperty(m.name + "." + s.name, s.save());
         }
+        p.setProperty("_keys", Keys.KIND);
         p.setProperty("_theme", Theme.NAMES[Theme.index]);
         p.setProperty("_sky", SkyboxManager.selected);
         return p;
@@ -100,13 +103,14 @@ public class Config {
         String theme = p.getProperty("_theme", d.getProperty("_theme"));
         for (int i = 0; i < Theme.NAMES.length; i++) if (Theme.NAMES[i].equals(theme)) Theme.index = i;
         SkyboxManager.selected = p.getProperty("_sky", d.getProperty("_sky"));
+        boolean keys = Keys.KIND.equals(p.getProperty("_keys", "glfw")); // config z innej wersji gry: klawisze maja tam inne numery, wiec zostaja nasze
         for (Module m : SkipClientClient.MODULES.getModules()) {
             for (Setting s : m.getSettings()) {
                 String k = m.name + "." + s.name, v = p.getProperty(k, d.getProperty(k));
                 if (v != null) s.load(v);
             }
             try {
-                m.key = Integer.parseInt(p.getProperty(m.name + ".key", d.getProperty(m.name + ".key", "0")));
+                m.key = Integer.parseInt((keys ? p : d).getProperty(m.name + ".key", d.getProperty(m.name + ".key", "0")));
             } catch (NumberFormatException e) {
                 m.key = 0;
             }
@@ -279,8 +283,8 @@ public class Config {
 
     /** Adres serwera, na ktorym grasz, albo "singleplayer". Bez portu i wielkich liter. */
     public static String server() {
-        var s = Minecraft.getInstance().getCurrentServer();
-        return s == null || s.ip == null ? "singleplayer" : s.ip.toLowerCase(java.util.Locale.ROOT).replaceAll(":\\d+$", "").trim();
+        String s = Game.server();
+        return s == null ? "singleplayer" : s.toLowerCase(java.util.Locale.ROOT).replaceAll(":\\d+$", "").trim();
     }
 
     public static boolean isServerConfig(String name) { return name.equals(servers().getProperty(server())); }
@@ -295,9 +299,9 @@ public class Config {
 
     /** Po wejsciu na serwer wczytuje przypiety do niego config. */
     public static void joined() {
-        var s = Minecraft.getInstance().getCurrentServer();
-        if (s != null && s.ip != null) {
-            lastServer = s.ip;
+        String s = Game.server();
+        if (s != null) {
+            lastServer = s;
             save();
         }
         String n = servers().getProperty(server());

@@ -1,18 +1,17 @@
 package com.skipclient.client.account;
 
+import com.skipclient.client.mc.Game;
 import com.skipclient.client.online.Online;
 import com.skipclient.client.util.Files2;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.resources.DefaultPlayerSkin;
-import net.minecraft.core.UUIDUtil;
 import net.minecraft.world.entity.player.PlayerSkin;
 
 import java.io.File;
 import java.nio.file.Files;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
-import java.util.concurrent.CompletableFuture;
 
 /**
  * Lista kont. Pierwsze zawsze jest to z launchera, z nim tez startuje kazda gra. Na dysku lezy tylko lista nickow:
@@ -42,10 +41,9 @@ public final class Accounts {
         public PlayerSkin skin() {
             if (!asked) {
                 asked = true;
-                if (kind != Kind.OFFLINE) CompletableFuture.supplyAsync(() -> MC.services().sessionService().fetchProfile(id, false))
-                        .thenCompose(p -> MC.getSkinManager().get(p.profile())).thenAccept(s -> s.ifPresent(x -> skin = x)).exceptionally(e -> null);
+                if (kind != Kind.OFFLINE) Game.skin(id, s -> skin = s);
             }
-            return skin == null ? DefaultPlayerSkin.get(id) : skin;
+            return skin == null ? Game.defaultSkin(id) : skin;
         }
     }
 
@@ -99,7 +97,7 @@ public final class Accounts {
 
     private static boolean valid(String name) { return name.matches("[A-Za-z0-9_]{3,16}"); }
 
-    private static Account offline(String name) { return new Account(Kind.OFFLINE, name, UUIDUtil.createOfflinePlayerUUID(name)); }
+    private static Account offline(String name) { return new Account(Kind.OFFLINE, name, UUID.nameUUIDFromBytes(("OfflinePlayer:" + name).getBytes(StandardCharsets.UTF_8))); }
 
     /** Dodaje konto offline i od razu na nie przechodzi. Falsz = cos nie tak, powod jest w note. */
     public static boolean addOffline(String name) {
@@ -150,7 +148,7 @@ public final class Accounts {
     public static void remove(Account a) {
         if (a.kind == Kind.LAUNCHER) return;
         if (a == active) {
-            use(ALL.getFirst());
+            use(ALL.get(0));
             if (a == active) return; // w swiecie nie przelaczamy, wiec tez nie usuwamy
         }
         a.token = null;

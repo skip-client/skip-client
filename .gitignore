@@ -51,3 +51,6 @@ proba-mody/
 launcher/gotowe/
 __pycache__/
 launcher/*.syso
+
+wersje/*/build/
+wersje/*/.gradle/

@@ -2,6 +2,17 @@
 
 Kazda wersja ma tu swoj kawalek. Trafia do opisu wydania na GitHubie, a stamtad do okna "Co nowego" w Skip Launcherze.
 
+## 2.7.0
+### Co nowego
+- Skip Client jest teraz także na Minecraft 26.4.1, 1.20.1 i 1.8.9: to samo menu, HUD, kosmetyki, skybox, muzyka i konta
+- Skip Launcher sam dodaje go do wersji, którą wybierzesz, razem z Twoimi ustawieniami z 1.21.11
+- Config przeniesiony z innej wersji gry nie myli już klawiszy
+
+### What's new
+- Skip Client is now on Minecraft 26.4.1, 1.20.1 and 1.8.9 too: the same menu, HUD, cosmetics, skybox, music and accounts
+- Skip Launcher adds it to the version you pick, together with your settings from 1.21.11
+- A config moved from another game version no longer mixes up keys
+
 ## 2.6.0
 ### Co nowego
 - Kliknij serwer w Skip Launcherze, a gra po włączeniu sama na niego wejdzie

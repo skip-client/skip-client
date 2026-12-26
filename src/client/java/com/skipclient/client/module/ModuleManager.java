@@ -1,6 +1,7 @@
 package com.skipclient.client.module;
 
-import com.mojang.blaze3d.platform.InputConstants;
+import com.skipclient.client.mc.Game;
+import com.skipclient.client.mc.Keys;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 
@@ -11,7 +12,7 @@ public class ModuleManager {
     private final List<Module> modules = new ArrayList<>();
 
     public <T extends Module> T register(T module) {
-        modules.add(module);
+        if (!Game.MISSING.contains(module.name)) modules.add(module);
         return module;
     }
 
@@ -34,8 +35,8 @@ public class ModuleManager {
 
     public void tick() {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.screen == null && mc.player != null) {
-            for (Module m : modules) if (m.key > 0) m.pollKey(InputConstants.isKeyDown(mc.getWindow(), m.key));
+        if (Game.screen() == null && mc.player != null) {
+            for (Module m : modules) if (m.key > 0) m.pollKey(Keys.down(m.key));
         }
         for (Module m : modules) if (m.isEnabled()) guard(m, m::onTick);
     }

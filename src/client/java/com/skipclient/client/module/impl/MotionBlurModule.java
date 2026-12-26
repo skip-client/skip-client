@@ -1,27 +1,16 @@
 package com.skipclient.client.module.impl;
 
-import com.mojang.blaze3d.buffers.GpuBuffer;
-import com.mojang.blaze3d.buffers.Std140Builder;
-import com.mojang.blaze3d.systems.RenderSystem;
+import com.skipclient.client.mc.BlurFx;
+import com.skipclient.client.mc.Game;
+import com.skipclient.client.mc.Opts;
 import com.skipclient.client.module.Module;
 import com.skipclient.client.module.Setting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.renderer.PostChain;
-import net.minecraft.client.renderer.PostPass;
-import net.minecraft.resources.Identifier;
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Set;
 
 /** Monkey = rozmycie w kierunku ruchu kamery, Lunar = smuga z poprzednich klatek, Hybrid = oba naraz. */
 public class MotionBlurModule extends Module {
-    private static final Identifier ID = Identifier.fromNamespaceAndPath("skip-client", "motion_blur");
-    private static final int SIZE = 32;
-
     private final Setting.Mode mode = add(new Setting.Mode("Mode", 0, "Monkey", "Lunar", "Hybrid"));
     private final Setting.Slider strength = add(new Setting.Slider("Strength", 0.1, 5, 0.1, 1, "x"));
     private final Setting.Slider quality = add(new Setting.Slider("Quality", 4, 48, 1, 14, " samples"));
@@ -36,9 +25,6 @@ public class MotionBlurModule extends Module {
     private final Setting.Bool menus = add(new Setting.Bool("In Menus", false));
     private final Setting.Bool third = add(new Setting.Bool("In Third Person", true));
 
-    private final ByteBuffer data = ByteBuffer.allocateDirect(SIZE).order(ByteOrder.nativeOrder());
-    private GpuBuffer buffer;
-    private PostPass pass;
     private float lastYaw, lastPitch, vx, vy, vz;
     private long last = 0;
     private int slow = 0;
@@ -74,25 +60,19 @@ public class MotionBlurModule extends Module {
         if (failed || mc.level == null) return;
         // za malo FPS przez 2 s: wylaczamy efekt calkiem, wraca z zapasem 15 FPS
         int limit = minFps.geti();
-        if (limit > 0 && mc.getFps() < limit) slow = Math.min(100, slow + 1);
-        else if (limit == 0 || mc.getFps() > limit + 15) slow = Math.max(0, slow - 1);
+        if (limit > 0 && Game.fps() < limit) slow = Math.min(100, slow + 1);
+        else if (limit == 0 || Game.fps() > limit + 15) slow = Math.max(0, slow - 1);
         if (slow >= 40) onDisable();
-        else if (slow == 0 && mc.gameRenderer.currentPostEffect() == null) {
-            mc.gameRenderer.setPostEffect(ID);
-            last = 0;
-        }
+        else if (slow == 0 && BlurFx.start()) last = 0;
     }
 
     @Override
-    protected void onDisable() {
-        Minecraft mc = Minecraft.getInstance();
-        if (ID.equals(mc.gameRenderer.currentPostEffect())) mc.gameRenderer.clearPostEffect();
-    }
+    protected void onDisable() { BlurFx.stop(); }
 
     @Override
     public void onRender(GuiGraphics g) {
         Minecraft mc = Minecraft.getInstance();
-        if (failed || mc.player == null || !ID.equals(mc.gameRenderer.currentPostEffect())) return;
+        if (failed || mc.player == null || !BlurFx.on()) return;
         float yaw = mc.player.getYRot(), pitch = mc.player.getXRot();
         long now = System.nanoTime();
         float dt = (now - last) / 1e9f;
@@ -101,14 +81,14 @@ public class MotionBlurModule extends Module {
         float dyaw = yaw - lastYaw, dpitch = pitch - lastPitch, keep = 0;
         lastYaw = yaw;
         lastPitch = pitch;
-        boolean on = (menus.value || mc.screen == null) && (third.value || mc.options.getCameraType().isFirstPerson());
+        boolean on = (menus.value || Game.screen() == null) && (third.value || mc.options.getCameraType().isFirstPerson());
         float aspect = (float) mc.getWindow().getWidth() / Math.max(1, mc.getWindow().getHeight());
         if (fresh || !on || Math.abs(dyaw) > 120) {
             vx = vy = vz = 0;
         } else {
             float tx = 0, ty = 0, tz = 0;
             if (!mode.get().equals("Lunar")) {
-                double half = Math.toRadians(mc.options.fov().get()) / 2;
+                double half = Math.toRadians(Opts.FOV.get()) / 2;
                 double hfov = 2 * Math.toDegrees(Math.atan(Math.tan(half) * aspect)), vfov = 2 * Math.toDegrees(half);
                 // przeliczone na stale 1/60 s, wiec sila nie zalezy od liczby FPS
                 float k = strength.getf() / 60f / Math.max(0.0005f, dt), lim = max.getf() / 100;
@@ -125,7 +105,7 @@ public class MotionBlurModule extends Module {
             if (!mode.get().equals("Monkey")) keep = Math.min(0.95f, (float) Math.pow(ghosting.value, dt * 60));
         }
         try {
-            write(mc, keep, aspect);
+            BlurFx.write(vx, vy, vz, keep, quality.getf(), center.getf(), aspect);
         } catch (Throwable t) {
             failed = true;
             onDisable();
@@ -135,24 +115,4 @@ public class MotionBlurModule extends Module {
     }
 
     private static float clamp(float v, float lim) { return Math.max(-lim, Math.min(lim, v)); }
-
-    private void write(Minecraft mc, float keep, float aspect) {
-        PostChain chain = mc.getShaderManager().getPostChain(ID, Set.of(PostChain.MAIN_TARGET_ID));
-        if (chain == null) throw new IllegalStateException("efekt sie nie zaladowal");
-        PostPass first = chain.passes.get(0);
-        if (first != pass) {
-            // bufor z gry jest tylko do odczytu, wiec wstawiamy w jego miejsce wlasny (takze po przeladowaniu zasobow)
-            buffer = RenderSystem.getDevice().createBuffer(() -> "Skip Client motion blur",
-                    GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_COPY_DST, SIZE);
-            Map<String, GpuBuffer> map = new HashMap<>(first.customUniforms);
-            GpuBuffer old = map.put("BlurConfig", buffer);
-            first.customUniforms = map;
-            if (old != null) old.close();
-            pass = first;
-        }
-        data.clear();
-        Std140Builder.intoBuffer(data).putVec4(vx, vy, vz, keep).putVec4(quality.getf(), center.getf(), aspect, 0);
-        data.rewind();
-        RenderSystem.getDevice().createCommandEncoder().writeToBuffer(buffer.slice(), data);
-    }
 }

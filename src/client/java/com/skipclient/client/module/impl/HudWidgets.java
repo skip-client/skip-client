@@ -4,26 +4,22 @@ import com.skipclient.client.SkipClientClient;
 import com.skipclient.client.Theme;
 import com.skipclient.client.gui.Draw;
 import com.skipclient.client.gui.Fonts;
+import com.skipclient.client.mc.Game;
+import com.skipclient.client.mc.Hooks;
 import com.skipclient.client.module.HudWidget;
 import com.skipclient.client.module.Module;
 import com.skipclient.client.module.Notifier;
 import com.skipclient.client.module.Setting;
 import com.skipclient.client.music.Media;
 import com.skipclient.client.music.MusicPlayer;
-import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.core.Direction;
-import net.minecraft.resources.Identifier;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.phys.EntityHitResult;
-import net.minecraft.world.phys.HitResult;
 
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
@@ -39,6 +35,7 @@ import java.util.function.Supplier;
 public class HudWidgets {
     private static final Minecraft MC = Minecraft.getInstance();
     private static final int WHITE = 0xFFFFFFFF;
+    private static final String[] SIDES = {"SOUTH", "WEST", "NORTH", "EAST"};
 
     // --- combo i zasieg liczone z wlasnych trafien ---
     private static int combo = 0, lastHurt = 0;
@@ -47,16 +44,13 @@ public class HudWidgets {
 
     static int combo() { return combo; }
     static double lastReach() { return reach; }
-    static boolean aimsAtNothing() { return MC.hitResult == null || MC.hitResult.getType() == HitResult.Type.MISS; }
+    static boolean aimsAtNothing() { return Game.aim() == Game.Aim.NOTHING; }
 
     public static void init() {
-        AttackEntityCallback.EVENT.register((player, world, hand, entity, hit) -> {
-            if (world.isClientSide() && player == MC.player) {
-                combo++;
-                lastHit = System.currentTimeMillis();
-                if (MC.hitResult instanceof EntityHitResult r) reach = r.getLocation().distanceTo(player.getEyePosition());
-            }
-            return InteractionResult.PASS;
+        Hooks.attack(entity -> {
+            combo++;
+            lastHit = System.currentTimeMillis();
+            if (Game.aim() == Game.Aim.ENTITY) reach = Game.aimDistance();
         });
         Combat.init(); // po naszym liczniku, zeby dzwiek combo znal juz nowa wartosc
     }
@@ -72,11 +66,11 @@ public class HudWidgets {
         long start = System.currentTimeMillis();
         DateTimeFormatter clock = DateTimeFormatter.ofPattern("HH:mm:ss");
         List<Module> l = new ArrayList<>(List.of(
-                new Line("FPS", "Licznik klatek", 1, 1, () -> MC.getFps() + " FPS"),
+                new Line("FPS", "Licznik klatek", 1, 1, () -> Game.fps() + " FPS"),
                 new Line("Coordinates", "Twoja pozycja XYZ", 1, 8, () -> f("%.1f  %.1f  %.1f", MC.player.getX(), MC.player.getY(), MC.player.getZ())),
                 new Line("CPS", "Kliknięcia na sekundę", 1, 15, () -> Clicks.left() + " | " + Clicks.right() + " CPS"),
                 new Line("Ping", "Opóźnienie do serwera", 1, 22, () -> ping() + " ms"),
-                new Line("Direction", "Kierunek patrzenia", 1, 29, () -> Direction.fromYRot(MC.player.getYRot()).getName().toUpperCase(Locale.ROOT)),
+                new Line("Direction", "Kierunek patrzenia", 1, 29, () -> SIDES[Math.floorMod(Math.round(MC.player.getYRot() / 90), 4)]),
                 new Line("Speed", "Prędkość w kratkach/s", 1, 36, () -> {
                     double x = MC.player.getX() - MC.player.xo, z = MC.player.getZ() - MC.player.zo;
                     return f("%.2f b/s", Math.sqrt(x * x + z * z) * 20);
@@ -95,12 +89,12 @@ public class HudWidgets {
                 new Line("Angle", "Obrót i pochylenie kamery", 1, 43, () -> f("%.1f / %.1f", wrap(MC.player.getYRot()), MC.player.getXRot())),
                 new Line("Sprint Status", "Czy teraz sprintujesz", 50, 74, () -> MC.player.isSprinting() ? "Sprinting" : "Walking"),
                 new Line("Date", "Dzisiejsza data", 99, 78, () -> java.time.LocalDate.now().format(DateTimeFormatter.ofPattern("dd.MM.yyyy"))),
-                new Line("Server IP", "Adres serwera", 50, 1, () -> MC.getCurrentServer() == null ? "Singleplayer" : MC.getCurrentServer().ip)));
+                new Line("Server IP", "Adres serwera", 50, 1, () -> Game.server() == null ? "Singleplayer" : Game.server())));
         l.add(0, new HudStyle());
         l.add(new Keystrokes());
         l.add(new Compass());
         l.add(new Counter());
-        l.add(new Graph("FPS Graph", "Wykres klatek na żywo", 1, 95, MC::getFps));
+        l.add(new Graph("FPS Graph", "Wykres klatek na żywo", 1, 95, Game::fps));
         l.add(new Visualizer());
         l.add(new Armor());
         l.add(new Potions());
@@ -113,11 +107,7 @@ public class HudWidgets {
 
     static String f(String s, Object... a) { return String.format(Locale.ROOT, s, a); }
 
-    static int ping() {
-        var c = MC.getConnection();
-        var info = c == null ? null : c.getPlayerInfo(MC.player.getUUID());
-        return info == null ? 0 : info.getLatency();
-    }
+    static int ping() { return Game.ping(); }
 
     static class Line extends HudWidget {
         private final Supplier<String> text;
@@ -249,7 +239,7 @@ public class HudWidgets {
             List<String> l = new ArrayList<>();
             if (MC.player != null) for (MobEffectInstance e : MC.player.getActiveEffects()) {
                 int s = e.getDuration() / 20;
-                l.add(e.getEffect().value().getDisplayName().getString() + " " + (e.getAmplifier() + 1) + "  "
+                l.add(Game.effectName(e) + " " + (e.getAmplifier() + 1) + "  "
                         + (e.isInfiniteDuration() ? "inf" : f("%d:%02d", s / 60, s % 60)));
             }
             if (l.isEmpty() && editing()) l.add("Speed 2  1:30");

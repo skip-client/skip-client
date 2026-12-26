@@ -1,0 +1,18 @@
+{
+	"providers": [
+		{
+			"type": "ttf",
+			"file": "skip-client:logo.ttf",
+			"size": 11.85,
+			"oversample": 12,
+			"shift": [
+				0,
+				0.667
+			]
+		},
+		{
+			"type": "reference",
+			"id": "minecraft:default"
+		}
+	]
+}

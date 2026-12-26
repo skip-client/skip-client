@@ -1,0 +1,65 @@
+-p -c net.minecraft.client.renderer.ScreenEffectRenderer
+-p -c net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer
+-p -c net.minecraft.client.renderer.SkyRenderer
+-p -c net.minecraft.client.renderer.GameRenderer
+-p -c net.minecraft.client.renderer.PostPass
+-p -c net.minecraft.client.Camera
+-p -c net.minecraft.client.ClientClockManager
+-p -c net.minecraft.client.renderer.entity.layers.ItemInHandLayer
+-p -c net.minecraft.client.gui.components.ChatComponent
+-p -c net.minecraft.client.renderer.texture.TextureManager
+-p -c net.minecraft.client.renderer.texture.ExternalTextureProvider
+-p -c net.minecraft.client.renderer.texture.TextureResources
+-p -c net.minecraft.client.gui.Hud
+-p -c net.minecraft.client.player.LocalPlayer
+-p net.minecraft.client.gui.GuiPipeline
+-p net.minecraft.client.gui.Gui
+-p net.minecraft.client.gui.GuiPipelines
+-p net.minecraft.client.gui.screens.Screen
+-p net.minecraft.client.Minecraft
+-p net.minecraft.client.input.KeyEvent
+-p net.minecraft.client.input.CharacterEvent
+-p net.minecraft.client.input.MouseButtonEvent
+-p com.mojang.blaze3d.platform.InputConstants
+-p net.minecraft.client.renderer.pipeline.RenderPipelines
+-p net.minecraft.client.renderer.pipeline.RenderPipelines$SkyParameters
+-p net.minecraft.client.renderer.SkyRenderer$SkyElement
+-p com.mojang.renderpearl.api.device.GpuDevice
+-p com.mojang.renderpearl.api.commands.RenderPass
+-p com.mojang.renderpearl.api.buffers.GpuBuffer
+-p com.mojang.blaze3d.systems.RenderSystem
+-p com.mojang.blaze3d.vertex.VertexConsumer
+-p com.mojang.blaze3d.vertex.MeshData
+-p net.minecraft.sounds.SoundEvents
+-p net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext
+-p net.fabricmc.fabric.api.client.rendering.v1.level.AbstractLevelRenderContext
+-p net.minecraft.client.renderer.SubmitNodeCollector$CustomGeometryRenderer
+-p com.mojang.authlib.services.MinecraftServicesDiscoveryService
+-p com.mojang.authlib.minecraft.FriendsService
+-p net.minecraft.client.gui.screens.social.PlayerSocialManager
+-p net.minecraft.client.multiplayer.ClientLevel$ClientLevelData
+-p net.minecraft.client.multiplayer.ClientLevel
+-p net.minecraft.client.renderer.state.level.PlayerRenderState
+-p net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState
+-p net.minecraft.client.renderer.item.ItemStackRenderState
+-p net.minecraft.client.model.player.PlayerModel
+-p net.minecraft.client.renderer.entity.layers.RenderLayer
+-p net.minecraft.client.renderer.ShaderManager
+-p net.minecraft.client.renderer.state.GameRenderState
+-p net.minecraft.client.renderer.block.LevelRenderer
+-p net.minecraft.client.renderer.LevelRenderer
+-p net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest
+-p net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext
+-p net.minecraft.client.ClientClockManager$ClientClockInstance
+-p com.mojang.renderpearl.api.commands.CommandEncoder
+-p com.mojang.renderpearl.api.commands.RenderPass
+-p net.minecraft.client.renderer.DynamicGpuData
+-p -c net.minecraft.client.renderer.pipeline.RenderPipelines
+-p net.minecraft.client.gui.components.PlayerFaceExtractor
+-p com.mojang.blaze3d.platform.TextInputManager
+-p net.minecraft.client.renderer.PanoramaRenderer
+-p com.mojang.authlib.services.FriendsService
+-p net.minecraft.client.gui.screens.social.RemoteFriendListUpdateHandler
+-p net.minecraft.world.entity.animal.feline.CatSoundVariant
+-p net.minecraft.world.entity.animal.feline.CatSoundVariant$CatSoundSet
+-p net.minecraft.core.Holder

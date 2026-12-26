@@ -2,15 +2,16 @@ package com.skipclient.client.module.impl;
 
 import com.skipclient.client.Theme;
 import com.skipclient.client.gui.Draw;
+import com.skipclient.client.mc.Game;
+import com.skipclient.client.mc.Hooks;
+import com.skipclient.client.mc.Opts;
 import com.skipclient.client.module.Module;
 import com.skipclient.client.module.Setting;
 import com.skipclient.client.sky.SkyboxManager;
-import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.world.InteractionResult;
 
 import java.util.List;
 import java.util.Random;
@@ -33,7 +34,7 @@ public class Visuals {
         long f = forcedTime;
         forcedTime = -1;
         try {
-            return MC.level.getDayTime();
+            return Game.time();
         } finally {
             forcedTime = f;
         }
@@ -147,13 +148,12 @@ public class Visuals {
 
         HitParticles() {
             super("Hit Particles", Category.VISUAL, "Efekt po trafieniu");
-            AttackEntityCallback.EVENT.register((player, world, hand, entity, hit) -> {
-                if (isEnabled() && world.isClientSide()) for (int i = 0; i < amount.geti(); i++) {
-                    world.addParticle(particle(type.get()), entity.getX() + RND.nextGaussian() * 0.35,
+            Hooks.attack(entity -> {
+                if (isEnabled()) for (int i = 0; i < amount.geti(); i++) {
+                    MC.level.addParticle(particle(type.get()), entity.getX() + RND.nextGaussian() * 0.35,
                             entity.getY() + entity.getBbHeight() * (0.3 + RND.nextDouble() * 0.6), entity.getZ() + RND.nextGaussian() * 0.35,
                             RND.nextGaussian() * 0.15, RND.nextDouble() * 0.2, RND.nextGaussian() * 0.15);
                 }
-                return InteractionResult.PASS;
             });
         }
     }
@@ -171,7 +171,7 @@ public class Visuals {
         @Override
         public void onRender(GuiGraphics g) {
             float p = 1 - (System.currentTimeMillis() - HudWidgets.lastHit) / time.getf();
-            if (p <= 0 || MC.screen != null || MC.options.hideGui) return;
+            if (p <= 0 || Game.screen() != null || Game.hudHidden()) return;
             int c = Draw.alpha(switch (color.get()) { case "Theme" -> Theme.b(); case "Red" -> 0xFF3D4D; default -> 0xFFFFFF; }, p);
             int cx = g.guiWidth() / 2, cy = g.guiHeight() / 2, from = 3 + Math.round((1 - p) * 3);
             for (int i = 0; i < size.geti(); i++) {
@@ -195,7 +195,7 @@ public class Visuals {
 
         @Override
         public void onRender(GuiGraphics g) {
-            if (MC.player == null || MC.screen != null) return;
+            if (MC.player == null || Game.screen() != null) return;
             float hearts = MC.player.getHealth() / 2;
             if (hearts <= 0 || hearts > below.value) return;
             float pulse = 0.7f + 0.3f * (float) Math.sin(System.currentTimeMillis() % 100000L / 180.0);
@@ -208,8 +208,8 @@ public class Visuals {
     static class CinematicCamera extends Module {
         CinematicCamera() { super("Cinematic Camera", Category.VISUAL, "Płynny ruch kamery jak na filmach"); }
 
-        @Override protected void onEnable() { MC.options.smoothCamera = true; }
-        @Override protected void onDisable() { MC.options.smoothCamera = false; }
+        @Override protected void onEnable() { Game.smoothCamera(true); }
+        @Override protected void onDisable() { Game.smoothCamera(false); }
     }
 
     /** Wyglad menu pod Right Shift. */
@@ -258,14 +258,13 @@ public class Visuals {
 
         @Override
         protected void onEnable() {
-            var gamma = MC.options.gamma();
-            old = gamma.get();
-            gamma.value = 15.0; // pole, bo set() nie przepuszcza wiecej niz 1.0
+            old = Opts.GAMMA.get();
+            Game.gamma(15);
         }
 
         @Override
         protected void onDisable() {
-            if (old != null) MC.options.gamma().set(old);
+            if (old != null) Opts.GAMMA.set(old);
             old = null;
         }
     }
@@ -298,7 +297,7 @@ public class Visuals {
 
         @Override
         public void onRender(GuiGraphics g) {
-            if (MC.player == null || MC.screen != null || MC.options.hideGui || !MC.options.getCameraType().isFirstPerson()) return;
+            if (MC.player == null || Game.screen() != null || Game.hudHidden() || !MC.options.getCameraType().isFirstPerson()) return;
             int c = switch (color.get()) {
                 case "White" -> 0xFFFFFF;
                 case "Green" -> 0x3DFF7A;
@@ -324,7 +323,7 @@ public class Visuals {
     public static class ToggleSprint extends Module {
         public ToggleSprint() { super("Toggle Sprint", Category.GAMEPLAY, "Sprint bez trzymania klawisza"); }
 
-        @Override public void onTick() { if (MC.player != null && MC.screen == null) MC.options.keySprint.setDown(true); }
+        @Override public void onTick() { if (MC.player != null && Game.screen() == null) MC.options.keySprint.setDown(true); }
         @Override protected void onDisable() { MC.options.keySprint.setDown(false); }
     }
 }

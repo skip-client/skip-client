@@ -6,31 +6,22 @@ import com.mojang.math.Axis;
 import com.skipclient.client.Theme;
 import com.skipclient.client.cosmetic.Totems;
 import com.skipclient.client.gui.Draw;
+import com.skipclient.client.mc.Game;
+import com.skipclient.client.mc.Hooks;
+import com.skipclient.client.mc.Opts;
 import com.skipclient.client.module.Module;
 import com.skipclient.client.module.Setting;
 import com.skipclient.client.music.Cover;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
-import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.resources.Identifier;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.phys.AABB;
 import org.joml.Matrix4f;
 
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Random;
 
 /** Druga paczka efektow. Wszystko tylko na Twoim ekranie. */
@@ -90,7 +81,7 @@ public class Effects {
             if (MC.player != null) for (int i = 0; i < amount.geti(); i++) {
                 spawn(particle.get(), MC.player.getX(), MC.player.getY() + 1, MC.player.getZ(), RND.nextGaussian() * 0.35, RND.nextDouble() * 0.6, RND.nextGaussian() * 0.35);
             }
-            if (!Sounds.totem()) MC.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.TOTEM_USE, 1, 1));
+            if (!Sounds.totem()) Game.sound("Totem", 1, 1);
         }
 
         @Override public void onRender(GuiGraphics g) { draw(g); }
@@ -391,7 +382,7 @@ public class Effects {
     public static float lastFov = 70;
 
     public static float fov(float f) {
-        if (fov != null && fov.isEnabled()) f = f * fov.value.getf() / Math.max(1, MC.options.fov().get());
+        if (fov != null && fov.isEnabled()) f = f * fov.value.getf() / Math.max(1, Opts.FOV.get());
         return Math.min(165, f * MusicHud.beat);
     }
 
@@ -408,28 +399,24 @@ public class Effects {
         Outline() {
             super("Block Outline", Category.VISUAL, "Kolorowa ramka bloku, płynnie przeskakuje");
             listed = false;
-            WorldRenderEvents.BEFORE_BLOCK_OUTLINE.register((ctx, state) -> !isEnabled() || !draw(ctx.matrices(), ctx.consumers(), state.pos()));
+            Hooks.outline(box -> isEnabled() ? paint(box) : null);
         }
 
-        /** true = narysowane, zwykla ramka niepotrzebna. */
-        private boolean draw(PoseStack pose, MultiBufferSource out, BlockPos pos) {
-            if (MC.level == null || out == null || pose == null) return false;
-            var shape = MC.level.getBlockState(pos).getShape(MC.level, pos);
-            if (shape.isEmpty()) return false;
-            AABB b = shape.bounds();
-            double[] to = {pos.getX() + b.minX, pos.getY() + b.minY, pos.getZ() + b.minZ, pos.getX() + b.maxX, pos.getY() + b.maxY, pos.getZ() + b.maxZ};
+        private Hooks.Paint paint(double[] to) {
             long t = System.nanoTime();
             float dt = (t - last) / 1e9f, k = !smooth.value || now == null || dt > 0.3f || Math.abs(now[0] - to[0]) + Math.abs(now[1] - to[1]) + Math.abs(now[2] - to[2]) > 6 ? 1 : 1 - (float) Math.exp(-18 * dt);
             last = t;
             if (now == null) now = to.clone();
-            var cam = MC.gameRenderer.getMainCamera().position();
+            var cam = Game.camera();
             float[] c = new float[6];
             for (int i = 0; i < 6; i++) {
                 now[i] += (to[i] - now[i]) * k;
-                c[i] = (float) (now[i] - (i % 3 == 0 ? cam.x : i % 3 == 1 ? cam.y : cam.z)) + (i < 3 ? -0.003f : 0.003f);
+                c[i] = (float) (now[i] - (i % 3 == 0 ? cam.x() : i % 3 == 1 ? cam.y() : cam.z())) + (i < 3 ? -0.003f : 0.003f);
             }
-            Matrix4f m = pose.last().pose();
-            VertexConsumer v = out.getBuffer(RenderTypes.debugFilledBox());
+            return (m, v) -> boxes(m, v, c);
+        }
+
+        private void boxes(Matrix4f m, VertexConsumer v, float[] c) {
             int rgb = color(color);
             if (style.index != 1) box(v, m, c[0], c[1], c[2], c[3], c[4], c[5], Draw.alpha(rgb, fill.getf() / 100));
             if (style.index != 0) {
@@ -443,7 +430,6 @@ public class Effects {
                     box(v, m, lo[0], lo[1], lo[2], hi[0], hi[1], hi[2], Draw.alpha(rgb, 0.95f));
                 }
             }
-            return true;
         }
 
         static void box(VertexConsumer v, Matrix4f m, float x0, float y0, float z0, float x1, float y1, float z1, int c) {
@@ -471,33 +457,20 @@ public class Effects {
     /** Chowa wybrane czesci zwyklego HUD-u gry. */
     public static class CleanHud extends Module {
         private static CleanHud self;
-        private static final Map<String, Identifier> PARTS = new LinkedHashMap<>();
-
-        static {
-            PARTS.put("Hide Scoreboard", VanillaHudElements.SCOREBOARD);
-            PARTS.put("Hide Boss Bar", VanillaHudElements.BOSS_BAR);
-            PARTS.put("Hide Effects", VanillaHudElements.STATUS_EFFECTS);
-            PARTS.put("Hide Item Name", VanillaHudElements.HELD_ITEM_TOOLTIP);
-            PARTS.put("Hide Titles", VanillaHudElements.TITLE_AND_SUBTITLE);
-            PARTS.put("Hide Action Bar", VanillaHudElements.OVERLAY_MESSAGE);
-            PARTS.put("Hide Hotbar", VanillaHudElements.HOTBAR);
-            PARTS.put("Hide Pumpkin And Portal", VanillaHudElements.MISC_OVERLAYS);
-        }
+        private static final String[] PARTS = {"Hide Scoreboard", "Hide Boss Bar", "Hide Effects", "Hide Item Name", "Hide Titles", "Hide Action Bar", "Hide Hotbar", "Hide Pumpkin And Portal"};
 
         CleanHud() {
             super("Clean HUD", Category.HUD, "Chowa scoreboard, boss bar i inne części HUD-u gry");
             listed = false;
             self = this;
-            for (String s : PARTS.keySet()) add(new Setting.Bool(s, s.equals("Hide Scoreboard")));
+            for (String s : PARTS) add(new Setting.Bool(s, s.equals("Hide Scoreboard")));
         }
 
         /** Podpina sie pod HUD gry, raz przy starcie. */
         public static void register() {
             for (Setting s : self.getSettings()) {
                 Setting.Bool hide = (Setting.Bool) s;
-                HudElementRegistry.replaceElement(PARTS.get(s.name), old -> (g, tick) -> {
-                    if (!self.isEnabled() || !hide.value) old.render(g, tick);
-                });
+                Hooks.hide(s.name, () -> self.isEnabled() && hide.value);
             }
         }
     }

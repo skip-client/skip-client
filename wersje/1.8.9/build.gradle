@@ -1,0 +1,43 @@
+plugins {
+	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+	id 'legacy-looming' version "${loom_version}"
+	id 'xyz.wagyourtail.jvmdowngrader' version "${jvmdg_version}"
+}
+
+repositories { mavenCentral() }
+dependencies {
+	minecraft "com.mojang:minecraft:${minecraft_version}"
+	mappings(legacy.yarn(project.minecraft_version, project.yarn_build))
+	modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+	implementation 'com.googlecode.soundlibs:jlayer:1.0.1.4'
+	include 'com.googlecode.soundlibs:jlayer:1.0.1.4'
+	implementation 'org.joml:joml:1.10.8'
+	include 'org.joml:joml:1.10.8'
+}
+// kod jest ten sam co w nowych wersjach, czyli w Javie 21, a 1.8.9 dziala na Javie 8. Na koncu JvmDowngrader przepisuje gotowego jara
+tasks.withType(JavaCompile).configureEach { options.release = 21 }
+loom { accessWidenerPath = file('zasoby/skip-client.accesswidener') }
+ext.RemapTask = net.fabricmc.loom.task.RemapJarTask
+apply from: '../wspolne.gradle'
+
+jvmdg.downgradeTo = JavaVersion.VERSION_1_8
+def naJave8 = { String nazwa, skad ->
+	def d = tasks.register("${nazwa}Java8", xyz.wagyourtail.jvmdg.gradle.task.DowngradeJar) {
+		inputFile = skad.flatMap { it.archiveFile }
+		classpath = sourceSets.main.compileClasspath + sourceSets.main.output
+		archiveClassifier = "${nazwa}-java8"
+		destinationDirectory = layout.buildDirectory.dir('java8')
+	}
+	tasks.register("${nazwa}Gotowy", xyz.wagyourtail.jvmdg.gradle.task.ShadeJar) {
+		inputFile = d.flatMap { it.archiveFile }
+		archiveClassifier = "${nazwa}-gotowy"
+		destinationDirectory = layout.buildDirectory.dir('java8')
+	}
+}
+def mod8 = naJave8('mod', tasks.named('jar'))
+remapJar { inputFile = mod8.flatMap { it.archiveFile } }
+if (tasks.names.contains('remapProbaJar')) {
+	def proba8 = naJave8('proba', tasks.named('probaJar'))
+	tasks.named('remapProbaJar') { inputFile = proba8.flatMap { it.archiveFile } }
+	tasks.register('jaryProby') { dependsOn tasks.remapJar, tasks.remapProbaJar }
+}

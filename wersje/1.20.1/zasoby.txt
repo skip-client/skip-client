@@ -1,0 +1,5 @@
+assets/minecraft/shaders/post/phosphor.json
+assets/minecraft/shaders/program/phosphor.json
+assets/minecraft/shaders/program/phosphor.fsh
+assets/minecraft/shaders/program/sobel.vsh
+assets/minecraft/shaders/program/blit.json

@@ -1,10 +1,8 @@
 package com.skipclient.client.util;
 
 import com.mojang.blaze3d.platform.NativeImage;
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.textures.FilterMode;
+import com.skipclient.client.mc.Textures;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.Identifier;
 
 import java.awt.Graphics2D;
@@ -27,22 +25,14 @@ public class Tex {
     /** Wolac poza watkiem renderu. Gotowa tekstura trafia do gry na watku renderu, potem leci onReady. */
     public static void upload(Identifier id, BufferedImage src, Runnable onReady) { upload(id, src, onReady, true); }
 
-    private static class Smooth extends DynamicTexture {
-        Smooth(String label, NativeImage img) {
-            super(() -> label, img);
-            this.sampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR);
-        }
-    }
-
     public static Identifier id(String path) { return Identifier.fromNamespaceAndPath("skip-client", path); }
 
     private static void upload(Identifier id, BufferedImage src, Runnable onReady, boolean smooth) {
         int w = src.getWidth(), h = src.getHeight();
         int[] px = src.getRGB(0, 0, w, h, null, 0, w);
-        NativeImage img = new NativeImage(w, h, false);
-        for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) img.setPixel(x, y, px[y * w + x]);
+        NativeImage img = Textures.image(px, w, h);
         Minecraft.getInstance().execute(() -> {
-            Minecraft.getInstance().getTextureManager().register(id, smooth ? new Smooth(id.toString(), img) : new DynamicTexture(id::toString, img));
+            Textures.register(id, img, smooth);
             onReady.run();
         });
     }

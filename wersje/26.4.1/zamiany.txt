@@ -1,0 +1,30 @@
+# nazwy, ktore zmienily sie miedzy 1.21.11 a 26.4
+\bGuiGraphics\b => GuiGraphicsExtractor
+net\.minecraft\.client\.renderer\.RenderPipelines => net.minecraft.client.gui.GuiPipeline
+RenderPipelines\.GUI_TEXTURED\b => GuiPipeline.TEXTURED
+com\.mojang\.authlib\.yggdrasil\.ProfileResult => com.mojang.authlib.services.ProfileResult
+import net\.minecraft\.client\.renderer\.LightTexture; => import net.minecraft.util.LightCoordsUtil;
+\bLightTexture\.FULL_BRIGHT\b => LightCoordsUtil.FULL_BRIGHT
+\bRenderTypes\.entityCutoutNoCull\( => RenderTypes.entityCutout(
+\.drawString\( => .text(
+\bg\.renderItem\( => g.item(
+\bg\.renderItemDecorations\( => g.itemDecorations(
+\.mulPose\(Axis\.(\w+)\.rotationDegrees\( => .rotateDegrees(Axis.$1, (
+g=1\.21\.11&l=fabric => g=26.4.1&l=fabric
+mc\.gui\.getChat\(\) => mc.gui.hud.getChat()
+\.getClientWorld\(\) => .getConnection()
+
+[mc/Game.java]
+"1\.21\.11" => "26.4.1"
+components\.PlayerFaceRenderer; => components.PlayerFaceExtractor;
+PlayerFaceRenderer\.draw\( => PlayerFaceExtractor.extractRenderState(
+MC\.screen\b => MC.gui.screen()
+MC\.setScreen\( => MC.gui.setScreen(
+MC\.getOverlay\(\) => MC.gui.overlay()
+MC\.options\.hideGui = on; => if (MC.gui.hud.isHidden() != on) MC.gui.hud.toggle();
+MC\.options\.hideGui => MC.gui.hud.isHidden()
+getMainCamera\(\) => mainCamera()
+MC\.level\.getDayTime\(\) => MC.level.getOverworldClockTime()
+SoundEvents\.ANVIL_HIT => SoundEvents.ANVIL_LAND
+SoundEvents\.CAT_AMBIENT => SoundEvents.CAT_SOUNDS.values().iterator().next().adultSounds().ambientSound().orElseThrow().value()
+forUI\(s, => forUI(net.minecraft.core.Holder.direct(s),
