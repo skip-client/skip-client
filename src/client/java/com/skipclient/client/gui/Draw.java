@@ -10,6 +10,7 @@ import net.minecraft.resources.Identifier;
 public class Draw {
     private static final Identifier GLOW = Tex.id("textures/gui/glow.png");
     private static final Identifier DOT = Tex.id("textures/gui/dot.png");
+    private static final Identifier RING = Tex.id("textures/gui/ring.png");
     private static final Identifier VINYL = Tex.id("textures/gui/vinyl.png");
     private static long last = 0;
     private static float dt = 0;
@@ -53,14 +54,28 @@ public class Draw {
         if (r <= 0) return;
         g.fill(x, y + r, x + r, y + h - r, argb);
         g.fill(x + w - r, y + r, x + w, y + h - r, argb);
-        corner(g, x, y, r, 0, 0, argb);
-        corner(g, x + w - r, y, r, 128, 0, argb);
-        corner(g, x, y + h - r, r, 0, 128, argb);
-        corner(g, x + w - r, y + h - r, r, 128, 128, argb);
+        corners(g, DOT, x, y, w, h, r, argb);
     }
 
-    private static void corner(GuiGraphics g, int x, int y, int r, int u, int v, int argb) {
-        g.blit(RenderPipelines.GUI_TEXTURED, DOT, x, y, (float) u, (float) v, r, r, 128, 128, 256, 256, argb);
+    /** Sama krawedz grubosci 1 px. Tekstura jest zrobiona pod promien 13. */
+    public static void ring(GuiGraphics g, int x, int y, int w, int h, int argb) {
+        int r = 13;
+        g.fill(x + r, y, x + w - r, y + 1, argb);
+        g.fill(x + r, y + h - 1, x + w - r, y + h, argb);
+        g.fill(x, y + r, x + 1, y + h - r, argb);
+        g.fill(x + w - 1, y + r, x + w, y + h - r, argb);
+        corners(g, RING, x, y, w, h, r, argb);
+    }
+
+    private static void corners(GuiGraphics g, Identifier tex, int x, int y, int w, int h, int r, int argb) {
+        corner(g, tex, x, y, r, 0, 0, argb);
+        corner(g, tex, x + w - r, y, r, 128, 0, argb);
+        corner(g, tex, x, y + h - r, r, 0, 128, argb);
+        corner(g, tex, x + w - r, y + h - r, r, 128, 128, argb);
+    }
+
+    private static void corner(GuiGraphics g, Identifier tex, int x, int y, int r, int u, int v, int argb) {
+        g.blit(RenderPipelines.GUI_TEXTURED, tex, x, y, (float) u, (float) v, r, r, 128, 128, 256, 256, argb);
     }
 
     /** Ramka: wiekszy prostokat pod spodem robi krawedz. */

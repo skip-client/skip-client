@@ -212,16 +212,16 @@ public class ClickGuiScreen extends Screen {
     private void panel(GuiGraphics g) {
         int r = 12;
         Draw.round(g, x - 4, y - 2, w + 8, h + 9, r + 4, 0x50000000);
-        Draw.round(g, x - 1, y - 1, w + 2, h + 2, r + 1, Draw.alpha(Theme.a(), 0.45f));
         Draw.round(g, x, y, w, h, r, Draw.alpha(0x0D0D16, MenuStyle.opacity));
-        // aura w srodku panelu, przy rogach paskami po 2 px, zeby nie wyszla poza zaokraglenie
+        // aura w srodku panelu, przy rogach paskami po 1 px, a ich schodki przykrywa krawedz
         auraBand(g, 0, r, h - r);
-        for (int i = 0; i < r; i += 2) {
-            double d = r - i - 1;
-            int in = r + 1 - (int) Math.floor(Math.sqrt(r * r - d * d));
-            auraBand(g, in, i, i + 2);
-            auraBand(g, in, h - i - 2, h - i);
+        for (int i = 0; i < r; i++) {
+            double d = r - i - 0.5;
+            int in = (int) Math.floor(r - Math.sqrt(r * r - d * d));
+            auraBand(g, in, i, i + 1);
+            auraBand(g, in, h - i - 1, h - i);
         }
+        Draw.ring(g, x - 1, y - 1, w + 2, h + 2, Draw.alpha(Theme.a(), 0.6f));
         Draw.round(g, x + 6, y + 6, SIDE, h - 12, 9, 0x8007070D);
     }
 
