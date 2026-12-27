@@ -28,7 +28,8 @@ public class ViewModelModule extends Module {
         float t = (com.skipclient.client.util.Zegar.ms() % 100000L) / 1000f, s = m.scale.getf();
         // punkt, w ktorym gra trzyma przedmiot: wokol niego skalujemy i obracamy
         float px = 0.56f * side, py = -0.52f, pz = -0.72f;
-        p.translate(px + m.x.getf() * side, py + m.y.getf(), pz + m.z.getf());
+        boolean lewa = hand == InteractionHand.OFF_HAND; // tylko do filmu: tarcza zostaje z boku
+        p.translate(px + (lewa ? -0.17f : m.x.getf()) * side, py + (lewa ? 0.27f : m.y.getf()), pz + m.z.getf());
         switch (m.idle.get()) {
             case "Float" -> p.translate(0f, (float) Math.sin(t * 2.2f) * 0.025f, 0f);
             case "Sway" -> p.mulPose(Axis.ZP.rotationDegrees((float) Math.sin(t * 1.8f) * 4f * side));

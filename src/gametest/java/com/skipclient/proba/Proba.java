@@ -278,8 +278,8 @@ public class Proba implements FabricClientGameTest {
                 for (int i = 0; i < co.length; i++) { set(co[i], "Position X", x[i]); set(co[i], "Position Y", y[i]); }
                 set("Health", "Scale", "1.4");
                 set("Combo", "Scale", "1.4");
-                set("Attack Cooldown", "Scale", "1.4");
-                set("Attack Cooldown", "Width", "56");
+                set("Attack Cooldown", "Scale", "1.8");
+                set("Attack Cooldown", "Width", "50");
                 set("Low Shield", "Lower By", "0.45");
                 Opts.FOV.set(82);
             });
@@ -353,10 +353,10 @@ public class Proba implements FabricClientGameTest {
                 int m = n - umarl;
                 if (m > 14 && m < 40) { if (m % 6 == 0) we.holdKey(o -> o.keyShift); if (m % 6 == 3) we.releaseKey(o -> o.keyShift); }
             } else {
-                boolean w = ucieka || n > 3 && d > 2.6 && (ziemia || d > 3.3);
+                boolean w = ucieka || n > 3 && d > (n < 32 ? 4.8 : ziemia ? 2.8 : 3.4);
                 if (n >= JE && n <= ZJADL) w = false;
                 if (w) we.holdKey(o -> o.keyUp); else we.releaseKey(o -> o.keyUp);
-                boolean s = n >= JE + 4 && n < ZJADL - 4 || bije && d < 1.8;
+                boolean s = n >= JE + 4 && n < ZJADL - 4 || bije && d < 2.1;
                 if (s) we.holdKey(o -> o.keyDown); else we.releaseKey(o -> o.keyDown);
                 int m = n % 38;
                 boolean bok = bije && d < 5;
@@ -369,9 +369,9 @@ public class Proba implements FabricClientGameTest {
                 // topor na tarcze bota, potem od razu z powrotem miecz
                 boolean cios2 = false;
                 if (bije && n < UCIEKA) {
-                    if (botTarcza && miecz) { if (++tarczaOd == 9) we.holdKey(o -> o.keyHotbarSlots[2]); }
-                    if (st[6] == 2) {
-                        we.releaseKey(o -> o.keyHotbarSlots[2]);
+                    if (botTarcza && miecz) { if (++tarczaOd == 9) we.holdKey(o -> o.keyHotbarSlots[3]); }
+                    if (st[6] == 3) {
+                        we.releaseKey(o -> o.keyHotbarSlots[3]);
                         toporOd++;
                         cios2 = botTarcza && toporOd > 4 && d < 2.9 && wTopor < 0;
                         if (cios2) { wTopor = n; System.out.println("[os] topor " + n); }
@@ -409,7 +409,7 @@ public class Proba implements FabricClientGameTest {
                 }
                 boolean oslona = b.isUsingItem();
                 double sila = oslona ? 0.05 : n < UCIEKA ? 0.125 : n < JE ? (g > 4.7 ? 0.23 : g > 3.9 ? 0.18 : g > 3.3 ? 0.14 : 0.08) : n < JE + 16 ? 0.02 : n < ZJADL + 4 ? 0.07 : 0.12;
-                botIdzie(b, p, n >= JE ? 2.6 : 2.3, sila, n);
+                botIdzie(b, p, n < UCIEKA || n >= JE ? 2.75 : 2.3, g < 4.4 && (n < UCIEKA || n > ZJADL) ? sila * 0.6 : sila, n);
                 if (b.onGround() && (n == 11 || n == UCIEKA + 48)) { var v = b.getDeltaMovement(); b.setDeltaMovement(v.x, 0.42, v.z); }
                 boolean trafia = !oslona && cios < CIOSY.length && n >= CIOSY[cios] && (cios != 2 || pekla) && n < UCIEKA && g < 3.3 && b.hurtTime < 7;
                 if (trafia || n > ZJADL && n % 14 == 4 || n > FREE && n < JE && n % 23 == 0) b.swing(InteractionHand.MAIN_HAND);
