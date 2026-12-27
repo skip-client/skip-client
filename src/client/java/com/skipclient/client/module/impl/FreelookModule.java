@@ -23,7 +23,6 @@ public class FreelookModule extends Module {
     private final Setting.Bool click = add(new Setting.Bool("Toggle On Click", false));
     private final Setting.Bool invert = add(new Setting.Bool("Invert Up And Down", false));
     private final Setting.Slider speed = add(new Setting.Slider("Sensitivity", 0.2, 3, 0.1, 1, "x"));
-    private boolean wasDown = false;
 
     public FreelookModule() {
         super("Freelook", Category.GAMEPLAY, "Przytrzymaj lewy Alt i rozglądaj się bez obracania postaci");
@@ -38,12 +37,10 @@ public class FreelookModule extends Module {
         return false;
     }
 
-    /** Co tick: czy klawisz jest wcisniety. */
-    public static void key(boolean down) {
+    /** Co tick: czy klawisz jest wcisniety i czy ktos go wlasnie kliknal, chocby bardzo krotko. */
+    public static void key(boolean down, boolean pressed) {
         FreelookModule m = self;
         if (m == null) return;
-        boolean pressed = down && !m.wasDown;
-        m.wasDown = down;
         boolean want = m.click.value ? active != pressed : down;
         if (!m.isEnabled() || Minecraft.getInstance().player == null) want = false;
         if (want && !active && forbidden(Game.server())) {

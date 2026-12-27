@@ -83,7 +83,9 @@ public class SkipClientClient implements ClientModInitializer {
             while (next.pressed()) Media.next();
             while (pause.pressed()) Media.toggle();
             ZoomModule.held = zoom.held() && Game.screen() == null;
-            FreelookModule.key(look.held() && Game.screen() == null);
+            boolean clicked = false;
+            while (look.pressed()) clicked = true;
+            FreelookModule.key(look.held() && Game.screen() == null, clicked && Game.screen() == null);
             MusicPlayer.INSTANCE.tick();
             Media.tick();
             HudWidgets.tick();

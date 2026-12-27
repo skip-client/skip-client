@@ -37,4 +37,5 @@ UUIDUtil\.createOfflinePlayerUUID\("Proba_123"\) => java.util.UUID.nameUUIDFromB
 mc\.getGameProfile\(\)\.name\(\) => mc.getUser().getName()
 getGameProfile\(\)\.name\(\) => getGameProfile().getName()
 mc\.gui\.getChat\(\)\.clearMessages\(false\) => net.minecraft.client.MinecraftClient.getInstance().inGameHud.getChatHud().clear()
-mc\.player\.turn\( => net.minecraft.client.MinecraftClient.getInstance().player.increaseTransforms(
+mc\.player\(\)\.turn\( => net.minecraft.client.MinecraftClient.getInstance().player.increaseTransforms(
+mc\.player\(\)\.setXRot\(0\) => net.minecraft.client.MinecraftClient.getInstance().player.pitch = 0
