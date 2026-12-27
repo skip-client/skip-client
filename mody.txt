@@ -1,0 +1,4 @@
+total 26392
+drwxr-xr-x  2 runner runner     4096 Dec 27 12:23 .
+drwxr-xr-x 15 runner runner     4096 Dec 27 12:27 ..
+-rw-r--r--  1 runner runner 27015009 Dec 27 12:23 ViaFabricPlus-4.4.15.jar
