@@ -1,0 +1,45 @@
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Configure project :
+Fabric Loom: 1.16.3
+Legacy Looming: 1.16.1
+
+> Task :compileAtrapyJava
+> Task :processAtrapyResources NO-SOURCE
+> Task :atrapyClasses
+> Task :zlozJave
+> Task :compileJava
+> Task :zlozZasoby
+> Task :processResources
+> Task :classes
+> Task :jar
+> Task :modJava8
+> Task :modGotowy
+
+> Task :forgeJar
+nazwy Forge: 2541 klas, 9609 metod, 8917 pol, bez pary: 106
+skip-client-forge-mc1.8.9-2.9.0.jar: 5140 KB
+
+> Task :processIncludeJars
+> Task :remapJar SKIPPED
+> Task :remapSourcesJar SKIPPED
+> Task :assemble
+> Task :compileTestJava NO-SOURCE
+> Task :processTestResources NO-SOURCE
+> Task :testClasses UP-TO-DATE
+> Task :test NO-SOURCE
+> Task :validateAccessWidener
+> Task :check
+> Task :build
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798373344934.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/skip-client/skip-client/wersje/1.8.9-forge/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.4.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 25s
+11 actionable tasks: 11 executed

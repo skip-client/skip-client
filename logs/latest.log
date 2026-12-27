@@ -1,0 +1,178 @@
+[12:10:05] [Client thread/INFO]: Setting user: Player0
+[12:10:07] [Client thread/INFO]: LWJGL Version: 2.9.4
+[12:10:11] [Client thread/INFO]: Reloading ResourceManager: Default, FMLFileResourcePack:Forge Mod Loader, FMLFileResourcePack:Minecraft Forge, FMLFileResourcePack:Skip Client, FMLFileResourcePack:Skip Client: proba
+[12:10:11] [Client thread/ERROR]: Couldn't initialize twitch stream
+[12:10:11] [Sound Library Loader/INFO]: Starting up SoundSystem...
+[12:10:12] [Thread-7/INFO]: Initializing LWJGL OpenAL
+[12:10:12] [Thread-7/INFO]: (The LWJGL binding of OpenAL.  For more information, see http://www.lwjgl.org)
+[12:10:12] [Thread-7/INFO]: OpenAL initialized.
+[12:10:12] [Sound Library Loader/INFO]: Sound engine started
+[12:10:13] [Client thread/INFO]: Created: 16x16 textures-atlas
+[12:10:14] [Client thread/INFO]: Reloading ResourceManager: Default, FMLFileResourcePack:Forge Mod Loader, FMLFileResourcePack:Minecraft Forge, FMLFileResourcePack:Skip Client, FMLFileResourcePack:Skip Client: proba
+[12:10:14] [Client thread/INFO]: SoundSystem shutting down...
+[12:10:15] [Client thread/WARN]: Author: Paul Lamb, www.paulscode.com
+[12:10:15] [Sound Library Loader/INFO]: Starting up SoundSystem...
+[12:10:15] [Thread-9/INFO]: Initializing LWJGL OpenAL
+[12:10:15] [Thread-9/INFO]: (The LWJGL binding of OpenAL.  For more information, see http://www.lwjgl.org)
+[12:10:15] [Thread-9/INFO]: OpenAL initialized.
+[12:10:15] [Sound Library Loader/INFO]: Sound engine started
+[12:10:16] [Client thread/INFO]: Created: 512x512 textures-atlas
+[12:10:28] [Client thread/INFO]: Connecting to 127.0.0.1, 25565
+[12:10:33] [Client thread/INFO]: [CHAT] <Player0> siema z proby
+[12:10:41] [Server thread/INFO]: Starting integrated minecraft server version 1.8.9
+[12:10:41] [Server thread/INFO]: Generating keypair
+[12:10:41] [Server thread/INFO]: Converting map!
+[12:10:41] [Server thread/INFO]: Scanning folders...
+[12:10:41] [Server thread/INFO]: Total conversion count is 0
+[12:10:41] [Server thread/INFO]: Preparing start region for level 0
+[12:10:42] [Server thread/INFO]: Changing view distance to 12, from 10
+[12:10:42] [Server thread/INFO]: Proba_123[local:E:aa8a232b] logged in with entity id 1 at (960.5, 4.0, -603.5)
+[12:10:42] [Server thread/INFO]: Proba_123 joined the game
+[12:10:46] [Server thread/INFO]: Game rule has been updated
+[12:10:46] [Client thread/INFO]: [CHAT] [Server: Game rule has been updated]
+[12:10:46] [Server thread/INFO]: Game rule has been updated
+[12:10:46] [Client thread/INFO]: [CHAT] [Server: Game rule has been updated]
+[12:10:50] [Server thread/INFO]: Proba_123 lost connection: TextComponent{text='Disconnected', siblings=[], style=Style{hasParent=false, color=null, bold=null, italic=null, underlined=null, obfuscated=null, clickEvent=null, hoverEvent=null, insertion=null}}
+[12:10:50] [Server thread/INFO]: Proba_123 left the game
+[12:10:50] [Server thread/INFO]: Stopping singleplayer server as player logged out
+[12:10:50] [Server thread/INFO]: Stopping server
+[12:10:50] [Server thread/INFO]: Saving players
+[12:10:50] [Server thread/INFO]: Saving worlds
+[12:10:50] [Server thread/INFO]: Saving chunks for level 'Proba'/Overworld
+[12:10:50] [Server thread/INFO]: Saving chunks for level 'Proba'/Nether
+[12:10:50] [Server thread/INFO]: Saving chunks for level 'Proba'/The End
+[12:10:53] [Server thread/INFO]: Starting integrated minecraft server version 1.8.9
+[12:10:53] [Server thread/INFO]: Generating keypair
+[12:10:53] [Server thread/INFO]: Converting map!
+[12:10:53] [Server thread/INFO]: Scanning folders...
+[12:10:53] [Server thread/INFO]: Total conversion count is 0
+[12:10:54] [Server thread/INFO]: Preparing start region for level 0
+[12:10:54] [Server thread/INFO]: Changing view distance to 12, from 10
+[12:10:54] [Server thread/INFO]: Player0[local:E:8f6a204d] logged in with entity id 27334 at (956.5, 4.0, -604.5)
+[12:10:54] [Server thread/INFO]: Player0 joined the game
+[12:10:58] [Server thread/INFO]: Game rule has been updated
+[12:10:58] [Client thread/INFO]: [CHAT] [Server: Game rule has been updated]
+[12:10:58] [Server thread/INFO]: Game rule has been updated
+[12:10:58] [Client thread/INFO]: [CHAT] [Server: Game rule has been updated]
+[12:11:01] [Server thread/INFO]: Set Player0's game mode to Creative Mode
+[12:11:01] [Client thread/INFO]: [CHAT] Your game mode has been updated
+[12:11:01] [Client thread/INFO]: [CHAT] [Server: Set Player0's game mode to Creative Mode]
+[12:11:01] [Server thread/INFO]: Set the time to 6000
+[12:11:01] [Client thread/INFO]: [CHAT] [Server: Set the time to 6000]
+[12:11:34] [Server thread/INFO]: Changing view distance to 8, from 12
+[12:11:34] [Server thread/INFO]: Changing view distance to 12, from 8
+[12:11:37] [Client thread/INFO]: Reloading ResourceManager: Default, FMLFileResourcePack:Forge Mod Loader, FMLFileResourcePack:Minecraft Forge, FMLFileResourcePack:Skip Client, FMLFileResourcePack:Skip Client: proba
+[12:11:37] [Client thread/INFO]: SoundSystem shutting down...
+[12:11:37] [Client thread/WARN]: Author: Paul Lamb, www.paulscode.com
+[12:11:37] [Sound Library Loader/INFO]: Starting up SoundSystem...
+[12:11:37] [Thread-16/INFO]: Initializing LWJGL OpenAL
+[12:11:37] [Thread-16/INFO]: (The LWJGL binding of OpenAL.  For more information, see http://www.lwjgl.org)
+[12:11:37] [Thread-16/INFO]: OpenAL initialized.
+[12:11:38] [Sound Library Loader/INFO]: Sound engine started
+[12:11:38] [Client thread/INFO]: Created: 512x512 textures-atlas
+[12:11:38] [Client thread/INFO]: Reloading ResourceManager: Default, FMLFileResourcePack:Forge Mod Loader, FMLFileResourcePack:Minecraft Forge, FMLFileResourcePack:Skip Client, FMLFileResourcePack:Skip Client: proba
+[12:11:38] [Client thread/INFO]: SoundSystem shutting down...
+[12:11:38] [Client thread/WARN]: Author: Paul Lamb, www.paulscode.com
+[12:11:38] [Sound Library Loader/INFO]: Starting up SoundSystem...
+[12:11:39] [Thread-18/INFO]: Initializing LWJGL OpenAL
+[12:11:39] [Thread-18/INFO]: (The LWJGL binding of OpenAL.  For more information, see http://www.lwjgl.org)
+[12:11:39] [Thread-18/INFO]: OpenAL initialized.
+[12:11:39] [Sound Library Loader/INFO]: Sound engine started
+[12:11:39] [Client thread/INFO]: Created: 512x512 textures-atlas
+[12:12:11] [Server thread/INFO]: Replaced slot 0 with 1 * [Diamond Sword]
+[12:12:11] [Client thread/INFO]: [CHAT] [Server: Replaced slot 0 with 1 * [Diamond Sword]]
+[12:12:11] [Server thread/INFO]: Teleported Player0 to 0.5, 4.0, 0.5
+[12:12:11] [Client thread/INFO]: [CHAT] [Server: Teleported Player0 to 0.5, 4.0, 0.5]
+[12:12:14] [Server thread/INFO]: Teleported Player0 to 0.5, 4.0, 0.5
+[12:12:14] [Client thread/INFO]: [CHAT] [Server: Teleported Player0 to 0.5, 4.0, 0.5]
+[12:12:21] [Server thread/INFO]: Teleported Player0 to 0.5, 4.0, 0.5
+[12:12:21] [Client thread/INFO]: [CHAT] [Server: Teleported Player0 to 0.5, 4.0, 0.5]
+[12:12:21] [Server thread/INFO]: Object successfully summoned
+[12:12:21] [Client thread/INFO]: [CHAT] [Server: Object successfully summoned]
+[12:12:22] [Server thread/INFO]: Killed Zombie
+[12:12:22] [Client thread/INFO]: [CHAT] [Server: Killed Zombie]
+[12:12:23] [Server thread/INFO]: Set Player0's game mode to Survival Mode
+[12:12:23] [Client thread/INFO]: [CHAT] Your game mode has been updated
+[12:12:23] [Client thread/INFO]: [CHAT] [Server: Set Player0's game mode to Survival Mode]
+[12:12:24] [Server thread/INFO]: Set Player0's game mode to Creative Mode
+[12:12:24] [Client thread/INFO]: [CHAT] Your game mode has been updated
+[12:12:24] [Client thread/INFO]: [CHAT] [Server: Set Player0's game mode to Creative Mode]
+[12:12:28] [Server thread/INFO]: Changing view distance to 6, from 12
+[12:12:28] [Server thread/INFO]: Changing view distance to 10, from 6
+[12:12:29] [Server thread/INFO]: Changing view distance to 12, from 10
+[12:12:31] [Server thread/INFO]: Cleared the inventory of Player0, removing 1 items
+[12:12:31] [Client thread/INFO]: [CHAT] [Server: Cleared the inventory of Player0, removing 1 items]
+[12:12:31] [Server thread/INFO]: Couldn't take any effects from Player0 as they do not have any
+[12:12:31] [Server thread/INFO]: Replaced slot 0 with 1 * [Diamond Sword]
+[12:12:31] [Client thread/INFO]: [CHAT] [Server: Replaced slot 0 with 1 * [Diamond Sword]]
+[12:12:31] [Server thread/INFO]: Replaced slot 103 with 1 * [Diamond Helmet]
+[12:12:31] [Client thread/INFO]: [CHAT] [Server: Replaced slot 103 with 1 * [Diamond Helmet]]
+[12:12:31] [Server thread/INFO]: Replaced slot 102 with 1 * [Diamond Chestplate]
+[12:12:31] [Client thread/INFO]: [CHAT] [Server: Replaced slot 102 with 1 * [Diamond Chestplate]]
+[12:12:32] [Server thread/INFO]: Replaced slot 101 with 1 * [Diamond Leggings]
+[12:12:32] [Client thread/INFO]: [CHAT] [Server: Replaced slot 101 with 1 * [Diamond Leggings]]
+[12:12:32] [Server thread/INFO]: Replaced slot 100 with 1 * [Diamond Boots]
+[12:12:32] [Client thread/INFO]: [CHAT] [Server: Replaced slot 100 with 1 * [Diamond Boots]]
+[12:12:32] [Server thread/INFO]: Replaced slot 1 with 16 * [Golden Apple]
+[12:12:32] [Client thread/INFO]: [CHAT] [Server: Replaced slot 1 with 16 * [Golden Apple]]
+[12:12:32] [Server thread/INFO]: Replaced slot 2 with 16 * [Ender Pearl]
+[12:12:32] [Client thread/INFO]: [CHAT] [Server: Replaced slot 2 with 16 * [Ender Pearl]]
+[12:12:32] [Server thread/INFO]: Given Speed (ID 1) * 1 to Player0 for 600 seconds
+[12:12:32] [Client thread/INFO]: [CHAT] [Server: Given Speed (ID 1) * 1 to Player0 for 600 seconds]
+[12:12:32] [Server thread/INFO]: Given Strength (ID 5) * 1 to Player0 for 600 seconds
+[12:12:32] [Client thread/INFO]: [CHAT] [Server: Given Strength (ID 5) * 1 to Player0 for 600 seconds]
+[12:12:32] [Server thread/INFO]: Set Player0's game mode to Survival Mode
+[12:12:32] [Client thread/INFO]: [CHAT] Your game mode has been updated
+[12:12:32] [Client thread/INFO]: [CHAT] [Server: Set Player0's game mode to Survival Mode]
+[12:12:32] [Server thread/INFO]: Teleported Player0 to 0.5, 4.0, 0.5
+[12:12:32] [Client thread/INFO]: [CHAT] [Server: Teleported Player0 to 0.5, 4.0, 0.5]
+[12:12:48] [Server thread/INFO]: Cleared the inventory of Player0, removing 37 items
+[12:12:48] [Client thread/INFO]: [CHAT] [Server: Cleared the inventory of Player0, removing 37 items]
+[12:12:48] [Server thread/INFO]: Teleported Player0 to 0.5, 4.0, 0.5
+[12:12:49] [Client thread/INFO]: [CHAT] [Server: Teleported Player0 to 0.5, 4.0, 0.5]
+[12:12:51] [Server thread/INFO]: Set Player0's game mode to Creative Mode
+[12:12:51] [Client thread/INFO]: [CHAT] Your game mode has been updated
+[12:12:51] [Client thread/INFO]: [CHAT] [Server: Set Player0's game mode to Creative Mode]
+[12:12:51] [Server thread/INFO]: Changing view distance to 8, from 12
+[12:12:51] [Client thread/INFO]: Reloading ResourceManager: Default, FMLFileResourcePack:Forge Mod Loader, FMLFileResourcePack:Minecraft Forge, FMLFileResourcePack:Skip Client, FMLFileResourcePack:Skip Client: proba
+[12:12:51] [Client thread/INFO]: SoundSystem shutting down...
+[12:12:51] [Client thread/WARN]: Author: Paul Lamb, www.paulscode.com
+[12:12:51] [Sound Library Loader/INFO]: Starting up SoundSystem...
+[12:12:52] [Thread-20/INFO]: Initializing LWJGL OpenAL
+[12:12:52] [Thread-20/INFO]: (The LWJGL binding of OpenAL.  For more information, see http://www.lwjgl.org)
+[12:12:52] [Thread-20/INFO]: OpenAL initialized.
+[12:12:52] [Sound Library Loader/INFO]: Sound engine started
+[12:12:52] [Client thread/INFO]: Created: 512x512 textures-atlas
+[12:13:07] [Server thread/INFO]: Changing view distance to 12, from 8
+[12:13:07] [Client thread/INFO]: Reloading ResourceManager: Default, FMLFileResourcePack:Forge Mod Loader, FMLFileResourcePack:Minecraft Forge, FMLFileResourcePack:Skip Client, FMLFileResourcePack:Skip Client: proba
+[12:13:08] [Client thread/INFO]: SoundSystem shutting down...
+[12:13:08] [Client thread/WARN]: Author: Paul Lamb, www.paulscode.com
+[12:13:08] [Sound Library Loader/INFO]: Starting up SoundSystem...
+[12:13:08] [Thread-22/INFO]: Initializing LWJGL OpenAL
+[12:13:08] [Thread-22/INFO]: (The LWJGL binding of OpenAL.  For more information, see http://www.lwjgl.org)
+[12:13:08] [Thread-22/INFO]: OpenAL initialized.
+[12:13:08] [Sound Library Loader/INFO]: Sound engine started
+[12:13:09] [Client thread/INFO]: Created: 512x512 textures-atlas
+[12:13:09] [Server thread/INFO]: Player0 lost connection: TextComponent{text='Disconnected', siblings=[], style=Style{hasParent=false, color=null, bold=null, italic=null, underlined=null, obfuscated=null, clickEvent=null, hoverEvent=null, insertion=null}}
+[12:13:09] [Server thread/INFO]: Player0 left the game
+[12:13:09] [Server thread/INFO]: Stopping singleplayer server as player logged out
+[12:13:09] [Server thread/INFO]: Stopping server
+[12:13:09] [Server thread/INFO]: Saving players
+[12:13:09] [Server thread/INFO]: Saving worlds
+[12:13:09] [Server thread/INFO]: Saving chunks for level 'Proba'/Overworld
+[12:13:09] [Server thread/INFO]: Saving chunks for level 'Proba'/Nether
+[12:13:09] [Server thread/INFO]: Saving chunks for level 'Proba'/The End
+[12:13:10] [Client thread/INFO]: Connecting to 127.0.0.1, 1
+[12:13:10] [Server Connector #2/ERROR]: Couldn't connect to server
+java.io.IOException: Unable to connect to remote host: Connection refused
+	at io.netty.channel.epoll.Native.finishConnect(Native Method) ~[Native.class:4.0.23.Final]
+	at io.netty.channel.epoll.EpollSocketChannel$EpollSocketUnsafe.doFinishConnect(EpollSocketChannel.java:659) ~[EpollSocketChannel$EpollSocketUnsafe.class:4.0.23.Final]
+	at io.netty.channel.epoll.EpollSocketChannel$EpollSocketUnsafe.finishConnect(EpollSocketChannel.java:592) ~[EpollSocketChannel$EpollSocketUnsafe.class:4.0.23.Final]
+	at io.netty.channel.epoll.EpollSocketChannel$EpollSocketUnsafe.epollOutReady(EpollSocketChannel.java:621) ~[EpollSocketChannel$EpollSocketUnsafe.class:4.0.23.Final]
+	at io.netty.channel.epoll.EpollEventLoop.processReady(EpollEventLoop.java:322) ~[EpollEventLoop.class:4.0.23.Final]
+	at io.netty.channel.epoll.EpollEventLoop.run(EpollEventLoop.java:264) ~[EpollEventLoop.class:4.0.23.Final]
+	at io.netty.util.concurrent.SingleThreadEventExecutor$2.run(SingleThreadEventExecutor.java:116) ~[SingleThreadEventExecutor$2.class:4.0.23.Final]
+	at java.lang.Thread.run(Thread.java:750) ~[?:1.8.0_514]
+[12:13:17] [Client thread/INFO]: Stopping!
+[12:13:17] [Client thread/INFO]: SoundSystem shutting down...
+[12:13:18] [Client thread/WARN]: Author: Paul Lamb, www.paulscode.com

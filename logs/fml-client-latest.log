@@ -1,0 +1,1651 @@
+[12:09:59] [main/DEBUG] [FML/]: Injecting tracing printstreams for STDOUT/STDERR.
+[12:09:59] [main/INFO] [FML/]: Forge Mod Loader version 11.15.1.2318 for Minecraft 1.8.9 loading
+[12:09:59] [main/INFO] [FML/]: Java is OpenJDK 64-Bit Server VM, version 1.8.0_514, running on Linux:amd64:7.0.0-1020-azure, installed at /usr/lib/jvm/temurin-8-jdk-amd64/jre
+[12:09:59] [main/DEBUG] [FML/]: Java classpath at launch is /home/runner/.cache/skip-gra/forge-1.8.9-11.15.1.2318-1.8.9.jar:/home/runner/.cache/skip-gra/libraries/net/minecraft/launchwrapper/1.12/launchwrapper-1.12.jar:/home/runner/.cache/skip-gra/libraries/org/ow2/asm/asm-all/5.0.3/asm-all-5.0.3.jar:/home/runner/.cache/skip-gra/libraries/com/typesafe/akka/akka-actor_2.11/2.3.3/akka-actor_2.11-2.3.3.jar:/home/runner/.cache/skip-gra/libraries/com/typesafe/config/1.2.1/config-1.2.1.jar:/home/runner/.cache/skip-gra/libraries/org/scala-lang/scala-actors-migration_2.11/1.1.0/scala-actors-migration_2.11-1.1.0.jar:/home/runner/.cache/skip-gra/libraries/org/scala-lang/scala-compiler/2.11.1/scala-compiler-2.11.1.jar:/home/runner/.cache/skip-gra/libraries/org/scala-lang/plugins/scala-continuations-library_2.11/1.0.2/scala-continuations-library_2.11-1.0.2.jar:/home/runner/.cache/skip-gra/libraries/org/scala-lang/plugins/scala-continuations-plugin_2.11.1/1.0.2/scala-continuations-plugin_2.11.1-1.0.2.jar:/home/runner/.cache/skip-gra/libraries/org/scala-lang/scala-library/2.11.1/scala-library-2.11.1.jar:/home/runner/.cache/skip-gra/libraries/org/scala-lang/scala-parser-combinators_2.11/1.0.1/scala-parser-combinators_2.11-1.0.1.jar:/home/runner/.cache/skip-gra/libraries/org/scala-lang/scala-reflect/2.11.1/scala-reflect-2.11.1.jar:/home/runner/.cache/skip-gra/libraries/org/scala-lang/scala-swing_2.11/1.0.1/scala-swing_2.11-1.0.1.jar:/home/runner/.cache/skip-gra/libraries/org/scala-lang/scala-xml_2.11/1.0.2/scala-xml_2.11-1.0.2.jar:/home/runner/.cache/skip-gra/libraries/lzma/lzma/0.0.1/lzma-0.0.1.jar:/home/runner/.cache/skip-gra/libraries/net/sf/jopt-simple/jopt-simple/4.6/jopt-simple-4.6.jar:/home/runner/.cache/skip-gra/libraries/java3d/vecmath/1.5.2/vecmath-1.5.2.jar:/home/runner/.cache/skip-gra/libraries/net/sf/trove4j/trove4j/3.0.3/trove4j-3.0.3.jar:/home/runner/.cache/skip-gra/libraries/com/mojang/netty/1.8.8/netty-1.8.8.jar:/home/runner/.cache/skip-gra/libraries/oshi-project/oshi-core/1.1/oshi-core-1.1.jar:/home/runner/.cache/skip-gra/libraries/net/java/dev/jna/jna/3.4.0/jna-3.4.0.jar:/home/runner/.cache/skip-gra/libraries/net/java/dev/jna/platform/3.4.0/platform-3.4.0.jar:/home/runner/.cache/skip-gra/libraries/com/ibm/icu/icu4j-core-mojang/51.2/icu4j-core-mojang-51.2.jar:/home/runner/.cache/skip-gra/libraries/com/paulscode/codecjorbis/20101023/codecjorbis-20101023.jar:/home/runner/.cache/skip-gra/libraries/com/paulscode/codecwav/20101023/codecwav-20101023.jar:/home/runner/.cache/skip-gra/libraries/com/paulscode/libraryjavasound/20101123/libraryjavasound-20101123.jar:/home/runner/.cache/skip-gra/libraries/com/paulscode/librarylwjglopenal/20100824/librarylwjglopenal-20100824.jar:/home/runner/.cache/skip-gra/libraries/com/paulscode/soundsystem/20120107/soundsystem-20120107.jar:/home/runner/.cache/skip-gra/libraries/io/netty/netty-all/4.0.23.Final/netty-all-4.0.23.Final.jar:/home/runner/.cache/skip-gra/libraries/com/google/guava/guava/17.0/guava-17.0.jar:/home/runner/.cache/skip-gra/libraries/org/apache/commons/commons-lang3/3.3.2/commons-lang3-3.3.2.jar:/home/runner/.cache/skip-gra/libraries/commons-io/commons-io/2.4/commons-io-2.4.jar:/home/runner/.cache/skip-gra/libraries/commons-codec/commons-codec/1.9/commons-codec-1.9.jar:/home/runner/.cache/skip-gra/libraries/net/java/jinput/jinput/2.0.5/jinput-2.0.5.jar:/home/runner/.cache/skip-gra/libraries/net/java/jutils/jutils/1.0.0/jutils-1.0.0.jar:/home/runner/.cache/skip-gra/libraries/com/google/code/gson/gson/2.2.4/gson-2.2.4.jar:/home/runner/.cache/skip-gra/libraries/com/mojang/authlib/1.5.21/authlib-1.5.21.jar:/home/runner/.cache/skip-gra/libraries/com/mojang/realms/1.7.59/realms-1.7.59.jar:/home/runner/.cache/skip-gra/libraries/org/apache/commons/commons-compress/1.8.1/commons-compress-1.8.1.jar:/home/runner/.cache/skip-gra/libraries/org/apache/httpcomponents/httpclient/4.3.3/httpclient-4.3.3.jar:/home/runner/.cache/skip-gra/libraries/commons-logging/commons-logging/1.1.3/commons-logging-1.1.3.jar:/home/runner/.cache/skip-gra/libraries/org/apache/httpcomponents/httpcore/4.3.2/httpcore-4.3.2.jar:/home/runner/.cache/skip-gra/libraries/org/apache/logging/log4j/log4j-api/2.0-beta9/log4j-api-2.0-beta9.jar:/home/runner/.cache/skip-gra/libraries/org/apache/logging/log4j/log4j-core/2.0-beta9/log4j-core-2.0-beta9.jar:/home/runner/.cache/skip-gra/libraries/org/lwjgl/lwjgl/lwjgl/2.9.4-nightly-20150209/lwjgl-2.9.4-nightly-20150209.jar:/home/runner/.cache/skip-gra/libraries/org/lwjgl/lwjgl/lwjgl_util/2.9.4-nightly-20150209/lwjgl_util-2.9.4-nightly-20150209.jar:/home/runner/.cache/skip-gra/libraries/org/lwjgl/lwjgl/lwjgl-platform/2.9.4-nightly-20150209/lwjgl-platform-2.9.4-nightly-20150209.jar:/home/runner/.cache/skip-gra/libraries/tv/twitch/twitch/6.5/twitch-6.5.jar:/home/runner/.cache/skip-gra/1.8.9.jar
+[12:09:59] [main/DEBUG] [FML/]: Java library path at launch is /home/runner/.cache/skip-gra/natywne-1.8.9
+[12:09:59] [main/DEBUG] [FML/]: Enabling runtime deobfuscation
+[12:09:59] [main/DEBUG] [FML/]: Instantiating coremod class FMLCorePlugin
+[12:09:59] [main/DEBUG] [FML/]: Added access transformer class net.minecraftforge.fml.common.asm.transformers.AccessTransformer to enqueued access transformers
+[12:09:59] [main/DEBUG] [FML/]: Enqueued coremod FMLCorePlugin
+[12:09:59] [main/DEBUG] [FML/]: Instantiating coremod class FMLForgePlugin
+[12:09:59] [main/DEBUG] [FML/]: Enqueued coremod FMLForgePlugin
+[12:09:59] [main/DEBUG] [FML/]: All fundamental core mods are successfully located
+[12:09:59] [main/DEBUG] [FML/]: Attempting to load commandline specified mods, relative to /home/runner/work/skip-client/skip-client/wersje/1.8.9-forge/build/run/proba
+[12:09:59] [main/DEBUG] [FML/]: Discovering coremods
+[12:09:59] [main/DEBUG] [FML/]: Examining for coremod candidacy skip-client-forge-mc1.8.9-2.9.0.jar
+[12:09:59] [main/INFO] [FML/]: Loading tweaker org.spongepowered.asm.launch.MixinTweaker from skip-client-forge-mc1.8.9-2.9.0.jar
+[12:09:59] [main/DEBUG] [FML/]: Examining for coremod candidacy skip-client-forge-proba.jar
+[12:10:00] [main/DEBUG] [FML/]: Not found coremod data in skip-client-forge-proba.jar
+[12:10:00] [main/INFO] [LaunchWrapper/]: Loading tweak class name net.minecraftforge.fml.common.launcher.FMLInjectionAndSortingTweaker
+[12:10:00] [main/INFO] [LaunchWrapper/]: Loading tweak class name org.spongepowered.asm.launch.MixinTweaker
+[12:10:00] [main/DEBUG] [mixin/]: MixinService [LaunchWrapper] was successfully booted in sun.misc.Launcher$AppClassLoader@33909752
+[12:10:00] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.7.11 Source=file:/home/runner/work/skip-client/skip-client/wersje/1.8.9-forge/build/run/proba/mods/skip-client-forge-mc1.8.9-2.9.0.jar Service=LaunchWrapper Env=CLIENT
+[12:10:00] [main/DEBUG] [mixin/]: Adding new mixin transformer proxy #1
+[12:10:00] [main/DEBUG] [mixin/]: Initialising Mixin Platform Manager
+[12:10:00] [main/DEBUG] [mixin/]: Mixin platform: primary container is file:/home/runner/work/skip-client/skip-client/wersje/1.8.9-forge/build/run/proba/mods/skip-client-forge-mc1.8.9-2.9.0.jar
+[12:10:00] [main/DEBUG] [mixin/]: Adding mixin platform agents for container file:/home/runner/work/skip-client/skip-client/wersje/1.8.9-forge/build/run/proba/mods/skip-client-forge-mc1.8.9-2.9.0.jar
+[12:10:00] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentFML for file:/home/runner/work/skip-client/skip-client/wersje/1.8.9-forge/build/run/proba/mods/skip-client-forge-mc1.8.9-2.9.0.jar
+[12:10:00] [main/DEBUG] [mixin/]: ForceLoadAsMod was specified for skip-client-forge-mc1.8.9-2.9.0.jar, attempting force-load
+[12:10:00] [main/DEBUG] [mixin/]: Adding skip-client-forge-mc1.8.9-2.9.0.jar to reparseable coremod collection
+[12:10:00] [main/DEBUG] [mixin/]: Instancing new MixinPlatformAgentDefault for file:/home/runner/work/skip-client/skip-client/wersje/1.8.9-forge/build/run/proba/mods/skip-client-forge-mc1.8.9-2.9.0.jar
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/forge-1.8.9-11.15.1.2318-1.8.9.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/net/minecraft/launchwrapper/1.12/launchwrapper-1.12.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/org/ow2/asm/asm-all/5.0.3/asm-all-5.0.3.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/com/typesafe/akka/akka-actor_2.11/2.3.3/akka-actor_2.11-2.3.3.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/com/typesafe/config/1.2.1/config-1.2.1.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/org/scala-lang/scala-actors-migration_2.11/1.1.0/scala-actors-migration_2.11-1.1.0.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/org/scala-lang/scala-compiler/2.11.1/scala-compiler-2.11.1.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/org/scala-lang/plugins/scala-continuations-library_2.11/1.0.2/scala-continuations-library_2.11-1.0.2.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/org/scala-lang/plugins/scala-continuations-plugin_2.11.1/1.0.2/scala-continuations-plugin_2.11.1-1.0.2.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/org/scala-lang/scala-library/2.11.1/scala-library-2.11.1.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/org/scala-lang/scala-parser-combinators_2.11/1.0.1/scala-parser-combinators_2.11-1.0.1.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/org/scala-lang/scala-reflect/2.11.1/scala-reflect-2.11.1.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/org/scala-lang/scala-swing_2.11/1.0.1/scala-swing_2.11-1.0.1.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/org/scala-lang/scala-xml_2.11/1.0.2/scala-xml_2.11-1.0.2.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/lzma/lzma/0.0.1/lzma-0.0.1.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/net/sf/jopt-simple/jopt-simple/4.6/jopt-simple-4.6.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/java3d/vecmath/1.5.2/vecmath-1.5.2.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/net/sf/trove4j/trove4j/3.0.3/trove4j-3.0.3.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/com/mojang/netty/1.8.8/netty-1.8.8.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/oshi-project/oshi-core/1.1/oshi-core-1.1.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/net/java/dev/jna/jna/3.4.0/jna-3.4.0.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/net/java/dev/jna/platform/3.4.0/platform-3.4.0.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/com/ibm/icu/icu4j-core-mojang/51.2/icu4j-core-mojang-51.2.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/com/paulscode/codecjorbis/20101023/codecjorbis-20101023.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/com/paulscode/codecwav/20101023/codecwav-20101023.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/com/paulscode/libraryjavasound/20101123/libraryjavasound-20101123.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/com/paulscode/librarylwjglopenal/20100824/librarylwjglopenal-20100824.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/com/paulscode/soundsystem/20120107/soundsystem-20120107.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/io/netty/netty-all/4.0.23.Final/netty-all-4.0.23.Final.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/com/google/guava/guava/17.0/guava-17.0.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/org/apache/commons/commons-lang3/3.3.2/commons-lang3-3.3.2.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/commons-io/commons-io/2.4/commons-io-2.4.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/commons-codec/commons-codec/1.9/commons-codec-1.9.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/net/java/jinput/jinput/2.0.5/jinput-2.0.5.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/net/java/jutils/jutils/1.0.0/jutils-1.0.0.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/com/google/code/gson/gson/2.2.4/gson-2.2.4.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/com/mojang/authlib/1.5.21/authlib-1.5.21.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/com/mojang/realms/1.7.59/realms-1.7.59.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/org/apache/commons/commons-compress/1.8.1/commons-compress-1.8.1.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/org/apache/httpcomponents/httpclient/4.3.3/httpclient-4.3.3.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/commons-logging/commons-logging/1.1.3/commons-logging-1.1.3.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/org/apache/httpcomponents/httpcore/4.3.2/httpcore-4.3.2.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/org/apache/logging/log4j/log4j-api/2.0-beta9/log4j-api-2.0-beta9.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/org/apache/logging/log4j/log4j-core/2.0-beta9/log4j-core-2.0-beta9.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/org/lwjgl/lwjgl/lwjgl/2.9.4-nightly-20150209/lwjgl-2.9.4-nightly-20150209.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/org/lwjgl/lwjgl/lwjgl_util/2.9.4-nightly-20150209/lwjgl_util-2.9.4-nightly-20150209.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/org/lwjgl/lwjgl/lwjgl-platform/2.9.4-nightly-20150209/lwjgl-platform-2.9.4-nightly-20150209.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/tv/twitch/twitch/6.5/twitch-6.5.jar for mixin tweaker
+[12:10:00] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/1.8.9.jar for mixin tweaker
+[12:10:00] [main/INFO] [LaunchWrapper/]: Loading tweak class name net.minecraftforge.fml.common.launcher.FMLDeobfTweaker
+[12:10:00] [main/INFO] [LaunchWrapper/]: Calling tweak class net.minecraftforge.fml.common.launcher.FMLInjectionAndSortingTweaker
+[12:10:00] [main/INFO] [LaunchWrapper/]: Calling tweak class net.minecraftforge.fml.common.launcher.FMLInjectionAndSortingTweaker
+[12:10:00] [main/INFO] [LaunchWrapper/]: Calling tweak class net.minecraftforge.fml.relauncher.CoreModManager$FMLPluginWrapper
+[12:10:00] [main/DEBUG] [FML/]: Injecting coremod FMLCorePlugin {net.minecraftforge.fml.relauncher.FMLCorePlugin} class transformers
+[12:10:00] [main/TRACE] [FML/]: Registering transformer net.minecraftforge.fml.common.asm.transformers.BlamingTransformer
+[12:10:00] [main/DEBUG] [mixin/]: Preparing mixins for MixinEnvironment[PREINIT]
+[12:10:00] [main/TRACE] [FML/]: Registering transformer net.minecraftforge.fml.common.asm.transformers.SideTransformer
+[12:10:00] [main/TRACE] [FML/]: Registering transformer net.minecraftforge.fml.common.asm.transformers.EventSubscriptionTransformer
+[12:10:00] [main/TRACE] [FML/]: Registering transformer net.minecraftforge.fml.common.asm.transformers.EventSubscriberTransformer
+[12:10:00] [main/DEBUG] [FML/]: Injection complete
+[12:10:00] [main/DEBUG] [FML/]: Running coremod plugin for FMLCorePlugin {net.minecraftforge.fml.relauncher.FMLCorePlugin}
+[12:10:00] [main/DEBUG] [FML/]: Running coremod plugin FMLCorePlugin
+[12:10:01] [main/DEBUG] [FML/]: Read 825 binary patches
+[12:10:01] [main/DEBUG] [FML/]: Loading deobfuscation resource /deobfuscation_data-1.8.9.lzma with 27891 records
+[12:10:02] [main/INFO] [FML/]: Found valid fingerprint for Minecraft. Certificate fingerprint cd99959656f753dc28d863b46769f7f8fbaefcfc
+[12:10:02] [main/ERROR] [FML/]: FML appears to be missing any signature data. This is not a good thing
+[12:10:02] [main/DEBUG] [FML/]: Coremod plugin class FMLCorePlugin run successfully
+[12:10:02] [main/INFO] [LaunchWrapper/]: Calling tweak class net.minecraftforge.fml.relauncher.CoreModManager$FMLPluginWrapper
+[12:10:02] [main/DEBUG] [FML/]: Injecting coremod FMLForgePlugin {net.minecraftforge.classloading.FMLForgePlugin} class transformers
+[12:10:02] [main/DEBUG] [FML/]: Injection complete
+[12:10:02] [main/DEBUG] [FML/]: Running coremod plugin for FMLForgePlugin {net.minecraftforge.classloading.FMLForgePlugin}
+[12:10:02] [main/DEBUG] [FML/]: Running coremod plugin FMLForgePlugin
+[12:10:02] [main/DEBUG] [FML/]: Coremod plugin class FMLForgePlugin run successfully
+[12:10:02] [main/INFO] [LaunchWrapper/]: Calling tweak class org.spongepowered.asm.launch.MixinTweaker
+[12:10:02] [main/DEBUG] [mixin/]: Processing prepare() for PlatformAgent[MixinPlatformAgentFML:file:/home/runner/work/skip-client/skip-client/wersje/1.8.9-forge/build/run/proba/mods/skip-client-forge-mc1.8.9-2.9.0.jar]
+[12:10:02] [main/DEBUG] [mixin/]: Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:file:/home/runner/work/skip-client/skip-client/wersje/1.8.9-forge/build/run/proba/mods/skip-client-forge-mc1.8.9-2.9.0.jar]
+[12:10:02] [main/DEBUG] [mixin/]: Registering mixin config: skip-client.client.mixins.json
+[12:10:02] [main/INFO] [mixin/]: Compatibility level set to JAVA_8
+[12:10:02] [main/DEBUG] [mixin/]: Processing launch tasks for PlatformAgent[MixinPlatformAgentFML:file:/home/runner/work/skip-client/skip-client/wersje/1.8.9-forge/build/run/proba/mods/skip-client-forge-mc1.8.9-2.9.0.jar]
+[12:10:02] [main/DEBUG] [mixin/]: Creating FML remapper adapter: org.spongepowered.asm.bridge.RemapperAdapterFML
+[12:10:02] [main/DEBUG] [mixin/]: Checking for additional mixins for MixinEnvironment[PREINIT]
+[12:10:02] [main/INFO] [mixin/]: Initialised Mixin FML Remapper Adapter with net.minecraftforge.fml.common.asm.transformers.deobf.FMLDeobfuscatingRemapper@2e77b8cf
+[12:10:02] [main/DEBUG] [mixin/]: Processing launch tasks for PlatformAgent[MixinPlatformAgentDefault:file:/home/runner/work/skip-client/skip-client/wersje/1.8.9-forge/build/run/proba/mods/skip-client-forge-mc1.8.9-2.9.0.jar]
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/forge-1.8.9-11.15.1.2318-1.8.9.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/net/minecraft/launchwrapper/1.12/launchwrapper-1.12.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/org/ow2/asm/asm-all/5.0.3/asm-all-5.0.3.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/com/typesafe/akka/akka-actor_2.11/2.3.3/akka-actor_2.11-2.3.3.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/com/typesafe/config/1.2.1/config-1.2.1.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/org/scala-lang/scala-actors-migration_2.11/1.1.0/scala-actors-migration_2.11-1.1.0.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/org/scala-lang/scala-compiler/2.11.1/scala-compiler-2.11.1.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/org/scala-lang/plugins/scala-continuations-library_2.11/1.0.2/scala-continuations-library_2.11-1.0.2.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/org/scala-lang/plugins/scala-continuations-plugin_2.11.1/1.0.2/scala-continuations-plugin_2.11.1-1.0.2.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/org/scala-lang/scala-library/2.11.1/scala-library-2.11.1.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/org/scala-lang/scala-parser-combinators_2.11/1.0.1/scala-parser-combinators_2.11-1.0.1.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/org/scala-lang/scala-reflect/2.11.1/scala-reflect-2.11.1.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/org/scala-lang/scala-swing_2.11/1.0.1/scala-swing_2.11-1.0.1.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/org/scala-lang/scala-xml_2.11/1.0.2/scala-xml_2.11-1.0.2.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/lzma/lzma/0.0.1/lzma-0.0.1.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/net/sf/jopt-simple/jopt-simple/4.6/jopt-simple-4.6.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/java3d/vecmath/1.5.2/vecmath-1.5.2.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/net/sf/trove4j/trove4j/3.0.3/trove4j-3.0.3.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/com/mojang/netty/1.8.8/netty-1.8.8.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/oshi-project/oshi-core/1.1/oshi-core-1.1.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/net/java/dev/jna/jna/3.4.0/jna-3.4.0.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/net/java/dev/jna/platform/3.4.0/platform-3.4.0.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/com/ibm/icu/icu4j-core-mojang/51.2/icu4j-core-mojang-51.2.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/com/paulscode/codecjorbis/20101023/codecjorbis-20101023.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/com/paulscode/codecwav/20101023/codecwav-20101023.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/com/paulscode/libraryjavasound/20101123/libraryjavasound-20101123.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/com/paulscode/librarylwjglopenal/20100824/librarylwjglopenal-20100824.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/com/paulscode/soundsystem/20120107/soundsystem-20120107.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/io/netty/netty-all/4.0.23.Final/netty-all-4.0.23.Final.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/com/google/guava/guava/17.0/guava-17.0.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/org/apache/commons/commons-lang3/3.3.2/commons-lang3-3.3.2.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/commons-io/commons-io/2.4/commons-io-2.4.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/commons-codec/commons-codec/1.9/commons-codec-1.9.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/net/java/jinput/jinput/2.0.5/jinput-2.0.5.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/net/java/jutils/jutils/1.0.0/jutils-1.0.0.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/com/google/code/gson/gson/2.2.4/gson-2.2.4.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/com/mojang/authlib/1.5.21/authlib-1.5.21.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/com/mojang/realms/1.7.59/realms-1.7.59.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/org/apache/commons/commons-compress/1.8.1/commons-compress-1.8.1.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/org/apache/httpcomponents/httpclient/4.3.3/httpclient-4.3.3.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/commons-logging/commons-logging/1.1.3/commons-logging-1.1.3.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/org/apache/httpcomponents/httpcore/4.3.2/httpcore-4.3.2.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/org/apache/logging/log4j/log4j-api/2.0-beta9/log4j-api-2.0-beta9.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/org/apache/logging/log4j/log4j-core/2.0-beta9/log4j-core-2.0-beta9.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/org/lwjgl/lwjgl/lwjgl/2.9.4-nightly-20150209/lwjgl-2.9.4-nightly-20150209.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/org/lwjgl/lwjgl/lwjgl_util/2.9.4-nightly-20150209/lwjgl_util-2.9.4-nightly-20150209.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/org/lwjgl/lwjgl/lwjgl-platform/2.9.4-nightly-20150209/lwjgl-platform-2.9.4-nightly-20150209.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/libraries/tv/twitch/twitch/6.5/twitch-6.5.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning file:/home/runner/.cache/skip-gra/1.8.9.jar for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: Scanning asmgen:/ for mixin tweaker
+[12:10:02] [main/DEBUG] [mixin/]: inject() running with 1 agents
+[12:10:02] [main/DEBUG] [mixin/]: Processing inject() for PlatformAgent[MixinPlatformAgentFML:file:/home/runner/work/skip-client/skip-client/wersje/1.8.9-forge/build/run/proba/mods/skip-client-forge-mc1.8.9-2.9.0.jar]
+[12:10:02] [main/DEBUG] [mixin/]: Processing inject() for PlatformAgent[MixinPlatformAgentDefault:file:/home/runner/work/skip-client/skip-client/wersje/1.8.9-forge/build/run/proba/mods/skip-client-forge-mc1.8.9-2.9.0.jar]
+[12:10:02] [main/INFO] [LaunchWrapper/]: Calling tweak class net.minecraftforge.fml.common.launcher.FMLDeobfTweaker
+[12:10:02] [main/DEBUG] [FML/]: Loaded 165 rules from AccessTransformer config file forge_at.cfg
+[12:10:02] [main/DEBUG] [FML/]: Loaded 5 rules from AccessTransformer mod jar file /home/runner/work/skip-client/skip-client/wersje/1.8.9-forge/build/run/proba/mods/skip-client-forge-mc1.8.9-2.9.0.jar!META-INF/skip-client_at.cfg
+
+[12:10:02] [main/DEBUG] [mixin/]: Adding new mixin transformer proxy #2
+[12:10:02] [main/DEBUG] [FML/]: Validating minecraft
+[12:10:02] [main/DEBUG] [mixin/]: Preparing mixins for MixinEnvironment[INIT]
+[12:10:02] [main/DEBUG] [FML/]: Minecraft validated, launching...
+[12:10:02] [main/INFO] [LaunchWrapper/]: Loading tweak class name net.minecraftforge.fml.common.launcher.TerminalTweaker
+[12:10:02] [main/INFO] [LaunchWrapper/]: Loading tweak class name org.spongepowered.asm.mixin.EnvironmentStateTweaker
+[12:10:02] [main/INFO] [LaunchWrapper/]: Calling tweak class net.minecraftforge.fml.common.launcher.TerminalTweaker
+[12:10:02] [main/INFO] [LaunchWrapper/]: Calling tweak class org.spongepowered.asm.mixin.EnvironmentStateTweaker
+[12:10:02] [main/DEBUG] [mixin/]: Adding new mixin transformer proxy #3
+[12:10:02] [main/DEBUG] [mixin/]: Preparing mixins for MixinEnvironment[DEFAULT]
+[12:10:02] [main/DEBUG] [mixin/]: Selecting config skip-client.client.mixins.json
+[12:10:02] [main/DEBUG] [mixin/]: Preparing skip-client.client.mixins.json (20)
+[12:10:02] [main/DEBUG] [mixin/]: Found name transformer: net.minecraftforge.fml.common.asm.transformers.DeobfuscationTransformer
+[12:10:02] [main/DEBUG] [mixin/]: Rebuilding transformer delegation list:
+[12:10:02] [main/DEBUG] [mixin/]: Found name transformer: net.minecraftforge.fml.common.asm.transformers.DeobfuscationTransformer
+[12:10:02] [main/DEBUG] [mixin/]:   Adding:    net.minecraftforge.fml.common.asm.transformers.PatchingTransformer
+[12:10:02] [main/DEBUG] [mixin/]:   Excluding: org.spongepowered.asm.mixin.transformer.Proxy
+[12:10:02] [main/DEBUG] [mixin/]:   Adding:    $wrapper.net.minecraftforge.fml.common.asm.transformers.BlamingTransformer
+[12:10:02] [main/DEBUG] [mixin/]:   Adding:    $wrapper.net.minecraftforge.fml.common.asm.transformers.SideTransformer
+[12:10:02] [main/DEBUG] [mixin/]:   Excluding: $wrapper.net.minecraftforge.fml.common.asm.transformers.EventSubscriptionTransformer
+[12:10:02] [main/DEBUG] [mixin/]:   Adding:    $wrapper.net.minecraftforge.fml.common.asm.transformers.EventSubscriberTransformer
+[12:10:02] [main/DEBUG] [mixin/]:   Adding:    net.minecraftforge.fml.common.asm.transformers.DeobfuscationTransformer
+[12:10:02] [main/DEBUG] [mixin/]:   Adding:    net.minecraftforge.fml.common.asm.transformers.AccessTransformer
+[12:10:02] [main/DEBUG] [mixin/]:   Adding:    net.minecraftforge.fml.common.asm.transformers.ModAccessTransformer
+[12:10:02] [main/DEBUG] [mixin/]:   Adding:    net.minecraftforge.fml.common.asm.transformers.ItemStackTransformer
+[12:10:02] [main/DEBUG] [mixin/]:   Excluding: org.spongepowered.asm.mixin.transformer.Proxy
+[12:10:02] [main/DEBUG] [mixin/]:   Excluding: net.minecraftforge.fml.common.asm.transformers.TerminalTransformer
+[12:10:02] [main/DEBUG] [mixin/]:   Excluding: org.spongepowered.asm.mixin.transformer.Proxy
+[12:10:02] [main/DEBUG] [mixin/]: Transformer delegation list created with 8 entries
+[12:10:02] [main/TRACE] [mixin/]: Added class metadata for net/minecraft/client/renderer/ActiveRenderInfo to metadata cache
+[12:10:02] [main/TRACE] [mixin/]: Added class metadata for net/minecraft/client/gui/GuiNewChat to metadata cache
+[12:10:02] [main/TRACE] [mixin/]: Added class metadata for net/minecraft/client/network/NetHandlerPlayClient to metadata cache
+[12:10:02] [main/TRACE] [mixin/]: Added class metadata for net/minecraft/client/multiplayer/PlayerControllerMP to metadata cache
+[12:10:02] [main/TRACE] [mixin/]: Added class metadata for net/minecraft/client/resources/DefaultResourcePack to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for net/minecraft/entity/Entity to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for net/minecraft/client/renderer/entity/RenderManager to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for net/minecraft/client/settings/GameSettings to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for net/minecraft/client/renderer/EntityRenderer to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for net/minecraftforge/client/GuiIngameForge to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for net/minecraft/client/renderer/ItemRenderer to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for net/minecraft/client/gui/GuiIngame to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for net/minecraft/block/BlockLeaves to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for net/minecraft/client/renderer/entity/RendererLivingEntity to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for net/minecraft/client/Minecraft to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for net/minecraft/client/renderer/entity/RenderPlayer to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for net/minecraft/client/gui/GuiPlayerTabOverlay to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for net/minecraft/client/gui/FontRenderer to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for net/minecraft/world/World to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for net/minecraft/client/renderer/RenderGlobal to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for java/lang/invoke/MethodHandles$Lookup to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for com/skipclient/client/mc/Entity$Holder to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for org/spongepowered/asm/mixin/injection/At$Shift to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for net/minecraft/client/renderer/block/model/ItemCameraTransforms$TransformType to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for net/minecraft/util/MovingObjectPosition$MovingObjectType to metadata cache
+[12:10:03] [main/DEBUG] [mixin/]: Prepared 20 mixins in 0.541 sec (27.1ms avg) (8ms load, 345ms transform, 0ms plugin)
+[12:10:03] [main/INFO] [LaunchWrapper/]: Launching wrapped minecraft {net.minecraft.client.main.Main}
+[12:10:03] [main/DEBUG] [mixin/]: Mixing MinecraftClientMixin from skip-client.client.mixins.json into net.minecraft.client.Minecraft
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for com/skipclient/client/SkipClientClient to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for com/skipclient/client/forge/ClientModInitializer to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for com/skipclient/client/mc/Hooks to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for java/lang/Runnable to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for com/skipclient/client/mc/Opts to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for net/minecraft/client/multiplayer/WorldClient to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for org/spongepowered/asm/mixin/injection/callback/CallbackInfo to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for net/minecraft/util/ReportedException to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for net/minecraft/util/MinecraftError to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for java/lang/RuntimeException to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for java/lang/Exception to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for java/lang/Throwable to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for java/lang/Error to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for java/util/Iterator to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for net/minecraft/client/gui/GuiGameOver to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for net/minecraft/client/gui/GuiScreen to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for net/minecraft/client/gui/GuiMainMenu to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for java/lang/String to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for java/lang/Integer to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for java/lang/Number to metadata cache
+[12:10:03] [main/DEBUG] [mixin/]: Mixing EntityMixin from skip-client.client.mixins.json into net.minecraft.entity.Entity
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for net/minecraft/util/IThreadListener to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for net/minecraft/profiler/IPlayerUsage to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for com/skipclient/client/module/impl/FreelookModule to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for com/skipclient/client/module/Module to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for com/skipclient/client/mc/Entity to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for net/minecraft/nbt/NBTTagCompound to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for net/minecraft/nbt/NBTBase to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for net/minecraftforge/common/IExtendedEntityProperties to metadata cache
+[12:10:03] [main/DEBUG] [mixin/]: Mixing WorldMixin from skip-client.client.mixins.json into net.minecraft.world.World
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for com/skipclient/client/module/impl/Visuals to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for com/skipclient/client/module/impl/Effects to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for java/lang/Float to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for java/io/Serializable to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for java/lang/Comparable to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for net/minecraft/world/chunk/Chunk to metadata cache
+[12:10:03] [main/DEBUG] [mixin/]: Mixing InGameHudMixin from skip-client.client.mixins.json into net.minecraft.client.gui.GuiIngame
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for net/minecraft/client/gui/Gui to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for java/lang/Boolean to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for net/minecraft/client/renderer/GlStateManager to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for net/minecraft/scoreboard/ScoreObjective to metadata cache
+[12:10:03] [main/TRACE] [mixin/]: Added class metadata for net/minecraft/client/gui/ScaledResolution to metadata cache
+[12:10:03] [main/DEBUG] [mixin/]: Mixing GuiIngameForgeMixin from skip-client.client.mixins.json into net.minecraftforge.client.GuiIngameForge
+[12:10:05] [Client thread/DEBUG] [mixin/]: Mixing DefaultResourcePackMixin from skip-client.client.mixins.json into net.minecraft.client.resources.DefaultResourcePack
+[12:10:05] [Client thread/TRACE] [mixin/]: Added class metadata for java/util/HashSet to metadata cache
+[12:10:05] [Client thread/TRACE] [mixin/]: Added class metadata for java/util/AbstractSet to metadata cache
+[12:10:05] [Client thread/TRACE] [mixin/]: Added class metadata for java/util/AbstractCollection to metadata cache
+[12:10:05] [Client thread/TRACE] [mixin/]: Added class metadata for java/util/Collection to metadata cache
+[12:10:05] [Client thread/TRACE] [mixin/]: Added class metadata for java/lang/Iterable to metadata cache
+[12:10:05] [Client thread/TRACE] [mixin/]: Added class metadata for java/util/Set to metadata cache
+[12:10:05] [Client thread/TRACE] [mixin/]: Added class metadata for java/lang/Cloneable to metadata cache
+[12:10:05] [Client thread/DEBUG] [mixin/]: Mixing LeavesBlockMixin from skip-client.client.mixins.json into net.minecraft.block.BlockLeaves
+[12:10:05] [Client thread/TRACE] [mixin/]: Added class metadata for net/minecraft/block/BlockLeavesBase to metadata cache
+[12:10:05] [Client thread/TRACE] [mixin/]: Added class metadata for net/minecraft/block/Block to metadata cache
+[12:10:07] [Client thread/DEBUG] [mixin/]: Mixing GameOptionsMixin from skip-client.client.mixins.json into net.minecraft.client.settings.GameSettings
+[12:10:07] [Client thread/TRACE] [mixin/]: Added class metadata for com/skipclient/client/mc/Keys to metadata cache
+[12:10:07] [Client thread/TRACE] [mixin/]: Added class metadata for java/util/List to metadata cache
+[12:10:07] [Client thread/TRACE] [mixin/]: Added class metadata for java/util/Arrays to metadata cache
+[12:10:07] [Client thread/TRACE] [mixin/]: Added class metadata for net/minecraft/client/settings/KeyBinding to metadata cache
+[12:10:07] [Client thread/TRACE] [mixin/]: Added class metadata for java/io/BufferedReader to metadata cache
+[12:10:07] [Client thread/TRACE] [mixin/]: Added class metadata for java/io/Reader to metadata cache
+[12:10:07] [Client thread/TRACE] [mixin/]: Added class metadata for java/io/PrintWriter to metadata cache
+[12:10:07] [Client thread/TRACE] [mixin/]: Added class metadata for java/io/Writer to metadata cache
+[12:10:08] [Client thread/DEBUG] [FML/]: Bar Finished: Loading Resource - LanguageManager took 0.004s
+[12:10:08] [Client thread/INFO] [FML/]: Could not load splash.properties, will create a default one
+[12:10:08] [Client thread/INFO] [STDOUT/]: [net.minecraftforge.fml.client.SplashProgress:start:246]: ---- Minecraft Crash Report ----
+
+WARNING: coremods are present:
+Contact their authors BEFORE contacting forge
+
+// But it works on my machine.
+
+Time: 12/27/26 12:10 PM
+Description: Loading screen debug info
+
+This is just a prompt for computer specs to be printed. THIS IS NOT A ERROR
+
+
+A detailed walkthrough of the error, its code path and all known details is as follows:
+---------------------------------------------------------------------------------------
+
+-- System Details --
+Details:
+	Minecraft Version: 1.8.9
+	Operating System: Linux (amd64) version 7.0.0-1020-azure
+	Java Version: 1.8.0_514, Temurin
+	Java VM Version: OpenJDK 64-Bit Server VM (mixed mode), Temurin
+	Memory: 420488536 bytes (401 MB) / 715653120 bytes (682 MB) up to 1908932608 bytes (1820 MB)
+	JVM Flags: 1 total; -Xmx2G
+	IntCache: cache: 0, tcache: 0, allocated: 0, tallocated: 0
+	FML: 
+	Loaded coremods (and transformers): 
+	GL info: ' Vendor: 'Mesa' Version: '4.5 (Compatibility Profile) Mesa 25.2.8-0ubuntu0.24.04.5' Renderer: 'llvmpipe (LLVM 20.1.2, 256 bits)'
+[12:10:08] [Client thread/DEBUG] [FML/]: Bar Finished: Loading Resource - Animation took 0.000s
+[12:10:08] [Client thread/INFO] [FML/]: MinecraftForge v11.15.1.2318 Initialized
+[12:10:09] [Thread-6/DEBUG] [mixin/]: Mixing TextRendererMixin from skip-client.client.mixins.json into net.minecraft.client.gui.FontRenderer
+[12:10:09] [Client thread/INFO] [FML/]: Replaced 229 ore recipies
+[12:10:09] [Client thread/DEBUG] [FML/]: File /home/runner/work/skip-client/skip-client/wersje/1.8.9-forge/build/run/proba/config/injectedDependencies.json not found. No dependencies injected
+[12:10:09] [Client thread/DEBUG] [FML/]: Building injected Mod Containers [net.minecraftforge.fml.common.FMLContainer, net.minecraftforge.common.ForgeModContainer]
+[12:10:09] [Client thread/DEBUG] [FML/]: Attempting to load mods contained in the minecraft jar file and associated classes
+[12:10:09] [Client thread/DEBUG] [FML/]: Found a minecraft related file at /home/runner/.cache/skip-gra/forge-1.8.9-11.15.1.2318-1.8.9.jar, examining for mod candidates
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/.cache/skip-gra/libraries/net/minecraft/launchwrapper/1.12/launchwrapper-1.12.jar
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/.cache/skip-gra/libraries/org/ow2/asm/asm-all/5.0.3/asm-all-5.0.3.jar
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/.cache/skip-gra/libraries/com/typesafe/akka/akka-actor_2.11/2.3.3/akka-actor_2.11-2.3.3.jar
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/.cache/skip-gra/libraries/com/typesafe/config/1.2.1/config-1.2.1.jar
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/.cache/skip-gra/libraries/org/scala-lang/scala-actors-migration_2.11/1.1.0/scala-actors-migration_2.11-1.1.0.jar
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/.cache/skip-gra/libraries/org/scala-lang/scala-compiler/2.11.1/scala-compiler-2.11.1.jar
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/.cache/skip-gra/libraries/org/scala-lang/plugins/scala-continuations-library_2.11/1.0.2/scala-continuations-library_2.11-1.0.2.jar
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/.cache/skip-gra/libraries/org/scala-lang/plugins/scala-continuations-plugin_2.11.1/1.0.2/scala-continuations-plugin_2.11.1-1.0.2.jar
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/.cache/skip-gra/libraries/org/scala-lang/scala-library/2.11.1/scala-library-2.11.1.jar
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/.cache/skip-gra/libraries/org/scala-lang/scala-parser-combinators_2.11/1.0.1/scala-parser-combinators_2.11-1.0.1.jar
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/.cache/skip-gra/libraries/org/scala-lang/scala-reflect/2.11.1/scala-reflect-2.11.1.jar
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/.cache/skip-gra/libraries/org/scala-lang/scala-swing_2.11/1.0.1/scala-swing_2.11-1.0.1.jar
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/.cache/skip-gra/libraries/org/scala-lang/scala-xml_2.11/1.0.2/scala-xml_2.11-1.0.2.jar
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/.cache/skip-gra/libraries/lzma/lzma/0.0.1/lzma-0.0.1.jar
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/.cache/skip-gra/libraries/net/sf/jopt-simple/jopt-simple/4.6/jopt-simple-4.6.jar
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/.cache/skip-gra/libraries/java3d/vecmath/1.5.2/vecmath-1.5.2.jar
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/.cache/skip-gra/libraries/net/sf/trove4j/trove4j/3.0.3/trove4j-3.0.3.jar
+[12:10:09] [Client thread/DEBUG] [FML/]: Found a minecraft related file at /home/runner/.cache/skip-gra/libraries/com/mojang/netty/1.8.8/netty-1.8.8.jar, examining for mod candidates
+[12:10:09] [Client thread/DEBUG] [FML/]: Found a minecraft related file at /home/runner/.cache/skip-gra/libraries/oshi-project/oshi-core/1.1/oshi-core-1.1.jar, examining for mod candidates
+[12:10:09] [Client thread/DEBUG] [FML/]: Found a minecraft related file at /home/runner/.cache/skip-gra/libraries/net/java/dev/jna/jna/3.4.0/jna-3.4.0.jar, examining for mod candidates
+[12:10:09] [Client thread/DEBUG] [FML/]: Found a minecraft related file at /home/runner/.cache/skip-gra/libraries/net/java/dev/jna/platform/3.4.0/platform-3.4.0.jar, examining for mod candidates
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/.cache/skip-gra/libraries/com/ibm/icu/icu4j-core-mojang/51.2/icu4j-core-mojang-51.2.jar
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/.cache/skip-gra/libraries/com/paulscode/codecjorbis/20101023/codecjorbis-20101023.jar
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/.cache/skip-gra/libraries/com/paulscode/codecwav/20101023/codecwav-20101023.jar
+[12:10:09] [Client thread/DEBUG] [FML/]: Found a minecraft related file at /home/runner/.cache/skip-gra/libraries/com/paulscode/libraryjavasound/20101123/libraryjavasound-20101123.jar, examining for mod candidates
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/.cache/skip-gra/libraries/com/paulscode/librarylwjglopenal/20100824/librarylwjglopenal-20100824.jar
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/.cache/skip-gra/libraries/com/paulscode/soundsystem/20120107/soundsystem-20120107.jar
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/.cache/skip-gra/libraries/io/netty/netty-all/4.0.23.Final/netty-all-4.0.23.Final.jar
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/.cache/skip-gra/libraries/com/google/guava/guava/17.0/guava-17.0.jar
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/.cache/skip-gra/libraries/org/apache/commons/commons-lang3/3.3.2/commons-lang3-3.3.2.jar
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/.cache/skip-gra/libraries/commons-io/commons-io/2.4/commons-io-2.4.jar
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/.cache/skip-gra/libraries/commons-codec/commons-codec/1.9/commons-codec-1.9.jar
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/.cache/skip-gra/libraries/net/java/jinput/jinput/2.0.5/jinput-2.0.5.jar
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/.cache/skip-gra/libraries/net/java/jutils/jutils/1.0.0/jutils-1.0.0.jar
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/.cache/skip-gra/libraries/com/google/code/gson/gson/2.2.4/gson-2.2.4.jar
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/.cache/skip-gra/libraries/com/mojang/authlib/1.5.21/authlib-1.5.21.jar
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/.cache/skip-gra/libraries/com/mojang/realms/1.7.59/realms-1.7.59.jar
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/.cache/skip-gra/libraries/org/apache/commons/commons-compress/1.8.1/commons-compress-1.8.1.jar
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/.cache/skip-gra/libraries/org/apache/httpcomponents/httpclient/4.3.3/httpclient-4.3.3.jar
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/.cache/skip-gra/libraries/commons-logging/commons-logging/1.1.3/commons-logging-1.1.3.jar
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/.cache/skip-gra/libraries/org/apache/httpcomponents/httpcore/4.3.2/httpcore-4.3.2.jar
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/.cache/skip-gra/libraries/org/apache/logging/log4j/log4j-api/2.0-beta9/log4j-api-2.0-beta9.jar
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/.cache/skip-gra/libraries/org/apache/logging/log4j/log4j-core/2.0-beta9/log4j-core-2.0-beta9.jar
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/.cache/skip-gra/libraries/org/lwjgl/lwjgl/lwjgl/2.9.4-nightly-20150209/lwjgl-2.9.4-nightly-20150209.jar
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/.cache/skip-gra/libraries/org/lwjgl/lwjgl/lwjgl_util/2.9.4-nightly-20150209/lwjgl_util-2.9.4-nightly-20150209.jar
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/.cache/skip-gra/libraries/org/lwjgl/lwjgl/lwjgl-platform/2.9.4-nightly-20150209/lwjgl-platform-2.9.4-nightly-20150209.jar
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/.cache/skip-gra/libraries/tv/twitch/twitch/6.5/twitch-6.5.jar
+[12:10:09] [Client thread/DEBUG] [FML/]: Found a minecraft related file at /home/runner/.cache/skip-gra/1.8.9.jar, examining for mod candidates
+[12:10:09] [Client thread/TRACE] [FML/]: Skipping known library file /home/runner/work/skip-client/skip-client/wersje/1.8.9-forge/build/run/proba/mods/skip-client-forge-mc1.8.9-2.9.0.jar
+[12:10:09] [Client thread/DEBUG] [FML/]: Minecraft jar mods loaded successfully
+[12:10:09] [Client thread/INFO] [FML/]: Found 0 mods from the command line. Injecting into mod discoverer
+[12:10:09] [Client thread/INFO] [FML/]: Searching /home/runner/work/skip-client/skip-client/wersje/1.8.9-forge/build/run/proba/mods for mods
+[12:10:09] [Client thread/DEBUG] [FML/]: Found a candidate zip or jar file skip-client-forge-mc1.8.9-2.9.0.jar
+[12:10:09] [Client thread/DEBUG] [FML/]: Found a candidate zip or jar file skip-client-forge-proba.jar
+[12:10:09] [Client thread/DEBUG] [FML/]: Examining file forge-1.8.9-11.15.1.2318-1.8.9.jar for potential mods
+[12:10:09] [Client thread/DEBUG] [FML/]: The mod container forge-1.8.9-11.15.1.2318-1.8.9.jar appears to be missing an mcmod.info file
+[12:10:09] [Client thread/DEBUG] [FML/]: Examining file netty-1.8.8.jar for potential mods
+[12:10:09] [Client thread/DEBUG] [FML/]: The mod container netty-1.8.8.jar appears to be missing an mcmod.info file
+[12:10:09] [Client thread/DEBUG] [FML/]: Examining file oshi-core-1.1.jar for potential mods
+[12:10:09] [Client thread/DEBUG] [FML/]: The mod container oshi-core-1.1.jar appears to be missing an mcmod.info file
+[12:10:09] [Client thread/DEBUG] [FML/]: Examining file jna-3.4.0.jar for potential mods
+[12:10:09] [Client thread/DEBUG] [FML/]: The mod container jna-3.4.0.jar appears to be missing an mcmod.info file
+[12:10:09] [Client thread/DEBUG] [FML/]: Examining file platform-3.4.0.jar for potential mods
+[12:10:09] [Client thread/DEBUG] [FML/]: The mod container platform-3.4.0.jar appears to be missing an mcmod.info file
+[12:10:09] [Client thread/DEBUG] [FML/]: Examining file libraryjavasound-20101123.jar for potential mods
+[12:10:09] [Client thread/DEBUG] [FML/]: The mod container libraryjavasound-20101123.jar appears to be missing an mcmod.info file
+[12:10:09] [Client thread/DEBUG] [FML/]: Examining file 1.8.9.jar for potential mods
+[12:10:09] [Client thread/DEBUG] [FML/]: The mod container 1.8.9.jar appears to be missing an mcmod.info file
+[12:10:10] [Client thread/DEBUG] [FML/]: Examining file skip-client-forge-mc1.8.9-2.9.0.jar for potential mods
+[12:10:10] [Client thread/TRACE] [FML/]: Located mcmod.info file in file skip-client-forge-mc1.8.9-2.9.0.jar
+[12:10:10] [Client thread/DEBUG] [FML/]: Identified a mod of type Lnet/minecraftforge/fml/common/Mod; (com.skipclient.client.forge.SkipForge) - loading
+[12:10:10] [Client thread/TRACE] [skip-client/]: Parsed dependency info : [] [] []
+[12:10:10] [Client thread/DEBUG] [FML/]: Examining file skip-client-forge-proba.jar for potential mods
+[12:10:10] [Client thread/DEBUG] [FML/]: The mod container skip-client-forge-proba.jar appears to be missing an mcmod.info file
+[12:10:10] [Client thread/DEBUG] [FML/]: Identified a mod of type Lnet/minecraftforge/fml/common/Mod; (com.skipclient.proba.StartForge) - loading
+[12:10:10] [Client thread/TRACE] [skip-client-proba/]: Parsed dependency info : [] [] []
+[12:10:10] [Client thread/INFO] [FML/]: Forge Mod Loader has identified 5 mods to load
+[12:10:10] [Client thread/TRACE] [FML/]: Received a system property request ''
+[12:10:10] [Client thread/TRACE] [FML/]: System property request managing the state of 0 mods
+[12:10:10] [Client thread/DEBUG] [FML/]: After merging, found state information for 0 mods
+[12:10:10] [Client thread/DEBUG] [FML/]: Found translations in forge-1.8.9-11.15.1.2318-1.8.9.jar [af_ZA, ar_SA, br_FR, ca_ES, cs_CZ, da_DK, de_DE, el_GR, en_US, es_ES, fa_IR, fi_FI, fr_FR, he_IL, hu_HU, it_IT, ja_JP, ko_KR, lt_LT, nb_NO, nl_NL, nn_NO, no_NO, pl_PL, pt_BR, pt_PT, ro_RO, ru_RU, sl_SI, sr_SP, sv_SE, tr_TR, uk_UA, vi_VN, zh_CN, zh_TW]
+[12:10:10] [Client thread/DEBUG] [FML/]: Found translations in forge-1.8.9-11.15.1.2318-1.8.9.jar [af_ZA, ar_SA, br_FR, ca_ES, cs_CZ, da_DK, de_DE, el_GR, en_US, es_ES, fa_IR, fi_FI, fr_FR, he_IL, hu_HU, it_IT, ja_JP, ko_KR, lt_LT, nb_NO, nl_NL, nn_NO, no_NO, pl_PL, pt_BR, pt_PT, ro_RO, ru_RU, sl_SI, sr_SP, sv_SE, tr_TR, uk_UA, vi_VN, zh_CN, zh_TW]
+[12:10:10] [Client thread/DEBUG] [skip-client/]: Enabling mod skip-client
+[12:10:10] [Client thread/DEBUG] [FML/]: Found translations in skip-client-forge-mc1.8.9-2.9.0.jar [en_US, pl_PL]
+[12:10:10] [Client thread/DEBUG] [skip-client-proba/]: Enabling mod skip-client-proba
+[12:10:10] [Client thread/TRACE] [FML/]: Verifying mod requirements are satisfied
+[12:10:10] [Client thread/TRACE] [FML/]: All mod requirements are satisfied
+[12:10:10] [Client thread/TRACE] [FML/]: Sorting mods into an ordered list
+[12:10:10] [Client thread/TRACE] [FML/]: Mod sorting completed successfully
+[12:10:10] [Client thread/DEBUG] [FML/]: Mod sorting data
+[12:10:10] [Client thread/DEBUG] [FML/]: 	skip-client(Skip Client:2.9.0): skip-client-forge-mc1.8.9-2.9.0.jar ()
+[12:10:10] [Client thread/DEBUG] [FML/]: 	skip-client-proba(Skip Client: proba:1): skip-client-forge-proba.jar ()
+[12:10:10] [Client thread/TRACE] [mcp/mcp]: Sending event FMLConstructionEvent to mod mcp
+[12:10:10] [Client thread/TRACE] [mcp/mcp]: Sent event FMLConstructionEvent to mod mcp
+[12:10:10] [Client thread/DEBUG] [FML/]: Bar Step: Construction - Minecraft Coder Pack took 0.002s
+[12:10:10] [Client thread/TRACE] [FML/FML]: Sending event FMLConstructionEvent to mod FML
+[12:10:10] [Client thread/TRACE] [FML/FML]: Mod FML is using network checker : Invoking method checkModLists
+[12:10:10] [Client thread/TRACE] [FML/FML]: Testing mod FML to verify it accepts its own version in a remote connection
+[12:10:10] [Client thread/TRACE] [FML/FML]: The mod FML accepts its own version (8.0.99.99)
+[12:10:10] [Client thread/INFO] [FML/FML]: Attempting connection with missing mods [mcp, FML, Forge, skip-client, skip-client-proba] at CLIENT
+[12:10:11] [Client thread/INFO] [FML/FML]: Attempting connection with missing mods [mcp, FML, Forge, skip-client, skip-client-proba] at SERVER
+[12:10:11] [Client thread/TRACE] [FML/FML]: Sent event FMLConstructionEvent to mod FML
+[12:10:11] [Client thread/DEBUG] [FML/]: Bar Step: Construction - Forge Mod Loader took 0.620s
+[12:10:11] [Client thread/TRACE] [Forge/Forge]: Sending event FMLConstructionEvent to mod Forge
+[12:10:11] [Client thread/TRACE] [FML/Forge]: Mod Forge is using network checker : No network checking performed
+[12:10:11] [Client thread/TRACE] [FML/Forge]: Testing mod Forge to verify it accepts its own version in a remote connection
+[12:10:11] [Client thread/TRACE] [FML/Forge]: The mod Forge accepts its own version (11.15.1.2318)
+[12:10:11] [Client thread/TRACE] [Forge/Forge]: Sent event FMLConstructionEvent to mod Forge
+[12:10:11] [Client thread/DEBUG] [FML/]: Bar Step: Construction - Minecraft Forge took 0.013s
+[12:10:11] [Client thread/TRACE] [skip-client/skip-client]: Sending event FMLConstructionEvent to mod skip-client
+[12:10:11] [Client thread/TRACE] [FML/skip-client]: Mod skip-client is using network checker : No network checking performed
+[12:10:11] [Client thread/TRACE] [FML/skip-client]: Testing mod skip-client to verify it accepts its own version in a remote connection
+[12:10:11] [Client thread/TRACE] [FML/skip-client]: The mod skip-client accepts its own version (2.9.0)
+[12:10:11] [Client thread/DEBUG] [FML/skip-client]: Attempting to inject @SidedProxy classes into skip-client
+[12:10:11] [Client thread/TRACE] [skip-client/skip-client]: Sent event FMLConstructionEvent to mod skip-client
+[12:10:11] [Client thread/DEBUG] [FML/]: Bar Step: Construction - Skip Client took 0.009s
+[12:10:11] [Client thread/TRACE] [skip-client-proba/skip-client-proba]: Sending event FMLConstructionEvent to mod skip-client-proba
+[12:10:11] [Client thread/TRACE] [FML/skip-client-proba]: Mod skip-client-proba is using network checker : Accepting version 1
+[12:10:11] [Client thread/TRACE] [FML/skip-client-proba]: Testing mod skip-client-proba to verify it accepts its own version in a remote connection
+[12:10:11] [Client thread/TRACE] [FML/skip-client-proba]: The mod skip-client-proba accepts its own version (1)
+[12:10:11] [Client thread/DEBUG] [FML/skip-client-proba]: Attempting to inject @SidedProxy classes into skip-client-proba
+[12:10:11] [Client thread/TRACE] [skip-client-proba/skip-client-proba]: Sent event FMLConstructionEvent to mod skip-client-proba
+[12:10:11] [Client thread/DEBUG] [FML/]: Bar Step: Construction - Skip Client: proba took 0.012s
+[12:10:11] [Client thread/DEBUG] [FML/]: Bar Finished: Construction took 0.656s
+[12:10:11] [Client thread/DEBUG] [FML/]: Mod signature data
+[12:10:11] [Client thread/DEBUG] [FML/]:  	Valid Signatures:
+[12:10:11] [Client thread/DEBUG] [FML/]:  	Missing Signatures:
+[12:10:11] [Client thread/DEBUG] [FML/]: 		mcp	(Minecraft Coder Pack	9.19)	minecraft.jar
+[12:10:11] [Client thread/DEBUG] [FML/]: 		FML	(Forge Mod Loader	8.0.99.99)	forge-1.8.9-11.15.1.2318-1.8.9.jar
+[12:10:11] [Client thread/DEBUG] [FML/]: 		Forge	(Minecraft Forge	11.15.1.2318)	forge-1.8.9-11.15.1.2318-1.8.9.jar
+[12:10:11] [Client thread/DEBUG] [FML/]: 		skip-client	(Skip Client	2.9.0)	skip-client-forge-mc1.8.9-2.9.0.jar
+[12:10:11] [Client thread/DEBUG] [FML/]: 		skip-client-proba	(Skip Client: proba	1)	skip-client-forge-proba.jar
+[12:10:11] [Client thread/DEBUG] [FML/]: Bar Step: Loading Resources - Default took 0.004s
+[12:10:11] [Client thread/DEBUG] [FML/]: Bar Step: Loading Resources - FMLFileResourcePack:Forge Mod Loader took 0.001s
+[12:10:11] [Client thread/DEBUG] [FML/]: Bar Step: Loading Resources - FMLFileResourcePack:Minecraft Forge took 0.001s
+[12:10:11] [Client thread/DEBUG] [FML/]: Bar Step: Loading Resources - FMLFileResourcePack:Skip Client took 0.004s
+[12:10:11] [Client thread/DEBUG] [FML/]: Bar Step: Loading Resources - FMLFileResourcePack:Skip Client: proba took 0.000s
+[12:10:11] [Client thread/DEBUG] [FML/]: Bar Finished: Reloading took 0.018s
+[12:10:11] [Client thread/DEBUG] [FML/]: Bar Step: Loading Resources - Reloading listeners took 0.018s
+[12:10:11] [Client thread/DEBUG] [FML/]: Bar Finished: Loading Resources took 0.029s
+[12:10:11] [Client thread/DEBUG] [Forge Mod Loader/]: Mod Forge Mod Loader is missing a pack.mcmeta file, substituting a dummy one
+[12:10:11] [Client thread/DEBUG] [Minecraft Forge/]: Mod Minecraft Forge is missing a pack.mcmeta file, substituting a dummy one
+[12:10:11] [Client thread/DEBUG] [Skip Client/]: Mod Skip Client is missing a pack.mcmeta file, substituting a dummy one
+[12:10:11] [Client thread/DEBUG] [Skip Client: proba/]: Mod Skip Client: proba is missing a pack.mcmeta file, substituting a dummy one
+[12:10:11] [Client thread/INFO] [FML/]: Processing ObjectHolder annotations
+[12:10:11] [Client thread/INFO] [FML/]: Found 384 ObjectHolder annotations
+[12:10:11] [Client thread/INFO] [FML/]: Identifying ItemStackHolder annotations
+[12:10:11] [Client thread/INFO] [FML/]: Found 0 ItemStackHolder annotations
+[12:10:11] [Client thread/TRACE] [mcp/mcp]: Sending event FMLPreInitializationEvent to mod mcp
+[12:10:11] [Client thread/TRACE] [mcp/mcp]: Sent event FMLPreInitializationEvent to mod mcp
+[12:10:11] [Client thread/DEBUG] [FML/]: Bar Step: PreInitialization - Minecraft Coder Pack took 0.000s
+[12:10:11] [Client thread/TRACE] [FML/FML]: Sending event FMLPreInitializationEvent to mod FML
+[12:10:11] [Client thread/TRACE] [FML/FML]: Sent event FMLPreInitializationEvent to mod FML
+[12:10:11] [Client thread/DEBUG] [FML/]: Bar Step: PreInitialization - Forge Mod Loader took 0.011s
+[12:10:11] [Client thread/TRACE] [Forge/Forge]: Sending event FMLPreInitializationEvent to mod Forge
+[12:10:11] [Client thread/INFO] [FML/Forge]: Configured a dormant chunk cache size of 0
+[12:10:11] [Client thread/TRACE] [Forge/Forge]: Sent event FMLPreInitializationEvent to mod Forge
+[12:10:11] [Client thread/DEBUG] [FML/]: Bar Step: PreInitialization - Minecraft Forge took 0.040s
+[12:10:11] [Client thread/TRACE] [skip-client/skip-client]: Sending event FMLPreInitializationEvent to mod skip-client
+[12:10:11] [Client thread/TRACE] [skip-client/skip-client]: Sent event FMLPreInitializationEvent to mod skip-client
+[12:10:11] [Client thread/DEBUG] [FML/]: Bar Step: PreInitialization - Skip Client took 0.000s
+[12:10:11] [Client thread/TRACE] [skip-client-proba/skip-client-proba]: Sending event FMLPreInitializationEvent to mod skip-client-proba
+[12:10:11] [Client thread/TRACE] [skip-client-proba/skip-client-proba]: Sent event FMLPreInitializationEvent to mod skip-client-proba
+[12:10:11] [Client thread/DEBUG] [FML/]: Bar Step: PreInitialization - Skip Client: proba took 0.000s
+[12:10:11] [Client thread/DEBUG] [FML/]: Bar Finished: PreInitialization took 0.052s
+[12:10:11] [Client thread/INFO] [FML/]: Applying holder lookups
+[12:10:11] [Forge Version Check/INFO] [ForgeVersionCheck/Forge]: [Forge] Starting version check at http://files.minecraftforge.net/maven/net/minecraftforge/forge/promotions_slim.json
+[12:10:11] [Client thread/INFO] [FML/]: Holder lookups applied
+[12:10:11] [Client thread/INFO] [FML/]: Injecting itemstacks
+[12:10:11] [Client thread/INFO] [FML/]: Itemstack injection complete
+[12:10:11] [Client thread/DEBUG] [FML/]: Bar Finished: Loading Resource - TextureManager took 0.000s
+[12:10:11] [Client thread/INFO] [STDOUT/]: [tv.twitch.StandardCoreAPI:<init>:16]: If on Windows, make sure to provide all of the necessary dll's as specified in the twitchsdk README. Also, make sure to set the PATH environment variable to point to the directory containing the dll's.
+[12:10:11] [Forge Version Check/DEBUG] [ForgeVersionCheck/Forge]: [Forge] Received version check data:
+Moved Permanently
+[12:10:11] [Forge Version Check/DEBUG] [ForgeVersionCheck/Forge]: Failed to process update information
+com.google.gson.JsonSyntaxException: java.lang.IllegalStateException: Expected BEGIN_OBJECT but was STRING at line 1 column 1
+	at com.google.gson.Gson.fromJson(Gson.java:815) ~[Gson.class:?]
+	at com.google.gson.Gson.fromJson(Gson.java:768) ~[Gson.class:?]
+	at com.google.gson.Gson.fromJson(Gson.java:717) ~[Gson.class:?]
+	at com.google.gson.Gson.fromJson(Gson.java:689) ~[Gson.class:?]
+	at net.minecraftforge.common.ForgeVersion$1.process(ForgeVersion.java:156) [ForgeVersion$1.class:?]
+	at net.minecraftforge.common.ForgeVersion$1.run(ForgeVersion.java:131) [ForgeVersion$1.class:?]
+Caused by: java.lang.IllegalStateException: Expected BEGIN_OBJECT but was STRING at line 1 column 1
+	at com.google.gson.stream.JsonReader.beginObject(JsonReader.java:374) ~[JsonReader.class:?]
+	at com.google.gson.internal.bind.MapTypeAdapterFactory$Adapter.read(MapTypeAdapterFactory.java:183) ~[MapTypeAdapterFactory$Adapter.class:?]
+	at com.google.gson.internal.bind.MapTypeAdapterFactory$Adapter.read(MapTypeAdapterFactory.java:145) ~[MapTypeAdapterFactory$Adapter.class:?]
+	at com.google.gson.Gson.fromJson(Gson.java:803) ~[Gson.class:?]
+	... 5 more
+[12:10:11] [Client thread/DEBUG] [FML/]: Bar Finished: Loading Resource - SoundHandler took 0.205s
+[12:10:11] [Client thread/DEBUG] [FML/]: Bar Finished: Loading Resource - FontRenderer took 0.006s
+[12:10:12] [Client thread/DEBUG] [FML/]: Bar Finished: Loading Resource - FontRenderer took 0.006s
+[12:10:12] [Client thread/DEBUG] [FML/]: Bar Finished: Loading Resource - GrassColorReloadListener took 0.034s
+[12:10:12] [Client thread/DEBUG] [FML/]: Bar Finished: Loading Resource - FoliageColorReloadListener took 0.021s
+[12:10:12] [Client thread/DEBUG] [FML/]: Bar Step: Rendering Setup - GL Setup took 0.001s
+[12:10:12] [Client thread/DEBUG] [FML/]: Bar Step: Rendering Setup - Loading Texture Map took 0.007s
+[12:10:12] [Client thread/DEBUG] [FML/]: Bar Finished: Loading Resource - B3DLoader took 0.000s
+[12:10:12] [Client thread/DEBUG] [FML/]: Bar Finished: Loading Resource - OBJLoader took 0.000s
+[12:10:12] [Client thread/DEBUG] [FML/]: Bar Finished: Loading Resource - ModelFluid$FluidLoader took 0.000s
+[12:10:12] [Client thread/DEBUG] [FML/]: Bar Finished: Loading Resource - ItemLayerModel$Loader took 0.000s
+[12:10:12] [Client thread/DEBUG] [FML/]: Bar Finished: Loading Resource - MultiLayerModel$Loader took 0.000s
+[12:10:12] [Client thread/DEBUG] [FML/]: Bar Finished: Loading Resource - ModelDynBucket$LoaderDynBucket took 0.000s
+[12:10:13] [Client thread/DEBUG] [FML/]: Bar Finished: ModelLoader: blocks took 1.144s
+[12:10:13] [Client thread/DEBUG] [FML/]: Bar Finished: ModelLoader: items took 0.244s
+[12:10:13] [Client thread/INFO] [FML/]: Max texture size: 16384
+[12:10:13] [Client thread/DEBUG] [FML/]: Bar Finished: Texture stitching - missingno took 0.001s
+[12:10:13] [Client thread/DEBUG] [FML/]: Bar Finished: Texture creation took 0.003s
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Finished: Loading Resource - ModelManager took 2.124s
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Step: Rendering Setup - Loading Model Manager took 2.169s
+[12:10:14] [Client thread/DEBUG] [mixin/]: Mixing EntityRenderDispatcherMixin from skip-client.client.mixins.json into net.minecraft.client.renderer.entity.RenderManager
+[12:10:14] [Client thread/TRACE] [mixin/]: Added class metadata for com/skipclient/client/mc/Look360 to metadata cache
+[12:10:14] [Client thread/DEBUG] [mixin/]: Mixing PlayerEntityRendererMixin from skip-client.client.mixins.json into net.minecraft.client.renderer.entity.RenderPlayer
+[12:10:14] [Client thread/TRACE] [mixin/]: Added class metadata for net/minecraft/client/renderer/entity/Render to metadata cache
+[12:10:14] [Client thread/TRACE] [mixin/]: Added class metadata for com/skipclient/client/cosmetic/CosmeticsLayer to metadata cache
+[12:10:14] [Client thread/TRACE] [mixin/]: Added class metadata for com/skipclient/client/mc/RenderLayer to metadata cache
+[12:10:14] [Client thread/TRACE] [mixin/]: Added class metadata for net/minecraft/client/renderer/entity/layers/LayerRenderer to metadata cache
+[12:10:14] [Client thread/TRACE] [mixin/]: Added class metadata for net/minecraft/client/model/ModelBase to metadata cache
+[12:10:14] [Client thread/TRACE] [mixin/]: Added class metadata for net/minecraft/entity/EntityLivingBase to metadata cache
+[12:10:14] [Client thread/DEBUG] [mixin/]: Mixing LivingEntityRendererMixin from skip-client.client.mixins.json into net.minecraft.client.renderer.entity.RendererLivingEntity
+[12:10:14] [Client thread/TRACE] [mixin/]: Added class metadata for com/skipclient/client/module/impl/Extras to metadata cache
+[12:10:14] [Client thread/TRACE] [mixin/]: Added class metadata for com/skipclient/client/online/Online to metadata cache
+[12:10:14] [Client thread/TRACE] [mixin/]: Added class metadata for net/minecraft/util/IChatComponent to metadata cache
+[12:10:14] [Client thread/TRACE] [mixin/]: Added class metadata for com/skipclient/client/online/Names to metadata cache
+[12:10:14] [Client thread/DEBUG] [mixin/]: Mixing HeldItemRendererMixin from skip-client.client.mixins.json into net.minecraft.client.renderer.ItemRenderer
+[12:10:14] [Client thread/TRACE] [mixin/]: Added class metadata for com/skipclient/client/mc/HeldSkin to metadata cache
+[12:10:14] [Client thread/TRACE] [mixin/]: Added class metadata for com/skipclient/client/mc/InteractionHand to metadata cache
+[12:10:14] [Client thread/TRACE] [mixin/]: Added class metadata for net/minecraft/item/ItemStack to metadata cache
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Finished: Loading Resource - RenderItem took 0.003s
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Step: Rendering Setup - Loading Item Renderer took 0.241s
+[12:10:14] [Client thread/DEBUG] [mixin/]: Mixing GameRendererMixin from skip-client.client.mixins.json into net.minecraft.client.renderer.EntityRenderer
+[12:10:14] [Client thread/TRACE] [mixin/]: Added class metadata for com/skipclient/client/module/impl/ZoomModule to metadata cache
+[12:10:14] [Client thread/TRACE] [mixin/]: Added class metadata for java/lang/Math to metadata cache
+[12:10:14] [Client thread/TRACE] [mixin/]: Added class metadata for net/minecraft/util/BlockPos to metadata cache
+[12:10:14] [Client thread/TRACE] [mixin/]: Added class metadata for net/minecraft/util/BlockPos$MutableBlockPos to metadata cache
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Finished: Loading Resource - EntityRenderer took 0.000s
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Finished: Loading Resource - BlockRendererDispatcher took 0.000s
+[12:10:14] [Client thread/DEBUG] [mixin/]: Mixing WorldRendererMixin from skip-client.client.mixins.json into net.minecraft.client.renderer.RenderGlobal
+[12:10:14] [Client thread/TRACE] [mixin/]: Added class metadata for net/minecraft/world/WorldProvider to metadata cache
+[12:10:14] [Client thread/TRACE] [mixin/]: Added class metadata for com/skipclient/client/sky/SkyboxManager to metadata cache
+[12:10:14] [Client thread/TRACE] [mixin/]: Added class metadata for net/minecraft/util/MovingObjectPosition to metadata cache
+[12:10:14] [Client thread/TRACE] [mixin/]: Added class metadata for net/minecraft/entity/player/EntityPlayer to metadata cache
+[12:10:14] [Client thread/TRACE] [mixin/]: Added class metadata for net/minecraft/client/renderer/DestroyBlockProgress to metadata cache
+[12:10:14] [Client thread/TRACE] [mixin/]: Added class metadata for net/minecraft/client/renderer/culling/Frustum to metadata cache
+[12:10:14] [Client thread/TRACE] [mixin/]: Added class metadata for net/minecraft/client/renderer/culling/ICamera to metadata cache
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Finished: Loading Resource - RenderGlobal took 0.000s
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Step: Rendering Setup - Loading Entity Renderer took 0.288s
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Finished: Rendering Setup took 2.706s
+[12:10:14] [Client thread/TRACE] [mcp/mcp]: Sending event FMLInitializationEvent to mod mcp
+[12:10:14] [Client thread/TRACE] [mcp/mcp]: Sent event FMLInitializationEvent to mod mcp
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Step: Initialization - Minecraft Coder Pack took 0.000s
+[12:10:14] [Client thread/TRACE] [FML/FML]: Sending event FMLInitializationEvent to mod FML
+[12:10:14] [Client thread/TRACE] [FML/FML]: Sent event FMLInitializationEvent to mod FML
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Step: Initialization - Forge Mod Loader took 0.000s
+[12:10:14] [Client thread/TRACE] [Forge/Forge]: Sending event FMLInitializationEvent to mod Forge
+[12:10:14] [Client thread/TRACE] [Forge/Forge]: Sent event FMLInitializationEvent to mod Forge
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Step: Initialization - Minecraft Forge took 0.000s
+[12:10:14] [Client thread/TRACE] [skip-client/skip-client]: Sending event FMLInitializationEvent to mod skip-client
+[12:10:14] [Client thread/TRACE] [skip-client/skip-client]: Sent event FMLInitializationEvent to mod skip-client
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Step: Initialization - Skip Client took 0.000s
+[12:10:14] [Client thread/TRACE] [skip-client-proba/skip-client-proba]: Sending event FMLInitializationEvent to mod skip-client-proba
+[12:10:14] [Client thread/TRACE] [skip-client-proba/skip-client-proba]: Sent event FMLInitializationEvent to mod skip-client-proba
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Step: Initialization - Skip Client: proba took 0.000s
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Finished: Initialization took 0.001s
+[12:10:14] [Client thread/TRACE] [FML/]: Attempting to deliver 0 IMC messages to mod mcp
+[12:10:14] [Client thread/TRACE] [mcp/mcp]: Sending event IMCEvent to mod mcp
+[12:10:14] [Client thread/TRACE] [mcp/mcp]: Sent event IMCEvent to mod mcp
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Step: InterModComms$IMC - Minecraft Coder Pack took 0.003s
+[12:10:14] [Client thread/TRACE] [FML/]: Attempting to deliver 0 IMC messages to mod FML
+[12:10:14] [Client thread/TRACE] [FML/FML]: Sending event IMCEvent to mod FML
+[12:10:14] [Client thread/TRACE] [FML/FML]: Sent event IMCEvent to mod FML
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Step: InterModComms$IMC - Forge Mod Loader took 0.000s
+[12:10:14] [Client thread/TRACE] [FML/]: Attempting to deliver 0 IMC messages to mod Forge
+[12:10:14] [Client thread/TRACE] [Forge/Forge]: Sending event IMCEvent to mod Forge
+[12:10:14] [Client thread/TRACE] [Forge/Forge]: Sent event IMCEvent to mod Forge
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Step: InterModComms$IMC - Minecraft Forge took 0.000s
+[12:10:14] [Client thread/TRACE] [FML/]: Attempting to deliver 0 IMC messages to mod skip-client
+[12:10:14] [Client thread/TRACE] [skip-client/skip-client]: Sending event IMCEvent to mod skip-client
+[12:10:14] [Client thread/TRACE] [skip-client/skip-client]: Sent event IMCEvent to mod skip-client
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Step: InterModComms$IMC - Skip Client took 0.000s
+[12:10:14] [Client thread/TRACE] [FML/]: Attempting to deliver 0 IMC messages to mod skip-client-proba
+[12:10:14] [Client thread/TRACE] [skip-client-proba/skip-client-proba]: Sending event IMCEvent to mod skip-client-proba
+[12:10:14] [Client thread/TRACE] [skip-client-proba/skip-client-proba]: Sent event IMCEvent to mod skip-client-proba
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Step: InterModComms$IMC - Skip Client: proba took 0.000s
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Finished: InterModComms$IMC took 0.004s
+[12:10:14] [Client thread/INFO] [FML/]: Injecting itemstacks
+[12:10:14] [Client thread/INFO] [FML/]: Itemstack injection complete
+[12:10:14] [Client thread/TRACE] [mcp/mcp]: Sending event FMLPostInitializationEvent to mod mcp
+[12:10:14] [Client thread/TRACE] [mcp/mcp]: Sent event FMLPostInitializationEvent to mod mcp
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Step: PostInitialization - Minecraft Coder Pack took 0.000s
+[12:10:14] [Client thread/TRACE] [FML/FML]: Sending event FMLPostInitializationEvent to mod FML
+[12:10:14] [Client thread/TRACE] [FML/FML]: Sent event FMLPostInitializationEvent to mod FML
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Step: PostInitialization - Forge Mod Loader took 0.000s
+[12:10:14] [Client thread/TRACE] [Forge/Forge]: Sending event FMLPostInitializationEvent to mod Forge
+[12:10:14] [Client thread/TRACE] [Forge/Forge]: Sent event FMLPostInitializationEvent to mod Forge
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Step: PostInitialization - Minecraft Forge took 0.079s
+[12:10:14] [Client thread/TRACE] [skip-client/skip-client]: Sending event FMLPostInitializationEvent to mod skip-client
+[12:10:14] [Client thread/TRACE] [skip-client/skip-client]: Sent event FMLPostInitializationEvent to mod skip-client
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Step: PostInitialization - Skip Client took 0.000s
+[12:10:14] [Client thread/TRACE] [skip-client-proba/skip-client-proba]: Sending event FMLPostInitializationEvent to mod skip-client-proba
+[12:10:14] [Client thread/TRACE] [skip-client-proba/skip-client-proba]: Sent event FMLPostInitializationEvent to mod skip-client-proba
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Step: PostInitialization - Skip Client: proba took 0.000s
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Finished: PostInitialization took 0.080s
+[12:10:14] [Client thread/TRACE] [mcp/mcp]: Sending event FMLLoadCompleteEvent to mod mcp
+[12:10:14] [Client thread/TRACE] [mcp/mcp]: Sent event FMLLoadCompleteEvent to mod mcp
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Step: LoadComplete - Minecraft Coder Pack took 0.000s
+[12:10:14] [Client thread/TRACE] [FML/FML]: Sending event FMLLoadCompleteEvent to mod FML
+[12:10:14] [Client thread/TRACE] [FML/FML]: Sent event FMLLoadCompleteEvent to mod FML
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Step: LoadComplete - Forge Mod Loader took 0.000s
+[12:10:14] [Client thread/TRACE] [Forge/Forge]: Sending event FMLLoadCompleteEvent to mod Forge
+[12:10:14] [Client thread/DEBUG] [FML/Forge]: Forge RecipeSorter Baking:
+[12:10:14] [Client thread/DEBUG] [FML/Forge]:   14: RecipeEntry("Before", UNKNOWN, )
+[12:10:14] [Client thread/DEBUG] [FML/Forge]:   13: RecipeEntry("minecraft:shaped", SHAPED, net.minecraft.item.crafting.ShapedRecipes) Before: minecraft:shapeless
+[12:10:14] [Client thread/DEBUG] [FML/Forge]:   12: RecipeEntry("forge:shapedore", SHAPED, net.minecraftforge.oredict.ShapedOreRecipe) Before: minecraft:shapeless After: minecraft:shaped
+[12:10:14] [Client thread/DEBUG] [FML/Forge]:   11: RecipeEntry("minecraft:mapextending", SHAPED, net.minecraft.item.crafting.RecipesMapExtending) Before: minecraft:shapeless After: minecraft:shaped
+[12:10:14] [Client thread/DEBUG] [FML/Forge]:   10: RecipeEntry("minecraft:shapeless", SHAPELESS, net.minecraft.item.crafting.ShapelessRecipes) After: minecraft:shaped
+[12:10:14] [Client thread/DEBUG] [FML/Forge]:   9: RecipeEntry("minecraft:repair", SHAPELESS, net.minecraft.item.crafting.RecipeRepairItem) After: minecraft:shapeless
+[12:10:14] [Client thread/DEBUG] [FML/Forge]:   8: RecipeEntry("forge:shapelessore", SHAPELESS, net.minecraftforge.oredict.ShapelessOreRecipe) After: minecraft:shapeless
+[12:10:14] [Client thread/DEBUG] [FML/Forge]:   7: RecipeEntry("minecraft:armordyes", SHAPELESS, net.minecraft.item.crafting.RecipesArmorDyes) After: minecraft:shapeless
+[12:10:14] [Client thread/DEBUG] [FML/Forge]:   6: RecipeEntry("minecraft:fireworks", SHAPELESS, net.minecraft.item.crafting.RecipeFireworks) After: minecraft:shapeless
+[12:10:14] [Client thread/DEBUG] [FML/Forge]:   5: RecipeEntry("minecraft:pattern_add", SHAPELESS, net.minecraft.item.crafting.RecipesBanners$RecipeAddPattern) After: minecraft:shapeless
+[12:10:14] [Client thread/DEBUG] [FML/Forge]:   4: RecipeEntry("minecraft:pattern_dupe", SHAPELESS, net.minecraft.item.crafting.RecipesBanners$RecipeDuplicatePattern) After: minecraft:shapeless
+[12:10:14] [Client thread/DEBUG] [FML/Forge]:   3: RecipeEntry("minecraft:bookcloning", SHAPELESS, net.minecraft.item.crafting.RecipeBookCloning) After: minecraft:shapeless
+[12:10:14] [Client thread/DEBUG] [FML/Forge]:   2: RecipeEntry("minecraft:mapcloning", SHAPELESS, net.minecraft.item.crafting.RecipesMapCloning) After: minecraft:shapeless
+[12:10:14] [Client thread/DEBUG] [FML/Forge]:   1: RecipeEntry("After", UNKNOWN, )
+[12:10:14] [Client thread/DEBUG] [FML/Forge]: Sorting recipies
+[12:10:14] [Client thread/TRACE] [Forge/Forge]: Sent event FMLLoadCompleteEvent to mod Forge
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Step: LoadComplete - Minecraft Forge took 0.011s
+[12:10:14] [Client thread/TRACE] [skip-client/skip-client]: Sending event FMLLoadCompleteEvent to mod skip-client
+[12:10:14] [Client thread/TRACE] [skip-client/skip-client]: Sent event FMLLoadCompleteEvent to mod skip-client
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Step: LoadComplete - Skip Client took 0.000s
+[12:10:14] [Client thread/TRACE] [skip-client-proba/skip-client-proba]: Sending event FMLLoadCompleteEvent to mod skip-client-proba
+[12:10:14] [Client thread/TRACE] [skip-client-proba/skip-client-proba]: Sent event FMLLoadCompleteEvent to mod skip-client-proba
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Step: LoadComplete - Skip Client: proba took 0.000s
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Finished: LoadComplete took 0.012s
+[12:10:14] [Client thread/DEBUG] [FML/]: Freezing block and item id maps
+[12:10:14] [Client thread/INFO] [FML/]: Forge Mod Loader has successfully loaded 5 mods
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Step: Loading Resources - Default took 0.000s
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Step: Loading Resources - FMLFileResourcePack:Forge Mod Loader took 0.001s
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Step: Loading Resources - FMLFileResourcePack:Minecraft Forge took 0.001s
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Step: Loading Resources - FMLFileResourcePack:Skip Client took 0.001s
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Step: Loading Resources - FMLFileResourcePack:Skip Client: proba took 0.000s
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/atlas/blocks.png took 0.000s
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/font/ascii.png took 0.004s
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:dynamic/lightMap_1 took 0.000s
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/misc/forcefield.png took 0.002s
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/font/ascii_sga.png took 0.003s
+[12:10:14] [Client thread/DEBUG] [FML/]: Bar Finished: Reloading Texture Manager took 0.009s
+[12:10:15] [Client thread/DEBUG] [FML/]: Bar Finished: ModelLoader: blocks took 0.650s
+[12:10:16] [Client thread/DEBUG] [FML/]: Bar Finished: ModelLoader: items took 0.174s
+[12:10:16] [Client thread/INFO] [FML/]: Max texture size: 16384
+[12:10:16] [Client thread/DEBUG] [FML/]: Bar Finished: Texture stitching took 0.218s
+[12:10:16] [Client thread/DEBUG] [FML/]: Bar Finished: Mipmap generation took 0.123s
+[12:10:16] [Client thread/DEBUG] [FML/]: Bar Finished: Texture stitching took 0.015s
+[12:10:16] [Client thread/DEBUG] [FML/]: Bar Finished: Texture creation took 0.030s
+[12:10:16] [Client thread/DEBUG] [FML/]: Bar Finished: Reloading took 1.809s
+[12:10:16] [Client thread/DEBUG] [FML/]: Bar Step: Loading Resources - Reloading listeners took 1.809s
+[12:10:16] [Client thread/DEBUG] [FML/]: Bar Finished: Loading Resources took 1.814s
+[12:10:16] [Client thread/DEBUG] [Forge Mod Loader/]: Mod Forge Mod Loader is missing a pack.mcmeta file, substituting a dummy one
+[12:10:16] [Client thread/DEBUG] [Minecraft Forge/]: Mod Minecraft Forge is missing a pack.mcmeta file, substituting a dummy one
+[12:10:16] [Client thread/DEBUG] [Skip Client/]: Mod Skip Client is missing a pack.mcmeta file, substituting a dummy one
+[12:10:16] [Client thread/DEBUG] [Skip Client: proba/]: Mod Skip Client: proba is missing a pack.mcmeta file, substituting a dummy one
+[12:10:16] [Client thread/DEBUG] [mixin/]: Mixing ChatHudMixin from skip-client.client.mixins.json into net.minecraft.client.gui.GuiNewChat
+[12:10:16] [Client thread/TRACE] [mixin/]: Added class metadata for net/minecraft/util/ChatComponentText to metadata cache
+[12:10:16] [Client thread/TRACE] [mixin/]: Added class metadata for net/minecraft/util/ChatComponentStyle to metadata cache
+[12:10:16] [Client thread/TRACE] [mixin/]: Added class metadata for net/minecraft/util/ChatStyle to metadata cache
+[12:10:16] [Client thread/TRACE] [mixin/]: Added class metadata for net/minecraft/util/EnumChatFormatting to metadata cache
+[12:10:16] [Client thread/TRACE] [mixin/]: Added class metadata for java/lang/Enum to metadata cache
+[12:10:16] [Client thread/TRACE] [mixin/]: Added class metadata for java/lang/StringBuilder to metadata cache
+[12:10:16] [Client thread/TRACE] [mixin/]: Added class metadata for java/lang/AbstractStringBuilder to metadata cache
+[12:10:16] [Client thread/TRACE] [mixin/]: Added class metadata for java/lang/Appendable to metadata cache
+[12:10:16] [Client thread/TRACE] [mixin/]: Added class metadata for java/lang/CharSequence to metadata cache
+[12:10:16] [Client thread/DEBUG] [mixin/]: Mixing PlayerListHudMixin from skip-client.client.mixins.json into net.minecraft.client.gui.GuiPlayerTabOverlay
+[12:10:16] [Client thread/TRACE] [mixin/]: Added class metadata for net/minecraft/client/network/NetworkPlayerInfo to metadata cache
+[12:10:16] [Client thread/TRACE] [mixin/]: Added class metadata for com/mojang/authlib/GameProfile to metadata cache
+[12:10:16] [Client thread/DEBUG] [FML/]: Bar Finished: Loading took 7.688s
+[12:10:19] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Start:wejscie:84]: [proba] == mysz i klawiatura
+[12:10:21] [skip-sfx/INFO] [STDOUT/]: [com.skipclient.client.util.Sfx:mix:148]: [Skip Client] Brak wyjscia dzwieku: java.lang.IllegalArgumentException: No line matching interface SourceDataLine supporting format PCM_SIGNED 44100.0 Hz, 16 bit, stereo, 4 bytes/frame, little-endian is supported.
+[12:10:27] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Start:serwer:55]: [proba] == serwer
+[12:10:28] [Netty Epoll Client IO #0/TRACE] [FML/]: Handshake channel activating
+[12:10:28] [Netty Epoll Client IO #0/DEBUG] [FML/]: FMLHandshakeClientState: null->FMLHandshakeClientState$1:START
+[12:10:28] [Netty Epoll Client IO #0/DEBUG] [FML/]:   Next: HELLO
+[12:10:28] [Netty Epoll Client IO #0/DEBUG] [mixin/]: Mixing ClientPlayNetworkHandlerMixin from skip-client.client.mixins.json into net.minecraft.client.network.NetHandlerPlayClient
+[12:10:28] [Netty Epoll Client IO #0/TRACE] [mixin/]: Added class metadata for net/minecraft/network/play/server/S02PacketChat to metadata cache
+[12:10:28] [Netty Epoll Client IO #0/TRACE] [mixin/]: Added class metadata for net/minecraft/network/play/server/S19PacketEntityStatus to metadata cache
+[12:10:28] [Netty Epoll Client IO #0/TRACE] [mixin/]: Added class metadata for com/skipclient/client/module/impl/Combat to metadata cache
+[12:10:28] [Netty Epoll Client IO #0/TRACE] [mixin/]: Added class metadata for net/minecraft/network/play/server/S01PacketJoinGame to metadata cache
+[12:10:28] [Netty Epoll Client IO #0/TRACE] [mixin/]: Added class metadata for net/minecraft/entity/item/EntityItem to metadata cache
+[12:10:28] [Netty Epoll Client IO #0/TRACE] [mixin/]: Added class metadata for net/minecraft/entity/item/EntityFallingBlock to metadata cache
+[12:10:28] [Netty Epoll Client IO #0/TRACE] [mixin/]: Added class metadata for net/minecraft/entity/item/EntityEnderCrystal to metadata cache
+[12:10:28] [Netty Epoll Client IO #0/TRACE] [mixin/]: Added class metadata for net/minecraft/entity/item/EntityArmorStand to metadata cache
+[12:10:28] [Netty Epoll Client IO #0/TRACE] [mixin/]: Added class metadata for net/minecraft/entity/item/EntityTNTPrimed to metadata cache
+[12:10:28] [Netty Epoll Client IO #0/TRACE] [mixin/]: Added class metadata for net/minecraft/entity/item/EntityBoat to metadata cache
+[12:10:28] [Netty Epoll Client IO #0/TRACE] [mixin/]: Added class metadata for net/minecraft/entity/item/EntityExpBottle to metadata cache
+[12:10:28] [Netty Epoll Client IO #0/TRACE] [mixin/]: Added class metadata for net/minecraft/entity/projectile/EntityThrowable to metadata cache
+[12:10:28] [Netty Epoll Client IO #0/TRACE] [mixin/]: Added class metadata for net/minecraft/entity/projectile/EntityPotion to metadata cache
+[12:10:28] [Netty Epoll Client IO #0/TRACE] [mixin/]: Added class metadata for net/minecraft/entity/projectile/EntityEgg to metadata cache
+[12:10:28] [Netty Epoll Client IO #0/TRACE] [mixin/]: Added class metadata for net/minecraft/entity/projectile/EntityWitherSkull to metadata cache
+[12:10:28] [Netty Epoll Client IO #0/TRACE] [mixin/]: Added class metadata for net/minecraft/entity/projectile/EntityFireball to metadata cache
+[12:10:28] [Netty Epoll Client IO #0/TRACE] [mixin/]: Added class metadata for net/minecraft/entity/projectile/EntitySmallFireball to metadata cache
+[12:10:28] [Netty Epoll Client IO #0/TRACE] [mixin/]: Added class metadata for net/minecraft/entity/projectile/EntityLargeFireball to metadata cache
+[12:10:28] [Netty Epoll Client IO #0/TRACE] [mixin/]: Added class metadata for net/minecraft/entity/item/EntityFireworkRocket to metadata cache
+[12:10:28] [Netty Epoll Client IO #0/TRACE] [mixin/]: Added class metadata for net/minecraft/entity/item/EntityEnderEye to metadata cache
+[12:10:28] [Netty Epoll Client IO #0/TRACE] [mixin/]: Added class metadata for net/minecraft/entity/item/EntityEnderPearl to metadata cache
+[12:10:28] [Netty Epoll Client IO #0/TRACE] [mixin/]: Added class metadata for net/minecraft/entity/EntityLeashKnot to metadata cache
+[12:10:28] [Netty Epoll Client IO #0/TRACE] [mixin/]: Added class metadata for net/minecraft/entity/EntityHanging to metadata cache
+[12:10:28] [Netty Epoll Client IO #0/TRACE] [mixin/]: Added class metadata for net/minecraft/entity/item/EntityItemFrame to metadata cache
+[12:10:28] [Netty Epoll Client IO #0/TRACE] [mixin/]: Added class metadata for net/minecraft/entity/projectile/EntitySnowball to metadata cache
+[12:10:28] [Netty Epoll Client IO #0/TRACE] [mixin/]: Added class metadata for net/minecraft/entity/projectile/EntityArrow to metadata cache
+[12:10:28] [Netty Epoll Client IO #0/TRACE] [mixin/]: Added class metadata for net/minecraft/entity/projectile/EntityFishHook to metadata cache
+[12:10:28] [Netty Epoll Client IO #0/TRACE] [mixin/]: Added class metadata for net/minecraft/entity/item/EntityMinecart to metadata cache
+[12:10:28] [Netty Epoll Client IO #0/TRACE] [mixin/]: Added class metadata for net/minecraft/client/entity/EntityPlayerSP to metadata cache
+[12:10:28] [Netty Epoll Client IO #0/TRACE] [mixin/]: Added class metadata for net/minecraft/client/entity/AbstractClientPlayer to metadata cache
+[12:10:28] [Netty Epoll Client IO #0/TRACE] [mixin/]: Added class metadata for net/minecraft/tileentity/TileEntitySign to metadata cache
+[12:10:28] [Netty Epoll Client IO #0/TRACE] [mixin/]: Added class metadata for net/minecraft/tileentity/TileEntity to metadata cache
+[12:10:28] [Netty Epoll Client IO #0/TRACE] [mixin/]: Added class metadata for net/minecraft/scoreboard/Team$EnumVisible to metadata cache
+[12:10:28] [Netty Epoll Client IO #0/DEBUG] [FML/]: FMLHandshakeClientState: null->FMLHandshakeClientState$2:HELLO
+[12:10:28] [Netty Epoll Client IO #0/INFO] [FML/]: Aborting client handshake "VANILLA"
+[12:10:28] [Netty Epoll Client IO #0/INFO] [FML/]: [Netty Epoll Client IO #0] Client side vanilla connection established
+[12:10:28] [Netty Epoll Client IO #0/DEBUG] [FML/]:   Next: DONE
+[12:10:28] [Client thread/DEBUG] [mixin/]: Mixing ClientPlayerInteractionManagerMixin from skip-client.client.mixins.json into net.minecraft.client.multiplayer.PlayerControllerMP
+[12:10:28] [Client thread/DEBUG] [FML/]: Overriding dimension: using 0
+[12:10:29] [Client thread/DEBUG] [mixin/]: Mixing CameraMixin from skip-client.client.mixins.json into net.minecraft.client.renderer.ActiveRenderInfo
+[12:10:35] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Start:serwer:71]: [proba] serwer 127.0.0.1, gracze [Game$Player[id=2654e3c3-150d-3857-a426-0b141796a4e0, name=Player0]], ping 1, czat [<Player0> siema z proby]
+[12:10:35] [Client thread/DEBUG] [FML/]: Reverting to frozen data state.
+[12:10:35] [Client thread/TRACE] [mcp/mcp]: Sending event FMLModIdMappingEvent to mod mcp
+[12:10:35] [Client thread/TRACE] [mcp/mcp]: Sent event FMLModIdMappingEvent to mod mcp
+[12:10:35] [Client thread/DEBUG] [FML/]: Bar Step: ModIdMapping - Minecraft Coder Pack took 0.001s
+[12:10:35] [Client thread/TRACE] [FML/FML]: Sending event FMLModIdMappingEvent to mod FML
+[12:10:35] [Client thread/TRACE] [FML/FML]: Sent event FMLModIdMappingEvent to mod FML
+[12:10:35] [Client thread/DEBUG] [FML/]: Bar Step: ModIdMapping - Forge Mod Loader took 0.000s
+[12:10:35] [Client thread/TRACE] [Forge/Forge]: Sending event FMLModIdMappingEvent to mod Forge
+[12:10:35] [Client thread/TRACE] [Forge/Forge]: Sent event FMLModIdMappingEvent to mod Forge
+[12:10:35] [Client thread/DEBUG] [FML/]: Bar Step: ModIdMapping - Minecraft Forge took 0.001s
+[12:10:35] [Client thread/TRACE] [skip-client/skip-client]: Sending event FMLModIdMappingEvent to mod skip-client
+[12:10:35] [Client thread/TRACE] [skip-client/skip-client]: Sent event FMLModIdMappingEvent to mod skip-client
+[12:10:35] [Client thread/DEBUG] [FML/]: Bar Step: ModIdMapping - Skip Client took 0.000s
+[12:10:35] [Client thread/TRACE] [skip-client-proba/skip-client-proba]: Sending event FMLModIdMappingEvent to mod skip-client-proba
+[12:10:35] [Client thread/TRACE] [skip-client-proba/skip-client-proba]: Sent event FMLModIdMappingEvent to mod skip-client-proba
+[12:10:35] [Client thread/DEBUG] [FML/]: Bar Step: ModIdMapping - Skip Client: proba took 0.001s
+[12:10:35] [Client thread/DEBUG] [FML/]: Bar Finished: ModIdMapping took 0.002s
+[12:10:35] [Client thread/INFO] [FML/]: Applying holder lookups
+[12:10:35] [Client thread/INFO] [FML/]: Holder lookups applied
+[12:10:35] [Client thread/DEBUG] [FML/]: Frozen state restored.
+[12:10:38] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == ekran startowy
+[12:10:38] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] ekran: com.skipclient.client.gui.MainMenuScreen@4fb52fa5
+[12:10:39] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == konta
+[12:10:39] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] konto z gry: Player0
+[12:10:39] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] po zmianie: Proba_123 0057c895-1890-3fae-9f1d-79f7fa2363ac Proba_123
+[12:10:41] [Client thread/DEBUG] [FML/]: Gathering id map for writing to world save proba0
+[12:10:41] [Server thread/TRACE] [mcp/mcp]: Sending event FMLServerAboutToStartEvent to mod mcp
+[12:10:41] [Server thread/TRACE] [mcp/mcp]: Sent event FMLServerAboutToStartEvent to mod mcp
+[12:10:41] [Server thread/DEBUG] [FML/]: Bar Step: ServerAboutToStart - Minecraft Coder Pack took 0.000s
+[12:10:41] [Server thread/TRACE] [FML/FML]: Sending event FMLServerAboutToStartEvent to mod FML
+[12:10:41] [Server thread/TRACE] [FML/FML]: Sent event FMLServerAboutToStartEvent to mod FML
+[12:10:41] [Server thread/DEBUG] [FML/]: Bar Step: ServerAboutToStart - Forge Mod Loader took 0.000s
+[12:10:41] [Server thread/TRACE] [Forge/Forge]: Sending event FMLServerAboutToStartEvent to mod Forge
+[12:10:41] [Server thread/TRACE] [Forge/Forge]: Sent event FMLServerAboutToStartEvent to mod Forge
+[12:10:41] [Server thread/DEBUG] [FML/]: Bar Step: ServerAboutToStart - Minecraft Forge took 0.000s
+[12:10:41] [Server thread/TRACE] [skip-client/skip-client]: Sending event FMLServerAboutToStartEvent to mod skip-client
+[12:10:41] [Server thread/TRACE] [skip-client/skip-client]: Sent event FMLServerAboutToStartEvent to mod skip-client
+[12:10:41] [Server thread/DEBUG] [FML/]: Bar Step: ServerAboutToStart - Skip Client took 0.001s
+[12:10:41] [Server thread/TRACE] [skip-client-proba/skip-client-proba]: Sending event FMLServerAboutToStartEvent to mod skip-client-proba
+[12:10:41] [Server thread/TRACE] [skip-client-proba/skip-client-proba]: Sent event FMLServerAboutToStartEvent to mod skip-client-proba
+[12:10:41] [Server thread/DEBUG] [FML/]: Bar Step: ServerAboutToStart - Skip Client: proba took 0.000s
+[12:10:41] [Server thread/DEBUG] [FML/]: Bar Finished: ServerAboutToStart took 0.002s
+[12:10:41] [Server thread/DEBUG] [FML/]: Gathering id map for writing to world save proba0
+[12:10:41] [Server thread/INFO] [FML/]: Injecting existing block and item data into this server instance
+[12:10:41] [Server thread/TRACE] [mcp/mcp]: Sending event FMLModIdMappingEvent to mod mcp
+[12:10:41] [Server thread/TRACE] [mcp/mcp]: Sent event FMLModIdMappingEvent to mod mcp
+[12:10:41] [Server thread/DEBUG] [FML/]: Bar Step: ModIdMapping - Minecraft Coder Pack took 0.000s
+[12:10:41] [Server thread/TRACE] [FML/FML]: Sending event FMLModIdMappingEvent to mod FML
+[12:10:41] [Server thread/TRACE] [FML/FML]: Sent event FMLModIdMappingEvent to mod FML
+[12:10:41] [Server thread/DEBUG] [FML/]: Bar Step: ModIdMapping - Forge Mod Loader took 0.000s
+[12:10:41] [Server thread/TRACE] [Forge/Forge]: Sending event FMLModIdMappingEvent to mod Forge
+[12:10:41] [Server thread/TRACE] [Forge/Forge]: Sent event FMLModIdMappingEvent to mod Forge
+[12:10:41] [Server thread/DEBUG] [FML/]: Bar Step: ModIdMapping - Minecraft Forge took 0.001s
+[12:10:41] [Server thread/TRACE] [skip-client/skip-client]: Sending event FMLModIdMappingEvent to mod skip-client
+[12:10:41] [Server thread/TRACE] [skip-client/skip-client]: Sent event FMLModIdMappingEvent to mod skip-client
+[12:10:41] [Server thread/DEBUG] [FML/]: Bar Step: ModIdMapping - Skip Client took 0.000s
+[12:10:41] [Server thread/TRACE] [skip-client-proba/skip-client-proba]: Sending event FMLModIdMappingEvent to mod skip-client-proba
+[12:10:41] [Server thread/TRACE] [skip-client-proba/skip-client-proba]: Sent event FMLModIdMappingEvent to mod skip-client-proba
+[12:10:41] [Server thread/DEBUG] [FML/]: Bar Step: ModIdMapping - Skip Client: proba took 0.000s
+[12:10:41] [Server thread/DEBUG] [FML/]: Bar Finished: ModIdMapping took 0.001s
+[12:10:41] [Server thread/INFO] [FML/]: Applying holder lookups
+[12:10:41] [Server thread/INFO] [FML/]: Holder lookups applied
+[12:10:41] [Server thread/DEBUG] [FML/]: Loading persistent fluid defaults from world
+[12:10:41] [Server thread/DEBUG] [FML/]: The fluid minecraft:lava has been selected as the default fluid for lava
+[12:10:41] [Server thread/DEBUG] [FML/]: The fluid minecraft:water has been selected as the default fluid for water
+[12:10:41] [Server thread/INFO] [FML/]: Loading dimension 0 (Proba) (net.minecraft.server.integrated.IntegratedServer@4907a6b2)
+[12:10:41] [Server thread/INFO] [FML/]: Loading dimension 1 (Proba) (net.minecraft.server.integrated.IntegratedServer@4907a6b2)
+[12:10:41] [Server thread/INFO] [FML/]: Loading dimension -1 (Proba) (net.minecraft.server.integrated.IntegratedServer@4907a6b2)
+[12:10:42] [Server thread/TRACE] [mcp/mcp]: Sending event FMLServerStartingEvent to mod mcp
+[12:10:42] [Server thread/TRACE] [mcp/mcp]: Sent event FMLServerStartingEvent to mod mcp
+[12:10:42] [Server thread/DEBUG] [FML/]: Bar Step: ServerStarting - Minecraft Coder Pack took 0.000s
+[12:10:42] [Server thread/TRACE] [FML/FML]: Sending event FMLServerStartingEvent to mod FML
+[12:10:42] [Server thread/TRACE] [FML/FML]: Sent event FMLServerStartingEvent to mod FML
+[12:10:42] [Server thread/DEBUG] [FML/]: Bar Step: ServerStarting - Forge Mod Loader took 0.000s
+[12:10:42] [Server thread/TRACE] [Forge/Forge]: Sending event FMLServerStartingEvent to mod Forge
+[12:10:42] [Server thread/TRACE] [Forge/Forge]: Sent event FMLServerStartingEvent to mod Forge
+[12:10:42] [Server thread/DEBUG] [FML/]: Bar Step: ServerStarting - Minecraft Forge took 0.002s
+[12:10:42] [Server thread/TRACE] [skip-client/skip-client]: Sending event FMLServerStartingEvent to mod skip-client
+[12:10:42] [Server thread/TRACE] [skip-client/skip-client]: Sent event FMLServerStartingEvent to mod skip-client
+[12:10:42] [Server thread/DEBUG] [FML/]: Bar Step: ServerStarting - Skip Client took 0.000s
+[12:10:42] [Server thread/TRACE] [skip-client-proba/skip-client-proba]: Sending event FMLServerStartingEvent to mod skip-client-proba
+[12:10:42] [Server thread/TRACE] [skip-client-proba/skip-client-proba]: Sent event FMLServerStartingEvent to mod skip-client-proba
+[12:10:42] [Server thread/DEBUG] [FML/]: Bar Step: ServerStarting - Skip Client: proba took 0.000s
+[12:10:42] [Server thread/DEBUG] [FML/]: Bar Finished: ServerStarting took 0.003s
+[12:10:42] [Server thread/TRACE] [mcp/mcp]: Sending event FMLServerStartedEvent to mod mcp
+[12:10:42] [Server thread/TRACE] [mcp/mcp]: Sent event FMLServerStartedEvent to mod mcp
+[12:10:42] [Server thread/DEBUG] [FML/]: Bar Step: ServerStarted - Minecraft Coder Pack took 0.000s
+[12:10:42] [Server thread/TRACE] [FML/FML]: Sending event FMLServerStartedEvent to mod FML
+[12:10:42] [Server thread/TRACE] [FML/FML]: Sent event FMLServerStartedEvent to mod FML
+[12:10:42] [Server thread/DEBUG] [FML/]: Bar Step: ServerStarted - Forge Mod Loader took 0.000s
+[12:10:42] [Server thread/TRACE] [Forge/Forge]: Sending event FMLServerStartedEvent to mod Forge
+[12:10:42] [Server thread/TRACE] [Forge/Forge]: Sent event FMLServerStartedEvent to mod Forge
+[12:10:42] [Server thread/DEBUG] [FML/]: Bar Step: ServerStarted - Minecraft Forge took 0.000s
+[12:10:42] [Server thread/TRACE] [skip-client/skip-client]: Sending event FMLServerStartedEvent to mod skip-client
+[12:10:42] [Server thread/TRACE] [skip-client/skip-client]: Sent event FMLServerStartedEvent to mod skip-client
+[12:10:42] [Server thread/DEBUG] [FML/]: Bar Step: ServerStarted - Skip Client took 0.000s
+[12:10:42] [Server thread/TRACE] [skip-client-proba/skip-client-proba]: Sending event FMLServerStartedEvent to mod skip-client-proba
+[12:10:42] [Server thread/TRACE] [skip-client-proba/skip-client-proba]: Sent event FMLServerStartedEvent to mod skip-client-proba
+[12:10:42] [Server thread/DEBUG] [FML/]: Bar Step: ServerStarted - Skip Client: proba took 0.000s
+[12:10:42] [Server thread/DEBUG] [FML/]: Bar Finished: ServerStarted took 0.001s
+[12:10:42] [Netty Local Client IO #0/TRACE] [FML/]: Handshake channel activating
+[12:10:42] [Netty Local Client IO #0/DEBUG] [FML/]: FMLHandshakeClientState: null->FMLHandshakeClientState$1:START
+[12:10:42] [Netty Local Client IO #0/DEBUG] [FML/]:   Next: HELLO
+[12:10:42] [Netty Server IO #1/TRACE] [FML/]: Handshake channel activating
+[12:10:42] [Netty Server IO #1/DEBUG] [FML/]: FMLHandshakeServerState: null->FMLHandshakeServerState$1:START
+[12:10:42] [Netty Server IO #1/DEBUG] [FML/]:   Next: HELLO
+[12:10:42] [Netty Local Client IO #0/DEBUG] [FML/]: Server FML protocol version 2, 4 byte dimension received 0
+[12:10:42] [Netty Local Client IO #0/DEBUG] [FML/]: FMLHandshakeClientState: $ServerHello->FMLHandshakeClientState$2:HELLO
+[12:10:42] [Netty Local Client IO #0/INFO] [FML/]: Server protocol version 2
+[12:10:42] [Netty Local Client IO #0/DEBUG] [FML/]: Received override dimension 0
+[12:10:42] [Netty Server IO #1/DEBUG] [FML/]: FMLHandshakeServerState: $ClientHello->FMLHandshakeServerState$2:HELLO
+[12:10:42] [Netty Server IO #1/INFO] [FML/]: Client protocol version 2
+[12:10:42] [Netty Server IO #1/DEBUG] [FML/]:   Next: HELLO
+[12:10:42] [Netty Local Client IO #0/DEBUG] [FML/]:   Next: WAITINGSERVERDATA
+[12:10:42] [Netty Server IO #1/DEBUG] [FML/]: FMLHandshakeServerState: $ModList:5 mods->FMLHandshakeServerState$2:HELLO
+[12:10:42] [Netty Server IO #1/INFO] [FML/]: Client attempting to join with 5 mods : FML@8.0.99.99,skip-client@2.9.0,skip-client-proba@1,Forge@11.15.1.2318,mcp@9.19
+[12:10:42] [Netty Server IO #1/DEBUG] [FML/]:   Next: WAITINGCACK
+[12:10:42] [Netty Local Client IO #0/DEBUG] [FML/]: FMLHandshakeClientState: $ModList:5 mods->FMLHandshakeClientState$3:WAITINGSERVERDATA
+[12:10:42] [Netty Server IO #1/DEBUG] [FML/]: FMLHandshakeServerState: $HandshakeAck:{2}->FMLHandshakeServerState$3:WAITINGCACK
+[12:10:42] [Netty Local Client IO #0/DEBUG] [FML/]:   Next: PENDINGCOMPLETE
+[12:10:42] [Netty Local Client IO #0/DEBUG] [FML/]: FMLHandshakeClientState: $HandshakeAck:{2}->FMLHandshakeClientState$5:PENDINGCOMPLETE
+[12:10:42] [Netty Local Client IO #0/DEBUG] [FML/]:   Next: COMPLETE
+[12:10:42] [Netty Server IO #1/DEBUG] [FML/]:   Next: COMPLETE
+[12:10:42] [Netty Server IO #1/DEBUG] [FML/]: FMLHandshakeServerState: $HandshakeAck:{4}->FMLHandshakeServerState$4:COMPLETE
+[12:10:42] [Netty Local Client IO #0/DEBUG] [FML/]: The fluid minecraft:lava has been selected as the default fluid for lava
+[12:10:42] [Netty Local Client IO #0/DEBUG] [FML/]: The fluid minecraft:water has been selected as the default fluid for water
+[12:10:42] [Netty Server IO #1/DEBUG] [FML/]:   Next: DONE
+[12:10:42] [Netty Local Client IO #0/DEBUG] [FML/]: FMLHandshakeClientState: $HandshakeAck:{3}->FMLHandshakeClientState$6:COMPLETE
+[12:10:42] [Netty Local Client IO #0/DEBUG] [FML/]:   Next: DONE
+[12:10:42] [Netty Local Client IO #0/INFO] [FML/]: [Netty Local Client IO #0] Client side modded connection established
+[12:10:42] [Netty Server IO #1/DEBUG] [FML/]: FMLHandshakeServerState: $HandshakeAck:{5}->FMLHandshakeServerState$5:DONE
+[12:10:42] [Netty Server IO #1/DEBUG] [FML/]:   Next: DONE
+[12:10:42] [Server thread/INFO] [FML/]: [Server thread] Server side modded connection established
+[12:10:42] [Client thread/DEBUG] [FML/]: Overriding dimension: using 0
+[12:10:50] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] w swiecie: Proba_123 0057c895-1890-3fae-9f1d-79f7fa2363ac
+[12:10:50] [Server thread/TRACE] [mcp/mcp]: Sending event FMLServerStoppingEvent to mod mcp
+[12:10:50] [Server thread/TRACE] [mcp/mcp]: Sent event FMLServerStoppingEvent to mod mcp
+[12:10:50] [Server thread/DEBUG] [FML/]: Bar Step: ServerStopping - Minecraft Coder Pack took 0.000s
+[12:10:50] [Server thread/TRACE] [FML/FML]: Sending event FMLServerStoppingEvent to mod FML
+[12:10:50] [Server thread/TRACE] [FML/FML]: Sent event FMLServerStoppingEvent to mod FML
+[12:10:50] [Server thread/DEBUG] [FML/]: Bar Step: ServerStopping - Forge Mod Loader took 0.000s
+[12:10:50] [Server thread/TRACE] [Forge/Forge]: Sending event FMLServerStoppingEvent to mod Forge
+[12:10:50] [Server thread/TRACE] [Forge/Forge]: Sent event FMLServerStoppingEvent to mod Forge
+[12:10:50] [Server thread/DEBUG] [FML/]: Bar Step: ServerStopping - Minecraft Forge took 0.000s
+[12:10:50] [Server thread/TRACE] [skip-client/skip-client]: Sending event FMLServerStoppingEvent to mod skip-client
+[12:10:50] [Server thread/TRACE] [skip-client/skip-client]: Sent event FMLServerStoppingEvent to mod skip-client
+[12:10:50] [Server thread/DEBUG] [FML/]: Bar Step: ServerStopping - Skip Client took 0.000s
+[12:10:50] [Server thread/TRACE] [skip-client-proba/skip-client-proba]: Sending event FMLServerStoppingEvent to mod skip-client-proba
+[12:10:50] [Server thread/TRACE] [skip-client-proba/skip-client-proba]: Sent event FMLServerStoppingEvent to mod skip-client-proba
+[12:10:50] [Server thread/DEBUG] [FML/]: Bar Step: ServerStopping - Skip Client: proba took 0.001s
+[12:10:50] [Server thread/DEBUG] [FML/]: Bar Finished: ServerStopping took 0.002s
+[12:10:50] [Server thread/DEBUG] [FML/]: Gathering id map for writing to world save Proba
+[12:10:50] [Server thread/INFO] [FML/]: Unloading dimension 0
+[12:10:50] [Server thread/INFO] [FML/]: Unloading dimension -1
+[12:10:50] [Server thread/INFO] [FML/]: Unloading dimension 1
+[12:10:50] [Server thread/DEBUG] [FML/]: Reverting to frozen data state.
+[12:10:50] [Server thread/TRACE] [mcp/mcp]: Sending event FMLModIdMappingEvent to mod mcp
+[12:10:50] [Server thread/TRACE] [mcp/mcp]: Sent event FMLModIdMappingEvent to mod mcp
+[12:10:50] [Server thread/DEBUG] [FML/]: Bar Step: ModIdMapping - Minecraft Coder Pack took 0.000s
+[12:10:50] [Server thread/TRACE] [FML/FML]: Sending event FMLModIdMappingEvent to mod FML
+[12:10:50] [Server thread/TRACE] [FML/FML]: Sent event FMLModIdMappingEvent to mod FML
+[12:10:50] [Server thread/DEBUG] [FML/]: Bar Step: ModIdMapping - Forge Mod Loader took 0.000s
+[12:10:50] [Server thread/TRACE] [Forge/Forge]: Sending event FMLModIdMappingEvent to mod Forge
+[12:10:50] [Server thread/TRACE] [Forge/Forge]: Sent event FMLModIdMappingEvent to mod Forge
+[12:10:50] [Server thread/DEBUG] [FML/]: Bar Step: ModIdMapping - Minecraft Forge took 0.000s
+[12:10:50] [Server thread/TRACE] [skip-client/skip-client]: Sending event FMLModIdMappingEvent to mod skip-client
+[12:10:50] [Server thread/TRACE] [skip-client/skip-client]: Sent event FMLModIdMappingEvent to mod skip-client
+[12:10:50] [Server thread/DEBUG] [FML/]: Bar Step: ModIdMapping - Skip Client took 0.000s
+[12:10:50] [Server thread/TRACE] [skip-client-proba/skip-client-proba]: Sending event FMLModIdMappingEvent to mod skip-client-proba
+[12:10:50] [Server thread/TRACE] [skip-client-proba/skip-client-proba]: Sent event FMLModIdMappingEvent to mod skip-client-proba
+[12:10:50] [Server thread/DEBUG] [FML/]: Bar Step: ModIdMapping - Skip Client: proba took 0.000s
+[12:10:50] [Server thread/DEBUG] [FML/]: Bar Finished: ModIdMapping took 0.001s
+[12:10:50] [Server thread/INFO] [FML/]: Applying holder lookups
+[12:10:50] [Server thread/INFO] [FML/]: Holder lookups applied
+[12:10:50] [Server thread/DEBUG] [FML/]: Frozen state restored.
+[12:10:50] [Server thread/TRACE] [mcp/mcp]: Sending event FMLServerStoppedEvent to mod mcp
+[12:10:50] [Server thread/TRACE] [mcp/mcp]: Sent event FMLServerStoppedEvent to mod mcp
+[12:10:50] [Server thread/DEBUG] [FML/]: Bar Step: ServerStopped - Minecraft Coder Pack took 0.000s
+[12:10:50] [Server thread/TRACE] [FML/FML]: Sending event FMLServerStoppedEvent to mod FML
+[12:10:50] [Server thread/TRACE] [FML/FML]: Sent event FMLServerStoppedEvent to mod FML
+[12:10:50] [Server thread/DEBUG] [FML/]: Bar Step: ServerStopped - Forge Mod Loader took 0.000s
+[12:10:50] [Server thread/TRACE] [Forge/Forge]: Sending event FMLServerStoppedEvent to mod Forge
+[12:10:50] [Server thread/TRACE] [Forge/Forge]: Sent event FMLServerStoppedEvent to mod Forge
+[12:10:50] [Server thread/DEBUG] [FML/]: Bar Step: ServerStopped - Minecraft Forge took 0.000s
+[12:10:50] [Server thread/TRACE] [skip-client/skip-client]: Sending event FMLServerStoppedEvent to mod skip-client
+[12:10:50] [Server thread/TRACE] [skip-client/skip-client]: Sent event FMLServerStoppedEvent to mod skip-client
+[12:10:50] [Server thread/DEBUG] [FML/]: Bar Step: ServerStopped - Skip Client took 0.000s
+[12:10:50] [Server thread/TRACE] [skip-client-proba/skip-client-proba]: Sending event FMLServerStoppedEvent to mod skip-client-proba
+[12:10:50] [Server thread/TRACE] [skip-client-proba/skip-client-proba]: Sent event FMLServerStoppedEvent to mod skip-client-proba
+[12:10:50] [Server thread/DEBUG] [FML/]: Bar Step: ServerStopped - Skip Client: proba took 0.000s
+[12:10:50] [Server thread/DEBUG] [FML/]: Bar Finished: ServerStopped took 0.001s
+[12:10:52] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] Microsoft: Microsoft sign-in is not turned on yet
+[12:10:53] [Client thread/DEBUG] [FML/]: Gathering id map for writing to world save proba1
+[12:10:53] [Server thread/TRACE] [mcp/mcp]: Sending event FMLServerAboutToStartEvent to mod mcp
+[12:10:53] [Server thread/TRACE] [mcp/mcp]: Sent event FMLServerAboutToStartEvent to mod mcp
+[12:10:53] [Server thread/DEBUG] [FML/]: Bar Step: ServerAboutToStart - Minecraft Coder Pack took 0.000s
+[12:10:53] [Server thread/TRACE] [FML/FML]: Sending event FMLServerAboutToStartEvent to mod FML
+[12:10:53] [Server thread/TRACE] [FML/FML]: Sent event FMLServerAboutToStartEvent to mod FML
+[12:10:53] [Server thread/DEBUG] [FML/]: Bar Step: ServerAboutToStart - Forge Mod Loader took 0.000s
+[12:10:53] [Server thread/TRACE] [Forge/Forge]: Sending event FMLServerAboutToStartEvent to mod Forge
+[12:10:53] [Server thread/TRACE] [Forge/Forge]: Sent event FMLServerAboutToStartEvent to mod Forge
+[12:10:53] [Server thread/DEBUG] [FML/]: Bar Step: ServerAboutToStart - Minecraft Forge took 0.000s
+[12:10:53] [Server thread/TRACE] [skip-client/skip-client]: Sending event FMLServerAboutToStartEvent to mod skip-client
+[12:10:53] [Server thread/TRACE] [skip-client/skip-client]: Sent event FMLServerAboutToStartEvent to mod skip-client
+[12:10:53] [Server thread/DEBUG] [FML/]: Bar Step: ServerAboutToStart - Skip Client took 0.000s
+[12:10:53] [Server thread/TRACE] [skip-client-proba/skip-client-proba]: Sending event FMLServerAboutToStartEvent to mod skip-client-proba
+[12:10:53] [Server thread/TRACE] [skip-client-proba/skip-client-proba]: Sent event FMLServerAboutToStartEvent to mod skip-client-proba
+[12:10:53] [Server thread/DEBUG] [FML/]: Bar Step: ServerAboutToStart - Skip Client: proba took 0.000s
+[12:10:53] [Server thread/DEBUG] [FML/]: Bar Finished: ServerAboutToStart took 0.001s
+[12:10:53] [Server thread/DEBUG] [FML/]: Gathering id map for writing to world save proba1
+[12:10:53] [Server thread/INFO] [FML/]: Injecting existing block and item data into this server instance
+[12:10:53] [Server thread/TRACE] [mcp/mcp]: Sending event FMLModIdMappingEvent to mod mcp
+[12:10:53] [Server thread/TRACE] [mcp/mcp]: Sent event FMLModIdMappingEvent to mod mcp
+[12:10:53] [Server thread/DEBUG] [FML/]: Bar Step: ModIdMapping - Minecraft Coder Pack took 0.000s
+[12:10:53] [Server thread/TRACE] [FML/FML]: Sending event FMLModIdMappingEvent to mod FML
+[12:10:53] [Server thread/TRACE] [FML/FML]: Sent event FMLModIdMappingEvent to mod FML
+[12:10:53] [Server thread/DEBUG] [FML/]: Bar Step: ModIdMapping - Forge Mod Loader took 0.000s
+[12:10:53] [Server thread/TRACE] [Forge/Forge]: Sending event FMLModIdMappingEvent to mod Forge
+[12:10:53] [Server thread/TRACE] [Forge/Forge]: Sent event FMLModIdMappingEvent to mod Forge
+[12:10:53] [Server thread/DEBUG] [FML/]: Bar Step: ModIdMapping - Minecraft Forge took 0.000s
+[12:10:53] [Server thread/TRACE] [skip-client/skip-client]: Sending event FMLModIdMappingEvent to mod skip-client
+[12:10:53] [Server thread/TRACE] [skip-client/skip-client]: Sent event FMLModIdMappingEvent to mod skip-client
+[12:10:53] [Server thread/DEBUG] [FML/]: Bar Step: ModIdMapping - Skip Client took 0.000s
+[12:10:53] [Server thread/TRACE] [skip-client-proba/skip-client-proba]: Sending event FMLModIdMappingEvent to mod skip-client-proba
+[12:10:53] [Server thread/TRACE] [skip-client-proba/skip-client-proba]: Sent event FMLModIdMappingEvent to mod skip-client-proba
+[12:10:53] [Server thread/DEBUG] [FML/]: Bar Step: ModIdMapping - Skip Client: proba took 0.000s
+[12:10:53] [Server thread/DEBUG] [FML/]: Bar Finished: ModIdMapping took 0.001s
+[12:10:53] [Server thread/INFO] [FML/]: Applying holder lookups
+[12:10:53] [Server thread/INFO] [FML/]: Holder lookups applied
+[12:10:53] [Server thread/DEBUG] [FML/]: Loading persistent fluid defaults from world
+[12:10:53] [Server thread/DEBUG] [FML/]: The fluid minecraft:lava has been selected as the default fluid for lava
+[12:10:53] [Server thread/DEBUG] [FML/]: The fluid minecraft:water has been selected as the default fluid for water
+[12:10:53] [Server thread/INFO] [FML/]: Loading dimension 0 (Proba) (net.minecraft.server.integrated.IntegratedServer@1bae7f6)
+[12:10:54] [Server thread/INFO] [FML/]: Loading dimension 1 (Proba) (net.minecraft.server.integrated.IntegratedServer@1bae7f6)
+[12:10:54] [Server thread/INFO] [FML/]: Loading dimension -1 (Proba) (net.minecraft.server.integrated.IntegratedServer@1bae7f6)
+[12:10:54] [Server thread/TRACE] [mcp/mcp]: Sending event FMLServerStartingEvent to mod mcp
+[12:10:54] [Server thread/TRACE] [mcp/mcp]: Sent event FMLServerStartingEvent to mod mcp
+[12:10:54] [Server thread/DEBUG] [FML/]: Bar Step: ServerStarting - Minecraft Coder Pack took 0.000s
+[12:10:54] [Server thread/TRACE] [FML/FML]: Sending event FMLServerStartingEvent to mod FML
+[12:10:54] [Server thread/TRACE] [FML/FML]: Sent event FMLServerStartingEvent to mod FML
+[12:10:54] [Server thread/DEBUG] [FML/]: Bar Step: ServerStarting - Forge Mod Loader took 0.000s
+[12:10:54] [Server thread/TRACE] [Forge/Forge]: Sending event FMLServerStartingEvent to mod Forge
+[12:10:54] [Server thread/TRACE] [Forge/Forge]: Sent event FMLServerStartingEvent to mod Forge
+[12:10:54] [Server thread/DEBUG] [FML/]: Bar Step: ServerStarting - Minecraft Forge took 0.000s
+[12:10:54] [Server thread/TRACE] [skip-client/skip-client]: Sending event FMLServerStartingEvent to mod skip-client
+[12:10:54] [Server thread/TRACE] [skip-client/skip-client]: Sent event FMLServerStartingEvent to mod skip-client
+[12:10:54] [Server thread/DEBUG] [FML/]: Bar Step: ServerStarting - Skip Client took 0.000s
+[12:10:54] [Server thread/TRACE] [skip-client-proba/skip-client-proba]: Sending event FMLServerStartingEvent to mod skip-client-proba
+[12:10:54] [Server thread/TRACE] [skip-client-proba/skip-client-proba]: Sent event FMLServerStartingEvent to mod skip-client-proba
+[12:10:54] [Server thread/DEBUG] [FML/]: Bar Step: ServerStarting - Skip Client: proba took 0.000s
+[12:10:54] [Server thread/DEBUG] [FML/]: Bar Finished: ServerStarting took 0.001s
+[12:10:54] [Server thread/TRACE] [mcp/mcp]: Sending event FMLServerStartedEvent to mod mcp
+[12:10:54] [Server thread/TRACE] [mcp/mcp]: Sent event FMLServerStartedEvent to mod mcp
+[12:10:54] [Server thread/DEBUG] [FML/]: Bar Step: ServerStarted - Minecraft Coder Pack took 0.000s
+[12:10:54] [Server thread/TRACE] [FML/FML]: Sending event FMLServerStartedEvent to mod FML
+[12:10:54] [Server thread/TRACE] [FML/FML]: Sent event FMLServerStartedEvent to mod FML
+[12:10:54] [Server thread/DEBUG] [FML/]: Bar Step: ServerStarted - Forge Mod Loader took 0.000s
+[12:10:54] [Server thread/TRACE] [Forge/Forge]: Sending event FMLServerStartedEvent to mod Forge
+[12:10:54] [Server thread/TRACE] [Forge/Forge]: Sent event FMLServerStartedEvent to mod Forge
+[12:10:54] [Server thread/DEBUG] [FML/]: Bar Step: ServerStarted - Minecraft Forge took 0.000s
+[12:10:54] [Server thread/TRACE] [skip-client/skip-client]: Sending event FMLServerStartedEvent to mod skip-client
+[12:10:54] [Server thread/TRACE] [skip-client/skip-client]: Sent event FMLServerStartedEvent to mod skip-client
+[12:10:54] [Server thread/DEBUG] [FML/]: Bar Step: ServerStarted - Skip Client took 0.000s
+[12:10:54] [Server thread/TRACE] [skip-client-proba/skip-client-proba]: Sending event FMLServerStartedEvent to mod skip-client-proba
+[12:10:54] [Server thread/TRACE] [skip-client-proba/skip-client-proba]: Sent event FMLServerStartedEvent to mod skip-client-proba
+[12:10:54] [Server thread/DEBUG] [FML/]: Bar Step: ServerStarted - Skip Client: proba took 0.000s
+[12:10:54] [Server thread/DEBUG] [FML/]: Bar Finished: ServerStarted took 0.000s
+[12:10:54] [Netty Local Client IO #1/TRACE] [FML/]: Handshake channel activating
+[12:10:54] [Netty Local Client IO #1/DEBUG] [FML/]: FMLHandshakeClientState: null->FMLHandshakeClientState$1:START
+[12:10:54] [Netty Local Client IO #1/DEBUG] [FML/]:   Next: HELLO
+[12:10:54] [Netty Server IO #3/TRACE] [FML/]: Handshake channel activating
+[12:10:54] [Netty Server IO #3/DEBUG] [FML/]: FMLHandshakeServerState: null->FMLHandshakeServerState$1:START
+[12:10:54] [Netty Server IO #3/DEBUG] [FML/]:   Next: HELLO
+[12:10:54] [Netty Local Client IO #1/DEBUG] [FML/]: Server FML protocol version 2, 4 byte dimension received 0
+[12:10:54] [Netty Local Client IO #1/DEBUG] [FML/]: FMLHandshakeClientState: $ServerHello->FMLHandshakeClientState$2:HELLO
+[12:10:54] [Netty Local Client IO #1/INFO] [FML/]: Server protocol version 2
+[12:10:54] [Netty Local Client IO #1/DEBUG] [FML/]: Received override dimension 0
+[12:10:54] [Netty Local Client IO #1/DEBUG] [FML/]:   Next: WAITINGSERVERDATA
+[12:10:54] [Netty Server IO #3/DEBUG] [FML/]: FMLHandshakeServerState: $ClientHello->FMLHandshakeServerState$2:HELLO
+[12:10:54] [Netty Server IO #3/INFO] [FML/]: Client protocol version 2
+[12:10:54] [Netty Server IO #3/DEBUG] [FML/]:   Next: HELLO
+[12:10:54] [Netty Server IO #3/DEBUG] [FML/]: FMLHandshakeServerState: $ModList:5 mods->FMLHandshakeServerState$2:HELLO
+[12:10:54] [Netty Server IO #3/INFO] [FML/]: Client attempting to join with 5 mods : FML@8.0.99.99,skip-client@2.9.0,skip-client-proba@1,Forge@11.15.1.2318,mcp@9.19
+[12:10:54] [Netty Server IO #3/DEBUG] [FML/]:   Next: WAITINGCACK
+[12:10:54] [Netty Local Client IO #1/DEBUG] [FML/]: FMLHandshakeClientState: $ModList:5 mods->FMLHandshakeClientState$3:WAITINGSERVERDATA
+[12:10:54] [Netty Local Client IO #1/DEBUG] [FML/]:   Next: PENDINGCOMPLETE
+[12:10:54] [Netty Server IO #3/DEBUG] [FML/]: FMLHandshakeServerState: $HandshakeAck:{2}->FMLHandshakeServerState$3:WAITINGCACK
+[12:10:54] [Netty Local Client IO #1/DEBUG] [FML/]: FMLHandshakeClientState: $HandshakeAck:{2}->FMLHandshakeClientState$5:PENDINGCOMPLETE
+[12:10:54] [Netty Local Client IO #1/DEBUG] [FML/]:   Next: COMPLETE
+[12:10:54] [Netty Server IO #3/DEBUG] [FML/]:   Next: COMPLETE
+[12:10:54] [Netty Server IO #3/DEBUG] [FML/]: FMLHandshakeServerState: $HandshakeAck:{4}->FMLHandshakeServerState$4:COMPLETE
+[12:10:54] [Netty Server IO #3/DEBUG] [FML/]:   Next: DONE
+[12:10:54] [Netty Local Client IO #1/DEBUG] [FML/]: The fluid minecraft:lava has been selected as the default fluid for lava
+[12:10:54] [Netty Local Client IO #1/DEBUG] [FML/]: The fluid minecraft:water has been selected as the default fluid for water
+[12:10:54] [Netty Local Client IO #1/DEBUG] [FML/]: FMLHandshakeClientState: $HandshakeAck:{3}->FMLHandshakeClientState$6:COMPLETE
+[12:10:54] [Netty Local Client IO #1/DEBUG] [FML/]:   Next: DONE
+[12:10:54] [Netty Local Client IO #1/INFO] [FML/]: [Netty Local Client IO #1] Client side modded connection established
+[12:10:54] [Netty Server IO #3/DEBUG] [FML/]: FMLHandshakeServerState: $HandshakeAck:{5}->FMLHandshakeServerState$5:DONE
+[12:10:54] [Netty Server IO #3/DEBUG] [FML/]:   Next: DONE
+[12:10:54] [Server thread/INFO] [FML/]: [Server thread] Server side modded connection established
+[12:10:54] [Client thread/DEBUG] [FML/]: Overriding dimension: using 0
+[12:11:02] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == hud
+[12:11:03] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == prawy shift
+[12:11:03] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == strona menu 0
+[12:11:04] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == strona menu 1
+[12:11:05] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == strona menu 2
+[12:11:06] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == strona menu 3
+[12:11:07] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == strona menu 4
+[12:11:08] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == strona menu 5
+[12:11:09] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == strona menu 6
+[12:11:10] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == strona menu 7
+[12:11:10] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == strona menu 8
+[12:11:11] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == strona menu 9
+[12:11:12] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == strona menu 10
+[12:11:13] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == strona menu 11
+[12:11:14] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == strona menu 12
+[12:11:15] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == strona menu 13
+[12:11:16] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == zakladki muzyki
+[12:11:18] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == edycja hudu
+[12:11:19] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == kazdy modul po kolei
+[12:11:19] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul HUD Style
+[12:11:20] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul FPS
+[12:11:20] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Coordinates
+[12:11:20] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul CPS
+[12:11:20] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Ping
+[12:11:20] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Direction
+[12:11:21] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Speed
+[12:11:21] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Combo
+[12:11:21] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Reach
+[12:11:21] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Clock
+[12:11:21] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Memory
+[12:11:22] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Session Time
+[12:11:22] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Angle
+[12:11:22] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Sprint Status
+[12:11:22] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Date
+[12:11:22] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Server IP
+[12:11:23] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Keystrokes
+[12:11:23] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Compass
+[12:11:23] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Item Counter
+[12:11:23] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul FPS Graph
+[12:11:23] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Music Visualizer
+[12:11:24] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Armor
+[12:11:24] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Potions
+[12:11:24] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Active Modules
+[12:11:24] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Notifications
+[12:11:25] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Nether Coords
+[12:11:25] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Dimension
+[12:11:25] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Chunk
+[12:11:25] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Biome
+[12:11:25] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Light Level
+[12:11:26] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Day Counter
+[12:11:26] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul World Clock
+[12:11:26] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Weather
+[12:11:26] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Block Info
+[12:11:26] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Entities
+[12:11:27] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Players Online
+[12:11:27] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Last Death
+[12:11:27] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Odometer
+[12:11:27] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Health
+[12:11:27] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Saturation
+[12:11:28] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul XP Level
+[12:11:28] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Held Item
+[12:11:28] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Air
+[12:11:28] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Fall Distance
+[12:11:28] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Skip Users
+[12:11:29] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Nearest Waypoint
+[12:11:29] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul TNT Timer
+[12:11:29] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Hit Stats
+[12:11:29] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Kill Counter
+[12:11:29] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul 1% Low FPS
+[12:11:29] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul CPU Usage
+[12:11:30] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Frame Time
+[12:11:30] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Ping Graph
+[12:11:30] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul CPS Graph
+[12:11:30] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Speed Graph
+[12:11:30] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Mouse Movement
+[12:11:31] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Inventory
+[12:11:31] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Stopwatch
+[12:11:31] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Timer
+[12:11:31] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Custom Text
+[12:11:31] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Watermark
+[12:11:32] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Custom Image
+[12:11:32] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Now Playing
+[12:11:32] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Music Bar
+[12:11:33] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Lyrics
+[12:11:33] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Player Link
+[12:11:33] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Track Toast
+[12:11:33] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Music Glow
+[12:11:34] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Beat FOV
+[12:11:34] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Music Notes
+[12:11:34] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Render Distance
+[12:11:34] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul FPS Limit
+[12:11:34] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Background Limiter
+[12:11:35] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Smart FPS
+[12:11:35] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Weather Radius
+[12:11:35] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Fast Leaves
+[12:11:35] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Vignette Off
+[12:11:35] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul VSync Off
+[12:11:35] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Min Particles
+[12:11:36] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Entity Distance
+[12:11:36] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul No Entity Shadows
+[12:11:36] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Clouds Off
+[12:11:36] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul No Biome Blend
+[12:11:36] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Smooth Light Off
+[12:11:37] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul No Mipmaps
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Loading Resources - Default took 0.000s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Loading Resources - FMLFileResourcePack:Forge Mod Loader took 0.001s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Loading Resources - FMLFileResourcePack:Minecraft Forge took 0.001s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Loading Resources - FMLFileResourcePack:Skip Client took 0.001s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Loading Resources - FMLFileResourcePack:Skip Client: proba took 0.000s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/atlas/blocks.png took 0.000s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/gui/title/background/panorama_5.png took 0.006s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/check.png took 0.001s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/vinyl.png took 0.007s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:dynamic/background_1 took 0.000s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/gui/title/background/panorama_0.png took 0.006s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/shuffle.png took 0.001s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:dynamic/background_4 took 0.000s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/dot.png took 0.006s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:dynamic/background_5 took 0.000s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:dynamic/background_2 took 0.000s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:dynamic/background_3 took 0.000s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:dynamic/background_6 took 0.000s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/entity/slime/slime.png took 0.001s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/gui/title/background/panorama_1.png took 0.005s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:dynamic/background_7 took 0.000s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/font/ascii_sga.png took 0.002s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/trash.png took 0.001s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/environment/clouds.png took 0.004s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/next.png took 0.001s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/gui/options_background.png took 0.001s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/gear.png took 0.001s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/environment/sun.png took 0.001s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:dynamic/lightMap_1 took 0.000s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/environment/moon_phases.png took 0.002s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/gui/icons.png took 0.004s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/glow.png took 0.004s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/entity/steve.png took 0.001s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/ring.png took 0.004s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:dynamic/sky_0 took 0.000s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/gui/title/background/panorama_4.png took 0.003s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/music.png took 0.001s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/misc/forcefield.png took 0.016s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:dynamic/font_0 took 0.000s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/play.png took 0.004s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:dynamic/font_1 took 0.000s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:dynamic/sky_thumb_2 took 0.000s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/gui/title/background/panorama_3.png took 0.005s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:dynamic/sky_thumb_1 took 0.000s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:dynamic/sky_thumb_0 took 0.000s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/font/unicode_page_e0.png took 0.004s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/repeat.png took 0.001s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/previous.png took 0.001s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/font/ascii.png took 0.002s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/misc/vignette.png took 0.004s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/gui/widgets.png took 0.005s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/gui/title/background/panorama_2.png took 0.004s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/gui/title/minecraft.png took 0.003s
+[12:11:37] [Client thread/DEBUG] [FML/]: Bar Finished: Reloading Texture Manager took 0.116s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Finished: ModelLoader: blocks took 0.459s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Finished: ModelLoader: items took 0.143s
+[12:11:38] [Client thread/INFO] [FML/]: Max texture size: 16384
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Finished: Texture stitching took 0.117s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Finished: Mipmap generation took 0.006s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Finished: Texture stitching took 0.009s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Finished: Texture creation took 0.012s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Finished: Reloading took 1.347s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Loading Resources - Reloading listeners took 1.347s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Finished: Loading Resources took 1.352s
+[12:11:38] [Client thread/DEBUG] [Forge Mod Loader/]: Mod Forge Mod Loader is missing a pack.mcmeta file, substituting a dummy one
+[12:11:38] [Client thread/DEBUG] [Minecraft Forge/]: Mod Minecraft Forge is missing a pack.mcmeta file, substituting a dummy one
+[12:11:38] [Client thread/DEBUG] [Skip Client/]: Mod Skip Client is missing a pack.mcmeta file, substituting a dummy one
+[12:11:38] [Client thread/DEBUG] [Skip Client: proba/]: Mod Skip Client: proba is missing a pack.mcmeta file, substituting a dummy one
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Loading Resources - Default took 0.000s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Loading Resources - FMLFileResourcePack:Forge Mod Loader took 0.001s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Loading Resources - FMLFileResourcePack:Minecraft Forge took 0.001s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Loading Resources - FMLFileResourcePack:Skip Client took 0.001s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Loading Resources - FMLFileResourcePack:Skip Client: proba took 0.000s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/atlas/blocks.png took 0.000s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/gui/title/background/panorama_5.png took 0.041s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/check.png took 0.002s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/vinyl.png took 0.005s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:dynamic/background_1 took 0.000s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/gui/title/background/panorama_0.png took 0.004s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/shuffle.png took 0.001s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:dynamic/background_4 took 0.000s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/dot.png took 0.004s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:dynamic/background_5 took 0.000s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:dynamic/background_2 took 0.000s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:dynamic/background_3 took 0.000s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:dynamic/background_6 took 0.000s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/entity/slime/slime.png took 0.001s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/gui/title/background/panorama_1.png took 0.004s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:dynamic/background_7 took 0.000s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/font/ascii_sga.png took 0.002s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/trash.png took 0.001s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/environment/clouds.png took 0.004s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/next.png took 0.001s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/gui/options_background.png took 0.001s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/gear.png took 0.001s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/environment/sun.png took 0.001s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:dynamic/lightMap_1 took 0.000s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/environment/moon_phases.png took 0.002s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/gui/icons.png took 0.004s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/glow.png took 0.004s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/entity/steve.png took 0.001s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/ring.png took 0.004s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:dynamic/sky_0 took 0.000s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/gui/title/background/panorama_4.png took 0.003s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/music.png took 0.001s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/misc/forcefield.png took 0.001s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:dynamic/font_0 took 0.000s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/play.png took 0.001s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:dynamic/font_1 took 0.000s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:dynamic/sky_thumb_2 took 0.000s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/gui/title/background/panorama_3.png took 0.004s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:dynamic/sky_thumb_1 took 0.000s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:dynamic/sky_thumb_0 took 0.000s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/font/unicode_page_e0.png took 0.005s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/repeat.png took 0.001s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/previous.png took 0.001s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/font/ascii.png took 0.002s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/misc/vignette.png took 0.025s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/gui/widgets.png took 0.005s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/gui/title/background/panorama_2.png took 0.004s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/gui/title/minecraft.png took 0.003s
+[12:11:38] [Client thread/DEBUG] [FML/]: Bar Finished: Reloading Texture Manager took 0.147s
+[12:11:39] [Server thread/DEBUG] [FML/]: Gathering id map for writing to world save Proba
+[12:11:39] [Client thread/DEBUG] [FML/]: Bar Finished: ModelLoader: blocks took 0.449s
+[12:11:39] [Client thread/DEBUG] [FML/]: Bar Finished: ModelLoader: items took 0.115s
+[12:11:39] [Client thread/INFO] [FML/]: Max texture size: 16384
+[12:11:39] [Client thread/DEBUG] [FML/]: Bar Finished: Texture stitching took 0.106s
+[12:11:39] [Client thread/DEBUG] [FML/]: Bar Finished: Mipmap generation took 0.099s
+[12:11:39] [Client thread/DEBUG] [FML/]: Bar Finished: Texture stitching took 0.009s
+[12:11:39] [Client thread/DEBUG] [FML/]: Bar Finished: Texture creation took 0.013s
+[12:11:40] [Client thread/DEBUG] [FML/]: Bar Finished: Reloading took 1.433s
+[12:11:40] [Client thread/DEBUG] [FML/]: Bar Step: Loading Resources - Reloading listeners took 1.433s
+[12:11:40] [Client thread/DEBUG] [FML/]: Bar Finished: Loading Resources took 1.435s
+[12:11:40] [Client thread/DEBUG] [Forge Mod Loader/]: Mod Forge Mod Loader is missing a pack.mcmeta file, substituting a dummy one
+[12:11:40] [Client thread/DEBUG] [Minecraft Forge/]: Mod Minecraft Forge is missing a pack.mcmeta file, substituting a dummy one
+[12:11:40] [Client thread/DEBUG] [Skip Client/]: Mod Skip Client is missing a pack.mcmeta file, substituting a dummy one
+[12:11:40] [Client thread/DEBUG] [Skip Client: proba/]: Mod Skip Client: proba is missing a pack.mcmeta file, substituting a dummy one
+[12:11:40] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul No View Bobbing
+[12:11:40] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul No Hurt Tilt
+[12:11:40] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul No FOV Effects
+[12:11:40] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul No Screen Effects
+[12:11:40] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul No Lightning Flash
+[12:11:41] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Toggle Sprint
+[12:11:41] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Zoom
+[12:11:41] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Freelook
+[12:11:41] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Toggle Sneak
+[12:11:41] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Quick Chat 1
+[12:11:42] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Quick Chat 2
+[12:11:42] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Quick Chat 3
+[12:11:42] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Copy Coords
+[12:11:42] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Next Config
+[12:11:42] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Durability Alert
+[12:11:43] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Potion Alert
+[12:11:43] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Food Alert
+[12:11:43] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Break Reminder
+[12:11:43] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Auto GG
+[12:11:43] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Chat Time
+[12:11:44] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Own Nametag
+[12:11:44] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Motion Blur
+[12:11:44] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Custom Skybox
+[12:11:45] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul World Time
+[12:11:45] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Ambient
+[12:11:46] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Ambient Particles
+[12:11:46] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Hit Particles
+[12:11:47] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Hit Marker
+[12:11:47] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Low Health
+[12:11:48] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Cinematic Camera
+[12:11:48] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Menu Style
+[12:11:48] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Hand Animations
+[12:11:49] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Fullbright
+[12:11:49] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Custom Crosshair
+[12:11:49] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Kill Effect
+[12:11:50] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Jump Circles
+[12:11:51] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Hurt Flash
+[12:11:52] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Speed Lines
+[12:11:52] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Vignette
+[12:11:52] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Screen Frame
+[12:11:53] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Cinema Bars
+[12:11:53] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Attack Animation
+[12:11:53] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Low Fire
+[12:11:54] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Weather Changer
+[12:11:54] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Custom FOV
+[12:11:54] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Block Outline
+[12:11:55] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Custom Theme
+[12:11:55] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Waypoints
+[12:11:56] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Main Menu
+[12:11:56] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Clean HUD
+[12:11:56] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Attack Sounds
+[12:11:56] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Hit Sound
+[12:11:56] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Combo Sound
+[12:11:57] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Kill Sound
+[12:11:57] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Hurt Sound
+[12:11:57] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Miss Sound
+[12:11:57] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Heartbeat
+[12:11:57] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Mention Sound
+[12:11:58] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul UI Sounds
+[12:11:58] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Sound Mixer
+[12:11:58] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Mute In Background
+[12:11:58] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul No Game Music
+[12:11:58] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Wings
+[12:11:59] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Halo
+[12:11:59] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Magic Circle
+[12:12:00] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Crystals
+[12:12:00] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Cape
+[12:12:00] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Hat
+[12:12:01] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Glasses
+[12:12:01] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Headphones
+[12:12:02] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Scarf
+[12:12:02] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Backpack
+[12:12:03] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Boots
+[12:12:03] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Tail
+[12:12:04] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Balloon
+[12:12:04] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Energy Rings
+[12:12:05] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Trail
+[12:12:05] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Weapon Skins
+[12:12:05] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Back Weapon
+[12:12:08] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Orbiting Blades
+[12:12:09] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Pet
+[12:12:10] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Nick Icon
+[12:12:11] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] modul Skip Online
+[12:12:11] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == kosmetyki
+[12:12:14] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == niebo
+[12:12:19] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == motion blur
+[12:12:21] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] efekt motion blur: true, FPS 18
+[12:12:21] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == walka
+[12:12:21] [skip-sfx/INFO] [STDOUT/]: [com.skipclient.client.util.Sfx:mix:148]: [Skip Client] Brak wyjscia dzwieku: java.lang.IllegalArgumentException: No line matching interface SourceDataLine supporting format PCM_SIGNED 44100.0 Hz, 16 bit, stereo, 4 bytes/frame, little-endian is supported.
+[12:12:22] [skip-sfx/INFO] [STDOUT/]: [com.skipclient.client.util.Sfx:mix:148]: [Skip Client] Brak wyjscia dzwieku: java.lang.IllegalArgumentException: No line matching interface SourceDataLine supporting format PCM_SIGNED 44100.0 Hz, 16 bit, stereo, 4 bytes/frame, little-endian is supported.
+[12:12:24] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == zoom
+[12:12:24] [Server thread/DEBUG] [FML/]: Gathering id map for writing to world save Proba
+[12:12:24] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == freelook
+[12:12:25] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] freelook: wlaczony true, postac 0, kamera 150, widok THIRD_PERSON_BACK
+[12:12:25] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == preset PvP
+[12:12:26] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == preset Crystal PvP
+[12:12:26] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == preset UHC
+[12:12:27] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == preset BedWars
+[12:12:27] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == preset Practice
+[12:12:28] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == preset Max FPS
+[12:12:28] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == preset Balanced FPS
+[12:12:29] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == preset Cinematic
+[12:12:29] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == preset Streamer
+[12:12:30] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == preset Aesthetic
+[12:12:30] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == preset Party
+[12:12:31] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == preset Clean
+[12:12:31] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == zrzuty na strone
+[12:12:31] [Server thread/INFO] [STDOUT/]: [net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext$Server:lambda$runCommand$0:41]: [proba] nie wyszlo: effect @a clear
+[12:12:31] [Server thread/INFO] [STDOUT/]: [net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext$Server:lambda$runCommand$0:41]: [proba] nie wyszlo: kill @e[type=!Player]
+[12:12:51] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == wszystko naraz
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Loading Resources - Default took 0.000s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Loading Resources - FMLFileResourcePack:Forge Mod Loader took 0.001s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Loading Resources - FMLFileResourcePack:Minecraft Forge took 0.001s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Loading Resources - FMLFileResourcePack:Skip Client took 0.001s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Loading Resources - FMLFileResourcePack:Skip Client: proba took 0.000s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/vinyl.png took 0.005s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/gui/title/background/panorama_0.png took 0.004s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/shuffle.png took 0.001s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/gui/title/background/panorama_1.png took 0.005s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/trash.png took 0.001s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/cosmetic/item/glasses_sunglasses.png took 0.001s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/next.png took 0.001s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/gui/options_background.png took 0.001s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/gear.png took 0.001s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/cosmetic/white.png took 0.001s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:dynamic/lightMap_1 took 0.000s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/environment/rain.png took 0.002s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/gui/icons.png took 0.004s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/glow.png took 0.005s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/entity/steve.png took 0.001s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/cosmetic/wing_angel.png took 0.004s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:dynamic/font_0 took 0.000s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:dynamic/font_1 took 0.000s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:dynamic/font_2 took 0.000s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/cosmetic/cape_galaxy.png took 0.014s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/previous.png took 0.002s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/cosmetic/circle.png took 0.013s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/gui/widgets.png took 0.005s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/cosmetic/item/balloon_red.png took 0.001s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/volume.png took 0.001s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/atlas/blocks.png took 0.000s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/gui/title/background/panorama_5.png took 0.004s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/check.png took 0.001s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:dynamic/background_1 took 0.000s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/entity/experience_orb.png took 0.002s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:dynamic/background_4 took 0.000s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/dot.png took 0.025s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:dynamic/background_5 took 0.000s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:dynamic/background_2 took 0.000s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:dynamic/background_3 took 0.000s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:dynamic/background_6 took 0.000s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/entity/slime/slime.png took 0.002s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:dynamic/background_7 took 0.000s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/font/ascii_sga.png took 0.002s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/models/armor/diamond_layer_1.png took 0.001s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/environment/clouds.png took 0.004s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/environment/sun.png took 0.001s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/environment/moon_phases.png took 0.002s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/ring.png took 0.004s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/particle/skip.png took 0.001s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:dynamic/sky_0 took 0.000s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/gui/title/background/panorama_4.png took 0.003s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/models/armor/diamond_layer_2.png took 0.001s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:dynamic/sky_2 took 0.000s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:dynamic/sky_1 took 0.000s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/misc/shadow.png took 0.001s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/particle/particles.png took 0.002s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/music.png took 0.001s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/entity/zombie/zombie.png took 0.001s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/cosmetic/item/katana.png took 0.001s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/misc/forcefield.png took 0.001s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/play.png took 0.001s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:dynamic/sky_thumb_2 took 0.000s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/gui/title/background/panorama_3.png took 0.004s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:dynamic/sky_thumb_1 took 0.000s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:dynamic/sky_thumb_0 took 0.000s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/font/unicode_page_e0.png took 0.004s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/repeat.png took 0.001s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/font/ascii.png took 0.002s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/misc/vignette.png took 0.004s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/gui/title/background/panorama_2.png took 0.004s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/gui/title/minecraft.png took 0.003s
+[12:12:51] [Client thread/DEBUG] [FML/]: Bar Finished: Reloading Texture Manager took 0.161s
+[12:12:52] [Client thread/DEBUG] [FML/]: Bar Finished: ModelLoader: blocks took 0.411s
+[12:12:52] [Client thread/DEBUG] [FML/]: Bar Finished: ModelLoader: items took 0.119s
+[12:12:52] [Client thread/INFO] [FML/]: Max texture size: 16384
+[12:12:52] [Client thread/DEBUG] [FML/]: Bar Finished: Texture stitching took 0.108s
+[12:12:52] [Client thread/DEBUG] [FML/]: Bar Finished: Mipmap generation took 0.005s
+[12:12:52] [Client thread/DEBUG] [FML/]: Bar Finished: Texture stitching took 0.008s
+[12:12:52] [Client thread/DEBUG] [FML/]: Bar Finished: Texture creation took 0.011s
+[12:12:52] [Client thread/DEBUG] [FML/]: Bar Finished: Reloading took 1.337s
+[12:12:52] [Client thread/DEBUG] [FML/]: Bar Step: Loading Resources - Reloading listeners took 1.337s
+[12:12:52] [Client thread/DEBUG] [FML/]: Bar Finished: Loading Resources took 1.339s
+[12:12:52] [Client thread/DEBUG] [Forge Mod Loader/]: Mod Forge Mod Loader is missing a pack.mcmeta file, substituting a dummy one
+[12:12:52] [Client thread/DEBUG] [Minecraft Forge/]: Mod Minecraft Forge is missing a pack.mcmeta file, substituting a dummy one
+[12:12:52] [Client thread/DEBUG] [Skip Client/]: Mod Skip Client is missing a pack.mcmeta file, substituting a dummy one
+[12:12:52] [Client thread/DEBUG] [Skip Client: proba/]: Mod Skip Client: proba is missing a pack.mcmeta file, substituting a dummy one
+[12:12:57] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == nether
+[12:13:03] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == jezyki
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Loading Resources - Default took 0.000s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Loading Resources - FMLFileResourcePack:Forge Mod Loader took 0.001s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Loading Resources - FMLFileResourcePack:Minecraft Forge took 0.001s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Loading Resources - FMLFileResourcePack:Skip Client took 0.001s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Loading Resources - FMLFileResourcePack:Skip Client: proba took 0.000s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/vinyl.png took 0.007s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/gui/title/background/panorama_0.png took 0.006s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/shuffle.png took 0.001s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/cosmetic/item/battle_axe.png took 0.001s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/gui/title/background/panorama_1.png took 0.007s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/entity/enderdragon/dragon.png took 0.003s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/trash.png took 0.001s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/cosmetic/item/glasses_sunglasses.png took 0.001s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/next.png took 0.001s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/gui/options_background.png took 0.001s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/gear.png took 0.001s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/cosmetic/white.png took 0.001s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:dynamic/lightMap_1 took 0.000s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/environment/rain.png took 0.002s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/cosmetic/item/pet_ghost.png took 0.013s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/gui/icons.png took 0.006s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/glow.png took 0.004s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/entity/steve.png took 0.002s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/cosmetic/wing_angel.png took 0.007s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:dynamic/font_0 took 0.000s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/cosmetic/item/void.png took 0.001s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:dynamic/font_1 took 0.000s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/cosmetic/item/dagger.png took 0.001s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:dynamic/font_2 took 0.000s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/cosmetic/cape_galaxy.png took 0.020s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/previous.png took 0.001s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/cosmetic/circle.png took 0.020s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/gui/widgets.png took 0.007s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/cosmetic/item/balloon_red.png took 0.001s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/volume.png took 0.001s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/atlas/blocks.png took 0.000s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/gui/title/background/panorama_5.png took 0.006s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/check.png took 0.001s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/environment/end_sky.png took 0.003s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:dynamic/background_1 took 0.000s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/entity/experience_orb.png took 0.001s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:dynamic/background_4 took 0.000s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/dot.png took 0.005s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:dynamic/background_5 took 0.000s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:dynamic/background_2 took 0.000s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:dynamic/background_3 took 0.000s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/entity/endercrystal/endercrystal.png took 0.002s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:dynamic/background_6 took 0.000s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/entity/slime/slime.png took 0.001s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:dynamic/background_7 took 0.000s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/font/ascii_sga.png took 0.002s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/models/armor/diamond_layer_1.png took 0.001s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/environment/clouds.png took 0.004s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/environment/sun.png took 0.001s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/environment/moon_phases.png took 0.002s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/ring.png took 0.013s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/particle/skip.png took 0.001s
+[12:13:07] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:dynamic/sky_0 took 0.000s
+[12:13:08] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/gui/title/background/panorama_4.png took 0.003s
+[12:13:08] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/models/armor/diamond_layer_2.png took 0.001s
+[12:13:08] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:dynamic/sky_2 took 0.000s
+[12:13:08] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:dynamic/sky_1 took 0.000s
+[12:13:08] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/misc/shadow.png took 0.002s
+[12:13:08] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/particle/particles.png took 0.002s
+[12:13:08] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/entity/enderdragon/dragon_eyes.png took 0.002s
+[12:13:08] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/music.png took 0.001s
+[12:13:08] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/entity/zombie/zombie.png took 0.001s
+[12:13:08] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/cosmetic/item/karambit.png took 0.001s
+[12:13:08] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/cosmetic/item/katana.png took 0.001s
+[12:13:08] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/misc/forcefield.png took 0.001s
+[12:13:08] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/play.png took 0.001s
+[12:13:08] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:dynamic/sky_thumb_2 took 0.000s
+[12:13:08] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/gui/title/background/panorama_3.png took 0.004s
+[12:13:08] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:dynamic/sky_thumb_1 took 0.000s
+[12:13:08] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:dynamic/sky_thumb_0 took 0.000s
+[12:13:08] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/font/unicode_page_e0.png took 0.004s
+[12:13:08] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - skip-client:textures/gui/repeat.png took 0.001s
+[12:13:08] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/font/ascii.png took 0.002s
+[12:13:08] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/misc/vignette.png took 0.004s
+[12:13:08] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/entity/endercrystal/endercrystal_beam.png took 0.001s
+[12:13:08] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/gui/title/background/panorama_2.png took 0.004s
+[12:13:08] [Client thread/DEBUG] [FML/]: Bar Step: Reloading Texture Manager - minecraft:textures/gui/title/minecraft.png took 0.003s
+[12:13:08] [Client thread/DEBUG] [FML/]: Bar Finished: Reloading Texture Manager took 0.206s
+[12:13:08] [Client thread/DEBUG] [FML/]: Bar Finished: ModelLoader: blocks took 0.405s
+[12:13:08] [Client thread/DEBUG] [FML/]: Bar Finished: ModelLoader: items took 0.113s
+[12:13:08] [Client thread/INFO] [FML/]: Max texture size: 16384
+[12:13:09] [Client thread/DEBUG] [FML/]: Bar Finished: Texture stitching took 0.108s
+[12:13:09] [Client thread/DEBUG] [FML/]: Bar Finished: Mipmap generation took 0.101s
+[12:13:09] [Client thread/DEBUG] [FML/]: Bar Finished: Texture stitching took 0.009s
+[12:13:09] [Client thread/DEBUG] [FML/]: Bar Finished: Texture creation took 0.015s
+[12:13:09] [Server thread/DEBUG] [FML/]: Gathering id map for writing to world save Proba
+[12:13:09] [Client thread/DEBUG] [FML/]: Bar Finished: Reloading took 1.423s
+[12:13:09] [Client thread/DEBUG] [FML/]: Bar Step: Loading Resources - Reloading listeners took 1.423s
+[12:13:09] [Client thread/DEBUG] [FML/]: Bar Finished: Loading Resources took 1.426s
+[12:13:09] [Client thread/DEBUG] [Forge Mod Loader/]: Mod Forge Mod Loader is missing a pack.mcmeta file, substituting a dummy one
+[12:13:09] [Client thread/DEBUG] [Minecraft Forge/]: Mod Minecraft Forge is missing a pack.mcmeta file, substituting a dummy one
+[12:13:09] [Client thread/DEBUG] [Skip Client/]: Mod Skip Client is missing a pack.mcmeta file, substituting a dummy one
+[12:13:09] [Client thread/DEBUG] [Skip Client: proba/]: Mod Skip Client: proba is missing a pack.mcmeta file, substituting a dummy one
+[12:13:09] [Server thread/TRACE] [mcp/mcp]: Sending event FMLServerStoppingEvent to mod mcp
+[12:13:09] [Server thread/TRACE] [mcp/mcp]: Sent event FMLServerStoppingEvent to mod mcp
+[12:13:09] [Server thread/DEBUG] [FML/]: Bar Step: ServerStopping - Minecraft Coder Pack took 0.000s
+[12:13:09] [Server thread/TRACE] [FML/FML]: Sending event FMLServerStoppingEvent to mod FML
+[12:13:09] [Server thread/TRACE] [FML/FML]: Sent event FMLServerStoppingEvent to mod FML
+[12:13:09] [Server thread/DEBUG] [FML/]: Bar Step: ServerStopping - Forge Mod Loader took 0.000s
+[12:13:09] [Server thread/TRACE] [Forge/Forge]: Sending event FMLServerStoppingEvent to mod Forge
+[12:13:09] [Server thread/TRACE] [Forge/Forge]: Sent event FMLServerStoppingEvent to mod Forge
+[12:13:09] [Server thread/DEBUG] [FML/]: Bar Step: ServerStopping - Minecraft Forge took 0.000s
+[12:13:09] [Server thread/TRACE] [skip-client/skip-client]: Sending event FMLServerStoppingEvent to mod skip-client
+[12:13:09] [Server thread/TRACE] [skip-client/skip-client]: Sent event FMLServerStoppingEvent to mod skip-client
+[12:13:09] [Server thread/DEBUG] [FML/]: Bar Step: ServerStopping - Skip Client took 0.000s
+[12:13:09] [Server thread/TRACE] [skip-client-proba/skip-client-proba]: Sending event FMLServerStoppingEvent to mod skip-client-proba
+[12:13:09] [Server thread/TRACE] [skip-client-proba/skip-client-proba]: Sent event FMLServerStoppingEvent to mod skip-client-proba
+[12:13:09] [Server thread/DEBUG] [FML/]: Bar Step: ServerStopping - Skip Client: proba took 0.000s
+[12:13:09] [Server thread/DEBUG] [FML/]: Bar Finished: ServerStopping took 0.001s
+[12:13:09] [Server thread/DEBUG] [FML/]: Gathering id map for writing to world save Proba
+[12:13:09] [Server thread/INFO] [FML/]: Unloading dimension 0
+[12:13:09] [Server thread/INFO] [FML/]: Unloading dimension -1
+[12:13:09] [Server thread/INFO] [FML/]: Unloading dimension 1
+[12:13:09] [Server thread/DEBUG] [FML/]: Reverting to frozen data state.
+[12:13:10] [Server thread/TRACE] [mcp/mcp]: Sending event FMLModIdMappingEvent to mod mcp
+[12:13:10] [Server thread/TRACE] [mcp/mcp]: Sent event FMLModIdMappingEvent to mod mcp
+[12:13:10] [Server thread/DEBUG] [FML/]: Bar Step: ModIdMapping - Minecraft Coder Pack took 0.000s
+[12:13:10] [Server thread/TRACE] [FML/FML]: Sending event FMLModIdMappingEvent to mod FML
+[12:13:10] [Server thread/TRACE] [FML/FML]: Sent event FMLModIdMappingEvent to mod FML
+[12:13:10] [Server thread/DEBUG] [FML/]: Bar Step: ModIdMapping - Forge Mod Loader took 0.000s
+[12:13:10] [Server thread/TRACE] [Forge/Forge]: Sending event FMLModIdMappingEvent to mod Forge
+[12:13:10] [Server thread/TRACE] [Forge/Forge]: Sent event FMLModIdMappingEvent to mod Forge
+[12:13:10] [Server thread/DEBUG] [FML/]: Bar Step: ModIdMapping - Minecraft Forge took 0.000s
+[12:13:10] [Server thread/TRACE] [skip-client/skip-client]: Sending event FMLModIdMappingEvent to mod skip-client
+[12:13:10] [Server thread/TRACE] [skip-client/skip-client]: Sent event FMLModIdMappingEvent to mod skip-client
+[12:13:10] [Server thread/DEBUG] [FML/]: Bar Step: ModIdMapping - Skip Client took 0.000s
+[12:13:10] [Server thread/TRACE] [skip-client-proba/skip-client-proba]: Sending event FMLModIdMappingEvent to mod skip-client-proba
+[12:13:10] [Server thread/TRACE] [skip-client-proba/skip-client-proba]: Sent event FMLModIdMappingEvent to mod skip-client-proba
+[12:13:10] [Server thread/DEBUG] [FML/]: Bar Step: ModIdMapping - Skip Client: proba took 0.000s
+[12:13:10] [Server thread/DEBUG] [FML/]: Bar Finished: ModIdMapping took 0.001s
+[12:13:10] [Server thread/INFO] [FML/]: Applying holder lookups
+[12:13:10] [Server thread/INFO] [FML/]: Holder lookups applied
+[12:13:10] [Server thread/DEBUG] [FML/]: Frozen state restored.
+[12:13:10] [Server thread/TRACE] [mcp/mcp]: Sending event FMLServerStoppedEvent to mod mcp
+[12:13:10] [Server thread/TRACE] [mcp/mcp]: Sent event FMLServerStoppedEvent to mod mcp
+[12:13:10] [Server thread/DEBUG] [FML/]: Bar Step: ServerStopped - Minecraft Coder Pack took 0.000s
+[12:13:10] [Server thread/TRACE] [FML/FML]: Sending event FMLServerStoppedEvent to mod FML
+[12:13:10] [Server thread/TRACE] [FML/FML]: Sent event FMLServerStoppedEvent to mod FML
+[12:13:10] [Server thread/DEBUG] [FML/]: Bar Step: ServerStopped - Forge Mod Loader took 0.000s
+[12:13:10] [Server thread/TRACE] [Forge/Forge]: Sending event FMLServerStoppedEvent to mod Forge
+[12:13:10] [Server thread/TRACE] [Forge/Forge]: Sent event FMLServerStoppedEvent to mod Forge
+[12:13:10] [Server thread/DEBUG] [FML/]: Bar Step: ServerStopped - Minecraft Forge took 0.000s
+[12:13:10] [Server thread/TRACE] [skip-client/skip-client]: Sending event FMLServerStoppedEvent to mod skip-client
+[12:13:10] [Server thread/TRACE] [skip-client/skip-client]: Sent event FMLServerStoppedEvent to mod skip-client
+[12:13:10] [Server thread/DEBUG] [FML/]: Bar Step: ServerStopped - Skip Client took 0.000s
+[12:13:10] [Server thread/TRACE] [skip-client-proba/skip-client-proba]: Sending event FMLServerStoppedEvent to mod skip-client-proba
+[12:13:10] [Server thread/TRACE] [skip-client-proba/skip-client-proba]: Sent event FMLServerStoppedEvent to mod skip-client-proba
+[12:13:10] [Server thread/DEBUG] [FML/]: Bar Step: ServerStopped - Skip Client: proba took 0.000s
+[12:13:10] [Server thread/DEBUG] [FML/]: Bar Finished: ServerStopped took 0.001s
+[12:13:10] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == wejscie z launchera
+[12:13:14] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] po karteczce: GuiDisconnected
+[12:13:15] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] czas.txt: [sekundy=120, serwer=127.0.0.1]
+[12:13:15] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] == powrot do menu
+[12:13:17] [proba/INFO] [STDOUT/skip-client-proba]: [com.skipclient.proba.Proba:pisz:38]: [proba] KONIEC, bledow w fazach: 0
