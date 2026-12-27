@@ -1,0 +1,14 @@
+name: strona
+on: { push: { branches: [proba-strona] } }
+permissions: { contents: write }
+jobs:
+  strona:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - run: |
+          pip install -q --break-system-packages playwright && python3 -m playwright install --with-deps chromium webkit firefox > /dev/null 2>&1
+          mkdir w; curl -sI https://skip-client.vercel.app/ | tee w/naglowki.txt
+          python3 test.py 2>&1 | tee w/wynik.txt; mv *.png w/ || true
+          cd w && echo '{"git":{"deploymentEnabled":false}}' > vercel.json && git init -q -b w && git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add -A && git commit -qm wynik && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" w:proba-strona-wynik
