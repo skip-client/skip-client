@@ -189,8 +189,8 @@ public class Proba implements FabricClientGameTest {
                 }
             } else k.add("fill " + x + " -60 " + z + " " + x + " -56 " + z + " minecraft:air");
         }
-        k.addAll(List.of("kill @e[type=item]", "clear @a", "effect clear @a", "gamemode survival @a", "attribute @p minecraft:attack_speed base set 100",
-                "item replace entity @a weapon.mainhand with diamond_sword", "item replace entity @a hotbar.1 with golden_apple 5", "item replace entity @a hotbar.2 with ender_pearl 16", "item replace entity @a hotbar.3 with cooked_beef 64",
+        k.addAll(List.of("kill @e[type=item]", "clear @a", "effect clear @a", "gamemode survival @a",
+                "item replace entity @a weapon.mainhand with diamond_sword", "item replace entity @a hotbar.1 with golden_apple 5", "item replace entity @a hotbar.2 with ender_pearl 16", "item replace entity @a hotbar.3 with netherite_axe", "item replace entity @a hotbar.4 with cooked_beef 64", "item replace entity @a weapon.offhand with shield",
                 "item replace entity @a armor.head with netherite_helmet", "item replace entity @a armor.chest with netherite_chestplate", "item replace entity @a armor.legs with netherite_leggings", "item replace entity @a armor.feet with netherite_boots",
                 "effect give @a speed 600 0 true", "effect give @a strength 600 0 true", "tp @a 0.5 -60 -6.5 0 0"));
         for (String s : k) komenda(s);
@@ -199,7 +199,7 @@ public class Proba implements FabricClientGameTest {
     private void botWchodzi() {
         komenda("kill @e[type=minecraft:mannequin]");
         komenda("summon minecraft:mannequin 0.5 -60 6.5 {Rotation:[180f,0f],hide_description:1b,CustomName:\"Bot\",CustomNameVisible:1b,profile:{texture:\"minecraft:entity/player/wide/kai\"},attributes:[{id:\"minecraft:max_health\",base:1000.0d},{id:\"minecraft:knockback_resistance\",base:0.45d}],Health:1000f,"
-                + "equipment:{mainhand:{id:\"minecraft:diamond_sword\",count:1},head:{id:\"minecraft:diamond_helmet\",count:1},chest:{id:\"minecraft:diamond_chestplate\",count:1},legs:{id:\"minecraft:diamond_leggings\",count:1},feet:{id:\"minecraft:diamond_boots\",count:1}}}");
+                + "equipment:{mainhand:{id:\"minecraft:diamond_sword\",count:1},offhand:{id:\"minecraft:shield\",count:1},head:{id:\"minecraft:diamond_helmet\",count:1},chest:{id:\"minecraft:diamond_chestplate\",count:1},legs:{id:\"minecraft:diamond_leggings\",count:1},feet:{id:\"minecraft:diamond_boots\",count:1}}}");
     }
 
     // ---------- bot ----------
@@ -258,11 +258,11 @@ public class Proba implements FabricClientGameTest {
                 mod("Custom Skybox").setEnabled(true);
                 System.out.println("[proba] nick " + mc.player.getName().getString());
             });
-            wlacz(false, "Main Menu;FPS;Coordinates;Active Modules;Notifications;Now Playing;Quick Chat 1;Quick Chat 2;Quick Chat 3;Ping;Reach");
+            wlacz(false, "Main Menu;FPS;Coordinates;Active Modules;Notifications;Now Playing;Quick Chat 1;Quick Chat 2;Quick Chat 3;Ping;Reach;CPS");
             we.resizeWindow(1080, 1920);
             arena();
             c.waitTicks(200);
-            wlacz(true, "Keystrokes;CPS;Combo;Health;Armor;Potions;Hit Particles;Hit Marker;Custom Crosshair;No View Bobbing;No FOV Effects;Hand Animations;Low Health;Kill Effect;Own Nametag;Freelook;Weather Changer;Toggle Sprint");
+            wlacz(true, "Keystrokes;Attack Cooldown;Low Shield;Combo;Health;Armor;Potions;Hit Particles;Hit Marker;Custom Crosshair;No View Bobbing;No FOV Effects;Hand Animations;Low Health;Kill Effect;Own Nametag;Freelook;Weather Changer;Toggle Sprint");
             c.runOnClient(mc -> {
                 stroj("Weapon Skins=Frost;Cape=Aurora");
                 set("Hand Animations", "X", "-0.4");
@@ -273,11 +273,14 @@ public class Proba implements FabricClientGameTest {
                 set("Low Health", "Strength", "0.35");
                 Setting pogoda = mod("Weather Changer").getSettings().get(0);
                 pogoda.load(((Setting.Mode) pogoda).options[1]);
-                String[] co = {"CPS", "Potions", "Armor", "Keystrokes", "Combo", "Health"};
-                String[] x = {"1", "1", "1", "1", "50", "50"}, y = {"27", "31", "43", "61", "71", "76"};
+                String[] co = {"Attack Cooldown", "Potions", "Armor", "Keystrokes", "Combo", "Health"};
+                String[] x = {"50", "1", "1", "1", "50", "50"}, y = {"55", "31", "43", "61", "71", "76"};
                 for (int i = 0; i < co.length; i++) { set(co[i], "Position X", x[i]); set(co[i], "Position Y", y[i]); }
                 set("Health", "Scale", "1.4");
                 set("Combo", "Scale", "1.4");
+                set("Attack Cooldown", "Scale", "1.4");
+                set("Attack Cooldown", "Width", "56");
+                set("Low Shield", "Lower By", "0.45");
                 Opts.FOV.set(82);
             });
             c.waitTicks(170);
@@ -293,7 +296,7 @@ public class Proba implements FabricClientGameTest {
     private void poczatek() throws Exception {
         botWchodzi();
         komenda("title @a times 0 11 4");
-        wlacz(false, "Keystrokes;CPS;Combo;Health;Armor;Potions;Custom Crosshair");
+        wlacz(false, "Keystrokes;Attack Cooldown;Combo;Health;Armor;Potions;Custom Crosshair");
         c.waitTicks(10);
         yaw = pitch = 0;
         c.runOnClient(mc -> patrz(mc.player));
@@ -315,11 +318,14 @@ public class Proba implements FabricClientGameTest {
         c.waitTicks(3);
     }
 
-    private static final int UCIEKA = 118, FREE = 127, WRACA = 208, JE = 210, ZJADL = 246;
-    private static final int[] CIOSY = {34, 50, 66, 84, 102};
+    private static final int UCIEKA = 128, FREE = 137, WRACA = 218, JE = 220, ZJADL = 256;
+    private static final int[] CIOSY = {36, 56, 96, 113};
 
     private float obrot = 0;
     private int cios = 0;
+    private int blok = -99, skokOd = -99, tarczaOd = -1, toporOd = 0, wTopor = -99;
+    private int tarczaBota = -1;
+    private boolean pekla = false, klikniety = false;
 
     /** Jedno ujecie: walka, ucieczka z freelookiem, zlote jablko, wygrana. */
     private void walka() throws Exception {
@@ -332,7 +338,14 @@ public class Proba implements FabricClientGameTest {
         przed = n -> {
             if (n == 0) komenda("title @a title {text:\"START!\",color:\"green\",bold:1b}");
             boolean bije = n < UCIEKA || n > ZJADL, ucieka = n >= UCIEKA && n < JE;
-            double d = c.computeOnClient(mc -> bot(mc) == null ? 99.0 : (double) mc.player.distanceTo(bot(mc)));
+            // odleglosc, naladowanie ciosu, na ziemi, predkosc w dol, sprint, tarcza bota, przedmiot w rece
+            double[] st = c.computeOnClient(mc -> {
+                Mannequin b = bot(mc);
+                LocalPlayer p = mc.player;
+                return new double[]{b == null ? 99 : p.distanceTo(b), p.getAttackStrengthScale(0), p.onGround() ? 1 : 0, p.getDeltaMovement().y, p.isSprinting() ? 1 : 0, b != null && b.isUsingItem() ? 1 : 0, p.getInventory().getSelectedSlot()};
+            });
+            double d = st[0], moc = st[1];
+            boolean ziemia = st[2] > 0, botTarcza = st[5] > 0, miecz = st[6] == 0, tarcza = bije && n < UCIEKA && n >= 47 && (cios == 1 || n < blok + 5);
 
             // ---- klawisze gracza
             if (umarl >= 0) {
@@ -340,7 +353,7 @@ public class Proba implements FabricClientGameTest {
                 int m = n - umarl;
                 if (m > 14 && m < 40) { if (m % 6 == 0) we.holdKey(o -> o.keyShift); if (m % 6 == 3) we.releaseKey(o -> o.keyShift); }
             } else {
-                boolean w = ucieka || (n > 3 && d > 2.8);
+                boolean w = ucieka || n > 3 && d > 2.6 && (ziemia || d > 3.3);
                 if (n >= JE && n <= ZJADL) w = false;
                 if (w) we.holdKey(o -> o.keyUp); else we.releaseKey(o -> o.keyUp);
                 boolean s = n >= JE + 4 && n < ZJADL - 4 || bije && d < 1.8;
@@ -349,11 +362,26 @@ public class Proba implements FabricClientGameTest {
                 boolean bok = bije && d < 5;
                 if (bok && m >= 4 && m < 12) we.holdKey(o -> o.keyLeft); else we.releaseKey(o -> o.keyLeft);
                 if (bok && m >= 23 && m < 31) we.holdKey(o -> o.keyRight); else we.releaseKey(o -> o.keyRight);
-                boolean skok = n == 9 || bije && n > 20 && n % 31 == 4 || n == UCIEKA + 52;
+                // skok, gdy miecz jest w polowie naladowany: spada akurat wtedy, gdy jest gotowy
+                boolean skok = n == UCIEKA + 52 || bije && n > 14 && ziemia && miecz && !tarcza && !botTarcza && moc > 0.5 && d < 3.7;
                 if (skok) we.holdKey(o -> o.keyJump); else we.releaseKey(o -> o.keyJump);
-                // klika co drugi tik, z mala przerwa, gdy przeciwnik jest blisko
-                boolean klik = bije && n > 8 && d < 3.6 && n % 7 != 5 && n % 2 == 0;
-                if (klik) we.holdKey(o -> o.keyAttack); else we.releaseKey(o -> o.keyAttack);
+                boolean kryt = bije && miecz && !tarcza && !botTarcza && moc > 0.93 && !ziemia && st[3] < -0.08 && d < 3.0 && st[4] == 0;
+                // topor na tarcze bota, potem od razu z powrotem miecz
+                boolean cios2 = false;
+                if (bije && n < UCIEKA) {
+                    if (botTarcza && miecz) { if (++tarczaOd == 9) we.holdKey(o -> o.keyHotbarSlots[2]); }
+                    if (st[6] == 2) {
+                        we.releaseKey(o -> o.keyHotbarSlots[2]);
+                        toporOd++;
+                        cios2 = botTarcza && toporOd > 4 && d < 2.9 && !klikniety;
+                        if (cios2) { wTopor = n; System.out.println("[os] topor " + n); }
+                        if (!botTarcza && toporOd > 6 && n > wTopor + 3) we.holdKey(o -> o.keyHotbarSlots[0]);
+                    } else if (toporOd > 0) we.releaseKey(o -> o.keyHotbarSlots[0]);
+                }
+                boolean klik = (kryt || cios2) && !klikniety;
+                if (klik) { we.holdKey(o -> o.keyAttack); if (kryt) System.out.printf(java.util.Locale.ROOT, "[os] kryt %d moc %.2f vy %.2f dyst %.2f%n", n, moc, st[3], d); } else we.releaseKey(o -> o.keyAttack);
+                klikniety = klik;
+                if (n < UCIEKA) { if (tarcza) we.holdKey(o -> o.keyUse); else we.releaseKey(o -> o.keyUse); }
                 if (n == FREE) we.holdKey(Keys.LEFT_ALT);
                 if (n == WRACA) we.releaseKey(Keys.LEFT_ALT);
                 if (n == JE - 1) we.holdKey(o -> o.keyHotbarSlots[1]);
@@ -373,15 +401,23 @@ public class Proba implements FabricClientGameTest {
                 if (n < 3) return;
                 if (b.hurtTime > hurtBota && n > ZJADL) trafien++;
                 hurtBota = b.hurtTime;
-                if (n > ZJADL && trafien >= 2) b.setHealth(1);
-                double sila = n < UCIEKA ? 0.125 : n < JE ? (g > 4.7 ? 0.23 : g > 3.9 ? 0.18 : g > 3.3 ? 0.14 : 0.08) : n < JE + 16 ? 0.02 : n < ZJADL + 4 ? 0.07 : 0.12;
+                if (n > ZJADL && trafien >= 1) b.setHealth(1);
+                if (cios == 2 && n >= blok + 18 && !pekla) {
+                    if (!b.isUsingItem() && tarczaBota < 0) { b.startUsingItem(InteractionHand.OFF_HAND); tarczaBota = n; }
+                    else if (!b.isUsingItem() || n > tarczaBota + 40) { b.stopUsingItem(); pekla = true; System.out.println("[os] pekla " + n); }
+                }
+                boolean oslona = b.isUsingItem();
+                double sila = oslona ? 0.05 : n < UCIEKA ? 0.125 : n < JE ? (g > 4.7 ? 0.23 : g > 3.9 ? 0.18 : g > 3.3 ? 0.14 : 0.08) : n < JE + 16 ? 0.02 : n < ZJADL + 4 ? 0.07 : 0.12;
                 botIdzie(b, p, n >= JE ? 2.6 : 2.3, sila, n);
-                if (b.onGround() && (n == 11 || n == 58 || n == UCIEKA + 48)) { var v = b.getDeltaMovement(); b.setDeltaMovement(v.x, 0.42, v.z); }
-                boolean trafia = cios < CIOSY.length && n >= CIOSY[cios] && n < UCIEKA && g < 3.3 && b.hurtTime < 7;
-                if (trafia || g < 4 && n % 9 == 4 && n < UCIEKA || n > ZJADL && n % 9 == 4 || n > FREE && n < JE && n % 23 == 0) b.swing(InteractionHand.MAIN_HAND);
+                if (b.onGround() && (n == 11 || n == UCIEKA + 48)) { var v = b.getDeltaMovement(); b.setDeltaMovement(v.x, 0.42, v.z); }
+                boolean trafia = !oslona && cios < CIOSY.length && n >= CIOSY[cios] && (cios != 2 || pekla) && n < UCIEKA && g < 3.3 && b.hurtTime < 7;
+                if (trafia || n > ZJADL && n % 14 == 4 || n > FREE && n < JE && n % 23 == 0) b.swing(InteractionHand.MAIN_HAND);
                 if (trafia) {
                     cios++;
-                    p.hurtServer(l, l.damageSources().mobAttack(b), 11f);
+                    boolean zablokowal = p.isBlocking();
+                    p.hurtServer(l, l.damageSources().mobAttack(b), 15f);
+                    if (cios == 2) blok = n;
+                    System.out.println("[os] cios " + n + (zablokowal ? " blok" : ""));
                 }
             });
         };
@@ -403,7 +439,7 @@ public class Proba implements FabricClientGameTest {
             System.out.println("[os] " + n + " " + o);
         };
         kam = 0;
-        scena("b", 465, f -> {
+        scena("b", 480, f -> {
             Minecraft mc = Minecraft.getInstance();
             LocalPlayer p = mc.player;
             Mannequin b = bot(mc);
@@ -456,7 +492,7 @@ public class Proba implements FabricClientGameTest {
         komenda("kill @e[type=minecraft:mannequin]");
         komenda("effect clear @a");
         komenda("tp @a 0.5 -60 0.5 0 0");
-        wlacz(false, "Keystrokes;CPS;Combo;Health;Armor;Potions;Custom Crosshair");
+        wlacz(false, "Keystrokes;Attack Cooldown;Combo;Health;Armor;Potions;Custom Crosshair");
         c.runOnClient(mc -> { stroj("Weapon Skins=Frost;Wings=Frost;Energy Rings"); Opts.FOV.set(74); });
         yaw = pitch = 0;
         c.waitTicks(30);
