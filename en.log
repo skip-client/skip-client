@@ -1,0 +1,75 @@
+start
+krok <lambda>
+bylo 1024 768
+tryby [(640, 480), (800, 600), (1024, 768), (1152, 864), (1280, 720), (1280, 800), (1280, 1024), (1366, 768), (1440, 900), (1600, 900), (1600, 1200), (1680, 1050), (1920, 1080)]
+zmiana 0
+krok <lambda>
+bufory 0 1 2
+konfig 0
+odczyt 0 (-3, 32, 23781, 0, 0, 0, 0, 3)
+ustaw 3 0
+ekran (1920, 1080)
+krok pliki
+fabric-api-0.141.7+1.21.11.jar {'url': 'https://maven.fabricmc.net/net/fabricmc/fabric-installer/2.0.1/fabric-installer-2.0.1.jar', 'maven': 'net.fabricmc:fabric-installer:2.0.1', 'version': '2.0.1', 'stable': True}
+SUCCESS: The process "explorer.exe" with PID 6200 has been terminated.
+[(131400, 'C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent', 'CASCADIA_HOSTING_WINDOW_CLASS'), (458860, 'Program Manager', 'Progman')]
+zdjecie pulpit {'okno': None}
+krok instalator
+Loading Fabric Installer: 2.0.1
+net.fabricmc.installer.InstallerGui[frame0,181,97,735x374,invalid,layout=java.awt.BorderLayout,title=Instalator Fabric,resizable,normal,defaultCloseOperation=EXIT_ON_CLOSE,rootPane=javax.swing.JRootPane[,0,0,735x374,layout=javax.swing.JRootPane$RootLayout,alignmentX=0.0,alignmentY=0.0,border=javax.swing.plaf.synth.SynthBorder@4cb2c100,flags=16777673,maximumSize=,minimumSize=,preferredSize=],rootPaneCheckingEnabled=true]
+pozycja 7 z 50
+[(197192, 'Instalator Fabric', 'SunAwtFrame')]
+zdjecie inst0 {'okno': [210, 105, 1496, 759], 'wersja': [845, 238, 355, 56], 'guzik': None, 'dialog': None, 'wszystkie': [['Instalator Fabric', [210, 105, 1496, 759]]]}
+[(197192, 'Instalator Fabric', 'SunAwtFrame')]
+zdjecie inst1 {'okno': [210, 105, 1496, 759], 'wersja': [845, 238, 355, 56], 'guzik': None, 'dialog': None, 'wszystkie': [['Instalator Fabric', [210, 105, 1496, 759]]]}
+[(197192, 'Instalator Fabric', 'SunAwtFrame')]
+zdjecie inst2 {'okno': [210, 105, 1496, 759], 'wersja': [845, 238, 355, 56], 'guzik': None, 'dialog': None, 'wszystkie': [['Instalator Fabric', [210, 105, 1496, 759]]]}
+guzik Zainstaluj
+[(197192, 'Instalator Fabric', 'SunAwtFrame')]
+zdjecie inst3 {'okno': [210, 105, 1496, 759], 'wersja': [845, 238, 355, 56], 'guzik': [1276, 662, 172, 56], 'dialog': None, 'wszystkie': [['Instalator Fabric', [210, 105, 1496, 759]]]}
+Installing 1.21.11 with fabric 0.20.1
+Creating profile
+brak okna z wynikiem
+[(197192, 'Instalator Fabric', 'SunAwtFrame')]
+zdjecie inst4 {'okno': [210, 105, 1496, 759], 'wersja': [845, 238, 355, 56], 'guzik': [1276, 662, 172, 56], 'dialog': None, 'wszystkie': [['Instalator Fabric', [210, 105, 1496, 759]]]}
+['fabric-loader-0.20.1-1.21.11'] {"settings":{},"profiles":{"fabric-loader-1.21.11":{"lastUsed":"2026-12-27T21:19:32+0000","lastVersionId":"fabric-loader-0.20.1-1.21.11","created":"2026-12-27T21:19:32+0000","name":"fabric-loader-1.21.11","icon":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACABAMAAAAxEHz4AAAAGFBMVEUAAAA4NCrb0
+krok uruchom
+[(131672, 'Run', '#32770')]
+zdjecie run00 {'okno': [22, 534, 731, 982], 'ok': [210, 894, 360, 947], 'pole': [137, 730, 646, 762]}
+zdjecie run01 {'okno': [22, 534, 731, 982], 'ok': [210, 894, 360, 947], 'pole': [137, 730, 646, 762]}
+zdjecie run02 {'okno': [22, 534, 731, 982], 'ok': [210, 894, 360, 947], 'pole': [137, 730, 646, 762]}
+zdjecie run03 {'okno': [22, 534, 731, 982], 'ok': [210, 894, 360, 947], 'pole': [137, 730, 646, 762]}
+zdjecie run04 {'okno': [22, 534, 731, 982], 'ok': [210, 894, 360, 947], 'pole': [137, 730, 646, 762]}
+zdjecie run05 {'okno': [22, 534, 731, 982], 'ok': [210, 894, 360, 947], 'pole': [137, 730, 646, 762]}
+zdjecie run06 {'okno': [22, 534, 731, 982], 'ok': [210, 894, 360, 947], 'pole': [137, 730, 646, 762]}
+zdjecie run07 {'okno': [22, 534, 731, 982], 'ok': [210, 894, 360, 947], 'pole': [137, 730, 646, 762]}
+zdjecie run08 {'okno': [22, 534, 731, 982], 'ok': [210, 894, 360, 947], 'pole': [137, 730, 646, 762]}
+zdjecie run09 {'okno': [22, 534, 731, 982], 'ok': [210, 894, 360, 947], 'pole': [137, 730, 646, 762]}
+zdjecie run10 {'okno': [22, 534, 731, 982], 'ok': [210, 894, 360, 947], 'pole': [137, 730, 646, 762]}
+zdjecie run11 {'okno': [22, 534, 731, 982], 'ok': [210, 894, 360, 947], 'pole': [137, 730, 646, 762]}
+zdjecie run12 {'okno': [22, 534, 731, 982], 'ok': [210, 894, 360, 947], 'pole': [137, 730, 646, 762]}
+zdjecie run13 {'okno': [22, 534, 731, 982], 'ok': [210, 894, 360, 947], 'pole': [137, 730, 646, 762]}
+zdjecie run14 {'okno': [22, 534, 731, 982], 'ok': [210, 894, 360, 947], 'pole': [137, 730, 646, 762]}
+zdjecie run15 {'okno': [22, 534, 731, 982], 'ok': [210, 894, 360, 947], 'pole': [137, 730, 646, 762]}
+zdjecie run16 {'okno': [22, 534, 731, 982], 'ok': [210, 894, 360, 947], 'pole': [137, 730, 646, 762]}
+zdjecie run17 {'okno': [22, 534, 731, 982], 'ok': [210, 894, 360, 947], 'pole': [137, 730, 646, 762]}
+zdjecie run18 {'okno': [22, 534, 731, 982], 'ok': [210, 894, 360, 947], 'pole': [137, 730, 646, 762]}
+zdjecie run19 {'okno': [22, 534, 731, 982], 'ok': [210, 894, 360, 947], 'pole': [137, 730, 646, 762]}
+zdjecie run20 {'okno': [22, 534, 731, 982], 'ok': [210, 894, 360, 947], 'pole': [137, 730, 646, 762]}
+krok foldery
+['fabric-api-0.141.7+1.21.11.jar', 'skip-client-2.10.0.jar']
+zdjecie mc {'okno': [70, 60, 1180, 1010], 'poz': {'assets': [97, 309, 281, 517], 'config': [307, 309, 491, 517], 'libraries': [517, 309, 701, 517], 'logs': [727, 309, 911, 517], 'mods': [937, 309, 1121, 517], 'resourcepacks': [97, 519, 281, 727], 'saves': [307, 519, 491, 727], 'screenshots': [517, 519, 701, 727], 'versions': [727, 519, 911, 727], 'launcher_profiles.json': [937, 519, 1121, 757], 'options.txt': [97, 759, 281, 967]}}
+zdjecie mc-mods {'okno': [70, 60, 1180, 1010]}
+zdjecie mods0 {'okno': [70, 60, 1180, 750], 'poz': {}}
+zdjecie pob0 {'okno': [70, 60, 1180, 750], 'poz': {'fabric-api-0.141.7+1.21.11.jar': [97, 309, 281, 547], 'skip-client-2.10.0.jar': [313, 309, 497, 547]}}
+zdjecie pob1 {'okno': [70, 60, 1180, 750], 'poz': {'fabric-api-0.141.7+1.21.11.jar': [97, 309, 281, 547], 'skip-client-2.10.0.jar': [313, 309, 497, 547]}}
+zdjecie pob2 {'okno': [70, 60, 1180, 750]}
+zdjecie mods1 {'okno': [70, 60, 1180, 750], 'poz': {'fabric-api-0.141.7+1.21.11.jar': [97, 309, 281, 547], 'skip-client-2.10.0.jar': [313, 309, 497, 547]}}
+zdjecie mods2 {'okno': [70, 60, 1180, 750]}
+krok strony
+fabric Installation for Minecraft Launcher | Fabric https://fabricmc.net/use/installer/
+api Fabric API - Versions https://modrinth.com/mod/fabric-api/versions?g=1.21.11&l=fabric
+api2 Fabric API - Minecraft Mod https://modrinth.com/mod/fabric-api
+fabric Installation for Minecraft Launcher | Fabric https://fabricmc.net/use/installer/
+api Fabric API - Versions https://modrinth.com/mod/fabric-api/versions?g=1.21.11&l=fabric
+api2 Fabric API - Minecraft Mod https://modrinth.com/mod/fabric-api
