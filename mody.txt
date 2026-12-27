@@ -1,0 +1,7 @@
+patcher 1.10.4 release PolyPatcher-1.8.9-forge-1.10.4.jar
+vanillahud v2.2.12 release VanillaHUD-1.8.9-forge-2.2.12.jar
+hytils v1.7.5 release Hytils Reborn-1.8.9-forge-1.7.5.jar
+chatting v2.0.6 release Chatting-1.8.9-forge-2.0.6.jar
+polysprint v1.0.2 release PolySprint-1.8.9-forge-1.0.2.jar
+skyhanni 6.0.0 release SkyHanni-6.0.0-mc1.8.9.jar
+crashpatch v2.0.2 release CrashPatch-1.8.9-forge-2.0.2.jar
