@@ -139,7 +139,7 @@ public class Proba implements FabricClientGameTest {
     // ---------- arena ----------
 
     private void arena() {
-        List<String> k = new ArrayList<>(List.of("gamemode creative @a", "gamerule advance_time false", "gamerule send_command_feedback false", "gamerule spawn_mobs false", "gamerule random_tick_speed 0", "gamerule show_advancement_messages false",
+        List<String> k = new ArrayList<>(List.of("gamemode creative @a", "gamerule advance_time false", "gamerule send_command_feedback false", "gamerule spawn_mobs false", "gamerule random_tick_speed 0", "gamerule natural_health_regeneration false", "gamerule show_advancement_messages false",
                 "gamerule max_snow_accumulation_height 0", "gamerule show_death_messages false", "time set 5000", "weather clear", "kill @e[type=!player]"));
         for (int x = -64; x < 64; x += 32) for (int z = -64; z < 64; z += 32) for (int y = -64; y < 0; y += 32) k.add("fillbiome " + x + " " + y + " " + z + " " + (x + 31) + " " + (y + 31) + " " + (z + 31) + " minecraft:snowy_plains");
         k.add("fill -64 -61 -64 63 -61 63 minecraft:snow_block");
@@ -180,7 +180,7 @@ public class Proba implements FabricClientGameTest {
 
     // ---------- bot ----------
 
-    private int trafien = 0, umarl = -1;
+    private int hurtBota = 0, trafien = 0, umarl = -1;
     private int machaBot = 0;
     private float ostatni = -1;
 
@@ -227,6 +227,7 @@ public class Proba implements FabricClientGameTest {
                 Lang.index = 2;
                 mc.options.guiScale().set(3);
                 mc.options.renderDistance().set(8);
+                Opts.WEATHER_RADIUS.set(3);
                 SkyboxManager.selected = "Aurora";
                 mod("Custom Skybox").setEnabled(true);
                 System.out.println("[proba] nick " + mc.player.getName().getString());
@@ -237,7 +238,7 @@ public class Proba implements FabricClientGameTest {
             c.waitTicks(200);
             wlacz(true, "Keystrokes;CPS;Combo;Health;Armor;Potions;Hit Particles;Hit Marker;Custom Crosshair;No View Bobbing;No FOV Effects;Hand Animations;Low Health;Kill Effect;Own Nametag;Freelook;Weather Changer;Toggle Sprint");
             c.runOnClient(mc -> {
-                stroj("Weapon Skins=Frost;Cape=Aurora;Hat=Santa");
+                stroj("Weapon Skins=Frost;Cape=Aurora");
                 set("Hand Animations", "X", "-0.4");
                 set("Hand Animations", "Y", "0.34");
                 set("Hand Animations", "Scale", "1");
@@ -265,6 +266,7 @@ public class Proba implements FabricClientGameTest {
     private void poczatek() throws Exception {
         botWchodzi();
         komenda("title @a times 0 11 4");
+        wlacz(false, "Keystrokes;CPS;Combo;Health;Armor;Potions;Custom Crosshair");
         c.waitTicks(10);
         yaw = pitch = 0;
         c.runOnClient(mc -> patrz(mc.player));
@@ -318,8 +320,8 @@ public class Proba implements FabricClientGameTest {
                 if (s) we.holdKey(o -> o.keyDown); else we.releaseKey(o -> o.keyDown);
                 int m = n % 38;
                 boolean bok = bije && d < 5;
-                if (bok && m >= 3 && m < 17) we.holdKey(o -> o.keyLeft); else we.releaseKey(o -> o.keyLeft);
-                if (bok && m >= 21 && m < 35) we.holdKey(o -> o.keyRight); else we.releaseKey(o -> o.keyRight);
+                if (bok && m >= 4 && m < 12) we.holdKey(o -> o.keyLeft); else we.releaseKey(o -> o.keyLeft);
+                if (bok && m >= 23 && m < 31) we.holdKey(o -> o.keyRight); else we.releaseKey(o -> o.keyRight);
                 boolean skok = n == 9 || bije && n > 20 && n % 31 == 4 || n == UCIEKA + 30 || n == UCIEKA + 62;
                 if (skok) we.holdKey(o -> o.keyJump); else we.releaseKey(o -> o.keyJump);
                 // klika co drugi tik, z mala przerwa, gdy przeciwnik jest blisko
@@ -342,16 +344,17 @@ public class Proba implements FabricClientGameTest {
                 if (b == null || b.isDeadOrDying()) return;
                 double g = b.distanceTo(p);
                 if (n < 3) return;
-                if (b.hurtTime == 9 && n > ZJADL) trafien++;
-                if (n > ZJADL && trafien >= 3) b.setHealth(1);
-                double sila = n < UCIEKA ? 0.125 : n < UCIEKA + 8 ? 0.03 : n < JE ? (g > 5.2 ? 0.150 : g > 4.2 ? 0.125 : 0.09) : n < JE + 16 ? 0.02 : 0.12;
+                if (b.hurtTime > hurtBota && n > ZJADL) trafien++;
+                hurtBota = b.hurtTime;
+                if (n > ZJADL && trafien >= 2) b.setHealth(1);
+                double sila = n < UCIEKA ? 0.125 : n < UCIEKA + 8 ? 0.03 : n < JE ? (g > 6 ? 0.215 : g > 4.8 ? 0.17 : 0.12) : n < JE + 16 ? 0.02 : n < ZJADL + 4 ? 0.07 : 0.12;
                 botIdzie(b, p, n >= JE ? 2.6 : 2.3, sila, n);
                 if (b.onGround() && (n == 11 || n == 58 || n == UCIEKA + 40)) { var v = b.getDeltaMovement(); b.setDeltaMovement(v.x, 0.42, v.z); }
                 boolean trafia = cios < CIOSY.length && n >= CIOSY[cios] && n < UCIEKA && g < 3.3 && b.hurtTime < 7;
                 if (trafia || g < 4 && n % 9 == 4 && n < UCIEKA || n > ZJADL && n % 9 == 4 || n > FREE && n < JE && n % 23 == 0) b.swing(InteractionHand.MAIN_HAND);
                 if (trafia) {
                     cios++;
-                    p.hurtServer(l, l.damageSources().mobAttack(b), cios == 5 ? 9f : 11f);
+                    p.hurtServer(l, l.damageSources().mobAttack(b), 11f);
                 }
             });
         };
@@ -392,7 +395,7 @@ public class Proba implements FabricClientGameTest {
                 double dx = on[0] - ja[0], dz = on[2] - ja[2], d = Math.max(0.6, Math.hypot(dx, dz));
                 cy = (float) Math.toDegrees(Math.atan2(-dx, dz)) + (float) (Math.sin(f * 0.23) * 1.6 + Math.sin(f * 0.61) * 0.7);
                 cp = (float) Math.toDegrees(Math.atan2(ja[1] + 1.62 - (on[1] + 1.25), d)) + (float) Math.sin(f * 0.31) * 1.1f;
-                k = 0.34f;
+                k = 0.6f;
             } else {
                 cy = yaw;
                 cp = -14;
@@ -423,7 +426,7 @@ public class Proba implements FabricClientGameTest {
         komenda("effect clear @a");
         komenda("tp @a 0.5 -60 0.5 0 0");
         wlacz(false, "Keystrokes;CPS;Combo;Health;Armor;Potions;Custom Crosshair");
-        c.runOnClient(mc -> { stroj("Weapon Skins=Frost;Wings=Frost;Hat=Santa;Halo"); Opts.FOV.set(74); });
+        c.runOnClient(mc -> { stroj("Weapon Skins=Frost;Wings=Frost;Energy Rings"); Opts.FOV.set(74); });
         yaw = pitch = 0;
         c.waitTicks(30);
         c.runOnClient(mc -> patrz(mc.player));

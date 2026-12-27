@@ -37,7 +37,7 @@ jobs:
       - if: always()
         run: |
           cd build/run/proba/screenshots && for s in $FILM; do
-            ls $s-*.png > /dev/null 2>&1 && ffmpeg -v error -y -framerate 30 -i $s-%04d.png -c:v libx264 -crf 14 -preset fast -pix_fmt yuv420p -g 15 $GITHUB_WORKSPACE/wyniki/$s.mp4 || true
+            ls $s-*.png > /dev/null 2>&1 && ffmpeg -v error -y -framerate 30 -i $s-%04d.png -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -g 15 $GITHUB_WORKSPACE/wyniki/$s.mp4 || true
           done; cd $GITHUB_WORKSPACE; cp -r build/run/proba/crash-reports wyniki/ 2>/dev/null || true
           cd wyniki && ls -la && echo '{"git":{"deploymentEnabled":false}}' > vercel.json && git init -q -b wyniki && git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
           git add -A && git commit -qm "Film ${{ github.run_number }}" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" wyniki:proba-film3-$FILM
