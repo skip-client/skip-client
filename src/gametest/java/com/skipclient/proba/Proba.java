@@ -436,8 +436,10 @@ public class Proba implements FabricClientGameTest {
             if (FreelookModule.active()) {
                 // kamera ma byc z przodu i troche z boku, wtedy widac i postac, i bota za nia
                 float u = lagodnie((float) ((t - FREE - 2) / 14)) * (1 - lagodnie((float) ((t - WRACA + 12) / 12)));
-                float cel = yaw - u * 148;
-                kreci(wrap(cel - FreelookModule.yaw(0)), (float) (4 + 12 * u) - FreelookModule.pitch(0));
+                double[] on = b == null ? ja : gdzie(b);
+                float wBota = (float) Math.toDegrees(Math.atan2(-(on[0] - ja[0]), on[2] - ja[2]));
+                float cel = yaw + u * (((wBota - 27 - yaw) % 360 + 360) % 360);
+                kreci(wrap(cel - FreelookModule.yaw(0)), (float) (4 + 9 * u) - FreelookModule.pitch(0));
             }
         });
     }
