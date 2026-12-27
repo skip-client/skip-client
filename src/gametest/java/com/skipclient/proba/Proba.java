@@ -373,7 +373,7 @@ public class Proba implements FabricClientGameTest {
                     if (st[6] == 2) {
                         we.releaseKey(o -> o.keyHotbarSlots[2]);
                         toporOd++;
-                        cios2 = botTarcza && toporOd > 4 && d < 2.9 && !klikniety;
+                        cios2 = botTarcza && toporOd > 4 && d < 2.9 && wTopor < 0;
                         if (cios2) { wTopor = n; System.out.println("[os] topor " + n); }
                         if (!botTarcza && toporOd > 6 && n > wTopor + 3) we.holdKey(o -> o.keyHotbarSlots[0]);
                     } else if (toporOd > 0) we.releaseKey(o -> o.keyHotbarSlots[0]);
@@ -404,7 +404,8 @@ public class Proba implements FabricClientGameTest {
                 if (n > ZJADL && trafien >= 1) b.setHealth(1);
                 if (cios == 2 && n >= blok + 18 && !pekla) {
                     if (!b.isUsingItem() && tarczaBota < 0) { b.startUsingItem(InteractionHand.OFF_HAND); tarczaBota = n; }
-                    else if (!b.isUsingItem() || n > tarczaBota + 40) { b.stopUsingItem(); pekla = true; System.out.println("[os] pekla " + n); }
+                    else if (wTopor > 0) // graczowi topor wylacza tarcze sam, manekinowi gra tego nie robi
+                     { b.stopUsingItem(); pekla = true; System.out.println("[os] pekla " + n); }
                 }
                 boolean oslona = b.isUsingItem();
                 double sila = oslona ? 0.05 : n < UCIEKA ? 0.125 : n < JE ? (g > 4.7 ? 0.23 : g > 3.9 ? 0.18 : g > 3.3 ? 0.14 : 0.08) : n < JE + 16 ? 0.02 : n < ZJADL + 4 ? 0.07 : 0.12;
