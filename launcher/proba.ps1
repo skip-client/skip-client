@@ -45,7 +45,7 @@ $czas = Get-Date; $s = Graj; "drugi raz: $([int]((Get-Date) - $czas).TotalSecond
 Start-Sleep 45; Zdjecie 'minecraft-launcher-2'
 # Inne wersje: kazda ma pobrac swoja gre, mody i profil.
 curl.exe -s "${u}api/wersje" | Set-Content wyniki/wersje.json
-foreach ($w in '26.4.1', '1.21.4', '1.20.1', '1.8.9') {
+foreach ($w in '26.4.1', '1.21.8', '1.21.4', '1.20.1', '1.8.9') {
   "{""nazwa"":""$w""}" | Set-Content -Encoding utf8NoBOM w.json; $o = curl.exe -s -X POST "${u}api/wersja" --data-binary '@w.json' | ConvertFrom-Json
   if (-not $o.ok) { throw "Wersja $w odrzucona: $($o.blad) $($o.szczegol)" }
   $czas = Get-Date; $s = Graj; $m = @(Get-ChildItem "$mc\skip-launcher\wersje\$w\skip-launcher\mods" -ErrorAction SilentlyContinue)
@@ -61,7 +61,7 @@ Get-ChildItem $mc | Select-Object Name, Length | Format-Table | Out-String | Set
 Stop-Process $p; Start-Sleep 1; Copy-Item "$dane\log.txt" wyniki/log-serwer.txt; Get-Content wyniki/log-serwer.txt
 $wszystkie = (Get-Content -Raw "$mc\launcher_profiles.json" | ConvertFrom-Json).profiles.PSObject.Properties | Where-Object { $_.Name -like 'skip-*' } | ForEach-Object { "$($_.Value.name) [$($_.Value.lastVersionId)]" }
 "profile: $($wszystkie -join ', ')" | Tee-Object -Append wyniki/gra.txt
-if ($wszystkie.Count -lt 5) { throw 'Launcher Minecrafta zgubil profile innych wersji' }
+if ($wszystkie.Count -lt 6) { throw 'Launcher Minecrafta zgubil profile innych wersji' }
 if ((Profil).lastVersionId -ne 'skip-client-1.21.11' -or -not (Profil).javaArgs.StartsWith('-Xmx5G')) { throw 'Launcher Minecrafta zgubil nasz profil' }
 
 $p = Start-Process $exe -PassThru

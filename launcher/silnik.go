@@ -18,7 +18,7 @@ import (
 )
 
 const (
-	WersjaLaunchera = "2.4.0"
+	WersjaLaunchera = "2.5.0"
 	RepoModa        = "skip-client/skip-client"
 	folderLaunchera = "skip-launcher"
 )
