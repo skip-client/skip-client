@@ -1,0 +1,38 @@
+# nazwy, ktore zmienily sie miedzy 1.21.4 a 1.21.11
+net\.minecraft\.resources\.Identifier\b => net.minecraft.resources.ResourceLocation
+\bIdentifier\b => ResourceLocation
+\.identifier\(\) => .location()
+net\.minecraft\.network\.chat\.FontDescription\b => net.minecraft.resources.ResourceLocation
+new FontDescription\.Resource\( => (
+\bFontDescription\b => ResourceLocation
+net\.minecraft\.client\.gui\.GuiGraphics\b => com.skipclient.client.mc.GuiGraphics
+net\.minecraft\.client\.renderer\.SubmitNodeCollector\b => com.skipclient.client.mc.SubmitNodeCollector
+net\.minecraft\.client\.renderer\.entity\.layers\.RenderLayer\b => com.skipclient.client.mc.RenderLayer
+\bRenderLayer<AvatarRenderState, PlayerModel> => RenderLayer
+\bAvatarRenderState\b => PlayerRenderState
+net\.minecraft\.client\.renderer\.rendertype\.RenderTypes?\b => net.minecraft.client.renderer.RenderType
+\bRenderTypes\b => RenderType
+net\.minecraft\.client\.model\.player\.PlayerModel\b => net.minecraft.client.model.PlayerModel
+net\.minecraft\.world\.entity\.player\.PlayerSkin\b => net.minecraft.client.resources.PlayerSkin
+getProfile\(\)\.id\(\) => getProfile().getId()
+getProfile\(\)\.name\(\) => getProfile().getName()
+ParticleTypes\.FIREFLY\b => ParticleTypes.GLOW
+import net\.minecraft\.client\.renderer\.RenderPipelines; => 
+g\.blit\(RenderPipelines\.GUI_TEXTURED, => g.blit(
+g=1\.21\.11&l=fabric => g=1.21.4&l=fabric
+
+[mc/Game.java]
+"1\.21\.11" => "1.21.4"
+c\.position\(\) => c.getPosition()
+c\.yRot\(\), c\.xRot\(\) => c.getYRot(), c.getXRot()
+getInventory\(\)\.getSelectedItem\(\) => getInventory().getSelected()
+MC\.services\(\)\.sessionService\(\) => MC.getMinecraftSessionService()
+getSkinManager\(\)\.get\( => getSkinManager().getOrLoad(
+PlayerFaceRenderer\.draw\(g, => PlayerFaceRenderer.draw(g.game,
+
+[account/Session.java]
+MC\.services\(\)\.sessionService\(\) => MC.getMinecraftSessionService()
+Optional\.empty\(\), Optional\.empty\(\)\) => Optional.empty(), Optional.empty(), token == null ? User.Type.LEGACY : User.Type.MSA)
+
+[proba/Proba.java]
+getGameProfile\(\)\.name\(\) => getGameProfile().getName()

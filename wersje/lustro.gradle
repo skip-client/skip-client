@@ -1,0 +1,14 @@
+// Oficjalna kopia Maven Central u Google: https://maven-central.storage.googleapis.com
+def lustro = { repo ->
+	repo.withType(MavenArtifactRepository).configureEach {
+		if (it.url.host in ['repo.maven.apache.org', 'repo1.maven.org']) it.url = 'https://maven-central.storage-download.googleapis.com/maven2/'
+	}
+}
+settingsEvaluated {
+	lustro(it.pluginManagement.repositories)
+	lustro(it.dependencyResolutionManagement.repositories)
+}
+allprojects {
+	lustro(it.buildscript.repositories)
+	lustro(it.repositories)
+}

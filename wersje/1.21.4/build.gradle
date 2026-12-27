@@ -1,0 +1,16 @@
+plugins { id 'net.fabricmc.fabric-loom-remap' version "${loom_version}" }
+
+repositories { mavenCentral() }
+dependencies {
+	minecraft "com.mojang:minecraft:${minecraft_version}"
+	mappings loom.officialMojangMappings()
+	modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+	implementation 'com.googlecode.soundlibs:jlayer:1.0.1.4'
+	include 'com.googlecode.soundlibs:jlayer:1.0.1.4'
+}
+tasks.withType(JavaCompile).configureEach { options.release = 21 }
+loom { accessWidenerPath = file('zasoby/skip-client.accesswidener') }
+ext.ProbaTask = net.fabricmc.loom.task.prod.ClientProductionRunTask
+ext.RemapTask = net.fabricmc.loom.task.RemapJarTask
+apply from: '../wspolne.gradle'

@@ -2,6 +2,15 @@
 
 Kazda wersja ma tu swoj kawalek. Trafia do opisu wydania na GitHubie, a stamtad do okna "Co nowego" w Skip Launcherze.
 
+## 2.8.0
+### Co nowego
+- Skip Client jest teraz także na Minecraft 1.21.4, z całym menu, HUD-em, kosmetykami, skyboxem, motion blurem i muzyką
+- W Skip Launcherze od wersji 2.4.0 wybierzesz 1.21.4 z listy
+
+### What's new
+- Skip Client is now on Minecraft 1.21.4 too, with the whole menu, HUD, cosmetics, skybox, motion blur and music
+- Skip Launcher 2.4.0 and newer has 1.21.4 on the version list
+
 ## 2.7.1
 ### Co nowego
 - Skip Client jest teraz także na Minecraft 26.4.1, 1.20.1 i 1.8.9, a Skip Launcher sam dodaje go do wersji, którą wybierzesz
