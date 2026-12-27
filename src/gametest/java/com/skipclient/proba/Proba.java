@@ -159,6 +159,7 @@ public class Proba implements FabricClientGameTest {
             k.add("setblock " + x + " -61 " + z + " minecraft:" + b);
             if (r > 16.4) {
                 k.add("setblock " + x + " -60 " + z + " minecraft:deepslate_tile_wall");
+                k.add("fill " + x + " -58 " + z + " " + x + " -55 " + z + " minecraft:barrier");
                 if (Math.floorMod((int) Math.round(Math.atan2(z, x) * 17), 9) == 0) {
                     k.add("setblock " + x + " -59 " + z + " minecraft:deepslate_tile_wall");
                     k.add("setblock " + x + " -58 " + z + " minecraft:lantern");
@@ -174,7 +175,7 @@ public class Proba implements FabricClientGameTest {
 
     private void botWchodzi() {
         komenda("kill @e[type=minecraft:mannequin]");
-        komenda("summon minecraft:mannequin 0.5 -60 6.5 {Rotation:[180f,0f],hide_description:1b,CustomName:\"Bot\",CustomNameVisible:1b,profile:{texture:\"minecraft:entity/player/wide/kai\"},attributes:[{id:\"minecraft:max_health\",base:1000.0d}],Health:1000f,"
+        komenda("summon minecraft:mannequin 0.5 -60 6.5 {Rotation:[180f,0f],hide_description:1b,CustomName:\"Bot\",CustomNameVisible:1b,profile:{texture:\"minecraft:entity/player/wide/kai\"},attributes:[{id:\"minecraft:max_health\",base:1000.0d},{id:\"minecraft:knockback_resistance\",base:0.45d}],Health:1000f,"
                 + "equipment:{mainhand:{id:\"minecraft:diamond_sword\",count:1},head:{id:\"minecraft:diamond_helmet\",count:1},chest:{id:\"minecraft:diamond_chestplate\",count:1},legs:{id:\"minecraft:diamond_leggings\",count:1},feet:{id:\"minecraft:diamond_boots\",count:1}}}");
     }
 
@@ -195,7 +196,9 @@ public class Proba implements FabricClientGameTest {
         if (!b.onGround()) return;
         double bok = Math.sin(n * 0.16) * 0.045 * (d < 5 ? 1 : 0), przod = d > do_ ? sila : d < do_ - 0.7 ? -0.05 : 0;
         var v = b.getDeltaMovement();
-        b.setDeltaMovement(v.x + dx / d * przod - dz / d * bok, v.y, v.z + dz / d * przod + dx / d * bok);
+        // nie za blisko muru: im dalej od srodka, tym mocniej ciagnie z powrotem
+        double r = Math.max(0.1, Math.hypot(b.getX(), b.getZ())), sr = n < UCIEKA || n > ZJADL ? Math.min(0.1, Math.max(0, r - 4) * 0.02) : 0;
+        b.setDeltaMovement(v.x + dx / d * przod - dz / d * bok - b.getX() / r * sr, v.y, v.z + dz / d * przod + dx / d * bok - b.getZ() / r * sr);
     }
 
     /** Zamach bota u klienta, gdyby gra sama go nie policzyla. */
@@ -247,7 +250,7 @@ public class Proba implements FabricClientGameTest {
                 Setting pogoda = mod("Weather Changer").getSettings().get(0);
                 pogoda.load(((Setting.Mode) pogoda).options[1]);
                 String[] co = {"CPS", "Potions", "Armor", "Keystrokes", "Combo", "Health"};
-                String[] x = {"1", "1", "1", "1", "50", "50"}, y = {"27", "31", "43", "61", "62", "67"};
+                String[] x = {"1", "1", "1", "1", "50", "50"}, y = {"27", "31", "43", "61", "71", "76"};
                 for (int i = 0; i < co.length; i++) { set(co[i], "Position X", x[i]); set(co[i], "Position Y", y[i]); }
                 set("Health", "Scale", "1.4");
                 set("Combo", "Scale", "1.4");
@@ -291,7 +294,7 @@ public class Proba implements FabricClientGameTest {
     private static final int UCIEKA = 118, FREE = 127, WRACA = 208, JE = 210, ZJADL = 246;
     private static final int[] CIOSY = {34, 50, 66, 84, 102};
 
-    private boolean kliknal = false;
+    private float obrot = 0;
     private int cios = 0;
 
     /** Jedno ujecie: walka, ucieczka z freelookiem, zlote jablko, wygrana. */
@@ -313,16 +316,16 @@ public class Proba implements FabricClientGameTest {
                 int m = n - umarl;
                 if (m > 14 && m < 40) { if (m % 6 == 0) we.holdKey(o -> o.keyShift); if (m % 6 == 3) we.releaseKey(o -> o.keyShift); }
             } else {
-                boolean w = ucieka || (n > 3 && d > (kliknal ? 2.5 : 2.2));
+                boolean w = ucieka || (n > 3 && d > 2.8);
                 if (n >= JE && n <= ZJADL) w = false;
                 if (w) we.holdKey(o -> o.keyUp); else we.releaseKey(o -> o.keyUp);
-                boolean s = n >= JE + 4 && n < ZJADL - 4;
+                boolean s = n >= JE + 4 && n < ZJADL - 4 || bije && d < 1.8;
                 if (s) we.holdKey(o -> o.keyDown); else we.releaseKey(o -> o.keyDown);
                 int m = n % 38;
                 boolean bok = bije && d < 5;
                 if (bok && m >= 4 && m < 12) we.holdKey(o -> o.keyLeft); else we.releaseKey(o -> o.keyLeft);
                 if (bok && m >= 23 && m < 31) we.holdKey(o -> o.keyRight); else we.releaseKey(o -> o.keyRight);
-                boolean skok = n == 9 || bije && n > 20 && n % 31 == 4 || n == UCIEKA + 30 || n == UCIEKA + 62;
+                boolean skok = n == 9 || bije && n > 20 && n % 31 == 4 || n == UCIEKA + 52;
                 if (skok) we.holdKey(o -> o.keyJump); else we.releaseKey(o -> o.keyJump);
                 // klika co drugi tik, z mala przerwa, gdy przeciwnik jest blisko
                 boolean klik = bije && n > 8 && d < 3.6 && n % 7 != 5 && n % 2 == 0;
@@ -347,9 +350,9 @@ public class Proba implements FabricClientGameTest {
                 if (b.hurtTime > hurtBota && n > ZJADL) trafien++;
                 hurtBota = b.hurtTime;
                 if (n > ZJADL && trafien >= 2) b.setHealth(1);
-                double sila = n < UCIEKA ? 0.125 : n < UCIEKA + 8 ? 0.03 : n < JE ? (g > 6 ? 0.215 : g > 4.8 ? 0.17 : 0.12) : n < JE + 16 ? 0.02 : n < ZJADL + 4 ? 0.07 : 0.12;
+                double sila = n < UCIEKA ? 0.125 : n < JE ? (g > 6 ? 0.23 : g > 4.6 ? 0.18 : g > 3.8 ? 0.13 : 0.08) : n < JE + 16 ? 0.02 : n < ZJADL + 4 ? 0.07 : 0.12;
                 botIdzie(b, p, n >= JE ? 2.6 : 2.3, sila, n);
-                if (b.onGround() && (n == 11 || n == 58 || n == UCIEKA + 40)) { var v = b.getDeltaMovement(); b.setDeltaMovement(v.x, 0.42, v.z); }
+                if (b.onGround() && (n == 11 || n == 58 || n == UCIEKA + 48)) { var v = b.getDeltaMovement(); b.setDeltaMovement(v.x, 0.42, v.z); }
                 boolean trafia = cios < CIOSY.length && n >= CIOSY[cios] && n < UCIEKA && g < 3.3 && b.hurtTime < 7;
                 if (trafia || g < 4 && n % 9 == 4 && n < UCIEKA || n > ZJADL && n % 9 == 4 || n > FREE && n < JE && n % 23 == 0) b.swing(InteractionHand.MAIN_HAND);
                 if (trafia) {
@@ -390,12 +393,14 @@ public class Proba implements FabricClientGameTest {
                 cy = (float) Math.toDegrees(Math.atan2(-dx, dz));
                 cp = 4;
                 k = 0.16f;
+                obrot = 0;
             } else if (b != null && !b.isDeadOrDying()) {
                 double[] on = gdzie(b);
                 double dx = on[0] - ja[0], dz = on[2] - ja[2], d = Math.max(0.6, Math.hypot(dx, dz));
                 cy = (float) Math.toDegrees(Math.atan2(-dx, dz)) + (float) (Math.sin(f * 0.23) * 1.6 + Math.sin(f * 0.61) * 0.7);
                 cp = (float) Math.toDegrees(Math.atan2(ja[1] + 1.62 - (on[1] + 1.25), d)) + (float) Math.sin(f * 0.31) * 1.1f;
-                k = 0.6f;
+                obrot = Math.min(1, obrot + 1 / 16f);
+                k = 0.18f + 0.42f * obrot;
             } else {
                 cy = yaw;
                 cp = -14;
