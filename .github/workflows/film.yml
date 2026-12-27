@@ -15,29 +15,34 @@ jobs:
           python3 film/glos.py
       - run: |
           cd wyniki && echo '{"git":{"deploymentEnabled":false}}' > vercel.json && git init -q -b wyniki && git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
-          git add -A && git commit -qm "Glos ${{ github.run_number }}" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" wyniki:proba-film3-glos
-  gra:
-    if: "!contains(github.event.head_commit.message, 'bez gry')"
-    runs-on: ubuntu-24.04
-    timeout-minutes: 25
+          git add -A && git commit -qm "Glos ${{ github.run_number }}" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" wyniki:proba-film5-glos
+  windows:
+    if: "!contains(github.event.head_commit.message, 'bez windowsa')"
+    runs-on: windows-latest
+    timeout-minutes: 30
     strategy:
       fail-fast: false
-      matrix: { scena: [b] }
-    env: { FILM: "${{ matrix.scena }}" }
+      matrix: { jezyk: [en, pl] }
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-java@v5
-        with: { java-version: '25', distribution: microsoft }
-      - run: sudo apt-get update -q && sudo apt-get install -yq xvfb libgl1-mesa-dri libglx-mesa0 libegl1 ffmpeg > /dev/null
-      - run: |
-          chmod +x gradlew; mkdir -p proba-mody wyniki; set -o pipefail
-          # gdy gra stanie, zapisuje, na czym
-          ( while sleep 90; do n=$(stat -c %s wyniki/film.log 2>/dev/null || echo 0); if [ "$n" = "${bylo:-x}" ] && p=$(pgrep -f 'fabric.client.gametest' | tail -1); then jstack "$p" > wyniki/stoi.txt 2>&1; kill -9 "$p"; fi; bylo=$n; done ) &
-          bash wersje/zbuduj.sh ./gradlew -Pproba runProba --stacktrace --no-configuration-cache 2>&1 | tee wyniki/film.log
-      - if: always()
+        with: { java-version: '21', distribution: temurin }
+      - if: matrix.jezyk == 'pl'
+        shell: powershell
+        continue-on-error: true
+        timeout-minutes: 14
         run: |
-          cd build/run/proba/screenshots && for s in $FILM; do
-            ls $s-*.png > /dev/null 2>&1 && ffmpeg -v error -y -framerate 30 -i $s-%04d.png -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -g 15 $GITHUB_WORKSPACE/wyniki/$s.mp4 || true
-          done; cd $GITHUB_WORKSPACE; cp -r build/run/proba/crash-reports wyniki/ 2>/dev/null || true
-          cd wyniki && ls -la && echo '{"git":{"deploymentEnabled":false}}' > vercel.json && git init -q -b wyniki && git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
-          git add -A && git commit -qm "Film ${{ github.run_number }}" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" wyniki:proba-film3-$FILM
+          Install-Language pl-PL -ErrorAction Continue | Out-String
+          Set-SystemPreferredUILanguage pl-PL; Set-WinUILanguageOverride -Language pl-PL; Set-WinUserLanguageList pl-PL,en-US -Force
+          New-ItemProperty 'HKCU:\Control Panel\Desktop' -Name PreferredUILanguages -PropertyType MultiString -Value 'pl-PL','en-US' -Force | Out-Null
+          Remove-ItemProperty 'HKCU:\Control Panel\Desktop\MuiCached' -Name MachinePreferredUILanguages -ErrorAction SilentlyContinue
+          New-Item 'HKCU:\Control Panel\Desktop\MuiCached' -Force | New-ItemProperty -Name MachinePreferredUILanguages -PropertyType MultiString -Value 'pl-PL' -Force | Out-Null
+      - shell: bash
+        run: |
+          pip install -q pillow pywin32 playwright uiautomation
+          mkdir -p wyniki; PYTHONIOENCODING=utf-8 python film/win.py ${{ matrix.jezyk }} 2>&1 | tee wyniki/${{ matrix.jezyk }}.log
+      - if: always()
+        shell: bash
+        run: |
+          cd wyniki && echo '{"git":{"deploymentEnabled":false}}' > vercel.json && git init -q -b wyniki && git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add -A && git commit -qm "Windows ${{ github.run_number }}" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" wyniki:proba-film5-${{ matrix.jezyk }}
