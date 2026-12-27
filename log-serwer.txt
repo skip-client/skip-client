@@ -1,0 +1,13 @@
+2026/12/27 12:31:37 Skip Launcher 2.5.0 C:\Users\runneradmin\AppData\Roaming\.minecraft
+2026/12/27 12:31:42 Minecraft 1.21.11: do pobrania 4676 plikow, 531 MB
+2026/12/27 12:31:52 instalator Minecrafta podpisal: Microsoft Corporation <nil>
+2026/12/27 12:34:16 wersja gry: 26.4.1 fabric: true
+2026/12/27 12:34:19 Minecraft 26.4.1: do pobrania 946 plikow, 165 MB
+2026/12/27 12:34:22 wersja gry: 1.21.8 fabric: true
+2026/12/27 12:34:27 Minecraft 1.21.8: do pobrania 63 plikow, 94 MB
+2026/12/27 12:34:31 wersja gry: 1.21.4 fabric: true
+2026/12/27 12:34:36 Minecraft 1.21.4: do pobrania 116 plikow, 35 MB
+2026/12/27 12:34:39 wersja gry: 1.20.1 fabric: true
+2026/12/27 12:34:43 Minecraft 1.20.1: do pobrania 3446 plikow, 603 MB
+2026/12/27 12:34:51 wersja gry: 1.8.9 fabric: true
+2026/12/27 12:34:52 Minecraft 1.8.9: do pobrania 224 plikow, 37 MB

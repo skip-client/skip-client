@@ -1,0 +1,12 @@
+
+ProcessName       MainWindowTitle
+-----------       ---------------
+MinecraftLauncher 
+MinecraftLauncher 
+MinecraftLauncher 
+MinecraftLauncher 
+MinecraftLauncher Minecraft Launcher
+MinecraftLauncher 
+MinecraftLauncher 
+
+

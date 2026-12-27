@@ -1,0 +1,1 @@
+okna: ['Skip Launcher'] wersja: 99.0.0

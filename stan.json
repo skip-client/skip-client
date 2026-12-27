@@ -1,0 +1,158 @@
+{
+  "etap": "pobrane",
+  "co": "",
+  "postep": 1,
+  "jest": 0,
+  "razem": 0,
+  "blad": "",
+  "szczegol": "",
+  "uwagi": null,
+  "skip": "2.10.0",
+  "nowa": "2.10.0",
+  "wersje": {
+    "Entity Culling": "1.12.3",
+    "Fabric API": "0.141.7+1.21.11",
+    "FerriteCore": "8.2.0-fabric",
+    "ImmediatelyFast": "1.14.4+1.21.11-fabric",
+    "Iris": "1.10.8+1.21.11-fabric",
+    "Lithium": "mc1.21.11-0.21.4-fabric",
+    "Mod Menu": "17.0.1",
+    "Simple Voice Chat": "fabric-1.21.11-2.6.22",
+    "Skip Client": "2.10.0",
+    "Sodium": "mc1.21.11-0.8.14-fabric",
+    "ViaFabricPlus": "4.4.15",
+    "placeholder-api": "2.8.2+1.21.10"
+  },
+  "gra": "1.21.11",
+  "zeSkipem": true,
+  "fabric": true,
+  "gotowa": true,
+  "launcher": "2.5.0",
+  "nowyLauncher": "",
+  "minecraft": false,
+  "ramCaly": 16,
+  "ust": {
+    "jezyk": "en",
+    "ram": 4,
+    "dodatki": {
+      "entityculling": true,
+      "ferrite-core": true,
+      "immediatelyfast": true,
+      "iris": true,
+      "lithium": true,
+      "modmenu": true,
+      "phosphor-legacy": true,
+      "simple-voice-chat": true,
+      "sodium": true,
+      "viafabricplus": true
+    },
+    "motyw": "zachod",
+    "zamykaj": false,
+    "nick": "",
+    "slim": false,
+    "grane": 0,
+    "wersja": "1.21.11",
+    "fabric": false,
+    "widziane": 0
+  },
+  "dodatki": [
+    {
+      "id": "sodium",
+      "nazwa": "Sodium",
+      "opis": [
+        "Najwięcej FPS. Zmienia sposób rysowania świata.",
+        "The biggest FPS boost. Changes how the world is drawn."
+      ],
+      "grupa": "fps"
+    },
+    {
+      "id": "lithium",
+      "nazwa": "Lithium",
+      "opis": [
+        "Lżejsza logika gry: moby, fizyka, chunki.",
+        "Lighter game logic: mobs, physics, chunks."
+      ],
+      "grupa": "fps"
+    },
+    {
+      "id": "ferrite-core",
+      "nazwa": "FerriteCore",
+      "opis": [
+        "Gra zajmuje mniej pamięci RAM.",
+        "The game uses less RAM."
+      ],
+      "grupa": "fps"
+    },
+    {
+      "id": "entityculling",
+      "nazwa": "Entity Culling",
+      "opis": [
+        "Nie rysuje mobów i skrzyń, których nie widać.",
+        "Skips mobs and chests you cannot see."
+      ],
+      "grupa": "fps"
+    },
+    {
+      "id": "immediatelyfast",
+      "nazwa": "ImmediatelyFast",
+      "opis": [
+        "Szybszy HUD, tekst i cząsteczki.",
+        "Faster HUD, text and particles."
+      ],
+      "grupa": "fps"
+    },
+    {
+      "id": "iris",
+      "nazwa": "Iris",
+      "opis": [
+        "Shadery. Włącza też Sodium.",
+        "Shaders. Turns Sodium on too."
+      ],
+      "grupa": "wyglad",
+      "wymaga": "sodium"
+    },
+    {
+      "id": "viafabricplus",
+      "nazwa": "ViaFabricPlus",
+      "opis": [
+        "Wejdziesz na serwery w innych wersjach.",
+        "Join servers on other versions."
+      ],
+      "grupa": "gra"
+    },
+    {
+      "id": "simple-voice-chat",
+      "nazwa": "Simple Voice Chat",
+      "opis": [
+        "Rozmowy głosowe na serwerach, które to mają.",
+        "Voice chat on servers that support it."
+      ],
+      "grupa": "gra"
+    },
+    {
+      "id": "modmenu",
+      "nazwa": "Mod Menu",
+      "opis": [
+        "Lista modów w menu gry.",
+        "A list of mods in the game menu."
+      ],
+      "grupa": "gra"
+    }
+  ],
+  "pobrania": {},
+  "skin": 0,
+  "naStale": false,
+  "zmiany": [
+    [
+      "Skip Client jest teraz także na Minecraft 1.21.8. W Skip Launcherze od wersji 2.5.0 wybierzesz ją z listy",
+      "Freelook: przytrzymaj lewy Alt i rozglądaj się bez obracania postaci. Na Hypixelu jest wyłączony, bo regulamin go tam zabrania"
+    ],
+    [
+      "Skip Client is now on Minecraft 1.21.8 too. Skip Launcher 2.5.0 and newer has it on the version list",
+      "Freelook: hold Left Alt to look around without turning your character. It is off on Hypixel, where the rules do not allow it"
+    ]
+  ],
+  "awaria": null,
+  "czas": 0,
+  "serwer": ""
+}
