@@ -11,5 +11,6 @@ with sync_playwright() as p:
             t=time.time(); r=g.goto(U,wait_until='load',timeout=30000); ms=int((time.time()-t)*1000); g.wait_for_timeout(3000)
             print('##',n,r.status,ms,'ms |',g.title(),'|',g.inner_text('h1')[:80].replace('\n',' '),'|',g.inner_text('#stan')[:200].replace('\n',' '))
             print('   guziki',g.evaluate("[...document.querySelectorAll('[data-plik]')].map(a=>a.dataset.plik+' '+a.href)")); print('   bledy',er,zl)
+            g.wait_for_timeout(3000); g.locator('#inne').scroll_into_view_if_needed(); print('   inne',g.inner_text('#inne p'),g.evaluate("[...document.querySelectorAll('#inneJary a')].map(a=>a.textContent+' '+a.href)")); g.locator('#inne').screenshot(path=f'inne-{n}.png')
             g.screenshot(path=f'{n}.png'); br.close()
         except Exception as e: print('##',n,'NIE DZIALA',str(e)[:400])
