@@ -50,13 +50,13 @@ public class Spotify {
     public boolean ready() { return state == State.OK && !title.isEmpty(); }
 
     public long positionMs() {
-        long p = posMs + (playing ? System.currentTimeMillis() - posAt : 0);
+        long p = posMs + (playing ? com.skipclient.client.util.Zegar.ms() - posAt : 0);
         return durationMs > 0 ? Math.min(p, durationMs) : p;
     }
 
     public void toggle() {
         posMs = positionMs();
-        posAt = System.currentTimeMillis();
+        posAt = com.skipclient.client.util.Zegar.ms();
         playing = !playing; // od razu na ekranie, potwierdzenie przyjdzie za chwile
         commands.add("toggle");
     }
@@ -67,7 +67,7 @@ public class Spotify {
     public void seek(double fraction) {
         if (durationMs <= 0) return;
         posMs = (long) (durationMs * Math.max(0, Math.min(1, fraction)));
-        posAt = System.currentTimeMillis();
+        posAt = com.skipclient.client.util.Zegar.ms();
         commands.add("seek:" + posMs);
     }
 
@@ -141,7 +141,7 @@ public class Spotify {
         }
         playing = p[1].equals("1");
         posMs = Long.parseLong(p[2]);
-        posAt = System.currentTimeMillis();
+        posAt = com.skipclient.client.util.Zegar.ms();
         durationMs = Long.parseLong(p[3]);
         title = t;
         artist = a;

@@ -25,7 +25,7 @@ public class ViewModelModule extends Module {
         ViewModelModule m = self;
         if (m == null || !m.isEnabled() || empty) return;
         float side = hand == InteractionHand.MAIN_HAND ? 1 : -1;
-        float t = (System.currentTimeMillis() % 100000L) / 1000f, s = m.scale.getf();
+        float t = (com.skipclient.client.util.Zegar.ms() % 100000L) / 1000f, s = m.scale.getf();
         // punkt, w ktorym gra trzyma przedmiot: wokol niego skalujemy i obracamy
         float px = 0.56f * side, py = -0.52f, pz = -0.72f;
         p.translate(px + m.x.getf() * side, py + m.y.getf(), pz + m.z.getf());

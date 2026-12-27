@@ -146,8 +146,8 @@ public class Sounds {
         Miss() {
             super("Miss Sound", "Cichy świst, gdy machniesz w powietrze", "Slash", 20, 1.3);
             HudWidgets.Clicks.LEFT.add(() -> {
-                if (isEnabled() && MC.player != null && Game.screen() == null && HudWidgets.aimsAtNothing() && System.currentTimeMillis() - click > 120) {
-                    click = System.currentTimeMillis();
+                if (isEnabled() && MC.player != null && Game.screen() == null && HudWidgets.aimsAtNothing() && com.skipclient.client.util.Zegar.ms() - click > 120) {
+                    click = com.skipclient.client.util.Zegar.ms();
                     play(1);
                 }
             });
@@ -176,7 +176,7 @@ public class Sounds {
             if (MC.player == null || MC.isPaused()) return;
             float hearts = MC.player.getHealth() / 2;
             if (hearts <= 0 || hearts > below.value) return;
-            long now = System.currentTimeMillis(), gap = 450 + Math.round(600 * hearts / below.value); // im mniej HP, tym szybciej
+            long now = com.skipclient.client.util.Zegar.ms(), gap = 450 + Math.round(600 * hearts / below.value); // im mniej HP, tym szybciej
             if (now - last < gap) return;
             last = now;
             play(1);

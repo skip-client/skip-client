@@ -58,7 +58,7 @@ public class MainMenuScreen extends SkipScreen {
         hits.clear();
         open = Draw.ease(open, 1, 5);
         int w = this.width, h = this.height;
-        float time = System.currentTimeMillis() % 100000000L / 1000f, bass = Media.isPlaying() ? Media.bass() : 0;
+        float time = com.skipclient.client.util.Zegar.ms() % 100000000L / 1000f, bass = Media.isPlaying() ? Media.bass() : 0;
 
         g.fill(0, 0, w, h, 0xFF07070D);
         var sky = SkyboxManager.panorama();

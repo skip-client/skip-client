@@ -204,7 +204,7 @@ public class ClickGuiScreen extends SkipScreen {
 
     /** Plywajace plamy swiatla w kolorach motywu. W rytm muzyki lekko pulsuja. */
     private void aura(GuiGraphics g, int ax, int ay, int aw, int ah, float power) {
-        float t = (System.currentTimeMillis() % 10000000L) / 1000f * MenuStyle.speed, bass = MenuStyle.beat ? bass() : 0;
+        float t = (com.skipclient.client.util.Zegar.ms() % 10000000L) / 1000f * MenuStyle.speed, bass = MenuStyle.beat ? bass() : 0;
         power *= MenuStyle.aura;
         if (power <= 0) return;
         for (int i = 0; i < 6; i++) {
@@ -305,7 +305,7 @@ public class ClickGuiScreen extends SkipScreen {
             scroll = scrollTarget = 0;
         });
         Draw.card(g, sx, y + 16, sw, 18, 7, search.isEmpty() ? 0x30FFFFFF : Draw.alpha(Theme.a(), 0.8f), 0xFF12121C);
-        boolean blink = System.currentTimeMillis() / 500 % 2 == 0;
+        boolean blink = com.skipclient.client.util.Zegar.ms() / 500 % 2 == 0;
         text(g, search.isEmpty() ? t("Type to search...") : Draw.fit(search, sw - 20) + (blink ? "_" : ""), sx + 8, y + 21, search.isEmpty() ? FAINT : TEXT);
 
         int top = y + 44, bottom = y + h - 12, gap = 8, cols = Math.max(1, Math.min(3, (cw + gap) / 128)), tw = (cw - gap * (cols - 1)) / cols, th = 46;
@@ -417,7 +417,7 @@ public class ClickGuiScreen extends SkipScreen {
                     if (m.category == Module.Category.SOUND) Sounds.play(c.value, 0.5f, 1); // od razu slychac, co wybierasz
                 });
             } else if (s instanceof Setting.Text t) {
-                boolean now = typing == t, blink = System.currentTimeMillis() / 500 % 2 == 0;
+                boolean now = typing == t, blink = com.skipclient.client.util.Zegar.ms() / 500 % 2 == 0;
                 text(g, t(s.name), cx + 10, ry + 11, TEXT);
                 int bw = Math.min(200, cw - 90), bx = cx + cw - bw - 8;
                 Draw.card(g, bx, ry + 6, bw, 18, 6, now ? 0xFF000000 | Theme.a() : 0xFF20202E, 0xFF20202E);
@@ -455,12 +455,12 @@ public class ClickGuiScreen extends SkipScreen {
 
     private void say(String s) {
         info = t(s);
-        infoUntil = System.currentTimeMillis() + 2500;
+        infoUntil = com.skipclient.client.util.Zegar.ms() + 2500;
         listed = 0;
     }
 
     private void configs(GuiGraphics g, int cx, int cw) {
-        long now = System.currentTimeMillis();
+        long now = com.skipclient.client.util.Zegar.ms();
         if (now - listed > 1000) {
             listed = now;
             configList = Config.list();
@@ -584,7 +584,7 @@ public class ClickGuiScreen extends SkipScreen {
 
     /** Pole tekstowe strony. Pisac mozna od razu, bez klikania. */
     private void input(GuiGraphics g, String hint, int ix, int iy, int iw) {
-        boolean blink = System.currentTimeMillis() / 500 % 2 == 0;
+        boolean blink = com.skipclient.client.util.Zegar.ms() / 500 % 2 == 0;
         Draw.card(g, ix, iy, iw, 20, 7, field.isEmpty() ? 0x30FFFFFF : Draw.alpha(Theme.a(), 0.8f), 0xFF12121C);
         String v = field;
         while (Fonts.width(v) > iw - 24) v = v.substring(1);

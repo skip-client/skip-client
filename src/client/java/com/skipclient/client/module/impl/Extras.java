@@ -46,7 +46,7 @@ public class Extras {
             super("Auto GG", Category.GAMEPLAY, "Pisze gg, gdy skończy się gra");
             listed = false;
             Hooks.serverChat(line -> {
-                long now = System.currentTimeMillis();
+                long now = com.skipclient.client.util.Zegar.ms();
                 if (!isEnabled() || send > 0 || now - last < 30_000) return;
                 String s = line.toLowerCase(Locale.ROOT);
                 for (String w : words.value.toLowerCase(Locale.ROOT).split(",")) if (w.trim().length() > 2 && s.contains(w.trim())) {
@@ -58,9 +58,9 @@ public class Extras {
 
         @Override
         public void onTick() {
-            if (send == 0 || System.currentTimeMillis() < send) return;
+            if (send == 0 || com.skipclient.client.util.Zegar.ms() < send) return;
             send = 0;
-            last = System.currentTimeMillis();
+            last = com.skipclient.client.util.Zegar.ms();
             String s = message.value.trim();
             if (MC.getConnection() != null && !s.isEmpty() && !s.startsWith("/")) MC.getConnection().sendChat(s);
         }
@@ -124,8 +124,8 @@ public class Extras {
         void run() {
             String s = text.value.trim();
             // przerwa, zeby serwer nie uznal tego za spam
-            if (s.isEmpty() || MC.getConnection() == null || System.currentTimeMillis() - last < 1500) return;
-            last = System.currentTimeMillis();
+            if (s.isEmpty() || MC.getConnection() == null || com.skipclient.client.util.Zegar.ms() - last < 1500) return;
+            last = com.skipclient.client.util.Zegar.ms();
             if (s.startsWith("/")) MC.getConnection().sendCommand(s.substring(1)); else MC.getConnection().sendChat(s);
         }
     }
@@ -247,7 +247,7 @@ public class Extras {
 
         @Override
         void check() {
-            long now = System.currentTimeMillis();
+            long now = com.skipclient.client.util.Zegar.ms();
             if (next == 0) next = now + every.geti() * 60000L;
             if (now < next) return;
             next = 0;

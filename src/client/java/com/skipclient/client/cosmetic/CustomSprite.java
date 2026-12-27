@@ -26,7 +26,7 @@ class CustomSprite {
     static boolean isFile(String name) { return name.toLowerCase(Locale.ROOT).endsWith(".png"); }
 
     static List<String> files(String kind) {
-        long now = System.currentTimeMillis();
+        long now = com.skipclient.client.util.Zegar.ms();
         if (now - CHECKED.getOrDefault("list " + kind, 0L) > 1500) {
             CHECKED.put("list " + kind, now);
             String[] f = dir(kind).list((d, n) -> isFile(n));
@@ -50,7 +50,7 @@ class CustomSprite {
 
     private static Entry entry(String kind, String name) {
         String key = kind + "/" + name;
-        long now = System.currentTimeMillis();
+        long now = com.skipclient.client.util.Zegar.ms();
         if (now - CHECKED.getOrDefault(key, 0L) > 1500) {
             CHECKED.put(key, now);
             Tex.IO.execute(() -> load(kind, name, key));

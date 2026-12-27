@@ -21,7 +21,7 @@ public class ZoomModule extends Module {
 
     /** Liczone co klatke, dlatego przyblizenie jest plynne. */
     public static float factor() {
-        long now = System.nanoTime();
+        long now = com.skipclient.client.util.Zegar.ns();
         float dt = Math.min(0.1f, (now - last) / 1e9f);
         last = now;
         float target = self != null && self.isEnabled() && held ? self.power.getf() : 1;

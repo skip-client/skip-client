@@ -36,7 +36,7 @@ public final class Accounts {
         }
 
         /** Microsoft: czy da sie wejsc od razu, bez przegladarki. */
-        public boolean ready() { return kind != Kind.MICROSOFT || token != null && System.currentTimeMillis() < until; }
+        public boolean ready() { return kind != Kind.MICROSOFT || token != null && com.skipclient.client.util.Zegar.ms() < until; }
 
         public PlayerSkin skin() {
             if (!asked) {

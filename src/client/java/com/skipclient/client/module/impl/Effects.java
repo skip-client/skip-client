@@ -48,7 +48,7 @@ public class Effects {
             case "White" -> 0xFFFFFF;
             case "Red" -> 0xFF2B45;
             case "Black" -> 0;
-            case "Rainbow" -> Theme.hsv(System.currentTimeMillis() % 5000L / 5000f, 0.65f, 1);
+            case "Rainbow" -> Theme.hsv(com.skipclient.client.util.Zegar.ms() % 5000L / 5000f, 0.65f, 1);
             default -> Theme.a();
         };
     }
@@ -77,7 +77,7 @@ public class Effects {
         }
 
         void play() {
-            start = System.currentTimeMillis();
+            start = com.skipclient.client.util.Zegar.ms();
             if (MC.player != null) for (int i = 0; i < amount.geti(); i++) {
                 spawn(particle.get(), MC.player.getX(), MC.player.getY() + 1, MC.player.getZ(), RND.nextGaussian() * 0.35, RND.nextDouble() * 0.6, RND.nextGaussian() * 0.35);
             }
@@ -87,7 +87,7 @@ public class Effects {
         @Override public void onRender(GuiGraphics g) { draw(g); }
 
         void draw(GuiGraphics g) {
-            float t = (System.currentTimeMillis() - start) / 1000f / time.getf();
+            float t = (com.skipclient.client.util.Zegar.ms() - start) / 1000f / time.getf();
             if (t >= 1 || style.get().equals("None")) return;
             float out = Math.min(1, (1 - t) * 3), in = Math.min(1, t * 6), pop = 1 - (1 - in) * (1 - in), s = 70 * size.getf(), angle = 0, x = 0, y = 0, a = out;
             switch (style.get()) {
@@ -189,7 +189,7 @@ public class Effects {
 
         @Override
         public void onRenderUnder(GuiGraphics g) {
-            float p = 1 - (System.currentTimeMillis() - Combat.lastHurt) / time.getf();
+            float p = 1 - (com.skipclient.client.util.Zegar.ms() - Combat.lastHurt) / time.getf();
             if (p <= 0) return;
             int c = color(color), w = g.guiWidth(), h = g.guiHeight(), e = h / 3;
             g.fillGradient(0, 0, w, e, Draw.alpha(c, p * power.getf()), Draw.alpha(c, 0));
@@ -215,7 +215,7 @@ public class Effects {
             v = Draw.ease(v, s > from.value ? (float) Math.min(1, 0.4 + (s - from.value) / 20) : 0, 8);
             if (v < 0.03f) return;
             int w = g.guiWidth(), h = g.guiHeight();
-            Random r = new Random(System.currentTimeMillis() / 45); // nowy uklad co 45 ms, niezaleznie od FPS
+            Random r = new Random(com.skipclient.client.util.Zegar.ms() / 45); // nowy uklad co 45 ms, niezaleznie od FPS
             for (int i = 0; i < 34; i++) {
                 float a = (float) (r.nextDouble() * Math.PI * 2), len = (0.12f + r.nextFloat() * 0.2f) * w * v, far = 0.62f + r.nextFloat() * 0.1f;
                 g.pose().pushMatrix();
@@ -255,7 +255,7 @@ public class Effects {
         @Override
         public void onRenderUnder(GuiGraphics g) {
             int w = g.guiWidth(), h = g.guiHeight(), t = size.geti(), step = 8, round = 2 * (w + h);
-            float move = System.currentTimeMillis() % 1000000L / 1000f * speed.getf() * 0.2f;
+            float move = com.skipclient.client.util.Zegar.ms() % 1000000L / 1000f * speed.getf() * 0.2f;
             for (int i = 0; i < w; i += step) {
                 g.fill(i, 0, Math.min(w, i + step), t, wave(i / (float) round - move));
                 g.fill(i, h - t, Math.min(w, i + step), h, wave((w + h + w - i) / (float) round - move));
@@ -403,7 +403,7 @@ public class Effects {
         }
 
         private Hooks.Paint paint(double[] to) {
-            long t = System.nanoTime();
+            long t = com.skipclient.client.util.Zegar.ns();
             float dt = (t - last) / 1e9f, k = !smooth.value || now == null || dt > 0.3f || Math.abs(now[0] - to[0]) + Math.abs(now[1] - to[1]) + Math.abs(now[2] - to[2]) > 6 ? 1 : 1 - (float) Math.exp(-18 * dt);
             last = t;
             if (now == null) now = to.clone();

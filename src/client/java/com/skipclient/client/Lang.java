@@ -25,7 +25,7 @@ public class Lang {
     /** "auto" bierze jezyk ustawiony w Minecrafcie. */
     public static String code() {
         if (index > 0) return CODES[index];
-        long now = System.currentTimeMillis();
+        long now = com.skipclient.client.util.Zegar.ms();
         if (now - checked > 1000) {
             checked = now;
             try {

@@ -44,7 +44,7 @@ public class MusicHud {
             Fonts.draw(g, Draw.fit(s, w), x, y, color, true);
             return;
         }
-        int loop = full + 24, off = (int) (System.currentTimeMillis() / 40 % (loop + 50)) - 50; // na starcie 2 s przerwy
+        int loop = full + 24, off = (int) (com.skipclient.client.util.Zegar.ms() / 40 % (loop + 50)) - 50; // na starcie 2 s przerwy
         off = Math.max(0, off);
         g.enableScissor(x, y - 1, x + w, y + 10);
         Fonts.draw(g, s, x - off, y, color, true);
@@ -119,7 +119,7 @@ public class MusicHud {
 
         @Override
         protected void draw(GuiGraphics g) {
-            long now = System.nanoTime();
+            long now = com.skipclient.client.util.Zegar.ns();
             float dt = last == 0 ? 0 : Math.min(0.1f, (now - last) / 1e9f);
             last = now;
             if (Media.isPlaying()) spin += dt;
@@ -161,9 +161,9 @@ public class MusicHud {
                     // rozwija sie na kilka sekund po zmianie utworu
                     if (!shown.equals(title())) {
                         shown = title();
-                        shownAt = System.currentTimeMillis();
+                        shownAt = com.skipclient.client.util.Zegar.ms();
                     }
-                    grow = Draw.ease(grow, System.currentTimeMillis() - shownAt < 5000 || editing() ? 1 : 0, 9);
+                    grow = Draw.ease(grow, com.skipclient.client.util.Zegar.ms() - shownAt < 5000 || editing() ? 1 : 0, 9);
                     Draw.round(g, -2, -1, w + 4, 18, 9, 0xF0050508);
                     cover(g, 2, 2, 12, a);
                     equalizer(g, w - 20, 3, 16, 10, a, b, 1);

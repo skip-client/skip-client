@@ -15,7 +15,7 @@ public class Notifier {
 
     public static void push(String text, boolean on) {
         if (!active) return;
-        ENTRIES.add(new Entry(Lang.t(text), on, System.currentTimeMillis()));
+        ENTRIES.add(new Entry(Lang.t(text), on, com.skipclient.client.util.Zegar.ms()));
         while (ENTRIES.size() > 5) ENTRIES.remove(0);
     }
 }

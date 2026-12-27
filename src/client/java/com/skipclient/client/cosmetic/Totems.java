@@ -70,7 +70,7 @@ public class Totems extends Module {
         if (!stack.is(Items.TOTEM_OF_UNDYING)) return false;
         SpriteModel m = model();
         if (m == null) return false;
-        float side = left ? -1 : 1, t = System.currentTimeMillis() % 3600000L / 1000f, s = (firstPerson ? 0.68f : 0.55f) * size.getf();
+        float side = left ? -1 : 1, t = com.skipclient.client.util.Zegar.ms() % 3600000L / 1000f, s = (firstPerson ? 0.68f : 0.55f) * size.getf();
         pose.pushPose();
         // te same ustawienia, ktorych gra uzywa dla zwyklych przedmiotow
         if (firstPerson) {

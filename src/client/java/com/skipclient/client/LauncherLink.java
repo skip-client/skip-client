@@ -23,7 +23,7 @@ public class LauncherLink {
     private static Path file(String name) { return FabricLoader.getInstance().getGameDir().resolve("skip-client").resolve(name); }
 
     static void start() {
-        last = saved = System.nanoTime();
+        last = saved = com.skipclient.client.util.Zegar.ns();
         try {
             for (String l : Files.readAllLines(file("czas.txt"))) if (l.startsWith("sekundy=")) seconds = Long.parseLong(l.substring(8).trim());
         } catch (IOException | NumberFormatException ignored) {
@@ -31,7 +31,7 @@ public class LauncherLink {
     }
 
     static void tick() {
-        long now = System.nanoTime();
+        long now = com.skipclient.client.util.Zegar.ns();
         double d = (now - last) / 1e9;
         last = now;
         if (d < 60) seconds += d; // dluzsza przerwa to uspiony komputer
@@ -43,7 +43,7 @@ public class LauncherLink {
     }
 
     static void save() {
-        saved = System.nanoTime();
+        saved = com.skipclient.client.util.Zegar.ns();
         try {
             Files.createDirectories(file("czas.txt").getParent());
             Files.write(file("czas.txt"), List.of("sekundy=" + (long) seconds, "serwer=" + Config.lastServer()));
@@ -60,7 +60,7 @@ public class LauncherLink {
             List<String> l = Files.readAllLines(f);
             Files.delete(f);
             String address = l.get(0).trim();
-            if (Math.abs(System.currentTimeMillis() - Long.parseLong(l.get(1).trim())) > FRESH) return false;
+            if (Math.abs(com.skipclient.client.util.Zegar.ms() - Long.parseLong(l.get(1).trim())) > FRESH) return false;
             if (address.isEmpty() || address.length() > 210 || address.chars().anyMatch(c -> c <= ' ')) return false;
             Game.connect(Game.screen(), address);
             return true;

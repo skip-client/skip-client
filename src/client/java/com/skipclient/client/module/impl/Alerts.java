@@ -14,11 +14,11 @@ public class Alerts {
     public static void show(String s, int rgb) {
         text = Lang.t(s);
         color = rgb;
-        born = System.currentTimeMillis();
+        born = com.skipclient.client.util.Zegar.ms();
     }
 
     public static void render(GuiGraphics g) {
-        long age = System.currentTimeMillis() - born;
+        long age = com.skipclient.client.util.Zegar.ms() - born;
         if (age > 2000 || text.isEmpty()) return;
         float in = Math.min(1, age / 200f), a = Math.min(in, (2000 - age) / 400f), s = 1.6f + 0.5f * (1 - in);
         g.pose().pushMatrix();

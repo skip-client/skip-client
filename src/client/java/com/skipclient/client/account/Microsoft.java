@@ -127,7 +127,7 @@ public final class Microsoft {
             if (a.code() != 200) throw new IOException("Minecraft " + a.code());
             Map<String, Object> m = object(a.body());
             String play = Json.str(m, "access_token");
-            long until = System.currentTimeMillis() + (long) ((m.get("expires_in") instanceof Double d ? d : 3600) * 1000) - 60_000;
+            long until = com.skipclient.client.util.Zegar.ms() + (long) ((m.get("expires_in") instanceof Double d ? d : 3600) * 1000) - 60_000;
 
             a = Net.get(mc + "/minecraft/profile", play);
             if (a.code() == 404) throw new Told("This account does not own Minecraft Java");
@@ -161,9 +161,9 @@ public final class Microsoft {
 
     /** Czeka, az przegladarka wroci na http://localhost z kodem. Obce wejscia (zly state) sa pomijane. */
     private static String code(ServerSocket server, String state) throws IOException {
-        long end = System.currentTimeMillis() + 300_000;
+        long end = com.skipclient.client.util.Zegar.ms() + 300_000;
         while (true) {
-            server.setSoTimeout((int) Math.max(1, end - System.currentTimeMillis()));
+            server.setSoTimeout((int) Math.max(1, end - com.skipclient.client.util.Zegar.ms()));
             try (Socket c = server.accept()) {
                 c.setSoTimeout(4000);
                 BufferedReader r = new BufferedReader(new InputStreamReader(c.getInputStream(), StandardCharsets.US_ASCII));
@@ -186,7 +186,7 @@ public final class Microsoft {
                 if (q.containsKey("code")) return q.get("code");
                 throw new Told("access_denied".equals(q.get("error")) ? "Sign-in cancelled" : "Sign-in failed, try again");
             } catch (SocketTimeoutException e) {
-                if (System.currentTimeMillis() >= end) throw new Told("No answer from the browser, try again");
+                if (com.skipclient.client.util.Zegar.ms() >= end) throw new Told("No answer from the browser, try again");
             }
         }
     }

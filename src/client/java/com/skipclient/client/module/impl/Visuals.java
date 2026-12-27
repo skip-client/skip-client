@@ -116,7 +116,7 @@ public class Visuals {
                 default -> { a = Theme.a(); b = Theme.b(); }
             }
             int w = g.guiWidth(), h = g.guiHeight();
-            float p = power.getf(), t = (System.currentTimeMillis() % 1000000L) / 1000f;
+            float p = power.getf(), t = (com.skipclient.client.util.Zegar.ms() % 1000000L) / 1000f;
             g.fillGradient(0, 0, w, h, Draw.alpha(a, p * 0.25f), Draw.alpha(b, p * 0.25f));
             int r = (int) (w * 0.55);
             float s = (float) Math.sin(t * 0.4) * 0.05f;
@@ -170,7 +170,7 @@ public class Visuals {
 
         @Override
         public void onRender(GuiGraphics g) {
-            float p = 1 - (System.currentTimeMillis() - HudWidgets.lastHit) / time.getf();
+            float p = 1 - (com.skipclient.client.util.Zegar.ms() - HudWidgets.lastHit) / time.getf();
             if (p <= 0 || Game.screen() != null || Game.hudHidden()) return;
             int c = Draw.alpha(switch (color.get()) { case "Theme" -> Theme.b(); case "Red" -> 0xFF3D4D; default -> 0xFFFFFF; }, p);
             int cx = g.guiWidth() / 2, cy = g.guiHeight() / 2, from = 3 + Math.round((1 - p) * 3);
@@ -198,7 +198,7 @@ public class Visuals {
             if (MC.player == null || Game.screen() != null) return;
             float hearts = MC.player.getHealth() / 2;
             if (hearts <= 0 || hearts > below.value) return;
-            float pulse = 0.7f + 0.3f * (float) Math.sin(System.currentTimeMillis() % 100000L / 180.0);
+            float pulse = 0.7f + 0.3f * (float) Math.sin(com.skipclient.client.util.Zegar.ms() % 100000L / 180.0);
             float a = power.getf() * pulse * (0.4f + 0.6f * (1 - hearts / below.getf()));
             int w = g.guiWidth(), h = g.guiHeight(), r = h / 2;
             for (int x : new int[]{0, w}) for (int y : new int[]{0, h / 2, h}) Draw.glow(g, x, y, r, 0xFF1530, a);
@@ -303,10 +303,10 @@ public class Visuals {
                 case "Green" -> 0x3DFF7A;
                 case "Red" -> 0xFF3D4D;
                 case "Yellow" -> 0xFFE03D;
-                case "Rainbow" -> Theme.hsv(System.currentTimeMillis() % 4000L / 4000f, 0.7f, 1);
+                case "Rainbow" -> Theme.hsv(com.skipclient.client.util.Zegar.ms() % 4000L / 4000f, 0.7f, 1);
                 default -> Theme.a();
             };
-            if (flash.value && System.currentTimeMillis() - HudWidgets.lastHit < 150) c = 0xFF2B3D;
+            if (flash.value && com.skipclient.client.util.Zegar.ms() - HudWidgets.lastHit < 150) c = 0xFF2B3D;
             c = Draw.alpha(c, opacity.getf() / 100);
             double dx = MC.player.getX() - MC.player.xo, dz = MC.player.getZ() - MC.player.zo;
             spread = Draw.ease(spread, dynamic.value ? (float) Math.min(6, Math.sqrt(dx * dx + dz * dz) * 18) : 0, 12);

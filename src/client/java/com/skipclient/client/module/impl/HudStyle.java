@@ -44,7 +44,7 @@ public class HudStyle extends Module {
             Fonts.draw(g, s, x, y, 0xFF000000 | (mode.equals("White") ? 0xFFFFFF : Theme.a()), sh);
             return;
         }
-        float t = (System.currentTimeMillis() % 100000L) / 1000f;
+        float t = (com.skipclient.client.util.Zegar.ms() % 100000L) / 1000f;
         Fonts.letters(g, s, x, y, i -> mode.equals("Rainbow") ? Theme.hsv(t * 0.15f - i * 0.03f, 0.55f, 1) : Theme.mix((float) (0.5 + 0.5 * Math.sin(t * 2 - i * 0.35))), 1, sh);
     }
 }

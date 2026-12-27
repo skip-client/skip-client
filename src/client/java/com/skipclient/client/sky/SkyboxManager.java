@@ -131,7 +131,7 @@ public class SkyboxManager {
     public static void render() {
         Sky s = current();
         if (s == null) return;
-        long now = System.nanoTime();
+        long now = com.skipclient.client.util.Zegar.ns();
         if (last != 0) angle = (angle + (now - last) / 1e9f * speed) % 360f;
         last = now;
         SkyDraw.draw(s.full, s.cube, angle, brightness);

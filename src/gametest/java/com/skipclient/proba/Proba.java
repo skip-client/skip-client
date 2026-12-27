@@ -2,365 +2,448 @@ package com.skipclient.proba;
 
 import com.skipclient.client.Config;
 import com.skipclient.client.Lang;
-import com.skipclient.client.LauncherLink;
 import com.skipclient.client.SkipClientClient;
-import com.skipclient.client.Via;
-import com.skipclient.client.account.Accounts;
-import com.skipclient.client.account.Microsoft;
-import com.skipclient.client.gui.ClickGuiScreen;
-import com.skipclient.client.gui.MainMenuScreen;
 import com.skipclient.client.mc.Game;
 import com.skipclient.client.mc.Keys;
+import com.skipclient.client.mc.Opts;
 import com.skipclient.client.module.HudWidget;
 import com.skipclient.client.module.Module;
 import com.skipclient.client.module.Setting;
 import com.skipclient.client.module.impl.FreelookModule;
 import com.skipclient.client.sky.SkyboxManager;
+import com.skipclient.client.util.Zegar;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
+import net.fabricmc.fabric.api.client.gametest.v1.TestInput;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
-import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.client.CameraType;
-import net.minecraft.client.gui.screens.TitleScreen;
-import net.minecraft.core.UUIDUtil;
+import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.decoration.Mannequin;
 
-import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Przechodzi po calym modzie w prawdziwej grze i robi zrzuty. Bledy ida do logu z napisem [proba]. */
+/** Kreci film 3: walka 1v1 z botem na wlasnej arenie. 30 klatek na sekunde, pionowo, prawdziwa gra. */
 public class Proba implements FabricClientGameTest {
-    private interface Krok { void run() throws Exception; }
+    private interface Klatka { void run(int f) throws Exception; }
 
     private ClientGameTestContext c;
-    private int nr = 0, bledy = 0;
-
-    private static void pisz(String s) { System.out.println("[proba] " + s); }
-
-    private void faza(String nazwa, Krok k) {
-        pisz("== " + nazwa);
-        try {
-            k.run();
-        } catch (Throwable e) {
-            bledy++;
-            pisz("BLAD w: " + nazwa + ": " + e);
-            e.printStackTrace();
-        }
-    }
-
-    private void foto(String nazwa) {
-        c.waitTicks(2);
-        c.takeScreenshot(String.format("%02d-%s", nr++, nazwa));
-    }
+    private TestSingleplayerContext swiat;
+    private TestInput we;
+    private double tiki = 0;
+    /** Przed tikiem i po nim, z watku testu. */
+    private Klatka przed, po;
 
     private static Module mod(String n) {
         for (Module m : SkipClientClient.MODULES.getModules()) if (m.name.equals(n)) return m;
         throw new IllegalArgumentException("nie ma modulu " + n);
     }
 
-    private void ustaw(boolean on, String... n) {
-        c.runOnClient(mc -> { for (String s : n) mod(s).setEnabled(on); });
+    private static void set(String m, String s, String v) {
+        for (Setting x : mod(m).getSettings()) if (x.name.equals(s)) { x.load(v); mod(m).onSettingChanged(); return; }
+        throw new IllegalArgumentException(m + "." + s);
     }
 
-    private static void strona(int p) throws Exception {
-        Field f = ClickGuiScreen.class.getDeclaredField("page");
-        f.setAccessible(true);
-        f.setInt(null, p);
+    private static final String[] KOSMETYKI = {"Wings", "Halo", "Magic Circle", "Crystals", "Cape", "Hat", "Glasses", "Headphones", "Tail", "Balloon", "Energy Rings", "Scarf", "Backpack", "Boots", "Weapon Skins", "Back Weapon", "Orbiting Blades", "Pet", "Trail"};
+
+    /** "Wings=Dragon;Hat=Horns;Halo" */
+    private static void stroj(String s) {
+        for (String k : KOSMETYKI) mod(k).setEnabled(false);
+        for (String x : s.split(";")) {
+            String[] p = x.split("=");
+            if (p.length > 1) for (Setting o : mod(p[0]).getSettings()) if (o instanceof Setting.Mode || o instanceof Setting.Choice) { o.load(p[1]); break; }
+            mod(p[0]).setEnabled(true);
+        }
     }
 
-    private static void zakladka(int t) throws Exception {
-        Field f = ClickGuiScreen.class.getDeclaredField("tab");
-        f.setAccessible(true);
-        f.setInt(null, t);
-    }
-
-    private void menu(int p) throws Exception {
-        strona(p);
-        c.runOnClient(mc -> Game.open(new ClickGuiScreen()));
-        c.waitTicks(14);
+    private void scena(String nazwa, int klatek, Klatka co) throws Exception {
+        long t0 = System.currentTimeMillis();
+        for (int f = 0; f < klatek; f++) {
+            double t = f * 20 / 30.0;
+            if (f == 0) tiki = -1;
+            while (tiki < Math.floor(t)) {
+                tiki++;
+                int n = (int) tiki;
+                if (przed != null) przed.run(n);
+                c.waitTick();
+                if (po != null) po.run(n);
+            }
+            int k = f;
+            Zegar.film += 33_333_333L;
+            float reszta = (float) (t - Math.floor(t));
+            c.runOnClient(mc -> { dt = reszta; co.run(k); });
+            c.takeScreenshot(TestScreenshotOptions.of(String.format("%s-%04d", nazwa, f)).disableCounterPrefix().withTickDelta(reszta));
+            if (f % 30 == 0) System.out.println("[proba] " + nazwa + " " + f + " po " + (System.currentTimeMillis() - t0) / 1000 + " s");
+        }
+        System.out.println("[proba] scena " + nazwa + ": " + klatek + " klatek w " + (System.currentTimeMillis() - t0) / 1000 + " s");
+        przed = po = null;
     }
 
     @Override
     public void runTest(ClientGameTestContext ctx) {
         c = ctx;
-        c.getInput().resizeWindow(1280, 720);
-        c.waitTicks(40);
-        faza("ekran startowy", () -> {
-            String s = c.computeOnClient(mc -> String.valueOf(Game.screen()));
-            pisz("ekran: " + s);
-            if (!s.contains("MainMenuScreen")) throw new AssertionError("zamiast wlasnego menu jest " + s);
-            foto("start");
-            menu(13);
-            foto("ustawienia-z-menu");
-            if (FabricLoader.getInstance().isModLoaded("viafabricplus")) {
-                pisz("via: " + c.computeOnClient(mc -> Via.installed() + " " + Via.version()));
-                c.runOnClient(mc -> Via.open(new MainMenuScreen()));
-                c.waitTicks(10);
-                pisz("ekran via: " + c.computeOnClient(mc -> String.valueOf(Game.screen())));
-                foto("inne-wersje");
-            }
-        });
-        faza("konta", () -> {
-            var ja = c.computeOnClient(mc -> mc.getUser());
-            pisz("konto z gry: " + ja.getName());
-            c.runOnClient(mc -> { if (!Accounts.addOffline("Proba_123")) throw new AssertionError(Accounts.note); });
-            c.waitTicks(3);
-            String nick = c.computeOnClient(mc -> mc.getUser().getName() + " " + mc.getUser().getProfileId() + " " + mc.getGameProfile().name());
-            pisz("po zmianie: " + nick);
-            if (!nick.equals("Proba_123 " + UUIDUtil.createOfflinePlayerUUID("Proba_123") + " Proba_123")) throw new AssertionError(nick);
-            menu(12);
-            foto("konta");
-            try (TestSingleplayerContext s = c.worldBuilder().create()) {
-                s.getClientWorld().waitForChunksRender();
-                String w = c.computeOnClient(mc -> mc.player.getGameProfile().name() + " " + mc.player.getUUID());
-                pisz("w swiecie: " + w);
-                if (!w.startsWith("Proba_123 ")) throw new AssertionError("w swiecie gra " + w);
-                c.runOnClient(mc -> Accounts.use(Accounts.all().get(0)));
-                if (c.computeOnClient(mc -> mc.getUser() == ja)) throw new AssertionError("przelaczylo konto w swiecie");
-                ustaw(false, "Main Menu");
-            }
-            c.runOnClient(mc -> Accounts.use(Accounts.all().get(0)));
-            if (!c.computeOnClient(mc -> mc.getUser() == ja)) throw new AssertionError("nie wrocilo konto z launchera");
-            c.runOnClient(mc -> Microsoft.login());
-            pisz("Microsoft: " + Accounts.note);
-            menu(12);
-            foto("konta-microsoft");
-        });
-        ustaw(false, "Main Menu");
-        c.setScreen(TitleScreen::new);
-        c.waitTicks(5);
-
-        List<Module> wszystkie = SkipClientClient.MODULES.getModules();
-        try (TestSingleplayerContext swiat = c.worldBuilder().create()) {
-            swiat.getClientWorld().waitForChunksRender();
-            swiat.getServer().runCommand("gamemode creative @a");
-            swiat.getServer().runCommand("time set noon");
-            c.waitTicks(20);
-            faza("hud", () -> foto("hud"));
-            faza("prawy shift", () -> {
-                c.getInput().pressKey(Keys.RIGHT_SHIFT);
-                c.waitTicks(4);
-                String s = c.computeOnClient(mc -> String.valueOf(Game.screen()));
-                if (!s.contains("ClickGuiScreen")) throw new AssertionError("prawy shift otworzyl " + s);
-            });
-            for (int p = 0; p < 14; p++) {
-                int q = p;
-                faza("strona menu " + p, () -> { menu(q); foto("menu-" + q); });
-            }
-            faza("zakladki muzyki", () -> {
-                for (int t = 1; t < 4; t++) { zakladka(t); menu(7); foto("muzyka-" + t); }
-                zakladka(0);
-            });
-            faza("edycja hudu", () -> {
-                c.runOnClient(mc -> Game.open(null));
-                c.waitTicks(3);
-                c.getInput().pressKey(Keys.RIGHT_CONTROL);
-                c.waitTicks(10);
-                String s = c.computeOnClient(mc -> String.valueOf(Game.screen()));
-                if (!s.contains("HudEditScreen")) throw new AssertionError("prawy ctrl otworzyl " + s);
-                foto("edycja");
-            });
-            c.runOnClient(mc -> Game.open(null));
-
-            faza("kazdy modul po kolei", () -> {
-                for (Module m : wszystkie) {
-                    boolean byl = m.isEnabled();
-                    pisz("modul " + m.name);
-                    c.runOnClient(mc -> m.setEnabled(true));
-                    c.waitTicks(3);
-                    if (!m.isEnabled() && !m.silent) pisz("sam sie wylaczyl: " + m.name);
-                    for (Setting s : m.getSettings()) if (s instanceof Setting.Mode w) {
-                        String przed = w.get();
-                        for (String o : w.options) {
-                            c.runOnClient(mc -> { w.load(o); m.onSettingChanged(); });
-                            c.waitTick();
-                        }
-                        c.runOnClient(mc -> { w.load(przed); m.onSettingChanged(); });
-                    }
-                    c.runOnClient(mc -> m.setEnabled(byl));
-                }
-            });
-
-            faza("kosmetyki", () -> {
-                swiat.getServer().runCommand("item replace entity @a weapon.mainhand with diamond_sword");
-                swiat.getServer().runCommand("tp @a 0 -60 0 0 5");
-                ustaw(true, "Wings", "Cape", "Hat", "Halo", "Glasses", "Weapon Skins", "Tail", "Scarf", "Boots", "Magic Circle", "Crystals", "Own Nametag");
-                c.runOnClient(mc -> mc.options.setCameraType(CameraType.THIRD_PERSON_BACK));
-                c.waitTicks(10);
-                foto("plecy");
-                c.runOnClient(mc -> mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT));
-                c.waitTicks(5);
-                foto("przod");
-                ustaw(true, "Backpack", "Balloon", "Energy Rings", "Headphones");
-                ustaw(false, "Wings", "Cape", "Magic Circle", "Crystals", "Halo");
-                c.waitTicks(5);
-                foto("reszta");
-                c.runOnClient(mc -> mc.options.setCameraType(CameraType.FIRST_PERSON));
-                c.waitTicks(5);
-                foto("bron-w-rece");
-            });
-
-            faza("niebo", () -> {
-                ustaw(true, "Custom Skybox");
-                swiat.getServer().runCommand("tp @a 0 -60 0 0 -20");
-                for (String s : new String[]{"Galaxy", "Aurora", "Sunset"}) {
-                    c.runOnClient(mc -> SkyboxManager.selected = s);
-                    c.waitTicks(30);
-                    foto("niebo-" + s);
-                }
-            });
-
-            faza("motion blur", () -> {
-                ustaw(true, "Motion Blur");
-                for (int i = 0; i < 25; i++) {
-                    c.runOnClient(mc -> mc.player.setYRot(mc.player.getYRot() + 18));
-                    c.waitTick();
-                }
-                c.runOnClient(mc -> mc.player.setYRot(mc.player.getYRot() + 18)); // obrot takze w klatce ze zrzutu
-                c.takeScreenshot(String.format("%02d-motion-blur", nr++));
-                pisz("efekt motion blur: " + c.computeOnClient(mc -> com.skipclient.client.mc.BlurFx.on() + ", FPS " + Game.fps()));
-                ustaw(false, "Motion Blur");
-            });
-
-            faza("walka", () -> {
-                ustaw(true, "Combo", "Hit Particles", "Attack Sounds", "Hurt Flash", "Totem Pop", "Totem Skin", "Low Health", "Hit Stats");
-                swiat.getServer().runCommand("tp @a 0 -60 0 0 10");
-                swiat.getServer().runCommand("summon zombie 0 -60 2 {NoAI:1b}");
-                c.waitTicks(10);
-                for (int i = 0; i < 3; i++) { c.getInput().pressKey(o -> o.keyAttack); c.waitTicks(4); }
-                foto("bicie");
-                swiat.getServer().runCommand("kill @e[type=zombie]");
-                swiat.getServer().runCommand("item replace entity @a weapon.offhand with totem_of_undying");
-                swiat.getServer().runCommand("gamemode survival @a");
-                c.waitTicks(5);
-                foto("totem-w-rece");
-                swiat.getServer().runCommand("damage @p 100");
-                c.waitTicks(8);
-                foto("totem-pop");
-                swiat.getServer().runCommand("gamemode creative @a");
-            });
-
-            faza("zoom", () -> {
-                c.getInput().holdKeyFor(Keys.C, 10);
-                c.waitTicks(5);
-            });
-
-            faza("freelook", () -> {
-                ustaw(true, "Wings", "Weapon Skins", "Own Nametag");
-                Module m = SkipClientClient.MODULES.get(FreelookModule.class);
-                c.runOnClient(mc -> { m.getSettings().get(0).load("true"); mc.player.setYRot(0); mc.player.setXRot(0); });
-                c.getInput().pressKey(Keys.LEFT_ALT);
-                c.waitTicks(3);
-                c.runOnClient(mc -> mc.player.turn(1000f, 100f));
-                c.waitTicks(4);
-                String s = c.computeOnClient(mc -> "wlaczony " + FreelookModule.active() + ", postac " + Math.round(mc.player.getYRot()) + ", kamera " + Math.round(Game.camera().yaw()) + ", widok " + mc.options.getCameraType());
-                pisz("freelook: " + s);
-                foto("freelook");
-                if (!s.startsWith("wlaczony true, postac 0, kamera 150, ")) throw new AssertionError(s);
-                c.getInput().pressKey(Keys.LEFT_ALT);
-                c.waitTicks(3);
-                s = c.computeOnClient(mc -> FreelookModule.active() + " " + Math.round(Game.camera().yaw()) + " " + mc.options.getCameraType().isFirstPerson());
-                if (!s.equals("false 0 true")) throw new AssertionError("po wylaczeniu: " + s);
-                c.runOnClient(mc -> m.getSettings().get(0).load("false"));
-                for (String x : new String[]{"hypixel.net", "MC.Hypixel.net:25565", "mc.hypixel.net."}) if (!FreelookModule.forbidden(x)) throw new AssertionError("Hypixel: " + x);
-                for (String x : new String[]{"nothypixel.net", "play.serwer.pl", null}) if (FreelookModule.forbidden(x)) throw new AssertionError("inny serwer: " + x);
-            });
-
-            for (String p : Config.PRESETS.keySet()) faza("preset " + p, () -> {
-                c.runOnClient(mc -> Config.preset(p));
-                c.waitTicks(6);
-                foto("preset-" + p.toLowerCase(java.util.Locale.ROOT).replaceAll("[^a-z0-9]+", "-"));
-            });
-
-            faza("zrzuty na strone", () -> {
-                c.runOnClient(mc -> {
-                    Config.reset();
-                    mc.options.guiScale().set(2);
-                    mc.gui.getChat().clearMessages(false);
-                });
-                c.getInput().resizeWindow(1600, 900);
-                ustaw(false, "Main Menu", "Notifications");
-                for (String x : new String[]{"clear @a", "effect clear @a", "kill @e[type=!player]", "item replace entity @a weapon.mainhand with diamond_sword", "item replace entity @a armor.head with netherite_helmet",
-                        "item replace entity @a armor.chest with netherite_chestplate", "item replace entity @a armor.legs with netherite_leggings", "item replace entity @a armor.feet with netherite_boots",
-                        "item replace entity @a hotbar.1 with golden_apple 16", "item replace entity @a hotbar.2 with ender_pearl 16", "item replace entity @a hotbar.3 with totem_of_undying",
-                        "effect give @a speed 600 1 true", "effect give @a strength 600 1 true", "gamemode survival @a", "tp @a 0 -60 0 0 -18"}) swiat.getServer().runCommand(x);
-                c.runOnClient(mc -> { Lang.index = 2; SkyboxManager.selected = "Aurora"; });
-                ustaw(true, "Custom Skybox", "World Time", "Compass", "Armor", "Potions", "CPS", "Ping", "Combo", "Item Counter", "Weapon Skins", "Wings", "Cape", "Halo");
-                c.runOnClient(mc -> { for (Module m : wszystkie) if (m.isEnabled() && m instanceof HudWidget w) w.settle(); mc.gui.getChat().clearMessages(false); });
-                c.waitTicks(260);
-                foto("strona-hud");
-                menu(5);
-                foto("strona-menu-pl");
-                zakladka(2);
-                menu(7);
-                foto("strona-muzyka");
-                zakladka(0);
-                c.runOnClient(mc -> Lang.index = 1);
-                menu(5);
-                foto("strona-menu-en");
-                c.runOnClient(mc -> Game.open(null));
-                c.runOnClient(mc -> { Lang.index = 2; SkyboxManager.selected = "Sunset"; Game.hideHud(true); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); });
-                swiat.getServer().runCommand("clear @a armor");
-                for (String x : new String[]{"head", "chest", "legs", "feet"}) swiat.getServer().runCommand("item replace entity @a armor." + x + " with air");
-                swiat.getServer().runCommand("tp @a 0 -60 0 0 4");
-                c.waitTicks(40);
-                foto("strona-kosmetyki");
-                c.runOnClient(mc -> { Game.hideHud(false); mc.options.setCameraType(CameraType.FIRST_PERSON); });
-                swiat.getServer().runCommand("gamemode creative @a");
-            });
-
-            faza("wszystko naraz", () -> {
-                c.runOnClient(mc -> { for (Module m : wszystkie) if (!m.name.startsWith("Quick Chat") && !m.name.equals("Next Config") && !m.name.equals("Main Menu")) m.setEnabled(true); });
-                c.waitTicks(40);
-                foto("wszystko");
-                c.runOnClient(mc -> mc.options.setCameraType(CameraType.THIRD_PERSON_BACK));
-                c.waitTicks(30);
-                foto("wszystko-plecy");
-            });
-
-            faza("nether", () -> {
-                swiat.getServer().runCommand("execute in minecraft:the_nether run tp @a 0 90 0");
-                c.waitTicks(80);
-                foto("nether");
-            });
-
-            faza("jezyki", () -> {
-                for (int i = 1; i < Lang.CODES.length; i++) {
-                    int q = i;
-                    c.runOnClient(mc -> Lang.index = q);
-                    menu(0);
-                    foto("jezyk-" + Lang.CODES[i]);
-                }
-                c.runOnClient(mc -> Game.open(null));
-            });
-            c.runOnClient(mc -> { for (Module m : wszystkie) m.setEnabled(false); mc.options.setCameraType(CameraType.FIRST_PERSON); });
-            c.waitTicks(3);
+        try {
+            film();
+            System.out.println("[proba] KONIEC");
+        } catch (Throwable t) {
+            System.out.println("[proba] PADLO: " + t);
+            t.printStackTrace();
         }
+    }
 
-        faza("wejscie z launchera", () -> {
-            var plik = FabricLoader.getInstance().getGameDir().resolve("skip-client/wejdz.txt");
-            java.nio.file.Files.writeString(plik, "127.0.0.1:1\n" + (System.currentTimeMillis() - 3_600_000));
-            if (c.computeOnClient(mc -> LauncherLink.join()) || java.nio.file.Files.exists(plik)) throw new AssertionError("stara karteczka zadzialala");
-            java.nio.file.Files.writeString(plik, "127.0.0.1:1\n" + System.currentTimeMillis());
-            if (!c.computeOnClient(mc -> LauncherLink.join())) throw new AssertionError("nie wchodzi na serwer");
-            c.waitTicks(80); // Windows dopiero po dwoch sekundach mowi, ze nikogo tam nie ma
-            pisz("po karteczce: " + c.computeOnClient(mc -> Game.screen().getClass().getSimpleName()));
-            foto("wejscie-z-launchera");
-            c.setScreen(TitleScreen::new);
-            pisz("czas.txt: " + java.nio.file.Files.readAllLines(FabricLoader.getInstance().getGameDir().resolve("skip-client/czas.txt")));
+    private void wlacz(boolean on, String lista) { c.runOnClient(mc -> { for (String s : lista.split(";")) mod(s).setEnabled(on); }); }
+
+    private void komenda(String k) {
+        try {
+            swiat.getServer().runCommand(k);
+        } catch (Throwable t) {
+            System.out.println("[proba] komenda " + k + ": " + t.getMessage());
+        }
+    }
+
+    // ---------- kamera i celowanie ----------
+
+    private float dt;
+    private float yaw, pitch, kam;
+
+    private static float wrap(float d) { d %= 360; return d >= 180 ? d - 360 : d < -180 ? d + 360 : d; }
+    private static float lagodnie(float x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+    private double[] gdzie(Entity e) { return new double[]{e.xo + (e.getX() - e.xo) * dt, e.yo + (e.getY() - e.yo) * dt, e.zo + (e.getZ() - e.zo) * dt}; }
+
+    private static Mannequin bot(Minecraft mc) {
+        for (Entity e : mc.level.entitiesForRendering()) if (e instanceof Mannequin m) return m;
+        return null;
+    }
+
+    private static Mannequin bot(ServerLevel l) {
+        for (Entity e : l.getAllEntities()) if (e instanceof Mannequin m) return m;
+        return null;
+    }
+
+    private void patrz(LocalPlayer p) {
+        p.setYRot(yaw);
+        p.yRotO = yaw;
+        p.setXRot(pitch);
+        p.xRotO = pitch;
+    }
+
+    /** Obrot kamery freelooka o tyle stopni, jakby ruszyla sie mysz. */
+    private static void kreci(float dYaw, float dPitch) { FreelookModule.turn(dYaw / 0.15f, dPitch / 0.15f); }
+
+    // ---------- arena ----------
+
+    private void arena() {
+        List<String> k = new ArrayList<>(List.of("gamemode creative @a", "gamerule advance_time false", "gamerule send_command_feedback false", "gamerule spawn_mobs false", "gamerule random_tick_speed 0", "gamerule show_advancement_messages false",
+                "gamerule max_snow_accumulation_height 0", "gamerule show_death_messages false", "time set 5000", "weather clear", "kill @e[type=!player]"));
+        for (int x = -64; x < 64; x += 32) for (int z = -64; z < 64; z += 32) for (int y = -64; y < 0; y += 32) k.add("fillbiome " + x + " " + y + " " + z + " " + (x + 31) + " " + (y + 31) + " " + (z + 31) + " minecraft:snowy_plains");
+        k.add("fill -64 -61 -64 63 -61 63 minecraft:snow_block");
+        java.util.Random los = new java.util.Random(7);
+        for (int i = 0; i < 46; i++) {
+            double a = i * Math.PI * 2 / 46 + los.nextDouble() * 0.1, r = 21 + (i % 3) * 5 + los.nextDouble() * 2;
+            int x = (int) Math.round(Math.cos(a) * r), z = (int) Math.round(Math.sin(a) * r);
+            boolean duze = i % 3 == 2;
+            k.add("fill " + x + " -61 " + z + " " + (x + 1) + " -61 " + (z + 1) + " minecraft:dirt");
+            k.add("place feature minecraft:" + (i % 7 == 3 ? "ice_spike" : duze ? "mega_spruce" : "spruce") + " " + x + " -60 " + z);
+        }
+        for (int x = -48; x < 48; x += 16) for (int z = -48; z < 48; z += 16) k.add("place feature minecraft:freeze_top_layer " + x + " -60 " + z);
+        for (int z = -17; z <= 17; z++) for (int x = -17; x <= 17; x++) {
+            double r = Math.sqrt(x * x + z * z);
+            if (r > 17.4) continue;
+            String b = r > 16.4 ? "polished_deepslate" : r > 11.5 && r <= 12.5 ? (Math.floorMod((int) Math.round(Math.atan2(z, x) * 12), 6) == 0 ? "sea_lantern" : "cyan_terracotta") : r < 2.6 && r > 1.6 ? "sea_lantern" : Math.floorMod(x + z, 2) == 0 ? "deepslate_tiles" : "polished_deepslate";
+            k.add("setblock " + x + " -61 " + z + " minecraft:" + b);
+            if (r > 16.4) {
+                k.add("setblock " + x + " -60 " + z + " minecraft:deepslate_tile_wall");
+                if (Math.floorMod((int) Math.round(Math.atan2(z, x) * 17), 9) == 0) {
+                    k.add("setblock " + x + " -59 " + z + " minecraft:deepslate_tile_wall");
+                    k.add("setblock " + x + " -58 " + z + " minecraft:lantern");
+                }
+            } else k.add("fill " + x + " -60 " + z + " " + x + " -56 " + z + " minecraft:air");
+        }
+        k.addAll(List.of("kill @e[type=item]", "clear @a", "effect clear @a", "gamemode survival @a", "attribute @p minecraft:attack_speed base set 100",
+                "item replace entity @a weapon.mainhand with diamond_sword", "item replace entity @a hotbar.1 with golden_apple 5", "item replace entity @a hotbar.2 with ender_pearl 16", "item replace entity @a hotbar.3 with cooked_beef 64",
+                "item replace entity @a armor.head with netherite_helmet", "item replace entity @a armor.chest with netherite_chestplate", "item replace entity @a armor.legs with netherite_leggings", "item replace entity @a armor.feet with netherite_boots",
+                "effect give @a speed 600 0 true", "effect give @a strength 600 0 true", "tp @a 0.5 -60 -6.5 0 0"));
+        for (String s : k) komenda(s);
+    }
+
+    private void botWchodzi() {
+        komenda("kill @e[type=minecraft:mannequin]");
+        komenda("summon minecraft:mannequin 0.5 -60 6.5 {Rotation:[180f,0f],hide_description:1b,CustomName:\"Bot\",CustomNameVisible:1b,profile:{texture:\"minecraft:entity/player/wide/kai\"},attributes:[{id:\"minecraft:max_health\",base:1000.0d}],Health:1000f,"
+                + "equipment:{mainhand:{id:\"minecraft:diamond_sword\",count:1},head:{id:\"minecraft:diamond_helmet\",count:1},chest:{id:\"minecraft:diamond_chestplate\",count:1},legs:{id:\"minecraft:diamond_leggings\",count:1},feet:{id:\"minecraft:diamond_boots\",count:1}}}");
+    }
+
+    // ---------- bot ----------
+
+    private int trafien = 0, umarl = -1;
+    private int machaBot = 0;
+    private float ostatni = -1;
+
+    /** Ruch bota: obrot w strone gracza, dochodzenie, krok w bok, skok. */
+    private static void botIdzie(Mannequin b, ServerPlayer p, double do_, double sila, int n) {
+        double dx = p.getX() - b.getX(), dz = p.getZ() - b.getZ(), d = Math.max(0.01, Math.sqrt(dx * dx + dz * dz));
+        float y = (float) Math.toDegrees(Math.atan2(-dx, dz));
+        b.setYRot(y);
+        b.setYHeadRot(y);
+        b.setYBodyRot(y);
+        b.setXRot((float) -Math.toDegrees(Math.atan2(p.getY() - b.getY(), d)));
+        if (!b.onGround()) return;
+        double bok = Math.sin(n * 0.16) * 0.045 * (d < 5 ? 1 : 0), przod = d > do_ ? sila : d < do_ - 0.7 ? -0.05 : 0;
+        var v = b.getDeltaMovement();
+        b.setDeltaMovement(v.x + dx / d * przod - dz / d * bok, v.y, v.z + dz / d * przod + dx / d * bok);
+    }
+
+    /** Zamach bota u klienta, gdyby gra sama go nie policzyla. */
+    private void zamachBota() {
+        c.runOnClient(mc -> {
+            Mannequin b = bot(mc);
+            if (b == null) return;
+            if (b.swinging && b.attackAnim == ostatni) {
+                b.swingTime++;
+                if (b.swingTime >= 6) { b.swingTime = 0; b.swinging = false; }
+                b.attackAnim = b.swingTime / 6f;
+            }
+            ostatni = b.attackAnim;
         });
-        faza("powrot do menu", () -> {
-            ustaw(true, "Main Menu");
-            c.waitTicks(20);
-            if (!c.computeOnClient(mc -> Game.screen() instanceof MainMenuScreen)) throw new AssertionError("po wyjsciu ze swiata nie ma wlasnego menu");
-            foto("po-wyjsciu");
-            c.runOnClient(mc -> { Config.reset(); Lang.index = 2; SkyboxManager.selected = "Galaxy"; });
-            c.waitTicks(20);
-            foto("strona-start");
-        });
-        ustaw(false, "Main Menu");
-        c.setScreen(TitleScreen::new);
+    }
+
+    private void film() throws Exception {
+        String film = System.getProperty("film", "abc");
+        we = c.getInput();
+        we.resizeWindow(1080, 1920);
+        c.waitTicks(20);
+        c.runOnClient(mc -> { mod("Main Menu").setEnabled(false); com.skipclient.client.account.Accounts.addOffline("Salweqx_"); });
         c.waitTicks(3);
-        pisz("KONIEC, bledow w fazach: " + bledy);
+        try (TestSingleplayerContext s = c.worldBuilder().create()) {
+            swiat = s;
+            s.getClientWorld().waitForChunksRender();
+            c.runOnClient(mc -> {
+                Config.reset();
+                Lang.index = 2;
+                mc.options.guiScale().set(3);
+                mc.options.renderDistance().set(8);
+                SkyboxManager.selected = "Aurora";
+                mod("Custom Skybox").setEnabled(true);
+                System.out.println("[proba] nick " + mc.player.getName().getString());
+            });
+            wlacz(false, "Main Menu;FPS;Coordinates;Active Modules;Notifications;Now Playing;Quick Chat 1;Quick Chat 2;Quick Chat 3;Ping;Reach");
+            we.resizeWindow(1080, 1920);
+            arena();
+            c.waitTicks(60);
+            s.getClientWorld().waitForChunksRender();
+            wlacz(true, "Keystrokes;CPS;Combo;Health;Armor;Potions;Hit Particles;Hit Marker;Custom Crosshair;No View Bobbing;No FOV Effects;Hand Animations;Low Health;Kill Effect;Own Nametag;Freelook;Weather Changer;Toggle Sprint");
+            c.runOnClient(mc -> {
+                stroj("Weapon Skins=Frost;Cape=Aurora;Hat=Santa");
+                set("Hand Animations", "X", "-0.4");
+                set("Hand Animations", "Y", "0.34");
+                set("Hand Animations", "Scale", "1");
+                set("Hit Particles", "Type", "Magic");
+                set("Hit Particles", "Amount", "6");
+                Setting pogoda = mod("Weather Changer").getSettings().get(0);
+                pogoda.load(((Setting.Mode) pogoda).options[1]);
+                String[] co = {"CPS", "Potions", "Armor", "Keystrokes", "Combo", "Health"};
+                String[] x = {"1", "1", "1", "1", "50", "50"}, y = {"27", "31", "43", "61", "62", "67"};
+                for (int i = 0; i < co.length; i++) { set(co[i], "Position X", x[i]); set(co[i], "Position Y", y[i]); }
+                set("Health", "Scale", "1.4");
+                set("Combo", "Scale", "1.4");
+                Opts.FOV.set(82);
+            });
+            c.waitTicks(170);
+            c.runOnClient(mc -> { mc.gui.getChat().clearMessages(false); Zegar.start(); });
+            if (film.contains("a")) poczatek();
+            if (film.contains("b")) walka();
+            if (film.contains("c")) koniec();
+            Zegar.film = -1;
+        }
+    }
+
+    /** Odliczanie: kamera okraza gracza z przodu do tylu, dalej stoi bot. */
+    private void poczatek() throws Exception {
+        botWchodzi();
+        komenda("title @a times 0 11 4");
+        c.waitTicks(10);
+        yaw = pitch = 0;
+        c.runOnClient(mc -> patrz(mc.player));
+        we.holdKey(Keys.LEFT_ALT);
+        c.waitTicks(3);
+        c.runOnClient(mc -> kreci(198, 6));
+        c.waitTicks(3);
+        kam = 0;
+        przed = n -> {
+            String t = n == 8 ? "3" : n == 24 ? "2" : n == 40 ? "1" : null;
+            if (t != null) komenda("title @a title {text:\"" + t + "\",color:\"" + (t.equals("3") ? "aqua" : t.equals("2") ? "light_purple" : "red") + "\",bold:1b}");
+        };
+        scena("a", 96, f -> {
+            float u = lagodnie(f / 80f) * 190;
+            kreci(-(u - kam), f < 80 ? 0.05f : 0);
+            kam = u;
+        });
+        we.releaseKey(Keys.LEFT_ALT);
+        c.waitTicks(3);
+    }
+
+    private static final int UCIEKA = 118, FREE = 127, WRACA = 208, JE = 210, ZJADL = 246;
+    private static final int[] CIOSY = {34, 50, 66, 84, 102};
+
+    private boolean kliknal = false;
+    private int cios = 0;
+
+    /** Jedno ujecie: walka, ucieczka z freelookiem, zlote jablko, wygrana. */
+    private void walka() throws Exception {
+        botWchodzi();
+        komenda("title @a times 0 12 5");
+        komenda("tp @a 0.5 -60 -6.5 0 0");
+        c.waitTicks(10);
+        yaw = pitch = 0;
+        c.runOnClient(mc -> patrz(mc.player));
+        przed = n -> {
+            if (n == 0) komenda("title @a title {text:\"START!\",color:\"green\",bold:1b}");
+            boolean bije = n < UCIEKA || n > ZJADL, ucieka = n >= UCIEKA && n < JE;
+            double d = c.computeOnClient(mc -> bot(mc) == null ? 99.0 : (double) mc.player.distanceTo(bot(mc)));
+
+            // ---- klawisze gracza
+            if (umarl >= 0) {
+                if (n == umarl + 1) { we.releaseKey(o -> o.keyUp); we.releaseKey(o -> o.keyLeft); we.releaseKey(o -> o.keyRight); we.releaseKey(o -> o.keyAttack); }
+                int m = n - umarl;
+                if (m > 14 && m < 40) { if (m % 6 == 0) we.holdKey(o -> o.keyShift); if (m % 6 == 3) we.releaseKey(o -> o.keyShift); }
+            } else {
+                boolean w = ucieka || (n > 3 && d > (kliknal ? 2.5 : 2.2));
+                if (n >= JE && n <= ZJADL) w = false;
+                if (w) we.holdKey(o -> o.keyUp); else we.releaseKey(o -> o.keyUp);
+                boolean s = n >= JE + 4 && n < ZJADL - 4;
+                if (s) we.holdKey(o -> o.keyDown); else we.releaseKey(o -> o.keyDown);
+                int m = n % 38;
+                boolean bok = bije && d < 5;
+                if (bok && m >= 3 && m < 17) we.holdKey(o -> o.keyLeft); else we.releaseKey(o -> o.keyLeft);
+                if (bok && m >= 21 && m < 35) we.holdKey(o -> o.keyRight); else we.releaseKey(o -> o.keyRight);
+                boolean skok = n == 9 || bije && n > 20 && n % 31 == 4 || n == UCIEKA + 30 || n == UCIEKA + 62;
+                if (skok) we.holdKey(o -> o.keyJump); else we.releaseKey(o -> o.keyJump);
+                // klika co drugi tik, z mala przerwa, gdy przeciwnik jest blisko
+                boolean klik = bije && n > 8 && d < 3.6 && n % 7 != 5 && n % 2 == 0;
+                if (klik) we.holdKey(o -> o.keyAttack); else we.releaseKey(o -> o.keyAttack);
+                if (n == FREE) we.holdKey(Keys.LEFT_ALT);
+                if (n == WRACA) we.releaseKey(Keys.LEFT_ALT);
+                if (n == JE - 1) we.holdKey(o -> o.keyHotbarSlots[1]);
+                if (n == JE) { we.releaseKey(o -> o.keyHotbarSlots[1]); we.holdKey(o -> o.keyUse); }
+                if (n == ZJADL - 1) we.releaseKey(o -> o.keyUse);
+                if (n == ZJADL) we.holdKey(o -> o.keyHotbarSlots[0]);
+                if (n == ZJADL + 1) we.releaseKey(o -> o.keyHotbarSlots[0]);
+            }
+
+            // ---- bot, na serwerze
+            swiat.getServer().runOnServer(sr -> {
+                ServerLevel l = sr.overworld();
+                ServerPlayer p = sr.getPlayerList().getPlayers().get(0);
+                Mannequin b = bot(l);
+                if (b == null || b.isDeadOrDying()) return;
+                double g = b.distanceTo(p);
+                if (n < 3) return;
+                if (b.hurtTime == 9 && n > ZJADL) trafien++;
+                if (n > ZJADL && trafien >= 3) b.setHealth(1);
+                double sila = n < UCIEKA ? 0.125 : n < UCIEKA + 8 ? 0.03 : n < JE ? (g > 5.2 ? 0.150 : g > 4.2 ? 0.125 : 0.09) : n < JE + 16 ? 0.02 : 0.12;
+                botIdzie(b, p, n >= JE ? 2.6 : 2.3, sila, n);
+                if (b.onGround() && (n == 11 || n == 58 || n == UCIEKA + 40)) { var v = b.getDeltaMovement(); b.setDeltaMovement(v.x, 0.42, v.z); }
+                boolean trafia = cios < CIOSY.length && n >= CIOSY[cios] && n < UCIEKA && g < 3.3 && b.hurtTime < 7;
+                if (trafia || g < 4 && n % 9 == 4 && n < UCIEKA || n > ZJADL && n % 9 == 4 || n > FREE && n < JE && n % 23 == 0) b.swing(InteractionHand.MAIN_HAND);
+                if (trafia) {
+                    cios++;
+                    p.hurtServer(l, l.damageSources().mobAttack(b), cios == 5 ? 9f : 11f);
+                }
+            });
+        };
+        po = n -> {
+            zamachBota();
+            boolean[] padl = {false};
+            swiat.getServer().runOnServer(sr -> { Mannequin b = bot(sr.overworld()); padl[0] = b != null && b.isDeadOrDying(); });
+            if (padl[0] && umarl < 0) {
+                umarl = n;
+                System.out.println("[os] umarl " + n);
+                komenda("title @a times 2 60 10");
+                komenda("title @a title {text:\"WYGRANA!\",color:\"aqua\",bold:1b}");
+            }
+            if (umarl >= 0 && (n - umarl) % 7 == 3 && n - umarl < 40) rakieta(n);
+            String o = c.computeOnClient(mc -> {
+                Mannequin b = bot(mc);
+                return String.format(java.util.Locale.ROOT, "hp %.1f dyst %.2f poz %.1f %.1f yaw %.0f free %s mach %.2f hurtB %d hurtP %d", mc.player.getHealth(), b == null ? -1 : mc.player.distanceTo(b), mc.player.getX(), mc.player.getZ(), mc.player.getYRot(), FreelookModule.active(), b == null ? 0 : b.attackAnim, b == null ? 0 : b.hurtTime, mc.player.hurtTime);
+            });
+            System.out.println("[os] " + n + " " + o);
+        };
+        kam = 0;
+        scena("b", 465, f -> {
+            Minecraft mc = Minecraft.getInstance();
+            LocalPlayer p = mc.player;
+            Mannequin b = bot(mc);
+            double t = f * 20 / 30.0;
+            double[] ja = gdzie(p);
+            boolean ucieka = t >= UCIEKA && t < JE;
+            float cy, cp, k;
+            if (ucieka) { // w kolko areny
+                double r = Math.max(0.5, Math.hypot(ja[0], ja[2])), rx = ja[0] / r, rz = ja[2] / r, q = (9.5 - r) / 3;
+                double dx = -rz + rx * q, dz = rx + rz * q;
+                cy = (float) Math.toDegrees(Math.atan2(-dx, dz));
+                cp = 4;
+                k = 0.16f;
+            } else if (b != null && !b.isDeadOrDying()) {
+                double[] on = gdzie(b);
+                double dx = on[0] - ja[0], dz = on[2] - ja[2], d = Math.max(0.6, Math.hypot(dx, dz));
+                cy = (float) Math.toDegrees(Math.atan2(-dx, dz)) + (float) (Math.sin(f * 0.23) * 1.6 + Math.sin(f * 0.61) * 0.7);
+                cp = (float) Math.toDegrees(Math.atan2(ja[1] + 1.62 - (on[1] + 1.25), d)) + (float) Math.sin(f * 0.31) * 1.1f;
+                k = 0.34f;
+            } else {
+                cy = yaw;
+                cp = -14;
+                k = 0.07f;
+            }
+            yaw += wrap(cy - yaw) * k;
+            pitch += (cp - pitch) * k;
+            patrz(p);
+            if (FreelookModule.active()) {
+                // kamera ma byc z przodu i troche z boku, wtedy widac i postac, i bota za nia
+                float u = lagodnie((float) ((t - FREE - 2) / 14)) * (1 - lagodnie((float) ((t - WRACA + 12) / 12)));
+                float cel = yaw + u * 157;
+                kreci(wrap(cel - FreelookModule.yaw(0)), (float) (4 + 12 * u) - FreelookModule.pitch(0));
+            }
+        });
+    }
+
+    private void rakieta(int n) {
+        int[] kolory = {0x22D3EE, 0x7C5CFF, 0xFF4FA3, 0xFFD54A};
+        double a = n * 2.4;
+        komenda(String.format(java.util.Locale.ROOT, "summon minecraft:firework_rocket %.1f -58 %.1f {LifeTime:%d,FireworksItem:{id:\"minecraft:firework_rocket\",count:1,components:{\"minecraft:fireworks\":{explosions:[{shape:\"%s\",colors:[I;%d,16777215],has_trail:1b,has_twinkle:1b}]}}}}",
+                Math.cos(a) * 9, Math.sin(a) * 9, 12 + n % 5, n % 2 == 0 ? "large_ball" : "star", kolory[Math.floorMod(n, 4)]));
+    }
+
+    /** Po walce: postac od przodu, sztuczne ognie i snieg. */
+    private void koniec() throws Exception {
+        komenda("kill @e[type=minecraft:mannequin]");
+        komenda("effect clear @a");
+        komenda("tp @a 0.5 -60 0.5 0 0");
+        wlacz(false, "Keystrokes;CPS;Combo;Health;Armor;Potions;Custom Crosshair");
+        c.runOnClient(mc -> { stroj("Weapon Skins=Frost;Wings=Frost;Hat=Santa;Halo"); Opts.FOV.set(74); });
+        yaw = pitch = 0;
+        c.waitTicks(30);
+        c.runOnClient(mc -> patrz(mc.player));
+        we.holdKey(Keys.LEFT_ALT);
+        c.waitTicks(3);
+        c.runOnClient(mc -> kreci(130, -4));
+        c.waitTicks(3);
+        przed = n -> {
+            if (n % 9 == 2) rakieta(n);
+            int m = n % 60;
+            if (m > 6 && m < 30) { if (m % 6 == 1) we.holdKey(o -> o.keyShift); if (m % 6 == 4) we.releaseKey(o -> o.keyShift); }
+            if (m == 40 || m == 50) we.holdKey(o -> o.keyAttack);
+            if (m == 42 || m == 52) we.releaseKey(o -> o.keyAttack);
+        };
+        kam = 0;
+        scena("c", 240, f -> {
+            kreci(0.42f, 0);
+            Opts.FOV.set(74);
+        });
+        we.releaseKey(Keys.LEFT_ALT);
     }
 }

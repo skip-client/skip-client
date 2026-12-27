@@ -49,7 +49,7 @@ public class HudWidgets {
     public static void init() {
         Hooks.attack(entity -> {
             combo++;
-            lastHit = System.currentTimeMillis();
+            lastHit = com.skipclient.client.util.Zegar.ms();
             if (Game.aim() == Game.Aim.ENTITY) reach = Game.aimDistance();
         });
         Combat.init(); // po naszym liczniku, zeby dzwiek combo znal juz nowa wartosc
@@ -58,12 +58,12 @@ public class HudWidgets {
     public static void tick() {
         Combat.tick();
         if (MC.player == null) return;
-        if (MC.player.hurtTime > lastHurt || System.currentTimeMillis() - lastHit > 3000) combo = 0;
+        if (MC.player.hurtTime > lastHurt || com.skipclient.client.util.Zegar.ms() - lastHit > 3000) combo = 0;
         lastHurt = MC.player.hurtTime;
     }
 
     public static List<Module> create() {
-        long start = System.currentTimeMillis();
+        long start = com.skipclient.client.util.Zegar.ms();
         DateTimeFormatter clock = DateTimeFormatter.ofPattern("HH:mm:ss");
         List<Module> l = new ArrayList<>(List.of(
                 new Line("FPS", "Licznik klatek", 1, 1, () -> Game.fps() + " FPS"),
@@ -83,7 +83,7 @@ public class HudWidgets {
                     return (r.totalMemory() - r.freeMemory()) * 100 / r.maxMemory() + "% RAM";
                 }),
                 new Line("Session Time", "Ile już grasz", 99, 85, () -> {
-                    long s = (System.currentTimeMillis() - start) / 1000;
+                    long s = (com.skipclient.client.util.Zegar.ms() - start) / 1000;
                     return f("%d:%02d:%02d", s / 3600, s / 60 % 60, s % 60);
                 }),
                 new Line("Angle", "Obrót i pochylenie kamery", 1, 43, () -> f("%.1f / %.1f", wrap(MC.player.getYRot()), MC.player.getXRot())),
@@ -121,7 +121,7 @@ public class HudWidgets {
 
         /** Tekst liczony 20 razy na sekunde, nie co klatke: przy 300 FPS to duza roznica. */
         private String text() {
-            long now = System.currentTimeMillis();
+            long now = com.skipclient.client.util.Zegar.ms();
             if (now - at >= 50) {
                 at = now;
                 String s = text.get();
@@ -142,7 +142,7 @@ public class HudWidgets {
         static int total = 0;
 
         public static void poll() {
-            long now = System.currentTimeMillis();
+            long now = com.skipclient.client.util.Zegar.ms();
             boolean l = MC.options.keyAttack.isDown(), r = MC.options.keyUse.isDown();
             if (l && !wasL) {
                 L.add(now);
@@ -346,7 +346,7 @@ public class HudWidgets {
 
         @Override
         protected void draw(GuiGraphics g) {
-            long now = System.currentTimeMillis();
+            long now = com.skipclient.client.util.Zegar.ms();
             if (now - last > 100) {
                 last = now;
                 data[pos = (pos + 1) % data.length] = value.getAsInt();
@@ -428,7 +428,7 @@ public class HudWidgets {
                 anim.put(m, a);
                 int w = Fonts.width(m.name) + 6, yy = Math.round(y);
                 int x = right ? full - Math.round(w * a) : Math.round(w * (a - 1));
-                int c = Theme.mix((float) (0.5 + 0.5 * Math.sin(System.currentTimeMillis() % 10000000L / 600.0 * wave.value - i * 0.5)));
+                int c = Theme.mix((float) (0.5 + 0.5 * Math.sin(com.skipclient.client.util.Zegar.ms() % 10000000L / 600.0 * wave.value - i * 0.5)));
                 g.fill(x, yy, x + w, yy + 11, Draw.alpha(0x0B0B12, 0.55f * a));
                 if (bar.value) g.fill(right ? x + w - 2 : x, yy, right ? x + w : x + 2, yy + 11, Draw.alpha(c, a));
                 Fonts.draw(g, m.name, x + (right ? 1 : 4), yy + 2, Draw.alpha(c, Math.max(0.05f, a)), true);
@@ -454,7 +454,7 @@ public class HudWidgets {
 
         @Override
         protected void draw(GuiGraphics g) {
-            long now = System.currentTimeMillis();
+            long now = com.skipclient.client.util.Zegar.ms();
             Notifier.ENTRIES.removeIf(e -> now - e.born() > LIFE);
             if (editing() && Notifier.ENTRIES.isEmpty()) Fonts.draw(g, "Notifications", 4, 80, WHITE, true);
             boolean right = posX.value > 50;

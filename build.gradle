@@ -117,6 +117,6 @@ if (providers.gradleProperty("proba").isPresent()) {
 		mods.from fileTree(dir: "proba-mody", include: "*.jar") // Sodium, ViaFabricPlus itp., pobiera je proba.yml
 		useXVFB = true
 		runDir = layout.buildDirectory.dir("run/proba")
-		jvmArgs.addAll "-Dfabric.client.gametest", "-Dfabric.client.gametest.disableNetworkSynchronizer=true", "-Xmx3G"
+		jvmArgs.addAll "-Dfabric.client.gametest", "-Dfabric.client.gametest.disableNetworkSynchronizer=true", "-Xmx3G", "-Dfilm=" + System.getenv("FILM")
 	}
 }

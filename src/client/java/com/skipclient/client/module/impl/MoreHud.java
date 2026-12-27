@@ -196,7 +196,7 @@ public class MoreHud {
 
         @Override
         protected void draw(GuiGraphics g) {
-            long now = System.nanoTime();
+            long now = com.skipclient.client.util.Zegar.ns();
             if (last != 0) frames[n++ % frames.length] = now - last;
             last = now;
             if (now - at > 1_000_000_000L && n > 100) {
@@ -282,19 +282,19 @@ public class MoreHud {
 
         Watch() {
             super("Stopwatch", "Stoper, start i stop w ustawieniach", 50, 22, () -> {
-                long t = sum + (run ? System.currentTimeMillis() - start : 0);
+                long t = sum + (run ? com.skipclient.client.util.Zegar.ms() - start : 0);
                 return f("%d:%02d.%d", t / 60000, t / 1000 % 60, t / 100 % 10);
             });
             add(new Setting.Action("Start / Stop", Watch::press));
             add(new Setting.Action("Reset", () -> {
                 sum = 0;
-                start = System.currentTimeMillis();
+                start = com.skipclient.client.util.Zegar.ms();
             }));
         }
 
         private static void press() {
-            if (run) sum += System.currentTimeMillis() - start;
-            start = System.currentTimeMillis();
+            if (run) sum += com.skipclient.client.util.Zegar.ms() - start;
+            start = com.skipclient.client.util.Zegar.ms();
             run = !run;
         }
 
@@ -319,13 +319,13 @@ public class MoreHud {
 
         @Override
         protected void onEnable() {
-            end = System.currentTimeMillis() + total();
+            end = com.skipclient.client.util.Zegar.ms() + total();
             rang = false;
         }
 
         @Override
         public void onTick() {
-            if (System.currentTimeMillis() < end || rang) return;
+            if (com.skipclient.client.util.Zegar.ms() < end || rang) return;
             Sounds.play(sound.value, 0.7f, 1);
             Alerts.show("Time is up", Theme.b());
             if (repeat.value) onEnable(); else rang = true;
@@ -336,7 +336,7 @@ public class MoreHud {
 
         @Override
         protected void draw(GuiGraphics g) {
-            long left = Math.max(0, end - System.currentTimeMillis() + 999);
+            long left = Math.max(0, end - com.skipclient.client.util.Zegar.ms() + 999);
             HudStyle.text(g, f("%d:%02d", left / 60000, left / 1000 % 60), 0, 0);
             Draw.bar(g, 0, 11, 60, 3, Math.min(1, left / (float) total()));
         }
@@ -365,7 +365,7 @@ public class MoreHud {
 
         @Override
         protected void draw(GuiGraphics g) {
-            float t = System.currentTimeMillis() % 100000L / 1000f;
+            float t = com.skipclient.client.util.Zegar.ms() % 100000L / 1000f;
             Fonts.letters(g, name.value, 0, 1, i -> Theme.mix((float) (0.5 + 0.5 * Math.sin(t * 2 - i * 0.4))), 1, true);
             Fonts.draw(g, rest(), Fonts.width(name.value), 1, 0xFFD0D0DC, true);
         }

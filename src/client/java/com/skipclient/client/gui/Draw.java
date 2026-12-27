@@ -17,7 +17,7 @@ public class Draw {
 
     /** Raz na klatke. */
     public static void frame() {
-        long now = System.nanoTime();
+        long now = com.skipclient.client.util.Zegar.ns();
         if (now - last < 100_000) return; // HUD i menu w tej samej klatce
         dt = Math.min(0.1f, (now - last) / 1e9f);
         last = now;

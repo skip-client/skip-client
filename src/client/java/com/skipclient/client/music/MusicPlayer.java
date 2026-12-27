@@ -63,7 +63,7 @@ public class MusicPlayer {
             session = null;
             resumeMs = 0;
             if (current != null && current.live) { // radio samo sie nie konczy: zerwalo polaczenie
-                if (System.currentTimeMillis() - startedAt > 60_000) retries = 0;
+                if (com.skipclient.client.util.Zegar.ms() - startedAt > 60_000) retries = 0;
                 if (retries++ < 3) start(current, 0); else error = current.station + ": no connection";
             } else if (error.isEmpty()) advance(1, true);
         }
@@ -110,7 +110,7 @@ public class MusicPlayer {
     }
 
     private void start(Track t, long fromMs) {
-        startedAt = System.currentTimeMillis();
+        startedAt = com.skipclient.client.util.Zegar.ms();
         stop();
         error = "";
         current = t;

@@ -23,7 +23,7 @@ public class Media {
     /** Dwie piosenki naraz to halas: gdy rusza jedno zrodlo, drugie staje. */
     public static void tick() {
         boolean m = MP3.isPlaying(), s = SPOTIFY.ready() && SPOTIFY.playing;
-        long now = System.currentTimeMillis();
+        long now = com.skipclient.client.util.Zegar.ms();
         if (m && s && now - switched > 2500) { // Spotify odpowiada z opoznieniem, stad przerwa
             switched = now;
             if (m != mp3Was) SPOTIFY.toggle(); else if (s != spotifyWas) MP3.togglePause();
@@ -64,7 +64,7 @@ public class Media {
 
     public static float[] bands() {
         if (!isSpotify()) return MP3.bands;
-        double t = System.currentTimeMillis() % 10000000L / 1000.0, beat = Math.pow(Math.max(0, Math.sin(t * Math.PI * 2)), 3);
+        double t = com.skipclient.client.util.Zegar.ms() % 10000000L / 1000.0, beat = Math.pow(Math.max(0, Math.sin(t * Math.PI * 2)), 3);
         for (int i = 0; i < FAKE.length; i++) {
             double k = i / (double) FAKE.length;
             double v = SPOTIFY.playing && animateSpotify

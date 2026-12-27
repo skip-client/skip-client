@@ -60,7 +60,7 @@ public class Sfx {
 
     /** Gotowe dzwieki i pliki z folderu, do wyboru w ustawieniach. */
     public static List<String> names() {
-        long now = System.currentTimeMillis();
+        long now = com.skipclient.client.util.Zegar.ms();
         if (now - scanned > 2000) {
             scanned = now;
             String[] f = dir().list((d, n) -> n.toLowerCase(Locale.ROOT).matches(".*\\.(mp3|wav)"));

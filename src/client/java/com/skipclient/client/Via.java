@@ -29,7 +29,7 @@ public class Via {
 
     /** Wybrana wersja, np. "1.8.x", albo pusty tekst bez moda. */
     public static String version() {
-        long now = System.currentTimeMillis();
+        long now = com.skipclient.client.util.Zegar.ms();
         if (now - asked > 1000 && installed()) try {
             asked = now;
             Object v = call("getTargetVersion");

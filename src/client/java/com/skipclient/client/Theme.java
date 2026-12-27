@@ -20,7 +20,7 @@ public class Theme {
     /** Kolor miedzy a i b, t w zakresie 0..1. */
     public static int mix(float t) { return lerp(a(), b(), t); }
 
-    private static float time() { return (System.currentTimeMillis() % 9000L) / 9000f; }
+    private static float time() { return (com.skipclient.client.util.Zegar.ms() % 9000L) / 9000f; }
 
     public static int lerp(int a, int b, float t) {
         t = Math.max(0f, Math.min(1f, t));

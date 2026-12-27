@@ -206,9 +206,9 @@ public class Online extends Module {
                     wait = EVERY;
                 } else if (a.code() == 429) wait = 3000;
                 else throw new IOException(Json.str(Json.object(a.body()), "error") + " " + a.code());
-                long end = System.currentTimeMillis() + wait;
+                long end = com.skipclient.client.util.Zegar.ms() + wait;
                 synchronized (bell) {
-                    while (alive() && System.currentTimeMillis() < end && (a.code() != 200 || wanted.equals(sent))) bell.wait(Math.max(1, end - System.currentTimeMillis()));
+                    while (alive() && com.skipclient.client.util.Zegar.ms() < end && (a.code() != 200 || wanted.equals(sent))) bell.wait(Math.max(1, end - com.skipclient.client.util.Zegar.ms()));
                 }
                 if (a.code() == 200 && wait == EVERY && !wanted.equals(sent)) Thread.sleep(2000); // suwak przesuwany w menu nie robi setki zapytan
             } catch (InterruptedException e) {

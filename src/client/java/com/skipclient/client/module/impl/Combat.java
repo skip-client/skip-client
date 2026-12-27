@@ -30,7 +30,7 @@ public class Combat {
         Hooks.attack(entity -> {
             hits++;
             target = entity;
-            targetAt = System.currentTimeMillis();
+            targetAt = com.skipclient.client.util.Zegar.ms();
             HIT.forEach(h -> h.accept(entity));
         });
     }
@@ -39,7 +39,7 @@ public class Combat {
         var me = MC.player;
         if (me == null) return;
         if (me.hurtTime > hurtBefore) {
-            lastHurt = System.currentTimeMillis();
+            lastHurt = com.skipclient.client.util.Zegar.ms();
             HURT.forEach(Runnable::run);
         }
         hurtBefore = me.hurtTime;
@@ -53,7 +53,7 @@ public class Combat {
     private static void killed(Entity e) {
         if (e != target) return;
         target = null;
-        if (System.currentTimeMillis() - targetAt > 6000) return;
+        if (com.skipclient.client.util.Zegar.ms() - targetAt > 6000) return;
         kills++;
         KILL.forEach(k -> k.accept(e));
     }
@@ -64,7 +64,7 @@ public class Combat {
         if (event == DEATH) killed(e);
         if (event != TOTEM || e != MC.player) return false;
         pops++;
-        lastPop = System.currentTimeMillis();
+        lastPop = com.skipclient.client.util.Zegar.ms();
         return Effects.totemPop();
     }
 
@@ -72,6 +72,6 @@ public class Combat {
     public static boolean sound(String id, double atX, double atY, double atZ) {
         if (MC.player == null || !id.startsWith("entity.player.attack.")) return false;
         double x = atX - MC.player.getX(), y = atY - MC.player.getY(), z = atZ - MC.player.getZ();
-        return x * x + y * y + z * z < 6 && System.currentTimeMillis() - targetAt < 1500 && Sounds.attack(id.substring(21));
+        return x * x + y * y + z * z < 6 && com.skipclient.client.util.Zegar.ms() - targetAt < 1500 && Sounds.attack(id.substring(21));
     }
 }

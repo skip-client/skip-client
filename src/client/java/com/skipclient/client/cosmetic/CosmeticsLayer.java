@@ -34,7 +34,7 @@ public class CosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerModel> 
         if (state.isInvisible) return;
         Look look = Look.of(state.id);
         if (look == null || !(Minecraft.getInstance().level.getEntity(state.id) instanceof AbstractClientPlayer who)) return;
-        float t = (System.currentTimeMillis() % 3600000L) / 1000f;
+        float t = (com.skipclient.client.util.Zegar.ms() % 3600000L) / 1000f;
         int oldA = Theme.customA, oldB = Theme.customB;
         if (look != Look.MINE) { // kosmetyki w kolorach ich wlasciciela
             Theme.customA = look.colorA();
@@ -77,7 +77,7 @@ public class CosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerModel> 
     /** Jak mocno peleryna i szalik unosza sie w biegu. */
     private static void sway(Look look, AbstractClientPlayer who) {
         double dx = who.getX() - who.xo, dz = who.getZ() - who.zo;
-        long now = System.nanoTime();
+        long now = com.skipclient.client.util.Zegar.ns();
         float dt = Math.min(0.1f, (now - look.swingAt) / 1e9f), target = (float) Math.min(1, Math.sqrt(dx * dx + dz * dz) * 3.5);
         look.swingAt = now;
         look.swing += (target - look.swing) * (1 - (float) Math.exp(-6 * dt));
