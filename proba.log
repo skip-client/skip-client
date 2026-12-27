@@ -1,0 +1,863 @@
+Fetching distribution.
+Downloading https://services.gradle.org/distributions/gradle-9.9.4-bin.zip
+............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%............90%.............100%
+
+Welcome to Gradle 9.9.4!
+
+Here are the highlights of this release:
+ - Performance improvements for Kotlin DSL compilation
+ - Test filtering for non-method JUnit Platform tests
+ - Wrapper settings preserved on upgrade
+ - Predefined groups in the Problems API
+
+For more details see https://docs.gradle.org/9.9.4/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Configure project :
+Fabric Loom: 1.20.2
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Using of the official minecraft mappings is at your own risk!
+Please make sure to read and understand the following license:
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# (c) 2020 Microsoft Corporation. These mappings are provided "as-is" and you bear the risk of using them. You may copy and use the mappings for development purposes, but you may not redistribute the mappings complete and unmodified. Microsoft makes no warranties, express or implied, with respect to the mappings provided here.  Use and modification of this document or the source code (in any form) of Minecraft: Java Edition is governed by the Minecraft End User License Agreement available at https://account.mojang.com/documents/minecraft_eula.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Cannot remap modifiers because it does not exist in any of the targets [] or their parents.
+
+> Task :downloadAssets
+> Task :compileJava NO-SOURCE
+> Task :processResources
+> Task :classes
+
+> Task :compileClientJava
+Note: /home/runner/work/skip-client/skip-client/src/client/java/com/skipclient/client/mc/Hooks.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :processClientResources
+> Task :jar
+
+> Task :processIncludeJars
+(1.0.1.4) is not valid semver for dependency com.googlecode.soundlibs:jlayer:1.0.1.4
+
+> Task :clientClasses
+> Task :compileGametestJava
+> Task :processGametestResources
+> Task :gametestClasses
+> Task :probaJar
+> Task :remapProbaJar
+> Task :remapJar
+
+> Task :runProba
+[12:24:53] [main/INFO]: Loading Minecraft 1.21.11 with Fabric Loader 0.20.1
+[12:24:53] [main/INFO]: Fabric is preparing JARs on first launch, this may take a few seconds...
+[12:24:53] [ForkJoinPool-1-worker-3/WARN]: Mod com_github_oryxel1_cubeconverter uses the version abecffaaea which isn't compatible with Loader's extended semantic version format (Could not parse version number component 'abecffaaea'!), SemVer is recommended for reliably evaluating dependencies and prioritizing newer version
+[12:24:53] [main/INFO]: Loading 97 mods:
+	- fabric-api 0.141.7+1.21.11
+	- fabric-api-base 1.0.5+4ebb5c083e
+	- fabric-api-lookup-api-v1 1.6.114+20dc27073e
+	- fabric-biome-api-v1 17.1.1+4fc5413f3e
+	- fabric-block-api-v1 1.1.10+4ebb5c083e
+	- fabric-block-view-api-v2 1.0.39+4ebb5c083e
+	- fabric-client-gametest-api-v1 4.3.5+bfe9fcf43e
+	- fabric-command-api-v2 2.4.7+6b42a6003e
+	- fabric-content-registries-v0 10.2.15+4fc5413f3e
+	- fabric-convention-tags-v1 2.1.55+7f945d5b3e
+	- fabric-convention-tags-v2 2.17.3+8ef948ba3e
+	- fabric-crash-report-info-v1 0.3.23+4ebb5c083e
+	- fabric-data-attachment-api-v1 1.8.49+eed0806f3e
+	- fabric-data-generation-api-v1 23.5.1+88d7da613e
+	- fabric-dimensions-v1 4.0.28+4fc5413f3e
+	- fabric-entity-events-v1 3.1.1+1d0ab4303e
+	- fabric-events-interaction-v0 4.1.1+3b89ecf63e
+	- fabric-game-rule-api-v1 2.0.3+4fc5413f3e
+	- fabric-gametest-api-v1 3.1.28+4fc5413f3e
+	- fabric-item-api-v1 11.6.1+67f17bb43e
+	- fabric-item-group-api-v1 4.2.37+4fc5413f3e
+	- fabric-key-binding-api-v1 1.1.7+4fc5413f3e
+	- fabric-lifecycle-events-v1 2.6.15+4ebb5c083e
+	- fabric-loot-api-v2 3.0.74+3f89f5a53e
+	- fabric-loot-api-v3 2.0.21+78c8b4663e
+	- fabric-message-api-v1 6.1.12+4ebb5c083e
+	- fabric-model-loading-api-v1 6.0.15+4fc5413f3e
+	- fabric-networking-api-v1 5.1.6+6b6d71a53e
+	- fabric-object-builder-api-v1 21.1.41+4fc5413f3e
+	- fabric-particles-v1 4.2.12+4fc5413f3e
+	- fabric-recipe-api-v1 8.2.4+4ebb5c083e
+	- fabric-registry-sync-v0 6.2.6+1718722b3e
+	- fabric-renderer-api-v1 8.0.3+f4ffd2e53e
+	- fabric-renderer-indigo 5.0.3+f4ffd2e53e
+	- fabric-rendering-fluids-v1 3.1.43+4ebb5c083e
+	- fabric-rendering-v1 16.2.10+0290ad933e
+	- fabric-resource-conditions-api-v1 5.0.35+4fc5413f3e
+	- fabric-resource-loader-v0 3.3.5+4fc5413f3e
+	- fabric-resource-loader-v1 1.0.11+41ac47f03e
+	- fabric-screen-api-v1 3.1.7+4ebb5c083e
+	- fabric-screen-handler-api-v1 1.3.162+4fc5413f3e
+	- fabric-serialization-api-v1 1.0.5+4ebb5c083e
+	- fabric-sound-api-v1 1.0.51+4fc5413f3e
+	- fabric-tag-api-v1 1.3.1+88d7da613e
+	- fabric-transfer-api-v1 6.0.25+4fc5413f3e
+	- fabric-transitive-access-wideners-v1 7.1.0+014c8cec3e
+	- fabricloader 0.20.1
+	   \-- mixinextras 0.5.5
+	- iris 1.10.8+mc1.21.11
+	   |-- io_github_douira_glsl-transformer 3.0.0-pre3
+	   |-- org_anarres_jcpp 1.4.14
+	   \-- org_antlr_antlr4-runtime 4.13.1
+	- java 25
+	- minecraft 1.21.11
+	- skip-client 2.10.0
+	   \-- com_googlecode_soundlibs_jlayer 1.0.1.4
+	- skip-client-proba 1.0.0
+	- sodium 0.8.15+mc1.21.11
+	- viafabricplus 4.4.15
+	   |-- com_github_oryxel1_cubeconverter abecffaaea
+	   |-- com_google_code_gson_gson 2.13.2
+	   |-- com_google_errorprone_error_prone_annotations 2.41.0
+	   |-- com_seedfinding_mc_biome 1.171.1
+	   |-- com_seedfinding_mc_core 1.210.0
+	   |-- com_seedfinding_mc_math 1.171.0
+	   |-- com_seedfinding_mc_noise 1.171.1
+	   |-- com_seedfinding_mc_seed 1.171.2
+	   |-- com_vdurmont_semver4j 3.1.0
+	   |-- com_viaversion_mcstructs_dialog 5-3.2.2-20251210.004302-1
+	   |-- com_viaversion_mcstructs_registry 5-3.2.2-SNAPSHOT
+	   |-- com_viaversion_viaaprilfools-common 4.2.3-SNAPSHOT
+	   |-- com_viaversion_viabackwards-common 5.12.0-SNAPSHOT
+	   |-- com_viaversion_viaversion-common 5.12.0-SNAPSHOT
+	   |-- de_florianreuth_classic4j 2.3.0
+	   |-- dev_kastle_netty_netty-transport-nethernet 1.7.0
+	   |-- dev_kastle_netty_netty-transport-raknet 1.7.0
+	   |-- dev_kastle_webrtc_webrtc-java 1.0.3
+	   |-- dev_kastle_webrtc_webrtc-java_linux-aarch64 1.0.3
+	   |-- dev_kastle_webrtc_webrtc-java_linux-x86_64 1.0.3
+	   |-- dev_kastle_webrtc_webrtc-java_macos-aarch64 1.0.3
+	   |-- dev_kastle_webrtc_webrtc-java_windows-aarch64 1.0.3
+	   |-- dev_kastle_webrtc_webrtc-java_windows-x86_64 1.0.3
+	   |-- io_jsonwebtoken_jjwt-api 0.13.0
+	   |-- io_jsonwebtoken_jjwt-gson 0.13.0
+	   |-- io_jsonwebtoken_jjwt-impl 0.13.0
+	   |-- net_jodah_expiringmap 0.5.10
+	   |-- net_lenni0451_commons_gson 1.9.2
+	   |-- net_lenni0451_commons_httpclient 1.9.2
+	   |-- net_lenni0451_mcstructs-bedrock_forms 2.0.1
+	   |-- net_lenni0451_mcstructs-bedrock_text 2.0.1
+	   |-- net_lenni0451_reflect 1.6.2
+	   |-- net_raphimc_minecraftauth 5.0.1
+	   |-- net_raphimc_viabedrock 0.0.29-SNAPSHOT
+	   |-- net_raphimc_vialegacy 3.1.0-SNAPSHOT
+	   |-- team_unnamed_mocha 3.0.1
+	   |-- viafabricplus-api 4.4.15
+	   \-- viafabricplus-visuals 4.4.15
+[12:24:53] [main/INFO]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/cef8519a91129d0c21fa03bb9378f0e8ca810e5/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=Knot/Fabric Env=CLIENT
+[12:24:54] [main/WARN]: Reference map 'iris.refmap.json' for mixins.iris.json could not be read. If this is a development environment you can ignore this message
+[12:24:54] [main/WARN]: Reference map 'iris-fabric.refmap.json' for mixins.iris.fabric.json could not be read. If this is a development environment you can ignore this message
+[12:24:54] [main/WARN]: Reference map 'iris.refmap.json' for mixins.iris.fantastic.json could not be read. If this is a development environment you can ignore this message
+[12:24:54] [main/WARN]: Reference map 'iris.refmap.json' for mixins.iris.vertexformat.json could not be read. If this is a development environment you can ignore this message
+[12:24:54] [main/WARN]: Reference map 'iris.refmap.json' for mixins.iris.bettermipmaps.json could not be read. If this is a development environment you can ignore this message
+[12:24:54] [main/WARN]: Reference map 'iris.refmap.json' for mixins.iris.compat.sodium.json could not be read. If this is a development environment you can ignore this message
+[12:24:54] [main/WARN]: Reference map 'iris.refmap.json' for mixins.iris.fixes.maxfpscrash.json could not be read. If this is a development environment you can ignore this message
+[12:24:54] [main/INFO]: Loaded configuration file for Sodium: 36 options available, 1 override(s) found
+[12:24:54] [main/WARN]: Force-disabling mixin 'features.render.world.sky.LevelRendererMixin' as rule 'mixin.features.render.world.sky' (added by mods [iris]) disables it and children
+[12:24:54] [main/INFO]: Searching for graphics cards...
+[12:24:54] [main/WARN]: Could not find any graphics adapters! Probably the device is not on a bus we can probe, or there are no devices supporting 3D acceleration.
+[12:24:54] [main/WARN]: Sodium has applied one or more workarounds to prevent crashes or other issues on your system: [NO_ERROR_CONTEXT_UNSUPPORTED]
+[12:24:54] [main/WARN]: This is not necessarily an issue, but it may result in certain features or optimizations being disabled. You can sometimes fix these issues by upgrading your graphics driver.
+[12:24:54] [main/INFO]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.sun.jna.Native in an unnamed module (file:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna/5.17.0/33d12735bef894440780fce64f9758d420c7bae2/jna-5.17.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+[12:24:56] [Datafixer Bootstrap/INFO]: 287 Datafixer optimizations took 372 milliseconds
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.joml.MemUtil$MemUtilUnsafe (file:/home/runner/.gradle/caches/modules-2/files-2.1/org.joml/joml/1.10.8/fc0a71dad90a2cf41d82a76156a0e700af8e4f8d/joml-1.10.8.jar)
+WARNING: Please consider reporting this to the maintainers of class org.joml.MemUtil$MemUtilUnsafe
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[12:25:01] [Render thread/INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[12:25:01] [Render thread/INFO]: Setting user: Player952
+[12:25:01] [Via-Mappingloader-1/INFO]: Loading block connection mappings ...
+[12:25:01] [Download-2/ERROR]: Failed to fetch user properties
+com.mojang.authlib.exceptions.InvalidCredentialsException: Status: 401
+	at knot//com.mojang.authlib.exceptions.MinecraftClientHttpException.toAuthenticationException(MinecraftClientHttpException.java:59)
+	at knot//com.mojang.authlib.yggdrasil.YggdrasilUserApiService.fetchProperties(YggdrasilUserApiService.java:150)
+	at knot//net.minecraft.class_310.method_55608(class_310.java:457)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Caused by: com.mojang.authlib.exceptions.MinecraftClientHttpException: Status: 401
+	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.readInputStream(MinecraftClient.java:103)
+	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.get(MinecraftClient.java:56)
+	at knot//com.mojang.authlib.yggdrasil.YggdrasilUserApiService.fetchProperties(YggdrasilUserApiService.java:121)
+	... 5 more
+[12:25:01] [Render thread/INFO]: [Indigo] Different rendering plugin detected; not applying Indigo.
+[12:25:01] [Worker-Main-1/INFO]: Loading translations...
+[12:25:01] [Worker-Main-1/INFO]: Registering protocols...
+[12:25:02] [Render thread/ERROR]: Illegal option value 0 for Anisotropic Filtering
+[12:25:02] [Render thread/INFO]: Backend library: LWJGL version 3.3.3-snapshot
+[12:25:02] [Worker-Main-1/INFO]: Started resource pack HTTP server on http://127.0.0.1:38129/
+[12:25:02] [Worker-Main-1/WARN]: Experimental features are enabled. These features might not be fully stable/tested and may cause issues.
+[12:25:02] [Worker-Main-1/INFO]: ViaVersion detected lowest supported version by the proxy: c0.0.15a-1 (0)
+[12:25:02] [Worker-Main-1/INFO]: Highest supported version by the proxy: Bedrock 1.26.30 (1001)
+[12:25:02] [Worker-Main-1/INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[12:25:02] [ForkJoinPool.commonPool-worker-1/WARN]: [Iris Update Check] This version doesn't have an update index, skipping.
+[12:25:03] [Via Async Scheduler 0/INFO]: Finished mapping loading, shutting down loader executor.
+[12:25:04] [Render thread/INFO]: [STDERR]: [LWJGL] [ThreadLocalUtil] Unsupported JNI version detected, this may result in a crash. Please inform LWJGL developers.
+[12:25:04] [Render thread/INFO]: Debug functionality is disabled.
+[12:25:04] [Render thread/INFO]: OpenGL 4.5 detected, enabling DSA.
+[12:25:04] [Render thread/INFO]: Shaders are disabled because no valid shaderpack is selected
+[12:25:04] [Render thread/INFO]: OpenGL Vendor: Mesa
+[12:25:04] [Render thread/INFO]: OpenGL Renderer: llvmpipe (LLVM 20.1.2, 256 bits)
+[12:25:04] [Render thread/INFO]: OpenGL Version: 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5
+[12:25:04] [Render thread/INFO]: Using optional rendering extensions: GL_ARB_buffer_storage, GL_KHR_debug, GL_ARB_vertex_attrib_binding, GL_ARB_direct_state_access, GL_EXT_texture_filter_anisotropic
+[12:25:04] [Render thread/INFO]: Hardware information:
+[12:25:04] [Render thread/INFO]: CPU: 4x INTEL(R) XEON(R) PLATINUM 8573C
+[12:25:04] [Render thread/INFO]: GPU: llvmpipe (LLVM 20.1.2, 256 bits) (Supports OpenGL 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5)
+[12:25:04] [Render thread/INFO]: OS: Linux (7.0.0-1020-azure)
+[12:25:05] [Download-2/INFO]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
+[12:25:05] [Download-2/ERROR]: Failed to fetch Realms feature flags
+net.minecraft.class_4355: Realms authentication error with message 'java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC'
+	at knot//net.minecraft.class_4341.method_20998(class_4341.java:526)
+	at knot//net.minecraft.class_4341.method_68466(class_4341.java:186)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[12:25:05] [Render thread/ERROR]: Error while loading the narrator
+com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+	at knot//com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:81)
+	at knot//com.mojang.text2speech.NarratorLinux.<init>(NarratorLinux.java:18)
+	at knot//com.mojang.text2speech.Narrator.getNarrator(Narrator.java:41)
+	at knot//net.minecraft.class_333.<init>(class_333.java:20)
+	at knot//net.minecraft.class_310.<init>(class_310.java:702)
+	at knot//net.minecraft.client.main.Main.main(Main.java:234)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
+Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
+libflite.so: cannot open shared object file: No such file or directory
+libflite.so: cannot open shared object file: No such file or directory
+Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm/9.10.1/ada2141c0cc52ee8f5c48cd5fa4ce0e794f22236/asm-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-analysis/9.10.1/8d49f14d51f632cb1d87c88d1ceaf50db0d8af1b/asm-analysis-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-commons/9.10.1/4229e4c55fd8e01c23f9fe9884075cc628aacc50/asm-commons-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-tree/9.10.1/e244332a17564c1d1572449399a842de35881be2/asm-tree-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-util/9.10.1/7bb9d450e8d4cbf9f9e04096c44bbfe7fba80b15/asm-util-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/cef8519a91129d0c21fa03bb9378f0e8ca810e5/sponge-mixin-0.17.5+mixin.0.8.7.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.github.llamalad7/mixinextras-fabric/0.5.5/d1055b99c0ab08a8403fe2da3d79ca28e6340a76/mixinextras-fabric-0.5.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/at.yawk.lz4/lz4-java/1.8.1/1f30a180ee04ccd53339a716aec13cae60a013b5/lz4-java-1.8.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.azure/azure-json/1.4.0/fcc1d354dbc3e0300e5276b1bf124d0247799cd8/azure-json-1.4.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.9.0/3224870731860cfcd7744581a05b559e94291e7/oshi-core-6.9.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.code.gson/gson/2.13.2/48b8230771e573b54ce6e867a9001e75977fe78e/gson-2.13.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/failureaccess/1.0.3/aeaffd00d57023a2c947393ed251f0354f0985fc/failureaccess-1.0.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/guava/33.5.0-jre/8699de25f2f979108d6c1b804a7ba38cda1116bc/guava-33.5.0-jre.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.ibm.icu/icu4j/77.1/38693cf0b1d7362a8b726af74dc06026a7c23809/icu4j-77.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.microsoft.azure/msal4j/1.23.1/6c722b514873b24a4e1ce9c22dca36ea3c22bdbe/msal4j-1.23.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/authlib/7.0.61/efee1e6b54e863108576eb3b3ae71144626aaefc/authlib-7.0.61.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/blocklist/1.0.10/5c685c5ffa94c4cd39496c7184c1d122e515ecef/blocklist-1.0.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/brigadier/1.3.10/d15b53a14cf20fdcaa98f731af5dda654452c010/brigadier-1.3.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/datafixerupper/9.0.19/4e91f9712fa1e83231d1501625381b0210a977da/datafixerupper-9.0.19.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/jtracy/1.0.37/a3fb649b2e2b2288d2978f0b0bc3d83f62809d1e/jtracy-1.0.37.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/jtracy/1.0.37/e1b4395227af41195da9e2ead13c48ee0b7d31cd/jtracy-1.0.37-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/logging/1.6.11/fd147240733010c158249d986323f9ef98977fe/logging-1.6.11.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/patchy/2.2.10/da05971b07cbb379d002cf7eaec6a2048211fefc/patchy-2.2.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/text2speech/1.18.11/e853a12cdd6ba4f4836e8f4bf3b37844a13482b6/text2speech-1.18.11.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-codec/commons-codec/1.19.0/8c0dbe3ae883fceda9b50a6c76e745e548073388/commons-codec-1.19.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-io/commons-io/2.20.0/36f3474daec2849c149e877614e7f979b2082cd2/commons-io-2.20.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-buffer/4.2.7.Final/5555ff561643bf2f8430fb57c24403c0efe15994/netty-buffer-4.2.7.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-codec-base/4.2.7.Final/915e381ebabcf115f1c7ff7032d55c48afb50210/netty-codec-base-4.2.7.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-codec-compression/4.2.7.Final/572341bc1ca90fd9d6e47f1d2694aab5258566e9/netty-codec-compression-4.2.7.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-codec-http/4.2.7.Final/b734c108854099c421fd94d92d9f865e4d4da853/netty-codec-http-4.2.7.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-common/4.2.7.Final/11aa30df26af4fca3239ac1917f303a280f301e1/netty-common-4.2.7.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-handler/4.2.7.Final/7ad8a1f851e2e6fe93cdd091871fda2b81c03b5b/netty-handler-4.2.7.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-resolver/4.2.7.Final/5f3e5ef8de03992cd4fb46960dc0085ec1a12a12/netty-resolver-4.2.7.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-classes-epoll/4.2.7.Final/1075c09f48a78eef9d819fbfd9096b903fdd362a/netty-transport-classes-epoll-4.2.7.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-classes-kqueue/4.2.7.Final/bdec7c23c75caabd848426d073c09568e8d5f94e/netty-transport-classes-kqueue-4.2.7.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.2.7.Final/98d02251c98c8f07a23ac5ea27657d9e0ef57614/netty-transport-native-epoll-4.2.7.Final-linux-aarch_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.2.7.Final/e83998bfc10b5289d9bcbe807c4079ef0eed8e6f/netty-transport-native-epoll-4.2.7.Final-linux-x86_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-unix-common/4.2.7.Final/89953f04259ea7502cffb313630dd51e00e60669/netty-transport-native-unix-common-4.2.7.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport/4.2.7.Final/83ea548981d0d8c4a98027cc1a6f9624f902e142/netty-transport-4.2.7.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/it.unimi.dsi/fastutil/8.5.18/a6cff377eecc19c2037bf31568a6d7106b50ba1f/fastutil-8.5.18.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna-platform/5.17.0/a4934c44d25a9d8c2ddf4203affd20330cb3426f/jna-platform-5.17.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna/5.17.0/33d12735bef894440780fce64f9758d420c7bae2/jna-5.17.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.sf.jopt-simple/jopt-simple/5.0.4/4fdac2fbe92dfad86aa6e9301736f6b4342a3f5c/jopt-simple-5.0.4.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-compress/1.28.0/e482f2c7a88dac3c497e96aa420b6a769f59c8d7/commons-compress-1.28.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-lang3/3.19.0/d6524b169a6574cd253760c472d419b47bfd37e6/commons-lang3-3.19.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-api/2.25.2/292c1a2b1702f1e1e3adb13e1c57e5bff60335ff/log4j-api-2.25.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-core/2.25.2/d4d0ad2e51e03e531f784891fbfff1bae1e13a12/log4j-core-2.25.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-slf4j2-impl/2.25.2/5eec0c392661dee8a366baec17e8896900dd978f/log4j-slf4j2-impl-2.25.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jcraft/jorbis/0.0.17/8872d22b293e8f5d7d56ff92be966e6dc28ebdc6/jorbis-0.0.17.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.joml/joml/1.10.8/fc0a71dad90a2cf41d82a76156a0e700af8e4f8d/joml-1.10.8.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jspecify/jspecify/1.0.0/7425a601c1c7ec76645a78d22b8c6a627edee507/jspecify-1.0.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-freetype/3.3.3/a0db6c84a8becc8ca05f9dbfa985edc348a824c7/lwjgl-freetype-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-freetype/3.3.3/149070a5480900347071b7074779531f25a6e3dc/lwjgl-freetype-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.3/efa1eb78c5ccd840e9f329717109b5e892d72f8e/lwjgl-glfw-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.3/a03684c5e4b1b1dbbe0d29dbbdc27b985b6840f2/lwjgl-glfw-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.3/b543467b7ff3c6920539a88ee602d34098628be5/lwjgl-jemalloc-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.3/4f86728bf449b1dd61251c4e0ac01df1389cb51e/lwjgl-jemalloc-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.3/daada81ceb5fc0c291fbfdd4433cb8d9423577f2/lwjgl-openal-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.3/3037360cc4595079bea240af250b6d1a527e0905/lwjgl-openal-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.3/2f6b0147078396a58979125a4c947664e98293a/lwjgl-opengl-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.3/62c70a4b00ca5391882b0f4b787c1588d24f1c86/lwjgl-opengl-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.3/25dd6161988d7e65f71d5065c99902402ee32746/lwjgl-stb-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.3/fd1271ccd9d85eff2fa31f3fd543e02ccfaf5041/lwjgl-stb-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.3/82d755ca94b102e9ca77283b9e2dc46d1b15fbe5/lwjgl-tinyfd-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.3/d8d58daa0c3e5fd906fee96f5fddbcbc07cc308b/lwjgl-tinyfd-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.3/29589b5f87ed335a6c7e7ee6a5775f81f97ecb84/lwjgl-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.3/1713758e3660ba66e1e954396fd18126038b33c0/lwjgl-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.slf4j/slf4j-api/2.0.17/d9e58ac9c7779ba3bf8142aff6c830617a7fe60f/slf4j-api-2.0.17.jar:/home/runner/.gradle/caches/fabric-loom/1.21.11/minecraft-client.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/fabric-loader/0.20.1/7c7f9831e9f27b303d5d08decb5f4258a9f03296/fabric-loader-0.20.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/intermediary/1.21.11/f1e2033afc8b637150c223b2bfd352d37544bc96/intermediary-1.21.11.jar)
+	at knot//com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:325)
+	at knot//com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:481)
+	at knot//com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:423)
+	at knot//com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:79)
+	... 8 more
+	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+		at knot//com.sun.jna.Native.open(Native Method)
+		at knot//com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:213)
+		... 11 more
+	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+		at knot//com.sun.jna.Native.open(Native Method)
+		at knot//com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:226)
+		... 11 more
+	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm/9.10.1/ada2141c0cc52ee8f5c48cd5fa4ce0e794f22236/asm-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-analysis/9.10.1/8d49f14d51f632cb1d87c88d1ceaf50db0d8af1b/asm-analysis-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-commons/9.10.1/4229e4c55fd8e01c23f9fe9884075cc628aacc50/asm-commons-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-tree/9.10.1/e244332a17564c1d1572449399a842de35881be2/asm-tree-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-util/9.10.1/7bb9d450e8d4cbf9f9e04096c44bbfe7fba80b15/asm-util-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/cef8519a91129d0c21fa03bb9378f0e8ca810e5/sponge-mixin-0.17.5+mixin.0.8.7.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.github.llamalad7/mixinextras-fabric/0.5.5/d1055b99c0ab08a8403fe2da3d79ca28e6340a76/mixinextras-fabric-0.5.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/at.yawk.lz4/lz4-java/1.8.1/1f30a180ee04ccd53339a716aec13cae60a013b5/lz4-java-1.8.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.azure/azure-json/1.4.0/fcc1d354dbc3e0300e5276b1bf124d0247799cd8/azure-json-1.4.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.9.0/3224870731860cfcd7744581a05b559e94291e7/oshi-core-6.9.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.code.gson/gson/2.13.2/48b8230771e573b54ce6e867a9001e75977fe78e/gson-2.13.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/failureaccess/1.0.3/aeaffd00d57023a2c947393ed251f0354f0985fc/failureaccess-1.0.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/guava/33.5.0-jre/8699de25f2f979108d6c1b804a7ba38cda1116bc/guava-33.5.0-jre.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.ibm.icu/icu4j/77.1/38693cf0b1d7362a8b726af74dc06026a7c23809/icu4j-77.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.microsoft.azure/msal4j/1.23.1/6c722b514873b24a4e1ce9c22dca36ea3c22bdbe/msal4j-1.23.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/authlib/7.0.61/efee1e6b54e863108576eb3b3ae71144626aaefc/authlib-7.0.61.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/blocklist/1.0.10/5c685c5ffa94c4cd39496c7184c1d122e515ecef/blocklist-1.0.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/brigadier/1.3.10/d15b53a14cf20fdcaa98f731af5dda654452c010/brigadier-1.3.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/datafixerupper/9.0.19/4e91f9712fa1e83231d1501625381b0210a977da/datafixerupper-9.0.19.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/jtracy/1.0.37/a3fb649b2e2b2288d2978f0b0bc3d83f62809d1e/jtracy-1.0.37.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/jtracy/1.0.37/e1b4395227af41195da9e2ead13c48ee0b7d31cd/jtracy-1.0.37-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/logging/1.6.11/fd147240733010c158249d986323f9ef98977fe/logging-1.6.11.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/patchy/2.2.10/da05971b07cbb379d002cf7eaec6a2048211fefc/patchy-2.2.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/text2speech/1.18.11/e853a12cdd6ba4f4836e8f4bf3b37844a13482b6/text2speech-1.18.11.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-codec/commons-codec/1.19.0/8c0dbe3ae883fceda9b50a6c76e745e548073388/commons-codec-1.19.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-io/commons-io/2.20.0/36f3474daec2849c149e877614e7f979b2082cd2/commons-io-2.20.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-buffer/4.2.7.Final/5555ff561643bf2f8430fb57c24403c0efe15994/netty-buffer-4.2.7.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-codec-base/4.2.7.Final/915e381ebabcf115f1c7ff7032d55c48afb50210/netty-codec-base-4.2.7.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-codec-compression/4.2.7.Final/572341bc1ca90fd9d6e47f1d2694aab5258566e9/netty-codec-compression-4.2.7.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-codec-http/4.2.7.Final/b734c108854099c421fd94d92d9f865e4d4da853/netty-codec-http-4.2.7.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-common/4.2.7.Final/11aa30df26af4fca3239ac1917f303a280f301e1/netty-common-4.2.7.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-handler/4.2.7.Final/7ad8a1f851e2e6fe93cdd091871fda2b81c03b5b/netty-handler-4.2.7.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-resolver/4.2.7.Final/5f3e5ef8de03992cd4fb46960dc0085ec1a12a12/netty-resolver-4.2.7.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-classes-epoll/4.2.7.Final/1075c09f48a78eef9d819fbfd9096b903fdd362a/netty-transport-classes-epoll-4.2.7.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-classes-kqueue/4.2.7.Final/bdec7c23c75caabd848426d073c09568e8d5f94e/netty-transport-classes-kqueue-4.2.7.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.2.7.Final/98d02251c98c8f07a23ac5ea27657d9e0ef57614/netty-transport-native-epoll-4.2.7.Final-linux-aarch_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.2.7.Final/e83998bfc10b5289d9bcbe807c4079ef0eed8e6f/netty-transport-native-epoll-4.2.7.Final-linux-x86_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-unix-common/4.2.7.Final/89953f04259ea7502cffb313630dd51e00e60669/netty-transport-native-unix-common-4.2.7.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport/4.2.7.Final/83ea548981d0d8c4a98027cc1a6f9624f902e142/netty-transport-4.2.7.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/it.unimi.dsi/fastutil/8.5.18/a6cff377eecc19c2037bf31568a6d7106b50ba1f/fastutil-8.5.18.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna-platform/5.17.0/a4934c44d25a9d8c2ddf4203affd20330cb3426f/jna-platform-5.17.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna/5.17.0/33d12735bef894440780fce64f9758d420c7bae2/jna-5.17.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.sf.jopt-simple/jopt-simple/5.0.4/4fdac2fbe92dfad86aa6e9301736f6b4342a3f5c/jopt-simple-5.0.4.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-compress/1.28.0/e482f2c7a88dac3c497e96aa420b6a769f59c8d7/commons-compress-1.28.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-lang3/3.19.0/d6524b169a6574cd253760c472d419b47bfd37e6/commons-lang3-3.19.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-api/2.25.2/292c1a2b1702f1e1e3adb13e1c57e5bff60335ff/log4j-api-2.25.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-core/2.25.2/d4d0ad2e51e03e531f784891fbfff1bae1e13a12/log4j-core-2.25.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-slf4j2-impl/2.25.2/5eec0c392661dee8a366baec17e8896900dd978f/log4j-slf4j2-impl-2.25.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jcraft/jorbis/0.0.17/8872d22b293e8f5d7d56ff92be966e6dc28ebdc6/jorbis-0.0.17.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.joml/joml/1.10.8/fc0a71dad90a2cf41d82a76156a0e700af8e4f8d/joml-1.10.8.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jspecify/jspecify/1.0.0/7425a601c1c7ec76645a78d22b8c6a627edee507/jspecify-1.0.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-freetype/3.3.3/a0db6c84a8becc8ca05f9dbfa985edc348a824c7/lwjgl-freetype-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-freetype/3.3.3/149070a5480900347071b7074779531f25a6e3dc/lwjgl-freetype-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.3/efa1eb78c5ccd840e9f329717109b5e892d72f8e/lwjgl-glfw-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.3/a03684c5e4b1b1dbbe0d29dbbdc27b985b6840f2/lwjgl-glfw-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.3/b543467b7ff3c6920539a88ee602d34098628be5/lwjgl-jemalloc-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.3/4f86728bf449b1dd61251c4e0ac01df1389cb51e/lwjgl-jemalloc-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.3/daada81ceb5fc0c291fbfdd4433cb8d9423577f2/lwjgl-openal-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.3/3037360cc4595079bea240af250b6d1a527e0905/lwjgl-openal-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.3/2f6b0147078396a58979125a4c947664e98293a/lwjgl-opengl-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.3/62c70a4b00ca5391882b0f4b787c1588d24f1c86/lwjgl-opengl-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.3/25dd6161988d7e65f71d5065c99902402ee32746/lwjgl-stb-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.3/fd1271ccd9d85eff2fa31f3fd543e02ccfaf5041/lwjgl-stb-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.3/82d755ca94b102e9ca77283b9e2dc46d1b15fbe5/lwjgl-tinyfd-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.3/d8d58daa0c3e5fd906fee96f5fddbcbc07cc308b/lwjgl-tinyfd-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.3/29589b5f87ed335a6c7e7ee6a5775f81f97ecb84/lwjgl-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.3/1713758e3660ba66e1e954396fd18126038b33c0/lwjgl-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.slf4j/slf4j-api/2.0.17/d9e58ac9c7779ba3bf8142aff6c830617a7fe60f/slf4j-api-2.0.17.jar:/home/runner/.gradle/caches/fabric-loom/1.21.11/minecraft-client.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/fabric-loader/0.20.1/7c7f9831e9f27b303d5d08decb5f4258a9f03296/fabric-loader-0.20.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/intermediary/1.21.11/f1e2033afc8b637150c223b2bfd352d37544bc96/intermediary-1.21.11.jar)
+		at knot//com.sun.jna.Native.extractFromResourcePath(Native.java:1141)
+		at knot//com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:297)
+		... 11 more
+[12:25:05] [Render thread/INFO]: Reloading ResourceManager: vanilla, com_viaversion_viaaprilfools-common, com_viaversion_viabackwards-common, com_viaversion_viaversion-common, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-view-api-v2, fabric-client-gametest-api-v1, fabric-command-api-v2, fabric-content-registries-v0, fabric-convention-tags-v1, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-game-rule-api-v1, fabric-gametest-api-v1, fabric-item-api-v1, fabric-item-group-api-v1, fabric-key-binding-api-v1, fabric-lifecycle-events-v1, fabric-loot-api-v2, fabric-loot-api-v3, fabric-message-api-v1, fabric-model-loading-api-v1, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-rendering-fluids-v1, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-resource-loader-v1, fabric-screen-api-v1, fabric-screen-handler-api-v1, fabric-serialization-api-v1, fabric-sound-api-v1, fabric-tag-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader, iris, net_raphimc_viabedrock, net_raphimc_vialegacy, skip-client, sodium, viafabricplus, viafabricplus-visuals
+[12:25:05] [Worker-Main-2/INFO]: Found unifont_all_no_pua-17.0.01.hex, loading
+[12:25:05] [Worker-Main-3/INFO]: Found unifont_pua-17.0.01.hex, loading
+[12:25:05] [Worker-Main-2/INFO]: Found unifont_jp_patch-17.0.01.hex, loading
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+[12:25:07] [Render thread/ERROR]: Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at knot//net.minecraft.class_4225.method_38501(class_4225.java:292)
+	at knot//net.minecraft.class_4225.method_19661(class_4225.java:150)
+	at knot//net.minecraft.class_1140.method_4846(class_1140.java:119)
+	at knot//net.minecraft.class_1140.method_4837(class_1140.java:109)
+	at knot//net.minecraft.class_1144.method_18182(class_1144.java:122)
+	at knot//net.minecraft.class_1144.method_18788(class_1144.java:41)
+	at knot//net.minecraft.class_4080.method_18790(class_4080.java:15)
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:739)
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:503)
+	at knot//net.minecraft.class_4014.method_67574(class_4014.java:59)
+	at knot//net.minecraft.class_1255.method_18859(class_1255.java:169)
+	at knot//net.minecraft.class_4093.method_18859(class_4093.java:23)
+	at knot//net.minecraft.class_1255.method_16075(class_1255.java:143)
+	at knot//net.minecraft.class_1255.method_5383(class_1255.java:124)
+	at knot//net.minecraft.class_310.method_1523(class_310.java:1339)
+	at knot//net.minecraft.class_310.method_1514$mixinextras$wrapped$321(class_310.java:966)
+	at knot//net.minecraft.class_310.mixinextras$bridge$method_1514$mixinextras$wrapped$321$322(class_310.java)
+	at knot//net.minecraft.class_310.wrapMethod$zbf000$fabric-client-gametest-api-v1$onRun(class_310.java:4664)
+	at knot//net.minecraft.class_310.method_1514(class_310.java)
+	at knot//net.minecraft.client.main.Main.main(Main.java:250)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
+[12:25:07] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[12:25:07] [Render thread/INFO]: Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[12:25:07] [Render thread/INFO]: Created: 2048x1024x0 minecraft:textures/atlas/armor_trims.png-atlas
+[12:25:07] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[12:25:07] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[12:25:07] [Render thread/INFO]: Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[12:25:08] [Render thread/INFO]: Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[12:25:08] [Render thread/INFO]: Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[12:25:08] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[12:25:08] [Render thread/INFO]: Created: 512x512x0 minecraft:textures/atlas/beds.png-atlas
+[12:25:08] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[12:25:08] [Render thread/INFO]: Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[12:25:08] [Render thread/INFO]: Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[12:25:08] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/signs.png-atlas
+[12:25:08] [Render thread/INFO]: Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[12:25:08] [Render thread/INFO]: Creating pipeline for dimension minecraft:overworld
+[12:25:08] [IO-Worker-1/INFO]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
+[12:25:08] [IO-Worker-1/ERROR]: Couldn't connect to realms
+net.minecraft.class_4355: Realms authentication error with message 'java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC'
+	at knot//net.minecraft.class_4341.method_20998(class_4341.java:526)
+	at knot//net.minecraft.class_4341.method_21027(class_4341.java:307)
+	at knot//net.minecraft.class_8647.method_52627(class_8647.java:48)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[12:25:12] [Test thread/INFO]: [STDOUT]: [proba] == ekran startowy
+[12:25:12] [Test thread/INFO]: [STDOUT]: [proba] ekran: com.skipclient.client.gui.MainMenuScreen@ac8b0e5
+[12:25:14] [Render thread/INFO]: Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[12:25:15] [Test thread/INFO]: [STDOUT]: [proba] via: true 1.21.11
+[12:25:15] [Test thread/INFO]: [STDOUT]: [proba] ekran via: com.viaversion.viafabricplus.screen.impl.ProtocolSelectionScreen@65de0be2
+[12:25:16] [Test thread/INFO]: [STDOUT]: [proba] == konta
+[12:25:16] [Test thread/INFO]: [STDOUT]: [proba] konto z gry: Player952
+[12:25:16] [Render thread/INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[12:25:16] [Test thread/INFO]: [STDOUT]: [proba] po zmianie: Proba_123 0057c895-1890-3fae-9f1d-79f7fa2363ac Proba_123
+[12:25:19] [Render thread/INFO]: Loaded 1470 recipes
+[12:25:19] [Render thread/INFO]: Loaded 1584 advancements
+[12:25:19] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_424@9ce3b49
+[12:25:19] [Render thread/INFO]: Applied 0 biome modifications to 0 of 65 new biomes in 1.338 ms
+[12:25:19] [Server thread/INFO]: Starting integrated minecraft server version 1.21.11
+[12:25:19] [Server thread/INFO]: Generating keypair
+[12:25:19] [Server thread/INFO]: Selecting global world spawn...
+[12:25:20] [Server thread/INFO]: Loading 0 persistent chunks...
+[12:25:20] [Server thread/INFO]: Preparing spawn area: 16%
+[12:25:20] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@9abc9b9
+[12:25:20] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@9abc9b9
+[12:25:20] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@9abc9b9
+[12:25:20] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@9abc9b9
+[12:25:20] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@9abc9b9
+[12:25:20] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@9abc9b9
+[12:25:21] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@9abc9b9
+[12:25:21] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@9abc9b9
+[12:25:21] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@9abc9b9
+[12:25:21] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@9abc9b9
+[12:25:21] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@9abc9b9
+[12:25:21] [Server thread/INFO]: Loading 47 chunks for player spawn...
+[12:25:21] [Server thread/INFO]: Preparing spawn area: 16%
+[12:25:21] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@9abc9b9
+[12:25:21] [Server thread/INFO]: Preparing spawn area: 16%
+[12:25:21] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@9abc9b9
+[12:25:21] [Server thread/INFO]: Preparing spawn area: 16%
+[12:25:21] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@9abc9b9
+[12:25:21] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@9abc9b9
+[12:25:21] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@9abc9b9
+[12:25:21] [Server thread/INFO]: Time elapsed: 1900 ms
+[12:25:22] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@9abc9b9
+[12:25:22] [Server thread/INFO]: Proba_123[local:E:dd4c9326] logged in with entity id 1 at (1.5, -60.0, -0.5)
+[12:25:22] [Server thread/INFO]: Proba_123 joined the game
+[12:25:22] [Server thread/INFO]: Changing view distance to 5, from 10
+[12:25:22] [Server thread/INFO]: Changing simulation distance to 12, from 0
+[12:25:22] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@9abc9b9
+[12:25:22] [Render thread/INFO]: Started 1 worker threads
+[12:25:22] [Render thread/INFO]: Loaded 2 advancements
+[12:25:22] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.class_3928@9abc9b9
+[12:25:22] [Render thread/INFO]: Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[12:25:22] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.class_3928@9abc9b9
+[12:25:23] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.class_3928@9abc9b9
+[12:25:23] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.class_3928@9abc9b9
+[12:25:23] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.class_3928@9abc9b9
+[12:25:23] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.class_3928@9abc9b9
+[12:25:23] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.class_3928@9abc9b9
+[12:25:23] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2038ms or 40 ticks behind
+[12:25:23] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.class_3928@9abc9b9
+[12:25:23] [Render thread/INFO]: World loading finished: ClientLevel screen: null
+[12:25:25] [Test thread/INFO]: [STDOUT]: [proba] w swiecie: Proba_123 0057c895-1890-3fae-9f1d-79f7fa2363ac
+[12:25:25] [Server thread/INFO]: Proba_123 lost connection: Disconnected
+[12:25:25] [Server thread/INFO]: Proba_123 left the game
+[12:25:25] [Server thread/INFO]: Stopping singleplayer server as player logged out
+[12:25:25] [Server thread/INFO]: Stopping server
+[12:25:25] [Server thread/INFO]: Saving players
+[12:25:25] [Server thread/INFO]: Saving worlds
+[12:25:25] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[12:25:26] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[12:25:26] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[12:25:26] [Server thread/INFO]: ThreadedAnvilChunkStorage (New World): All chunks are saved
+[12:25:26] [Server thread/INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[12:25:26] [Server thread/INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[12:25:26] [Server thread/INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
+[12:25:26] [Render thread/INFO]: Stopping worker threads
+[12:25:26] [Test thread/INFO]: [STDOUT]: [proba] Microsoft: Microsoft sign-in is not turned on yet
+[12:25:28] [Render thread/ERROR]: ########## GL ERROR ##########
+[12:25:28] [Render thread/ERROR]: @ Render
+[12:25:28] [Render thread/ERROR]: 65547: X11: Standard cursor shape unavailable
+[12:25:28] [Render thread/INFO]: Loaded 1470 recipes
+[12:25:28] [Render thread/INFO]: Loaded 1584 advancements
+[12:25:28] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_424@18d499d3
+[12:25:29] [Render thread/INFO]: Applied 0 biome modifications to 0 of 65 new biomes in 413.8 μs
+[12:25:29] [Server thread/INFO]: Starting integrated minecraft server version 1.21.11
+[12:25:29] [Server thread/INFO]: Generating keypair
+[12:25:29] [Server thread/INFO]: Selecting global world spawn...
+[12:25:29] [Server thread/INFO]: Loading 0 persistent chunks...
+[12:25:29] [Server thread/INFO]: Preparing spawn area: 16%
+[12:25:29] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@46862982
+[12:25:29] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@46862982
+[12:25:29] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@46862982
+[12:25:29] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@46862982
+[12:25:29] [Server thread/INFO]: Loading 48 chunks for player spawn...
+[12:25:29] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@46862982
+[12:25:29] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@46862982
+[12:25:29] [Server thread/INFO]: Preparing spawn area: 16%
+[12:25:29] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@46862982
+[12:25:29] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@46862982
+[12:25:30] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@46862982
+[12:25:30] [Server thread/INFO]: Time elapsed: 884 ms
+[12:25:30] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@46862982
+[12:25:30] [Server thread/INFO]: Player952[local:E:215c630c] logged in with entity id 3 at (6.5, -60.0, 0.5)
+[12:25:30] [Server thread/INFO]: Player952 joined the game
+[12:25:30] [Server thread/INFO]: Changing view distance to 5, from 10
+[12:25:30] [Server thread/INFO]: Changing simulation distance to 12, from 0
+[12:25:30] [Render thread/INFO]: Started 1 worker threads
+[12:25:30] [Render thread/INFO]: Loaded 2 advancements
+[12:25:30] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.class_3928@46862982
+[12:25:30] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.class_3928@46862982
+[12:25:30] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.class_3928@46862982
+[12:25:30] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.class_3928@46862982
+[12:25:30] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.class_3928@46862982
+[12:25:30] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.class_3928@46862982
+[12:25:30] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.class_3928@46862982
+[12:25:30] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.class_3928@46862982
+[12:25:31] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.class_3928@46862982
+[12:25:31] [Render thread/INFO]: World loading finished: ClientLevel screen: null
+[12:25:32] [Server thread/INFO]: Set Player952's game mode to Creative Mode
+[12:25:32] [Server thread/INFO]: Set the time to 6000
+[12:25:32] [Render thread/INFO]: [System] [CHAT] Your game mode has been updated to Creative Mode
+[12:25:33] [Test thread/INFO]: [STDOUT]: [proba] == hud
+[12:25:34] [Render thread/INFO]: Resizing Dynamic Transforms UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[12:25:34] [Test thread/INFO]: [STDOUT]: [proba] == prawy shift
+[12:25:34] [Test thread/INFO]: [STDOUT]: [proba] == strona menu 0
+[12:25:36] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2064ms or 41 ticks behind
+[12:25:36] [Test thread/INFO]: [STDOUT]: [proba] == strona menu 1
+[12:25:38] [Test thread/INFO]: [STDOUT]: [proba] == strona menu 2
+[12:25:40] [Test thread/INFO]: [STDOUT]: [proba] == strona menu 3
+[12:25:42] [Test thread/INFO]: [STDOUT]: [proba] == strona menu 4
+[12:25:44] [Test thread/INFO]: [STDOUT]: [proba] == strona menu 5
+[12:25:45] [Test thread/INFO]: [STDOUT]: [proba] == strona menu 6
+[12:25:47] [Test thread/INFO]: [STDOUT]: [proba] == strona menu 7
+[12:25:49] [Test thread/INFO]: [STDOUT]: [proba] == strona menu 8
+[12:25:51] [Test thread/INFO]: [STDOUT]: [proba] == strona menu 9
+[12:25:53] [Test thread/INFO]: [STDOUT]: [proba] == strona menu 10
+[12:25:55] [Test thread/INFO]: [STDOUT]: [proba] == strona menu 11
+[12:25:56] [Test thread/INFO]: [STDOUT]: [proba] == strona menu 12
+[12:25:58] [Test thread/INFO]: [STDOUT]: [proba] == strona menu 13
+[12:26:00] [Test thread/INFO]: [STDOUT]: [proba] == zakladki muzyki
+[12:26:06] [Test thread/INFO]: [STDOUT]: [proba] == edycja hudu
+[12:26:07] [Test thread/INFO]: [STDOUT]: [proba] == kazdy modul po kolei
+[12:26:07] [Test thread/INFO]: [STDOUT]: [proba] modul HUD Style
+[12:26:07] [Test thread/INFO]: [STDOUT]: [proba] modul FPS
+[12:26:07] [Test thread/INFO]: [STDOUT]: [proba] modul Coordinates
+[12:26:07] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 16225ms or 324 ticks behind
+[12:26:07] [Test thread/INFO]: [STDOUT]: [proba] modul CPS
+[12:26:07] [Test thread/INFO]: [STDOUT]: [proba] modul Ping
+[12:26:07] [Test thread/INFO]: [STDOUT]: [proba] modul Direction
+[12:26:08] [Test thread/INFO]: [STDOUT]: [proba] modul Speed
+[12:26:08] [Test thread/INFO]: [STDOUT]: [proba] modul Combo
+[12:26:08] [Test thread/INFO]: [STDOUT]: [proba] modul Reach
+[12:26:08] [Test thread/INFO]: [STDOUT]: [proba] modul Clock
+[12:26:08] [Test thread/INFO]: [STDOUT]: [proba] modul Memory
+[12:26:08] [Test thread/INFO]: [STDOUT]: [proba] modul Session Time
+[12:26:09] [Test thread/INFO]: [STDOUT]: [proba] modul Angle
+[12:26:09] [Test thread/INFO]: [STDOUT]: [proba] modul Sprint Status
+[12:26:09] [Test thread/INFO]: [STDOUT]: [proba] modul Date
+[12:26:09] [Test thread/INFO]: [STDOUT]: [proba] modul Server IP
+[12:26:09] [Test thread/INFO]: [STDOUT]: [proba] modul Keystrokes
+[12:26:09] [Test thread/INFO]: [STDOUT]: [proba] modul Compass
+[12:26:09] [Test thread/INFO]: [STDOUT]: [proba] modul Item Counter
+[12:26:10] [Test thread/INFO]: [STDOUT]: [proba] modul FPS Graph
+[12:26:10] [Test thread/INFO]: [STDOUT]: [proba] modul Music Visualizer
+[12:26:10] [Test thread/INFO]: [STDOUT]: [proba] modul Armor
+[12:26:10] [Test thread/INFO]: [STDOUT]: [proba] modul Potions
+[12:26:10] [Test thread/INFO]: [STDOUT]: [proba] modul Active Modules
+[12:26:11] [Test thread/INFO]: [STDOUT]: [proba] modul Notifications
+[12:26:11] [Test thread/INFO]: [STDOUT]: [proba] modul Nether Coords
+[12:26:11] [Test thread/INFO]: [STDOUT]: [proba] modul Dimension
+[12:26:11] [Test thread/INFO]: [STDOUT]: [proba] modul Chunk
+[12:26:11] [Test thread/INFO]: [STDOUT]: [proba] modul Biome
+[12:26:11] [Test thread/INFO]: [STDOUT]: [proba] modul Light Level
+[12:26:11] [Test thread/INFO]: [STDOUT]: [proba] modul Day Counter
+[12:26:12] [Test thread/INFO]: [STDOUT]: [proba] modul World Clock
+[12:26:12] [Test thread/INFO]: [STDOUT]: [proba] modul Weather
+[12:26:12] [Test thread/INFO]: [STDOUT]: [proba] modul Block Info
+[12:26:12] [Test thread/INFO]: [STDOUT]: [proba] modul Entities
+[12:26:12] [Test thread/INFO]: [STDOUT]: [proba] modul Players Online
+[12:26:12] [Test thread/INFO]: [STDOUT]: [proba] modul Last Death
+[12:26:13] [Test thread/INFO]: [STDOUT]: [proba] modul Odometer
+[12:26:13] [Test thread/INFO]: [STDOUT]: [proba] modul Health
+[12:26:13] [Test thread/INFO]: [STDOUT]: [proba] modul Saturation
+[12:26:13] [Test thread/INFO]: [STDOUT]: [proba] modul XP Level
+[12:26:13] [Test thread/INFO]: [STDOUT]: [proba] modul Held Item
+[12:26:13] [Test thread/INFO]: [STDOUT]: [proba] modul Air
+[12:26:13] [Test thread/INFO]: [STDOUT]: [proba] modul Fall Distance
+[12:26:14] [Test thread/INFO]: [STDOUT]: [proba] modul Elytra Info
+[12:26:14] [Test thread/INFO]: [STDOUT]: [proba] modul Skip Users
+[12:26:14] [Test thread/INFO]: [STDOUT]: [proba] modul Nearest Waypoint
+[12:26:14] [Test thread/INFO]: [STDOUT]: [proba] modul TNT Timer
+[12:26:14] [Test thread/INFO]: [STDOUT]: [proba] modul Attack Cooldown
+[12:26:14] [Test thread/INFO]: [STDOUT]: [proba] modul Item Cooldowns
+[12:26:14] [Test thread/INFO]: [STDOUT]: [proba] modul Hit Stats
+[12:26:15] [Test thread/INFO]: [STDOUT]: [proba] modul Kill Counter
+[12:26:15] [Test thread/INFO]: [STDOUT]: [proba] modul Totem Pops
+[12:26:15] [Test thread/INFO]: [STDOUT]: [proba] modul 1% Low FPS
+[12:26:15] [Test thread/INFO]: [STDOUT]: [proba] modul CPU Usage
+[12:26:15] [Test thread/INFO]: [STDOUT]: [proba] modul Frame Time
+[12:26:15] [Test thread/INFO]: [STDOUT]: [proba] modul Ping Graph
+[12:26:16] [Test thread/INFO]: [STDOUT]: [proba] modul CPS Graph
+[12:26:16] [Test thread/INFO]: [STDOUT]: [proba] modul Speed Graph
+[12:26:16] [Test thread/INFO]: [STDOUT]: [proba] modul Mouse Movement
+[12:26:16] [Test thread/INFO]: [STDOUT]: [proba] modul Inventory
+[12:26:16] [Test thread/INFO]: [STDOUT]: [proba] modul Stopwatch
+[12:26:16] [Test thread/INFO]: [STDOUT]: [proba] modul Timer
+[12:26:16] [Test thread/INFO]: [STDOUT]: [proba] modul Custom Text
+[12:26:17] [Test thread/INFO]: [STDOUT]: [proba] modul Watermark
+[12:26:17] [Test thread/INFO]: [STDOUT]: [proba] modul Custom Image
+[12:26:17] [Test thread/INFO]: [STDOUT]: [proba] modul Now Playing
+[12:26:17] [Test thread/INFO]: [STDOUT]: [proba] modul Music Bar
+[12:26:17] [Test thread/INFO]: [STDOUT]: [proba] modul Lyrics
+[12:26:18] [Test thread/INFO]: [STDOUT]: [proba] modul Player Link
+[12:26:18] [Test thread/INFO]: [STDOUT]: [proba] modul Track Toast
+[12:26:18] [Test thread/INFO]: [STDOUT]: [proba] modul Music Glow
+[12:26:18] [Test thread/INFO]: [STDOUT]: [proba] modul Beat FOV
+[12:26:18] [Test thread/INFO]: [STDOUT]: [proba] modul Music Notes
+[12:26:19] [Test thread/INFO]: [STDOUT]: [proba] modul Render Distance
+[12:26:19] [Server thread/INFO]: Changing view distance to 8, from 5
+[12:26:19] [Render thread/INFO]: Stopping worker threads
+[12:26:19] [Render thread/INFO]: Started 1 worker threads
+[12:26:19] [Test thread/INFO]: [STDOUT]: [proba] modul Simulation Distance
+[12:26:19] [Server thread/INFO]: Changing view distance to 5, from 8
+[12:26:19] [Render thread/INFO]: Stopping worker threads
+[12:26:19] [Server thread/INFO]: Changing simulation distance to 5, from 12
+[12:26:19] [Render thread/INFO]: Started 1 worker threads
+[12:26:19] [Test thread/INFO]: [STDOUT]: [proba] modul FPS Limit
+[12:26:19] [Server thread/INFO]: Changing simulation distance to 12, from 5
+[12:26:19] [Test thread/INFO]: [STDOUT]: [proba] modul Background Limiter
+[12:26:19] [Test thread/INFO]: [STDOUT]: [proba] modul Smart FPS
+[12:26:19] [Test thread/INFO]: [STDOUT]: [proba] modul Cloud Range
+[12:26:19] [Test thread/INFO]: [STDOUT]: [proba] modul Weather Radius
+[12:26:20] [Test thread/INFO]: [STDOUT]: [proba] modul Fast Leaves
+[12:26:20] [Render thread/INFO]: Stopping worker threads
+[12:26:20] [Render thread/INFO]: Started 1 worker threads
+[12:26:20] [Render thread/INFO]: Stopping worker threads
+[12:26:20] [Render thread/INFO]: Started 1 worker threads
+[12:26:20] [Test thread/INFO]: [STDOUT]: [proba] modul Fast Transparency
+[12:26:20] [Test thread/INFO]: [STDOUT]: [proba] modul No Chunk Fade
+[12:26:20] [Test thread/INFO]: [STDOUT]: [proba] modul Vignette Off
+[12:26:20] [Test thread/INFO]: [STDOUT]: [proba] modul AFK Saver
+[12:26:20] [Test thread/INFO]: [STDOUT]: [proba] modul VSync Off
+[12:26:20] [Test thread/INFO]: [STDOUT]: [proba] modul Min Particles
+[12:26:21] [Test thread/INFO]: [STDOUT]: [proba] modul Entity Distance
+[12:26:21] [Test thread/INFO]: [STDOUT]: [proba] modul No Entity Shadows
+[12:26:21] [Test thread/INFO]: [STDOUT]: [proba] modul Clouds Off
+[12:26:21] [Test thread/INFO]: [STDOUT]: [proba] modul No Biome Blend
+[12:26:21] [Render thread/INFO]: Stopping worker threads
+[12:26:21] [Render thread/INFO]: Started 1 worker threads
+[12:26:21] [Render thread/INFO]: Stopping worker threads
+[12:26:21] [Render thread/INFO]: Started 1 worker threads
+[12:26:21] [Test thread/INFO]: [STDOUT]: [proba] modul Smooth Light Off
+[12:26:21] [Render thread/INFO]: Stopping worker threads
+[12:26:21] [Render thread/INFO]: Started 1 worker threads
+[12:26:21] [Render thread/INFO]: Stopping worker threads
+[12:26:21] [Render thread/INFO]: Started 1 worker threads
+[12:26:21] [Test thread/INFO]: [STDOUT]: [proba] modul No Mipmaps
+[12:26:22] [Test thread/INFO]: [STDOUT]: [proba] modul No View Bobbing
+[12:26:22] [Test thread/INFO]: [STDOUT]: [proba] modul No Hurt Tilt
+[12:26:22] [Test thread/INFO]: [STDOUT]: [proba] modul No FOV Effects
+[12:26:22] [Test thread/INFO]: [STDOUT]: [proba] modul No Screen Effects
+[12:26:22] [Test thread/INFO]: [STDOUT]: [proba] modul No Lightning Flash
+[12:26:22] [Test thread/INFO]: [STDOUT]: [proba] modul Toggle Sprint
+[12:26:22] [Test thread/INFO]: [STDOUT]: [proba] modul Zoom
+[12:26:23] [Test thread/INFO]: [STDOUT]: [proba] modul Freelook
+[12:26:23] [Test thread/INFO]: [STDOUT]: [proba] modul Toggle Sneak
+[12:26:23] [Test thread/INFO]: [STDOUT]: [proba] modul Quick Chat 1
+[12:26:23] [Test thread/INFO]: [STDOUT]: [proba] modul Quick Chat 2
+[12:26:23] [Test thread/INFO]: [STDOUT]: [proba] modul Quick Chat 3
+[12:26:23] [Test thread/INFO]: [STDOUT]: [proba] modul Copy Coords
+[12:26:23] [Test thread/INFO]: [STDOUT]: [proba] modul Next Config
+[12:26:24] [Test thread/INFO]: [STDOUT]: [proba] modul Durability Alert
+[12:26:24] [Test thread/INFO]: [STDOUT]: [proba] modul Potion Alert
+[12:26:24] [Test thread/INFO]: [STDOUT]: [proba] modul Totem Alert
+[12:26:24] [Test thread/INFO]: [STDOUT]: [proba] modul Food Alert
+[12:26:24] [Test thread/INFO]: [STDOUT]: [proba] modul Break Reminder
+[12:26:24] [Test thread/INFO]: [STDOUT]: [proba] modul Auto GG
+[12:26:25] [Test thread/INFO]: [STDOUT]: [proba] modul Chat Time
+[12:26:25] [Test thread/INFO]: [STDOUT]: [proba] modul Own Nametag
+[12:26:25] [Test thread/INFO]: [STDOUT]: [proba] modul Motion Blur
+[12:26:25] [Test thread/INFO]: [STDOUT]: [proba] modul Custom Skybox
+[12:26:25] [Test thread/INFO]: [STDOUT]: [proba] modul World Time
+[12:26:26] [Test thread/INFO]: [STDOUT]: [proba] modul Ambient
+[12:26:26] [Test thread/INFO]: [STDOUT]: [proba] modul Ambient Particles
+[12:26:27] [Test thread/INFO]: [STDOUT]: [proba] modul Hit Particles
+[12:26:27] [Test thread/INFO]: [STDOUT]: [proba] modul Hit Marker
+[12:26:28] [Test thread/INFO]: [STDOUT]: [proba] modul Low Health
+[12:26:28] [Test thread/INFO]: [STDOUT]: [proba] modul Cinematic Camera
+[12:26:28] [Test thread/INFO]: [STDOUT]: [proba] modul Menu Style
+[12:26:28] [Test thread/INFO]: [STDOUT]: [proba] modul Hand Animations
+[12:26:28] [Test thread/INFO]: [STDOUT]: [proba] modul Fullbright
+[12:26:29] [Test thread/INFO]: [STDOUT]: [proba] modul Custom Crosshair
+[12:26:29] [Test thread/INFO]: [STDOUT]: [proba] modul Totem Pop
+[12:26:30] [Test thread/INFO]: [STDOUT]: [proba] modul Kill Effect
+[12:26:31] [Test thread/INFO]: [STDOUT]: [proba] modul Jump Circles
+[12:26:32] [Test thread/INFO]: [STDOUT]: [proba] modul Hurt Flash
+[12:26:32] [Test thread/INFO]: [STDOUT]: [proba] modul Speed Lines
+[12:26:32] [Test thread/INFO]: [STDOUT]: [proba] modul Vignette
+[12:26:32] [Test thread/INFO]: [STDOUT]: [proba] modul Screen Frame
+[12:26:33] [Test thread/INFO]: [STDOUT]: [proba] modul Cinema Bars
+[12:26:33] [Test thread/INFO]: [STDOUT]: [proba] modul Attack Animation
+[12:26:33] [Test thread/INFO]: [STDOUT]: [proba] modul Low Shield
+[12:26:33] [Test thread/INFO]: [STDOUT]: [proba] modul Low Fire
+[12:26:34] [Test thread/INFO]: [STDOUT]: [proba] modul Weather Changer
+[12:26:34] [Test thread/INFO]: [STDOUT]: [proba] modul Custom FOV
+[12:26:34] [Test thread/INFO]: [STDOUT]: [proba] modul Block Outline
+[12:26:35] [Test thread/INFO]: [STDOUT]: [proba] modul Custom Theme
+[12:26:35] [Test thread/INFO]: [STDOUT]: [proba] modul Waypoints
+[12:26:35] [Test thread/INFO]: [STDOUT]: [proba] modul Main Menu
+[12:26:35] [Test thread/INFO]: [STDOUT]: [proba] modul Clean HUD
+[12:26:35] [Test thread/INFO]: [STDOUT]: [proba] modul Attack Sounds
+[12:26:35] [Test thread/INFO]: [STDOUT]: [proba] modul Hit Sound
+[12:26:36] [Test thread/INFO]: [STDOUT]: [proba] modul Combo Sound
+[12:26:36] [Test thread/INFO]: [STDOUT]: [proba] modul Kill Sound
+[12:26:36] [Test thread/INFO]: [STDOUT]: [proba] modul Hurt Sound
+[12:26:36] [Test thread/INFO]: [STDOUT]: [proba] modul Miss Sound
+[12:26:36] [Test thread/INFO]: [STDOUT]: [proba] modul Totem Sound
+[12:26:36] [Test thread/INFO]: [STDOUT]: [proba] modul Heartbeat
+[12:26:36] [Test thread/INFO]: [STDOUT]: [proba] modul Mention Sound
+[12:26:37] [Test thread/INFO]: [STDOUT]: [proba] modul UI Sounds
+[12:26:37] [Test thread/INFO]: [STDOUT]: [proba] modul Sound Mixer
+[12:26:37] [Test thread/INFO]: [STDOUT]: [proba] modul Mute In Background
+[12:26:37] [Test thread/INFO]: [STDOUT]: [proba] modul No Game Music
+[12:26:37] [Test thread/INFO]: [STDOUT]: [proba] modul Wings
+[12:26:38] [Test thread/INFO]: [STDOUT]: [proba] modul Halo
+[12:26:38] [Test thread/INFO]: [STDOUT]: [proba] modul Magic Circle
+[12:26:38] [Test thread/INFO]: [STDOUT]: [proba] modul Crystals
+[12:26:38] [Test thread/INFO]: [STDOUT]: [proba] modul Cape
+[12:26:39] [Test thread/INFO]: [STDOUT]: [proba] modul Hat
+[12:26:39] [Test thread/INFO]: [STDOUT]: [proba] modul Glasses
+[12:26:40] [Test thread/INFO]: [STDOUT]: [proba] modul Headphones
+[12:26:40] [Test thread/INFO]: [STDOUT]: [proba] modul Scarf
+[12:26:40] [Test thread/INFO]: [STDOUT]: [proba] modul Backpack
+[12:26:41] [Test thread/INFO]: [STDOUT]: [proba] modul Boots
+[12:26:41] [Test thread/INFO]: [STDOUT]: [proba] modul Tail
+[12:26:42] [Test thread/INFO]: [STDOUT]: [proba] modul Balloon
+[12:26:42] [Test thread/INFO]: [STDOUT]: [proba] modul Energy Rings
+[12:26:42] [Test thread/INFO]: [STDOUT]: [proba] modul Trail
+[12:26:42] [Test thread/INFO]: [STDOUT]: [proba] modul Weapon Skins
+[12:26:43] [Test thread/INFO]: [STDOUT]: [proba] modul Back Weapon
+[12:26:45] [Test thread/INFO]: [STDOUT]: [proba] modul Orbiting Blades
+[12:26:46] [Test thread/INFO]: [STDOUT]: [proba] modul Pet
+[12:26:47] [Test thread/INFO]: [STDOUT]: [proba] modul Totem Skin
+[12:26:47] [Test thread/INFO]: [STDOUT]: [proba] modul Nick Icon
+[12:26:48] [Test thread/INFO]: [STDOUT]: [proba] modul Skip Online
+[12:26:48] [Test thread/INFO]: [STDOUT]: [proba] == kosmetyki
+[12:26:48] [Server thread/INFO]: Replaced a slot on Player952 with [Diamond Sword]
+[12:26:48] [Server thread/INFO]: Teleported Player952 to 0.500000, -60.000000, 0.500000
+[12:26:50] [Test thread/INFO]: [STDOUT]: [proba] == niebo
+[12:26:50] [Server thread/INFO]: Teleported Player952 to 0.500000, -60.000000, 0.500000
+[12:26:56] [Test thread/INFO]: [STDOUT]: [proba] == motion blur
+[12:26:57] [Test thread/INFO]: [STDOUT]: [proba] efekt motion blur: true, FPS 29
+[12:26:57] [Test thread/INFO]: [STDOUT]: [proba] == walka
+[12:26:57] [Server thread/INFO]: Teleported Player952 to 0.500000, -60.000000, 0.500000
+[12:26:57] [Server thread/INFO]: Summoned new Zombie
+[12:26:58] [skip-sfx/INFO]: [STDOUT]: [Skip Client] Brak wyjscia dzwieku: java.lang.IllegalArgumentException: No line matching interface SourceDataLine supporting format PCM_SIGNED 44100.0 Hz, 16 bit, stereo, 4 bytes/frame, little-endian is supported.
+[12:26:59] [Server thread/INFO]: Player952 has made the advancement [Monster Hunter]
+[12:26:59] [Server thread/INFO]: Killed Zombie
+[12:26:59] [Server thread/INFO]: Replaced a slot on Player952 with [Totem of Undying]
+[12:26:59] [Server thread/INFO]: Set Player952's game mode to Survival Mode
+[12:26:59] [Render thread/INFO]: [System] [CHAT] Player952 has made the advancement [Monster Hunter]
+[12:26:59] [Render thread/INFO]: [System] [CHAT] Your game mode has been updated to Survival Mode
+[12:26:59] [Render thread/INFO]: Loaded 44 advancements
+[12:26:59] [Server thread/INFO]: Player952 has reached the goal [Postmortal]
+[12:26:59] [Server thread/INFO]: Applied 100.0 damage to Player952
+[12:26:59] [Render thread/INFO]: [System] [CHAT] Player952 has reached the goal [Postmortal]
+[12:26:59] [Render thread/INFO]: Loaded 44 advancements
+[12:27:00] [Server thread/INFO]: Set Player952's game mode to Creative Mode
+[12:27:00] [Test thread/INFO]: [STDOUT]: [proba] == zoom
+[12:27:00] [Render thread/INFO]: [System] [CHAT] Your game mode has been updated to Creative Mode
+[12:27:00] [Test thread/INFO]: [STDOUT]: [proba] == freelook
+[12:27:01] [Test thread/INFO]: [STDOUT]: [proba] freelook: wlaczony true, postac 0, kamera 150, widok THIRD_PERSON_BACK
+[12:27:01] [Test thread/INFO]: [STDOUT]: [proba] == preset PvP
+[12:27:02] [Test thread/INFO]: [STDOUT]: [proba] == preset Crystal PvP
+[12:27:02] [Test thread/INFO]: [STDOUT]: [proba] == preset UHC
+[12:27:02] [skip-sfx/INFO]: [STDOUT]: [Skip Client] Brak wyjscia dzwieku: java.lang.IllegalArgumentException: No line matching interface SourceDataLine supporting format PCM_SIGNED 44100.0 Hz, 16 bit, stereo, 4 bytes/frame, little-endian is supported.
+[12:27:03] [Test thread/INFO]: [STDOUT]: [proba] == preset BedWars
+[12:27:03] [skip-sfx/INFO]: [STDOUT]: [Skip Client] Brak wyjscia dzwieku: java.lang.IllegalArgumentException: No line matching interface SourceDataLine supporting format PCM_SIGNED 44100.0 Hz, 16 bit, stereo, 4 bytes/frame, little-endian is supported.
+[12:27:03] [Test thread/INFO]: [STDOUT]: [proba] == preset Practice
+[12:27:04] [Test thread/INFO]: [STDOUT]: [proba] == preset Max FPS
+[12:27:04] [Render thread/INFO]: Stopping worker threads
+[12:27:04] [Render thread/INFO]: Started 1 worker threads
+[12:27:04] [Render thread/INFO]: Stopping worker threads
+[12:27:04] [Render thread/INFO]: Started 1 worker threads
+[12:27:04] [Render thread/INFO]: Stopping worker threads
+[12:27:04] [Render thread/INFO]: Started 1 worker threads
+[12:27:04] [Server thread/INFO]: Changing view distance to 6, from 5
+[12:27:04] [Server thread/INFO]: Changing simulation distance to 5, from 12
+[12:27:04] [Render thread/INFO]: Stopping worker threads
+[12:27:04] [Render thread/INFO]: Started 1 worker threads
+[12:27:04] [Test thread/INFO]: [STDOUT]: [proba] == preset Balanced FPS
+[12:27:04] [Render thread/INFO]: Stopping worker threads
+[12:27:04] [Render thread/INFO]: Started 1 worker threads
+[12:27:04] [Server thread/INFO]: Changing view distance to 10, from 6
+[12:27:04] [Server thread/INFO]: Changing simulation distance to 6, from 5
+[12:27:04] [Render thread/INFO]: Stopping worker threads
+[12:27:04] [Render thread/INFO]: Started 1 worker threads
+[12:27:05] [Test thread/INFO]: [STDOUT]: [proba] == preset Cinematic
+[12:27:05] [Server thread/INFO]: Changing view distance to 5, from 10
+[12:27:05] [Render thread/INFO]: Stopping worker threads
+[12:27:05] [Render thread/INFO]: Started 1 worker threads
+[12:27:05] [Test thread/INFO]: [STDOUT]: [proba] == preset Streamer
+[12:27:06] [Test thread/INFO]: [STDOUT]: [proba] == preset Aesthetic
+[12:27:06] [Test thread/INFO]: [STDOUT]: [proba] == preset Party
+[12:27:06] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2063ms or 41 ticks behind
+[12:27:07] [Test thread/INFO]: [STDOUT]: [proba] == preset Clean
+[12:27:07] [Test thread/INFO]: [STDOUT]: [proba] == zrzuty na strone
+[12:27:07] [Render thread/INFO]: Stopping worker threads
+[12:27:07] [Render thread/INFO]: Started 1 worker threads
+[12:27:07] [Render thread/INFO]: Stopping worker threads
+[12:27:07] [Render thread/INFO]: Started 1 worker threads
+[12:27:07] [Server thread/INFO]: Removed 1 item(s) from player Player952
+[12:27:07] [Server thread/INFO]: Removed every effect from Player952
+[12:27:07] [Server thread/INFO]: Killed Rotten Flesh
+[12:27:07] [Server thread/INFO]: Replaced a slot on Player952 with [Diamond Sword]
+[12:27:07] [Server thread/INFO]: Replaced a slot on Player952 with [Netherite Helmet]
+[12:27:07] [Server thread/INFO]: Replaced a slot on Player952 with [Netherite Chestplate]
+[12:27:07] [Server thread/INFO]: Replaced a slot on Player952 with [Netherite Leggings]
+[12:27:07] [Server thread/INFO]: Player952 has completed the challenge [Cover Me in Debris]
+[12:27:07] [Server thread/INFO]: Replaced a slot on Player952 with [Netherite Boots]
+[12:27:07] [Server thread/INFO]: Replaced a slot on Player952 with [Golden Apple]
+[12:27:07] [Server thread/INFO]: Replaced a slot on Player952 with [Ender Pearl]
+[12:27:07] [Server thread/INFO]: Replaced a slot on Player952 with [Totem of Undying]
+[12:27:07] [Server thread/INFO]: Applied effect Speed to Player952
+[12:27:07] [Server thread/INFO]: Applied effect Strength to Player952
+[12:27:07] [Server thread/INFO]: Set Player952's game mode to Survival Mode
+[12:27:07] [Server thread/INFO]: Teleported Player952 to 0.500000, -60.000000, 0.500000
+[12:27:07] [Server thread/INFO]: Changing simulation distance to 12, from 6
+[12:27:08] [Render thread/INFO]: [System] [CHAT] Player952 has completed the challenge [Cover Me in Debris]
+[12:27:08] [Render thread/INFO]: [System] [CHAT] Your game mode has been updated to Survival Mode
+[12:27:08] [Render thread/INFO]: Loaded 47 advancements
+[12:27:24] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2503ms or 50 ticks behind
+[12:27:29] [Server thread/INFO]: Unknown item 'minecraft:armor'
+[12:27:29] [Server thread/INFO]: ...r @a armor<--[HERE]
+[12:27:29] [Server thread/INFO]: Replaced a slot on Player952 with [Air]
+[12:27:29] [Server thread/INFO]: Replaced a slot on Player952 with [Air]
+[12:27:29] [Server thread/INFO]: Replaced a slot on Player952 with [Air]
+[12:27:29] [Server thread/INFO]: Replaced a slot on Player952 with [Air]
+[12:27:29] [Server thread/INFO]: Teleported Player952 to 0.500000, -60.000000, 0.500000
+[12:27:31] [Server thread/INFO]: Set Player952's game mode to Creative Mode
+[12:27:31] [Test thread/INFO]: [STDOUT]: [proba] == wszystko naraz
+[12:27:31] [Render thread/INFO]: Stopping worker threads
+[12:27:31] [Render thread/INFO]: Started 1 worker threads
+[12:27:31] [Render thread/INFO]: Stopping worker threads
+[12:27:31] [Render thread/INFO]: Started 1 worker threads
+[12:27:31] [Render thread/INFO]: Stopping worker threads
+[12:27:31] [Render thread/INFO]: Started 1 worker threads
+[12:27:31] [Server thread/INFO]: Changing view distance to 8, from 5
+[12:27:31] [Server thread/INFO]: Changing simulation distance to 5, from 12
+[12:27:31] [Render thread/INFO]: [System] [CHAT] 12:27 Your game mode has been updated to Creative Mode
+[12:27:31] [Render thread/INFO]: Stopping worker threads
+[12:27:31] [Render thread/INFO]: Started 1 worker threads
+[12:27:36] [Test thread/INFO]: [STDOUT]: [proba] == nether
+[12:27:36] [Server thread/INFO]: Player952 has made the advancement [We Need to Go Deeper]
+[12:27:36] [Server thread/INFO]: Teleported Player952 to 0.500000, 90.000000, 0.500000
+[12:27:36] [Render thread/INFO]: Reloading pipeline on dimension change: minecraft:overworld => minecraft:the_nether
+[12:27:36] [Render thread/INFO]: Destroying pipeline minecraft:overworld
+[12:27:36] [Render thread/INFO]: Creating pipeline for dimension minecraft:the_nether
+[12:27:36] [Render thread/INFO]: Stopping worker threads
+[12:27:36] [Render thread/INFO]: Started 1 worker threads
+[12:27:36] [Render thread/INFO]: Stopping worker threads
+[12:27:36] [Render thread/INFO]: Started 1 worker threads
+[12:27:36] [Render thread/INFO]: [System] [CHAT] 12:27 Player952 has made the advancement [We Need to Go Deeper]
+[12:27:38] [Render thread/INFO]: Loaded 71 advancements
+[12:27:39] [Render thread/INFO]: Loaded 71 advancements
+[12:27:45] [Test thread/INFO]: [STDOUT]: [proba] == jezyki
+[12:27:58] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 18837ms or 376 ticks behind
+[12:27:58] [Render thread/INFO]: Stopping worker threads
+[12:27:58] [Render thread/INFO]: Started 1 worker threads
+[12:27:58] [Render thread/INFO]: Stopping worker threads
+[12:27:58] [Render thread/INFO]: Started 1 worker threads
+[12:27:58] [Render thread/INFO]: Stopping worker threads
+[12:27:58] [Render thread/INFO]: Started 1 worker threads
+[12:27:58] [Server thread/INFO]: Changing view distance to 5, from 8
+[12:27:58] [Server thread/INFO]: Changing simulation distance to 12, from 5
+[12:27:59] [Server thread/INFO]: Player952 lost connection: Disconnected
+[12:27:59] [Server thread/INFO]: Player952 left the game
+[12:27:59] [Server thread/INFO]: Stopping singleplayer server as player logged out
+[12:27:59] [Server thread/INFO]: Stopping server
+[12:27:59] [Server thread/INFO]: Saving players
+[12:27:59] [Server thread/INFO]: Saving worlds
+[12:27:59] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[12:27:59] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[12:28:00] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[12:28:00] [Server thread/INFO]: ThreadedAnvilChunkStorage (New World (1)): All chunks are saved
+[12:28:00] [Server thread/INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[12:28:00] [Server thread/INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[12:28:00] [Server thread/INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
+[12:28:00] [Render thread/INFO]: Stopping worker threads
+[12:28:00] [Test thread/INFO]: [STDOUT]: [proba] == wejscie z launchera
+[12:28:00] [Render thread/INFO]: Connecting to 127.0.0.1, 1
+[12:28:00] [Download-3/ERROR]: Failed to retrieve profile key pair
+com.mojang.authlib.exceptions.MinecraftClientHttpException: Status: 401
+	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.readInputStream(MinecraftClient.java:103)
+	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.post(MinecraftClient.java:64)
+	at knot//com.mojang.authlib.yggdrasil.YggdrasilUserApiService.getKeyPair(YggdrasilUserApiService.java:553)
+	at knot//net.minecraft.class_7434.method_43605(class_7434.java:128)
+	at knot//net.minecraft.class_7434.method_44291(class_7434.java:77)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[12:28:01] [Server Connector #1/ERROR]: Couldn't connect to server
+io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-111): Connection refused: localhost/127.0.0.1:1
+	Suppressed: java.util.concurrent.CompletionException: Rethrowing promise failure cause
+		at knot//io.netty.util.concurrent.DefaultPromise.rethrowIfFailed(DefaultPromise.java:686)
+		at knot//io.netty.util.concurrent.DefaultPromise.syncUninterruptibly(DefaultPromise.java:427)
+		at knot//io.netty.channel.DefaultChannelPromise.syncUninterruptibly(DefaultChannelPromise.java:125)
+		at knot//io.netty.channel.DefaultChannelPromise.syncUninterruptibly(DefaultChannelPromise.java:30)
+		at knot//net.minecraft.class_412$1.run(class_412.java:115)
+Caused by: java.net.ConnectException: finishConnect(..) failed with error(-111): Connection refused
+	at knot//io.netty.channel.unix.Errors.newConnectException0(Errors.java:166)
+	at knot//io.netty.channel.unix.Errors.handleConnectErrno(Errors.java:131)
+	at knot//io.netty.channel.unix.Socket.finishConnect(Socket.java:361)
+	at knot//io.netty.channel.epoll.AbstractEpollChannel$AbstractEpollUnsafe.doFinishConnect(AbstractEpollChannel.java:764)
+	at knot//io.netty.channel.epoll.AbstractEpollChannel$AbstractEpollUnsafe.finishConnect(AbstractEpollChannel.java:741)
+	at knot//io.netty.channel.epoll.AbstractEpollChannel$AbstractEpollUnsafe.epollOutReady(AbstractEpollChannel.java:611)
+	at knot//io.netty.channel.epoll.AbstractEpollChannel$AbstractEpollUnsafe.handle(AbstractEpollChannel.java:472)
+	at knot//io.netty.channel.epoll.EpollIoHandler$DefaultEpollIoRegistration.handle(EpollIoHandler.java:317)
+	at knot//io.netty.channel.epoll.EpollIoHandler.processReady(EpollIoHandler.java:515)
+	at knot//io.netty.channel.epoll.EpollIoHandler.run(EpollIoHandler.java:460)
+	at knot//io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:225)
+	at knot//io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:196)
+	at knot//io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1193)
+	at knot//io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[12:28:09] [Test thread/INFO]: [STDOUT]: [proba] po karteczce: class_419
+[12:28:10] [Test thread/INFO]: [STDOUT]: [proba] czas.txt: [sekundy=180, serwer=]
+[12:28:10] [Test thread/INFO]: [STDOUT]: [proba] == powrot do menu
+[12:28:13] [Test thread/INFO]: [STDOUT]: [proba] KONIEC, bledow w fazach: 0
+[12:28:13] [Render thread/INFO]: Stopping!
+
+[Incubating] Problems report is available at: file:///home/runner/work/skip-client/skip-client/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 4m 35s
+12 actionable tasks: 12 executed
