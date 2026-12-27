@@ -1,5 +1,9 @@
 {
 	"text": {
+		"Toggle On Click": "Umschalten statt halten",
+		"Invert Up And Down": "Oben und unten umkehren",
+		"Sensitivity": "Empfindlichkeit",
+		"Freelook is not allowed on this server": "Freelook ist auf diesem Server nicht erlaubt",
 		"All": "Alle",
 		"Gameplay": "Gameplay",
 		"Visuals": "Optik",
@@ -551,6 +555,7 @@
 		"No Lightning Flash": "Keine Blitze am Himmel",
 		"Toggle Sprint": "Sprinten ohne Taste zu halten",
 		"Zoom": "C gedrückt halten",
+		"Freelook": "Linkes Alt halten und umsehen, ohne dich zu drehen",
 		"Toggle Sneak": "Schleichen ohne Halten, Taste festlegen",
 		"Quick Chat 1": "Sendet Nachricht oder Befehl, Taste festlegen",
 		"Quick Chat 2": "Sendet Nachricht oder Befehl, Taste festlegen",

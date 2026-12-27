@@ -1,1 +1,12 @@
 accessWidener	v2	named
+accessible	class	net/minecraft/client/renderer/RenderType$CompositeState
+accessible	class	net/minecraft/client/renderer/RenderType$CompositeState$CompositeStateBuilder
+accessible	class	net/minecraft/client/renderer/RenderType$CompositeRenderType
+accessible	class	net/minecraft/client/renderer/RenderStateShard$TextureStateShard
+accessible	class	net/minecraft/client/renderer/RenderStateShard$EmptyTextureStateShard
+accessible	method	net/minecraft/client/renderer/RenderType	create	(Ljava/lang/String;ILcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/client/renderer/RenderType$CompositeState;)Lnet/minecraft/client/renderer/RenderType$CompositeRenderType;
+accessible	method	net/minecraft/client/renderer/GameRenderer	setPostEffect	(Lnet/minecraft/resources/ResourceLocation;)V
+accessible	field	net/minecraft/client/renderer/PostChain	passes	Ljava/util/List;
+accessible	field	net/minecraft/client/renderer/PostPass	customUniforms	Ljava/util/Map;
+mutable	field	net/minecraft/client/renderer/PostPass	customUniforms	Ljava/util/Map;
+accessible	field	net/minecraft/client/OptionInstance	value	Ljava/lang/Object;

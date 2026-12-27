@@ -12,7 +12,7 @@ public final class Keys {
     /** Skad numery klawiszy, zeby config z innej wersji gry ich nie pomylil. */
     public static final String KIND = "glfw";
     public static final int ESCAPE = GLFW.GLFW_KEY_ESCAPE, BACKSPACE = GLFW.GLFW_KEY_BACKSPACE, ENTER = GLFW.GLFW_KEY_ENTER, V = GLFW.GLFW_KEY_V, C = GLFW.GLFW_KEY_C,
-            RIGHT_SHIFT = GLFW.GLFW_KEY_RIGHT_SHIFT, RIGHT_CONTROL = GLFW.GLFW_KEY_RIGHT_CONTROL,
+            RIGHT_SHIFT = GLFW.GLFW_KEY_RIGHT_SHIFT, RIGHT_CONTROL = GLFW.GLFW_KEY_RIGHT_CONTROL, LEFT_ALT = GLFW.GLFW_KEY_LEFT_ALT,
             LEFT_BRACKET = GLFW.GLFW_KEY_LEFT_BRACKET, RIGHT_BRACKET = GLFW.GLFW_KEY_RIGHT_BRACKET, BACKSLASH = GLFW.GLFW_KEY_BACKSLASH;
 
     private static KeyMapping.Category group;

@@ -3,9 +3,11 @@
 	"package": "com.skipclient.client.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"client": [
+		"CameraMixin",
 		"ChatComponentMixin",
 		"ClientLevelDataMixin",
 		"ClientPacketListenerMixin",
+		"EntityMixin",
 		"EntityRendererMixin",
 		"GameRendererMixin",
 		"ItemInHandLayerMixin",

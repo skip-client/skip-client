@@ -1,5 +1,6 @@
 package com.skipclient.client.mc;
 
+import com.skipclient.client.module.impl.FreelookModule;
 import com.mojang.authlib.GameProfile;
 import com.mojang.authlib.minecraft.MinecraftProfileTexture;
 import net.minecraft.block.Block;
@@ -77,7 +78,7 @@ public final class Game {
 
     public static Cam camera() {
         var e = game().getCameraEntity();
-        float k = partial(), yaw = e.prevYaw + (e.yaw - e.prevYaw) * k, pitch = e.prevPitch + (e.pitch - e.prevPitch) * k;
+        float k = partial(), yaw = FreelookModule.yaw(e.prevYaw + (e.yaw - e.prevYaw) * k), pitch = FreelookModule.pitch(e.prevPitch + (e.pitch - e.prevPitch) * k);
         double[] o = origin();
         Vec3d v = Camera.getPosition(); // od stop do kamery, takze w widoku z tylu
         boolean front = game().options.perspective == 2;

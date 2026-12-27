@@ -14,6 +14,7 @@ import com.skipclient.client.mc.Keys;
 import com.skipclient.client.module.HudWidget;
 import com.skipclient.client.module.Module;
 import com.skipclient.client.module.Setting;
+import com.skipclient.client.module.impl.FreelookModule;
 import com.skipclient.client.sky.SkyboxManager;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -242,6 +243,27 @@ public class Proba implements FabricClientGameTest {
             faza("zoom", () -> {
                 c.getInput().holdKeyFor(Keys.C, 10);
                 c.waitTicks(5);
+            });
+
+            faza("freelook", () -> {
+                ustaw(true, "Wings", "Weapon Skins", "Own Nametag");
+                Module m = SkipClientClient.MODULES.get(FreelookModule.class);
+                c.runOnClient(mc -> { m.getSettings().get(0).load("true"); mc.player.setYRot(0); mc.player.setXRot(0); });
+                c.getInput().pressKey(Keys.LEFT_ALT);
+                c.waitTicks(3);
+                c.runOnClient(mc -> mc.player.turn(1000f, 100f));
+                c.waitTicks(4);
+                String s = c.computeOnClient(mc -> "wlaczony " + FreelookModule.active() + ", postac " + Math.round(mc.player.getYRot()) + ", kamera " + Math.round(Game.camera().yaw()) + ", widok " + mc.options.getCameraType());
+                pisz("freelook: " + s);
+                foto("freelook");
+                if (!s.startsWith("wlaczony true, postac 0, kamera 150, ")) throw new AssertionError(s);
+                c.getInput().pressKey(Keys.LEFT_ALT);
+                c.waitTicks(3);
+                s = c.computeOnClient(mc -> FreelookModule.active() + " " + Math.round(Game.camera().yaw()) + " " + mc.options.getCameraType().isFirstPerson());
+                if (!s.equals("false 0 true")) throw new AssertionError("po wylaczeniu: " + s);
+                c.runOnClient(mc -> m.getSettings().get(0).load("false"));
+                for (String x : new String[]{"hypixel.net", "MC.Hypixel.net:25565", "mc.hypixel.net."}) if (!FreelookModule.forbidden(x)) throw new AssertionError("Hypixel: " + x);
+                for (String x : new String[]{"nothypixel.net", "play.serwer.pl", null}) if (FreelookModule.forbidden(x)) throw new AssertionError("inny serwer: " + x);
             });
 
             for (String p : Config.PRESETS.keySet()) faza("preset " + p, () -> {

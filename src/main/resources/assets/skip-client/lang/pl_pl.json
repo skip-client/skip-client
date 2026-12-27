@@ -3,6 +3,7 @@
 	"key.skipclient.open_gui": "Menu",
 	"key.skipclient.edit_hud": "Edit HUD",
 	"key.skipclient.zoom": "Zoom",
+	"key.skipclient.freelook": "Freelook",
 	"key.skipclient.music_prev": "Music: previous",
 	"key.skipclient.music_next": "Music: next",
 	"key.skipclient.music_pause": "Music: play / pause"
