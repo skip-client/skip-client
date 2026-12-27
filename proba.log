@@ -1,0 +1,494 @@
+odpalam 1.8.9 net.fabricmc.loader.impl.launch.knot.KnotClient 40 bibliotek
+[12:10:09] [main/INFO]: Loading Minecraft 1.8.9 with Fabric Loader 0.20.1
+[12:10:09] [main/INFO]: Fabric is preparing JARs on first launch, this may take a few seconds...
+[12:10:09] [main/INFO]: Loading 8 mods:
+	- fabricloader 0.20.1
+	   \-- mixinextras 0.5.5
+	- java 8
+	- minecraft 1.8.9
+	- skip-client 2.9.0
+	   |-- com_googlecode_soundlibs_jlayer 1.0.1.4
+	   \-- org_joml_joml 1.10.8
+	- skip-client-proba 1.0.0
+[12:10:09] [main/INFO]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.cache/skip-gra/libraries/net/fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=Knot/Fabric Env=CLIENT
+[12:10:10] [main/INFO]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+Completely ignored arguments: [--versionType, Fabric]
+[12:10:12] [Client thread/INFO]: Setting user: Player0
+[12:10:12] [Client thread/INFO]: (Session ID is token:0:00000000000000000000000000000000)
+[12:10:13] [Client thread/INFO]: LWJGL Version: 2.9.4
+[12:10:15] [Client thread/INFO]: Reloading ResourceManager: Default
+If on Windows, make sure to provide all of the necessary dll's as specified in the twitchsdk README. Also, make sure to set the PATH environment variable to point to the directory containing the dll's.
+[12:10:15] [Client thread/ERROR]: Couldn't initialize twitch stream
+[12:10:16] [Sound Library Loader/INFO]: Starting up SoundSystem...
+[12:10:16] [Thread-6/INFO]: Initializing LWJGL OpenAL
+[12:10:16] [Thread-6/INFO]: (The LWJGL binding of OpenAL.  For more information, see http://www.lwjgl.org)
+[12:10:16] [Thread-6/INFO]: OpenAL initialized.
+[12:10:16] [Sound Library Loader/INFO]: Sound engine started
+[12:10:17] [Client thread/INFO]: Created: 512x512 textures-atlas
+[proba] == mysz i klawiatura
+[Skip Client] Brak wyjscia dzwieku: java.lang.IllegalArgumentException: No line matching interface SourceDataLine supporting format PCM_SIGNED 44100.0 Hz, 16 bit, stereo, 4 bytes/frame, little-endian is supported.
+[proba] == serwer
+[12:10:28] [Client thread/INFO]: Connecting to 127.0.0.1, 25565
+[12:10:33] [Client thread/INFO]: [CHAT] <Player0> siema z proby
+[proba] serwer 127.0.0.1, gracze [Game$Player[id=2654e3c3-150d-3857-a426-0b141796a4e0, name=Player0]], ping 0, czat [<Player0> siema z proby]
+[proba] == ekran startowy
+[proba] ekran: com.skipclient.client.gui.MainMenuScreen@d7ce31c
+[proba] == konta
+[proba] konto z gry: Player0
+[proba] po zmianie: Proba_123 0057c895-1890-3fae-9f1d-79f7fa2363ac Proba_123
+[12:10:40] [Server thread/INFO]: Starting integrated minecraft server version 1.8.9
+[12:10:40] [Server thread/INFO]: Generating keypair
+[12:10:40] [Server thread/INFO]: Converting map!
+[12:10:40] [Server thread/INFO]: Scanning folders...
+[12:10:40] [Server thread/INFO]: Total conversion count is 0
+[12:10:41] [Server thread/INFO]: Preparing start region for level 0
+[12:10:41] [Server thread/INFO]: Changing view distance to 12, from 10
+[12:10:41] [Server thread/INFO]: Proba_123[local:E:00be3978] logged in with entity id 5 at (959.5, 4.0, -596.5)
+[12:10:41] [Server thread/INFO]: Proba_123 joined the game
+[12:10:45] [Server thread/INFO]: Game rule has been updated
+[12:10:45] [Client thread/INFO]: [CHAT] [Server: Game rule has been updated]
+[12:10:45] [Server thread/INFO]: Game rule has been updated
+[12:10:45] [Client thread/INFO]: [CHAT] [Server: Game rule has been updated]
+[proba] w swiecie: Proba_123 0057c895-1890-3fae-9f1d-79f7fa2363ac
+[12:10:49] [Server thread/INFO]: Proba_123 lost connection: TextComponent{text='Disconnected', siblings=[], style=Style{hasParent=false, color=null, bold=null, italic=null, underlined=null, obfuscated=null, clickEvent=null, hoverEvent=null, insertion=null}}
+[12:10:49] [Server thread/INFO]: Proba_123 left the game
+[12:10:49] [Server thread/INFO]: Stopping singleplayer server as player logged out
+[12:10:49] [Server thread/INFO]: Stopping server
+[12:10:49] [Server thread/INFO]: Saving players
+[12:10:49] [Server thread/INFO]: Saving worlds
+[12:10:49] [Server thread/INFO]: Saving chunks for level 'Proba'/Overworld
+[12:10:49] [Server thread/INFO]: Saving chunks for level 'Proba'/Nether
+[12:10:49] [Server thread/INFO]: Saving chunks for level 'Proba'/The End
+[proba] Microsoft: Microsoft sign-in is not turned on yet
+[12:10:51] [Server thread/INFO]: Starting integrated minecraft server version 1.8.9
+[12:10:51] [Server thread/INFO]: Generating keypair
+[12:10:51] [Server thread/INFO]: Converting map!
+[12:10:51] [Server thread/INFO]: Scanning folders...
+[12:10:51] [Server thread/INFO]: Total conversion count is 0
+[12:10:51] [Server thread/INFO]: Preparing start region for level 0
+[12:10:51] [Server thread/INFO]: Changing view distance to 12, from 10
+[12:10:51] [Server thread/INFO]: Player0[local:E:0b0e1364] logged in with entity id 25313 at (974.5, 4.0, -589.5)
+[12:10:51] [Server thread/INFO]: Player0 joined the game
+[12:10:55] [Server thread/INFO]: Game rule has been updated
+[12:10:55] [Client thread/INFO]: [CHAT] [Server: Game rule has been updated]
+[12:10:55] [Server thread/INFO]: Game rule has been updated
+[12:10:55] [Client thread/INFO]: [CHAT] [Server: Game rule has been updated]
+[12:10:58] [Server thread/INFO]: Set Player0's game mode to Creative Mode
+[12:10:58] [Client thread/INFO]: [CHAT] Your game mode has been updated
+[12:10:58] [Client thread/INFO]: [CHAT] [Server: Set Player0's game mode to Creative Mode]
+[12:10:58] [Server thread/INFO]: Set the time to 6000
+[12:10:58] [Client thread/INFO]: [CHAT] [Server: Set the time to 6000]
+[proba] == hud
+[proba] == prawy shift
+[proba] == strona menu 0
+[proba] == strona menu 1
+[proba] == strona menu 2
+[proba] == strona menu 3
+[proba] == strona menu 4
+[proba] == strona menu 5
+[proba] == strona menu 6
+[proba] == strona menu 7
+[proba] == strona menu 8
+[proba] == strona menu 9
+[proba] == strona menu 10
+[proba] == strona menu 11
+[proba] == strona menu 12
+[proba] == strona menu 13
+[proba] == zakladki muzyki
+[proba] == edycja hudu
+[proba] == kazdy modul po kolei
+[proba] modul HUD Style
+[proba] modul FPS
+[proba] modul Coordinates
+[proba] modul CPS
+[proba] modul Ping
+[proba] modul Direction
+[proba] modul Speed
+[proba] modul Combo
+[proba] modul Reach
+[proba] modul Clock
+[proba] modul Memory
+[proba] modul Session Time
+[proba] modul Angle
+[proba] modul Sprint Status
+[proba] modul Date
+[proba] modul Server IP
+[proba] modul Keystrokes
+[proba] modul Compass
+[proba] modul Item Counter
+[proba] modul FPS Graph
+[proba] modul Music Visualizer
+[proba] modul Armor
+[proba] modul Potions
+[proba] modul Active Modules
+[proba] modul Notifications
+[proba] modul Nether Coords
+[proba] modul Dimension
+[proba] modul Chunk
+[proba] modul Biome
+[proba] modul Light Level
+[proba] modul Day Counter
+[proba] modul World Clock
+[proba] modul Weather
+[proba] modul Block Info
+[proba] modul Entities
+[proba] modul Players Online
+[proba] modul Last Death
+[proba] modul Odometer
+[proba] modul Health
+[proba] modul Saturation
+[proba] modul XP Level
+[proba] modul Held Item
+[proba] modul Air
+[proba] modul Fall Distance
+[proba] modul Skip Users
+[proba] modul Nearest Waypoint
+[proba] modul TNT Timer
+[proba] modul Hit Stats
+[proba] modul Kill Counter
+[proba] modul 1% Low FPS
+[proba] modul CPU Usage
+[proba] modul Frame Time
+[proba] modul Ping Graph
+[proba] modul CPS Graph
+[proba] modul Speed Graph
+[proba] modul Mouse Movement
+[proba] modul Inventory
+[proba] modul Stopwatch
+[proba] modul Timer
+[proba] modul Custom Text
+[proba] modul Watermark
+[proba] modul Custom Image
+[proba] modul Now Playing
+[proba] modul Music Bar
+[proba] modul Lyrics
+[proba] modul Player Link
+[proba] modul Track Toast
+[proba] modul Music Glow
+[proba] modul Beat FOV
+[proba] modul Music Notes
+[proba] modul Render Distance
+[12:11:31] [Server thread/INFO]: Changing view distance to 8, from 12
+[proba] modul FPS Limit
+[12:11:31] [Server thread/INFO]: Changing view distance to 12, from 8
+[proba] modul Background Limiter
+[proba] modul Smart FPS
+[proba] modul Weather Radius
+[proba] modul Fast Leaves
+[proba] modul Vignette Off
+[proba] modul VSync Off
+[proba] modul Min Particles
+[proba] modul Entity Distance
+[proba] modul No Entity Shadows
+[proba] modul Clouds Off
+[proba] modul No Biome Blend
+[proba] modul Smooth Light Off
+[proba] modul No Mipmaps
+[12:11:33] [Client thread/INFO]: Reloading ResourceManager: Default
+[12:11:33] [Client thread/INFO]: SoundSystem shutting down...
+[12:11:34] [Client thread/WARN]: Author: Paul Lamb, www.paulscode.com
+[12:11:34] [Sound Library Loader/INFO]: Starting up SoundSystem...
+[12:11:34] [Thread-11/INFO]: Initializing LWJGL OpenAL
+[12:11:34] [Thread-11/INFO]: (The LWJGL binding of OpenAL.  For more information, see http://www.lwjgl.org)
+[12:11:34] [Thread-11/INFO]: OpenAL initialized.
+[12:11:34] [Client thread/INFO]: Created: 512x512 textures-atlas
+[12:11:34] [Sound Library Loader/INFO]: Sound engine started
+[12:11:34] [Client thread/INFO]: Reloading ResourceManager: Default
+[12:11:34] [Client thread/INFO]: SoundSystem shutting down...
+[12:11:35] [Client thread/WARN]: Author: Paul Lamb, www.paulscode.com
+[12:11:35] [Sound Library Loader/INFO]: Starting up SoundSystem...
+[12:11:35] [Thread-13/INFO]: Initializing LWJGL OpenAL
+[12:11:35] [Thread-13/INFO]: (The LWJGL binding of OpenAL.  For more information, see http://www.lwjgl.org)
+[12:11:35] [Thread-13/INFO]: OpenAL initialized.
+[12:11:35] [Client thread/INFO]: Created: 512x512 textures-atlas
+[12:11:35] [Sound Library Loader/INFO]: Sound engine started
+[proba] modul No View Bobbing
+[proba] modul No Hurt Tilt
+[proba] modul No FOV Effects
+[proba] modul No Screen Effects
+[proba] modul No Lightning Flash
+[proba] modul Toggle Sprint
+[proba] modul Zoom
+[proba] modul Freelook
+[proba] modul Toggle Sneak
+[proba] modul Quick Chat 1
+[proba] modul Quick Chat 2
+[proba] modul Quick Chat 3
+[proba] modul Copy Coords
+[proba] modul Next Config
+[proba] modul Durability Alert
+[proba] modul Potion Alert
+[proba] modul Food Alert
+[proba] modul Break Reminder
+[proba] modul Auto GG
+[proba] modul Chat Time
+[proba] modul Own Nametag
+[proba] modul Motion Blur
+[proba] modul Custom Skybox
+[proba] modul World Time
+[proba] modul Ambient
+[proba] modul Ambient Particles
+[proba] modul Hit Particles
+[proba] modul Hit Marker
+[proba] modul Low Health
+[proba] modul Cinematic Camera
+[proba] modul Menu Style
+[proba] modul Hand Animations
+[proba] modul Fullbright
+[proba] modul Custom Crosshair
+[proba] modul Kill Effect
+[proba] modul Jump Circles
+[proba] modul Hurt Flash
+[proba] modul Speed Lines
+[proba] modul Vignette
+[proba] modul Screen Frame
+[proba] modul Cinema Bars
+[proba] modul Attack Animation
+[proba] modul Low Fire
+[proba] modul Weather Changer
+[proba] modul Custom FOV
+[proba] modul Block Outline
+[proba] modul Custom Theme
+[proba] modul Waypoints
+[proba] modul Main Menu
+[proba] modul Clean HUD
+[proba] modul Attack Sounds
+[proba] modul Hit Sound
+[proba] modul Combo Sound
+[proba] modul Kill Sound
+[proba] modul Hurt Sound
+[proba] modul Miss Sound
+[proba] modul Heartbeat
+[proba] modul Mention Sound
+[proba] modul UI Sounds
+[proba] modul Sound Mixer
+[proba] modul Mute In Background
+[proba] modul No Game Music
+[proba] modul Wings
+[proba] modul Halo
+[proba] modul Magic Circle
+[proba] modul Crystals
+[proba] modul Cape
+[proba] modul Hat
+[proba] modul Glasses
+[proba] modul Headphones
+[proba] modul Scarf
+[proba] modul Backpack
+[proba] modul Boots
+[proba] modul Tail
+[proba] modul Balloon
+[proba] modul Energy Rings
+[proba] modul Trail
+[proba] modul Weapon Skins
+[proba] modul Back Weapon
+[proba] modul Orbiting Blades
+[proba] modul Pet
+[proba] modul Nick Icon
+[proba] modul Skip Online
+[proba] == kosmetyki
+[12:12:07] [Server thread/INFO]: Replaced slot 0 with 1 * [Diamond Sword]
+[12:12:07] [Client thread/INFO]: [CHAT] [Server: Replaced slot 0 with 1 * [Diamond Sword]]
+[12:12:07] [Server thread/INFO]: Teleported Player0 to 0.5, 4.0, 0.5
+[12:12:07] [Client thread/INFO]: [CHAT] [Server: Teleported Player0 to 0.5, 4.0, 0.5]
+[proba] == niebo
+[12:12:09] [Server thread/INFO]: Teleported Player0 to 0.5, 4.0, 0.5
+[12:12:09] [Client thread/INFO]: [CHAT] [Server: Teleported Player0 to 0.5, 4.0, 0.5]
+[proba] == motion blur
+[proba] efekt motion blur: true, FPS 17
+[proba] == walka
+[12:12:16] [Server thread/INFO]: Teleported Player0 to 0.5, 4.0, 0.5
+[12:12:16] [Client thread/INFO]: [CHAT] [Server: Teleported Player0 to 0.5, 4.0, 0.5]
+[12:12:16] [Server thread/INFO]: Object successfully summoned
+[12:12:16] [Client thread/INFO]: [CHAT] [Server: Object successfully summoned]
+[Skip Client] Brak wyjscia dzwieku: java.lang.IllegalArgumentException: No line matching interface SourceDataLine supporting format PCM_SIGNED 44100.0 Hz, 16 bit, stereo, 4 bytes/frame, little-endian is supported.
+[Skip Client] Brak wyjscia dzwieku: java.lang.IllegalArgumentException: No line matching interface SourceDataLine supporting format PCM_SIGNED 44100.0 Hz, 16 bit, stereo, 4 bytes/frame, little-endian is supported.
+[12:12:18] [Server thread/INFO]: Killed Zombie
+[12:12:18] [Client thread/INFO]: [CHAT] [Server: Killed Zombie]
+[12:12:18] [Server thread/INFO]: Set Player0's game mode to Survival Mode
+[12:12:18] [Client thread/INFO]: [CHAT] Your game mode has been updated
+[12:12:18] [Client thread/INFO]: [CHAT] [Server: Set Player0's game mode to Survival Mode]
+[12:12:19] [Server thread/INFO]: Set Player0's game mode to Creative Mode
+[proba] == zoom
+[12:12:19] [Client thread/INFO]: [CHAT] Your game mode has been updated
+[12:12:19] [Client thread/INFO]: [CHAT] [Server: Set Player0's game mode to Creative Mode]
+[proba] == freelook
+[proba] freelook: wlaczony true, postac 0, kamera 150, widok THIRD_PERSON_BACK
+[proba] == preset PvP
+[proba] == preset Crystal PvP
+[proba] == preset UHC
+[proba] == preset BedWars
+[proba] == preset Practice
+[proba] == preset Max FPS
+[12:12:23] [Server thread/INFO]: Changing view distance to 6, from 12
+[proba] == preset Balanced FPS
+[12:12:24] [Server thread/INFO]: Changing view distance to 10, from 6
+[proba] == preset Cinematic
+[12:12:24] [Server thread/INFO]: Changing view distance to 12, from 10
+[proba] == preset Streamer
+[proba] == preset Aesthetic
+[proba] == preset Party
+[proba] == preset Clean
+[proba] == zrzuty na strone
+[12:12:27] [Server thread/INFO]: Cleared the inventory of Player0, removing 1 items
+[12:12:27] [Client thread/INFO]: [CHAT] [Server: Cleared the inventory of Player0, removing 1 items]
+[12:12:27] [Server thread/INFO]: Couldn't take any effects from Player0 as they do not have any
+[proba] nie wyszlo: effect @a clear
+[proba] nie wyszlo: kill @e[type=!Player]
+[12:12:27] [Server thread/INFO]: Replaced slot 0 with 1 * [Diamond Sword]
+[12:12:27] [Client thread/INFO]: [CHAT] [Server: Replaced slot 0 with 1 * [Diamond Sword]]
+[12:12:27] [Server thread/INFO]: Replaced slot 103 with 1 * [Diamond Helmet]
+[12:12:27] [Client thread/INFO]: [CHAT] [Server: Replaced slot 103 with 1 * [Diamond Helmet]]
+[12:12:27] [Server thread/INFO]: Replaced slot 102 with 1 * [Diamond Chestplate]
+[12:12:27] [Client thread/INFO]: [CHAT] [Server: Replaced slot 102 with 1 * [Diamond Chestplate]]
+[12:12:27] [Server thread/INFO]: Replaced slot 101 with 1 * [Diamond Leggings]
+[12:12:27] [Client thread/INFO]: [CHAT] [Server: Replaced slot 101 with 1 * [Diamond Leggings]]
+[12:12:27] [Server thread/INFO]: Replaced slot 100 with 1 * [Diamond Boots]
+[12:12:27] [Client thread/INFO]: [CHAT] [Server: Replaced slot 100 with 1 * [Diamond Boots]]
+[12:12:27] [Server thread/INFO]: Replaced slot 1 with 16 * [Golden Apple]
+[12:12:27] [Client thread/INFO]: [CHAT] [Server: Replaced slot 1 with 16 * [Golden Apple]]
+[12:12:27] [Server thread/INFO]: Replaced slot 2 with 16 * [Ender Pearl]
+[12:12:27] [Client thread/INFO]: [CHAT] [Server: Replaced slot 2 with 16 * [Ender Pearl]]
+[12:12:27] [Server thread/INFO]: Given Speed (ID 1) * 1 to Player0 for 600 seconds
+[12:12:27] [Client thread/INFO]: [CHAT] [Server: Given Speed (ID 1) * 1 to Player0 for 600 seconds]
+[12:12:27] [Server thread/INFO]: Given Strength (ID 5) * 1 to Player0 for 600 seconds
+[12:12:27] [Client thread/INFO]: [CHAT] [Server: Given Strength (ID 5) * 1 to Player0 for 600 seconds]
+[12:12:27] [Server thread/INFO]: Set Player0's game mode to Survival Mode
+[12:12:27] [Client thread/INFO]: [CHAT] Your game mode has been updated
+[12:12:27] [Client thread/INFO]: [CHAT] [Server: Set Player0's game mode to Survival Mode]
+[12:12:27] [Server thread/INFO]: Teleported Player0 to 0.5, 4.0, 0.5
+[12:12:27] [Client thread/INFO]: [CHAT] [Server: Teleported Player0 to 0.5, 4.0, 0.5]
+[12:12:44] [Server thread/INFO]: Cleared the inventory of Player0, removing 37 items
+[12:12:44] [Client thread/INFO]: [CHAT] [Server: Cleared the inventory of Player0, removing 37 items]
+[12:12:44] [Server thread/INFO]: Teleported Player0 to 0.5, 4.0, 0.5
+[12:12:44] [Client thread/INFO]: [CHAT] [Server: Teleported Player0 to 0.5, 4.0, 0.5]
+[12:12:46] [Server thread/INFO]: Set Player0's game mode to Creative Mode
+[proba] == wszystko naraz
+[12:12:46] [Client thread/INFO]: [CHAT] Your game mode has been updated
+[12:12:46] [Client thread/INFO]: [CHAT] [Server: Set Player0's game mode to Creative Mode]
+[12:12:46] [Server thread/INFO]: Changing view distance to 8, from 12
+[12:12:46] [Client thread/INFO]: Reloading ResourceManager: Default
+[12:12:47] [Client thread/INFO]: SoundSystem shutting down...
+[12:12:47] [Client thread/WARN]: Author: Paul Lamb, www.paulscode.com
+[12:12:47] [Sound Library Loader/INFO]: Starting up SoundSystem...
+[12:12:47] [Thread-15/INFO]: Initializing LWJGL OpenAL
+[12:12:47] [Thread-15/INFO]: (The LWJGL binding of OpenAL.  For more information, see http://www.lwjgl.org)
+[12:12:47] [Thread-15/INFO]: OpenAL initialized.
+[12:12:47] [Client thread/INFO]: Created: 512x512 textures-atlas
+[12:12:47] [Sound Library Loader/INFO]: Sound engine started
+[proba] == nether
+[proba] == jezyki
+[12:13:02] [Server thread/INFO]: Changing view distance to 12, from 8
+[12:13:02] [Client thread/INFO]: Reloading ResourceManager: Default
+[12:13:02] [Client thread/INFO]: SoundSystem shutting down...
+[12:13:02] [Client thread/WARN]: Author: Paul Lamb, www.paulscode.com
+[12:13:02] [Sound Library Loader/INFO]: Starting up SoundSystem...
+[12:13:02] [Thread-17/INFO]: Initializing LWJGL OpenAL
+[12:13:02] [Thread-17/INFO]: (The LWJGL binding of OpenAL.  For more information, see http://www.lwjgl.org)
+[12:13:02] [Thread-17/INFO]: OpenAL initialized.
+[12:13:03] [Client thread/INFO]: Created: 512x512 textures-atlas
+[12:13:03] [Sound Library Loader/INFO]: Sound engine started
+[12:13:03] [Server thread/INFO]: Player0 lost connection: TextComponent{text='Disconnected', siblings=[], style=Style{hasParent=false, color=null, bold=null, italic=null, underlined=null, obfuscated=null, clickEvent=null, hoverEvent=null, insertion=null}}
+[12:13:03] [Server thread/INFO]: Player0 left the game
+[12:13:03] [Server thread/INFO]: Stopping singleplayer server as player logged out
+[12:13:03] [Client thread/FATAL]: Error executing task
+java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at java.util.concurrent.FutureTask.report(FutureTask.java:122) ~[?:1.8.0_514]
+	at java.util.concurrent.FutureTask.get(FutureTask.java:192) ~[?:1.8.0_514]
+	at net.minecraft.class_1723.method_10652(class_1723.java:45) [client-intermediary.jar:?]
+	at net.minecraft.class_1600.method_2916(class_1600.java:881) [client-intermediary.jar:?]
+	at net.minecraft.class_1600.method_5580(class_1600.java:325) [client-intermediary.jar:?]
+	at net.minecraft.client.main.Main.main(Main.java:124) [client-intermediary.jar:?]
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517) [fabric-loader-0.20.1.jar:?]
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72) [fabric-loader-0.20.1.jar:?]
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23) [fabric-loader-0.20.1.jar:?]
+Caused by: java.lang.NullPointerException
+	at net.minecraft.class_1845.method_7576(class_1845.java:890) ~[client-intermediary.jar:?]
+	at net.minecraft.class_2021.method_7764(class_2021.java:81) ~[client-intermediary.jar:?]
+	at net.minecraft.class_2021.method_1831(class_2021.java:10) ~[client-intermediary.jar:?]
+	at net.minecraft.class_2570$1.run(class_2570.java:13) ~[client-intermediary.jar:?]
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:511) ~[?:1.8.0_514]
+	at java.util.concurrent.FutureTask.run(FutureTask.java:266) ~[?:1.8.0_514]
+	at net.minecraft.class_1723.method_10652(class_1723.java:44) ~[client-intermediary.jar:?]
+	... 6 more
+[12:13:03] [Server thread/INFO]: Stopping server
+[12:13:03] [Server thread/INFO]: Saving players
+[12:13:03] [Server thread/INFO]: Saving worlds
+[12:13:03] [Server thread/INFO]: Saving chunks for level 'Proba'/Overworld
+[12:13:03] [Server thread/INFO]: Saving chunks for level 'Proba'/Nether
+[12:13:03] [Server thread/INFO]: Saving chunks for level 'Proba'/The End
+[proba] == wejscie z launchera
+[12:13:04] [Client thread/INFO]: Connecting to 127.0.0.1, 1
+java.io.IOException: Stream Closed
+	at java.io.RandomAccessFile.length(Native Method)
+	at net.minecraft.class_1202.method_3959(class_1202.java:295)
+	at net.minecraft.class_1202$class_1203.close(class_1202.java:236)
+	at java.util.zip.DeflaterOutputStream.close(DeflaterOutputStream.java:273)
+	at java.io.FilterOutputStream.close(FilterOutputStream.java:159)
+	at net.minecraft.class_1205.method_9173(class_1205.java:140)
+	at net.minecraft.class_1205.method_276(class_1205.java:124)
+	at net.minecraft.class_107.method_275(class_107.java:37)
+	at net.minecraft.class_107.run(class_107.java:30)
+	at java.lang.Thread.run(Thread.java:750)
+[12:13:04] [Server Connector #2/ERROR]: Couldn't connect to server
+java.io.IOException: Unable to connect to remote host: Connection refused
+	at io.netty.channel.epoll.Native.finishConnect(Native Method) ~[netty-all-4.0.23.Final.jar:?]
+	at io.netty.channel.epoll.EpollSocketChannel$EpollSocketUnsafe.doFinishConnect(EpollSocketChannel.java:659) ~[netty-all-4.0.23.Final.jar:?]
+	at io.netty.channel.epoll.EpollSocketChannel$EpollSocketUnsafe.finishConnect(EpollSocketChannel.java:592) ~[netty-all-4.0.23.Final.jar:?]
+	at io.netty.channel.epoll.EpollSocketChannel$EpollSocketUnsafe.epollOutReady(EpollSocketChannel.java:621) ~[netty-all-4.0.23.Final.jar:?]
+	at io.netty.channel.epoll.EpollEventLoop.processReady(EpollEventLoop.java:322) ~[netty-all-4.0.23.Final.jar:?]
+	at io.netty.channel.epoll.EpollEventLoop.run(EpollEventLoop.java:264) ~[netty-all-4.0.23.Final.jar:?]
+	at io.netty.util.concurrent.SingleThreadEventExecutor$2.run(SingleThreadEventExecutor.java:116) ~[netty-all-4.0.23.Final.jar:?]
+	at java.lang.Thread.run(Thread.java:750) ~[?:1.8.0_514]
+[proba] po karteczce: class_475
+[proba] czas.txt: [sekundy=120, serwer=127.0.0.1]
+[proba] == powrot do menu
+[proba] KONIEC, bledow w fazach: 0
+[12:13:11] [Client thread/INFO]: Stopping!
+[12:13:11] [Client thread/INFO]: SoundSystem shutting down...
+[12:13:11] [Client thread/WARN]: Author: Paul Lamb, www.paulscode.com
+]
+[12:10:08] [Server thread/WARN]: Failed to load ip banlist: 
+java.io.FileNotFoundException: banned-ips.json (No such file or directory)
+	at java.io.FileInputStream.open0(Native Method) ~[?:1.8.0_514]
+	at java.io.FileInputStream.open(FileInputStream.java:195) ~[?:1.8.0_514]
+	at java.io.FileInputStream.<init>(FileInputStream.java:138) ~[?:1.8.0_514]
+	at com.google.common.io.Files.newReader(Files.java:86) ~[1.8.9-serwer.jar:?]
+	at mb.g(SourceFile:124) ~[1.8.9-serwer.jar:?]
+	at kn.y(SourceFile:91) [1.8.9-serwer.jar:?]
+	at kn.<init>(SourceFile:27) [1.8.9-serwer.jar:?]
+	at ko.i(SourceFile:172) [1.8.9-serwer.jar:?]
+	at net.minecraft.server.MinecraftServer.run(SourceFile:421) [1.8.9-serwer.jar:?]
+	at java.lang.Thread.run(Thread.java:750) [?:1.8.0_514]
+[12:10:08] [Server thread/WARN]: Failed to load operators list: 
+java.io.FileNotFoundException: ops.json (No such file or directory)
+	at java.io.FileInputStream.open0(Native Method) ~[?:1.8.0_514]
+	at java.io.FileInputStream.open(FileInputStream.java:195) ~[?:1.8.0_514]
+	at java.io.FileInputStream.<init>(FileInputStream.java:138) ~[?:1.8.0_514]
+	at com.google.common.io.Files.newReader(Files.java:86) ~[1.8.9-serwer.jar:?]
+	at mb.g(SourceFile:124) ~[1.8.9-serwer.jar:?]
+	at kn.A(SourceFile:107) [1.8.9-serwer.jar:?]
+	at kn.<init>(SourceFile:29) [1.8.9-serwer.jar:?]
+	at ko.i(SourceFile:172) [1.8.9-serwer.jar:?]
+	at net.minecraft.server.MinecraftServer.run(SourceFile:421) [1.8.9-serwer.jar:?]
+	at java.lang.Thread.run(Thread.java:750) [?:1.8.0_514]
+[12:10:08] [Server thread/WARN]: Failed to load white-list: 
+java.io.FileNotFoundException: whitelist.json (No such file or directory)
+	at java.io.FileInputStream.open0(Native Method) ~[?:1.8.0_514]
+	at java.io.FileInputStream.open(FileInputStream.java:195) ~[?:1.8.0_514]
+	at java.io.FileInputStream.<init>(FileInputStream.java:138) ~[?:1.8.0_514]
+	at com.google.common.io.Files.newReader(Files.java:86) ~[1.8.9-serwer.jar:?]
+	at mb.g(SourceFile:124) ~[1.8.9-serwer.jar:?]
+	at kn.C(SourceFile:123) [1.8.9-serwer.jar:?]
+	at kn.<init>(SourceFile:30) [1.8.9-serwer.jar:?]
+	at ko.i(SourceFile:172) [1.8.9-serwer.jar:?]
+	at net.minecraft.server.MinecraftServer.run(SourceFile:421) [1.8.9-serwer.jar:?]
+	at java.lang.Thread.run(Thread.java:750) [?:1.8.0_514]
+[12:10:08] [Server thread/INFO]: Preparing level "world"
+[12:10:09] [Server thread/INFO]: Preparing start region for level 0
+[12:10:10] [Server thread/INFO]: Done (1.824s)! For help, type "help" or "?"
+[12:10:28] [Server thread/INFO]: Player0[/127.0.0.1:60168] logged in with entity id 5 at (-1225.5, 4.0, 772.5)
+[12:10:28] [Server thread/INFO]: Player0 joined the game
+[12:10:33] [Server thread/INFO]: <Player0> siema z proby
+[12:10:35] [Server thread/INFO]: Player0 lost connection: TextComponent{text='Disconnected', siblings=[], style=Style{hasParent=false, color=null, bold=null, italic=null, underlined=null, obfuscated=null, clickEvent=null, hoverEvent=null, insertion=null}}
+[12:10:35] [Server thread/INFO]: Player0 left the game
+
