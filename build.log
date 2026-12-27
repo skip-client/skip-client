@@ -1,0 +1,61 @@
+
+> Configure project :
+Fabric Loom: 1.20.2
+
+> Task :zlozJave
+
+> Task :compileJava
+/home/runner/work/skip-client/skip-client/wersje/1.21.11/build/zlozJave/com/skipclient/client/mc/Game.java:97: error: value has private access in OptionInstance
+    public static void gamma(double v) { MC.options.gamma().value = v; }
+                                                           ^
+/home/runner/work/skip-client/skip-client/wersje/1.21.11/build/zlozJave/com/skipclient/client/mc/BlurFx.java:33: error: setPostEffect(Identifier) has private access in GameRenderer
+        MC.gameRenderer.setPostEffect(ID);
+                       ^
+/home/runner/work/skip-client/skip-client/wersje/1.21.11/build/zlozJave/com/skipclient/client/mc/BlurFx.java:42: error: passes has private access in PostChain
+        PostPass first = chain.passes.get(0);
+                              ^
+/home/runner/work/skip-client/skip-client/wersje/1.21.11/build/zlozJave/com/skipclient/client/mc/BlurFx.java:46: error: customUniforms has private access in PostPass
+            Map<String, GpuBuffer> map = new HashMap<>(first.customUniforms);
+                                                            ^
+/home/runner/work/skip-client/skip-client/wersje/1.21.11/build/zlozJave/com/skipclient/client/mc/BlurFx.java:48: error: customUniforms has private access in PostPass
+            first.customUniforms = map;
+                 ^
+Note: /home/runner/work/skip-client/skip-client/wersje/1.21.11/build/zlozJave/com/skipclient/client/mc/Hooks.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+5 errors
+
+> Task :compileJava FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798372621393.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/skip-client/skip-client/wersje/1.21.11/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
+> Compilation failed; see the compiler output below.
+  /home/runner/work/skip-client/skip-client/wersje/1.21.11/build/zlozJave/com/skipclient/client/mc/Game.java:97: error: value has private access in OptionInstance
+      public static void gamma(double v) { MC.options.gamma().value = v; }
+                                                             ^
+  /home/runner/work/skip-client/skip-client/wersje/1.21.11/build/zlozJave/com/skipclient/client/mc/BlurFx.java:33: error: setPostEffect(Identifier) has private access in GameRenderer
+          MC.gameRenderer.setPostEffect(ID);
+                         ^
+  /home/runner/work/skip-client/skip-client/wersje/1.21.11/build/zlozJave/com/skipclient/client/mc/BlurFx.java:42: error: passes has private access in PostChain
+          PostPass first = chain.passes.get(0);
+                                ^
+  /home/runner/work/skip-client/skip-client/wersje/1.21.11/build/zlozJave/com/skipclient/client/mc/BlurFx.java:46: error: customUniforms has private access in PostPass
+              Map<String, GpuBuffer> map = new HashMap<>(first.customUniforms);
+                                                              ^
+  /home/runner/work/skip-client/skip-client/wersje/1.21.11/build/zlozJave/com/skipclient/client/mc/BlurFx.java:48: error: customUniforms has private access in PostPass
+              first.customUniforms = map;
+                   ^
+  Note: /home/runner/work/skip-client/skip-client/wersje/1.21.11/build/zlozJave/com/skipclient/client/mc/Hooks.java uses or overrides a deprecated API.
+  Note: Recompile with -Xlint:deprecation for details.
+  5 errors
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 7s
+2 actionable tasks: 2 executed
