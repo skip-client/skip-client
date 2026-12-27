@@ -19,9 +19,10 @@ OPIS={}
 def zdj(n,h=None,**k): ImageGrab.grab().save(f'{W}/{PREF}-{n}.png'); OPIS[n]=dict(okno=ramka(h) if h else None,**k); print('zdjecie',n,OPIS[n],flush=True); json.dump(OPIS,open(f'{W}/{PREF}-opis.json','w'),indent=1)
 def okna(): o=[]; win32gui.EnumWindows(lambda h,_: o.append((h,win32gui.GetWindowText(h),win32gui.GetClassName(h))) if win32gui.IsWindowVisible(h) else None,None); return o
 def krok(f):
+    print('krok',f.__name__,flush=True)
     try: f()
     except Exception: traceback.print_exc(); print('PADLO',f.__name__,flush=True)
-krok(lambda: rozdz(1920,1080)); krok(lambda: skala(175)); print('ekran',ImageGrab.grab().size)
+print('start',flush=True); krok(lambda: rozdz(1920,1080)); krok(lambda: skala(175)); print('ekran',ImageGrab.grab().size)
 A=r'Software\Microsoft\Windows\CurrentVersion\Explorer'; reg(A+r'\Advanced','HideFileExt',0); reg(A+r'\Advanced','Hidden',1); reg(A+r'\AutoComplete','AutoSuggest','no',winreg.REG_SZ); reg(A+r'\Modules\GlobalSettings\Sizer','PageSpaceControlSizer',bytes([0xA0,0,0,0,0,0,0,0,0,0,0,0,0xEC,3,0,0]),winreg.REG_BINARY)
 reg(r'Software\Microsoft\Windows\CurrentVersion\Themes\Personalize','AppsUseLightTheme',1)
 MC=os.environ['APPDATA']+r'\.minecraft'
@@ -55,8 +56,8 @@ def uruchom():
     h=[x for x in okna() if x[2]=='#32770' and x[1]]; print(h)
     if not h: sh.FileRun(); time.sleep(2); h=[x for x in okna() if x[2]=='#32770' and x[1]]; print(h)
     h=h[0][0]; e=win32gui.FindWindowEx(h,0,'ComboBox',None); e2=win32gui.FindWindowEx(e,0,'Edit',None) or e; ok=win32gui.GetDlgItem(h,1); T=r'%appdata%\.minecraft'
-    r=lambda q:list(win32gui.GetWindowRect(q)); win32gui.SendMessage(e2,win32con.WM_SETTEXT,0,'')
-    for i in range(len(T)+1): win32gui.SendMessage(e2,win32con.WM_SETTEXT,0,T[:i]); win32gui.SendMessage(e2,0xB1,i,i); time.sleep(.15); zdj(f'run{i:02}',h,ok=r(ok),pole=r(e2))
+    r=lambda q:list(win32gui.GetWindowRect(q)); win32gui.SendMessage(e2,0xB1,0,-1); win32gui.SendMessage(e2,win32con.WM_CHAR,8,1)
+    for i in range(len(T)+1): (i and win32gui.SendMessage(e2,win32con.WM_CHAR,ord(T[i-1]),1)); time.sleep(.2); zdj(f'run{i:02}',h,ok=r(ok),pole=r(e2))
     win32gui.PostMessage(ok,0xF5,0,0); time.sleep(4)
 krok(uruchom)
 def okno_folderu(sciezka,w,hh,ikona=96):
@@ -90,6 +91,6 @@ def strony():
             for n,url in ('fabric','https://fabricmc.net/use/installer/'),('api','https://modrinth.com/mod/fabric-api/versions?g=1.21.11&l=fabric'),('api2','https://modrinth.com/mod/fabric-api'):
                 try: s.goto(url,wait_until='load',timeout=45000)
                 except Exception as e: print(n,e)
-                s.wait_for_timeout(5000); s.screenshot(path=f'{W}/www-{n}{n0}.png'); L=s.evaluate("()=>[...document.querySelectorAll('a,button')].map(e=>{const r=e.getBoundingClientRect();return [e.innerText.trim().slice(0,60),e.getAttribute('aria-label')||'',(e.href||'').slice(0,140),r.x,r.y,r.width,r.height]}).filter(e=>e[5]>0&&e[4]<1800)"); json.dump(L,open(f'{W}/www-{n}{n0}.json','w'),ensure_ascii=False,indent=0); print(n,s.title(),s.url)
+                s.wait_for_timeout(5000); s.screenshot(path=f'{W}/www-{n}{n0}.png'); L=s.evaluate("()=>[...document.querySelectorAll('a,button')].map(e=>{const r=e.getBoundingClientRect();return [e.innerText.trim().slice(0,60),e.getAttribute('aria-label')||'',(e.href||'').slice(0,140),r.x,r.y,r.width,r.height]}).filter(e=>e[5]>0&&e[4]<1800)"); json.dump(L,open(f'{W}/www-{n}{n0}.json','w'),indent=0); print(n,s.title(),s.url)
         b.close()
 if PREF=='en': krok(strony)

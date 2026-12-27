@@ -15,7 +15,7 @@ jobs:
           python3 film/glos.py
       - run: |
           cd wyniki && echo '{"git":{"deploymentEnabled":false}}' > vercel.json && git init -q -b wyniki && git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
-          git add -A && git commit -qm "Glos ${{ github.run_number }}" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" wyniki:proba-film5-glos
+          git add -A && git commit -qm "Glos ${{ github.run_number }}" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" wyniki:proba-film5-glos2
   windows:
     if: "!contains(github.event.head_commit.message, 'bez windowsa')"
     runs-on: windows-latest
@@ -40,7 +40,7 @@ jobs:
       - shell: bash
         run: |
           pip install -q pillow pywin32 playwright uiautomation
-          mkdir -p wyniki; PYTHONIOENCODING=utf-8 python film/win.py ${{ matrix.jezyk }} 2>&1 | tee wyniki/${{ matrix.jezyk }}.log
+          mkdir -p wyniki; PYTHONIOENCODING=utf-8 timeout 300 python -u film/win.py ${{ matrix.jezyk }} 2>&1 | tee wyniki/${{ matrix.jezyk }}.log
       - if: always()
         shell: bash
         run: |
