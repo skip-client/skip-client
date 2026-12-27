@@ -234,8 +234,7 @@ public class Proba implements FabricClientGameTest {
             wlacz(false, "Main Menu;FPS;Coordinates;Active Modules;Notifications;Now Playing;Quick Chat 1;Quick Chat 2;Quick Chat 3;Ping;Reach");
             we.resizeWindow(1080, 1920);
             arena();
-            c.waitTicks(60);
-            s.getClientWorld().waitForChunksRender();
+            c.waitTicks(200);
             wlacz(true, "Keystrokes;CPS;Combo;Health;Armor;Potions;Hit Particles;Hit Marker;Custom Crosshair;No View Bobbing;No FOV Effects;Hand Animations;Low Health;Kill Effect;Own Nametag;Freelook;Weather Changer;Toggle Sprint");
             c.runOnClient(mc -> {
                 stroj("Weapon Skins=Frost;Cape=Aurora;Hat=Santa");
