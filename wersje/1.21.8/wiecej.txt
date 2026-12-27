@@ -1,0 +1,121 @@
+-p net.minecraft.client.gui.Gui
+-p net.minecraft.client.gui.components.BossHealthOverlay
+-p net.minecraft.client.renderer.RenderType
+-p net.minecraft.client.renderer.PostChain
+-p net.minecraft.client.renderer.PostPass
+-p net.minecraft.client.renderer.GameRenderer
+-p net.minecraft.client.renderer.LevelRenderer
+-p net.minecraft.client.renderer.ScreenEffectRenderer
+-p net.minecraft.client.renderer.ItemInHandRenderer
+-p net.minecraft.client.renderer.ItemBlockRenderTypes
+-p net.minecraft.client.renderer.entity.player.PlayerRenderer
+-p net.minecraft.client.renderer.entity.LivingEntityRenderer
+-p net.minecraft.client.renderer.entity.EntityRenderer
+-p net.minecraft.client.renderer.entity.layers.RenderLayer
+-p net.minecraft.client.renderer.MultiBufferSource
+-p net.minecraft.client.renderer.MultiBufferSource$BufferSource
+-p net.minecraft.client.renderer.texture.AbstractTexture
+-p net.minecraft.client.renderer.texture.DynamicTexture
+-p net.minecraft.client.Minecraft
+-p net.minecraft.client.User
+-p net.minecraft.client.User$Type
+-p net.minecraft.client.OptionInstance
+-p net.minecraft.client.KeyMapping
+-p net.minecraft.client.KeyboardHandler
+-p net.minecraft.client.MouseHandler
+-p net.minecraft.client.Screenshot
+-p net.minecraft.client.gui.GuiGraphics
+-p net.minecraft.client.gui.GuiGraphics$ScissorStack
+-p net.minecraft.client.gui.screens.Screen
+-p net.minecraft.client.gui.screens.worldselection.WorldOpenFlows
+-p net.minecraft.client.gui.screens.worldselection.SelectWorldScreen
+-p net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen
+-p net.minecraft.client.resources.SkinManager
+-p net.minecraft.client.gui.components.PlayerTabOverlay
+-p net.minecraft.client.multiplayer.ClientLevel$ClientLevelData
+-p net.minecraft.client.multiplayer.ClientPacketListener
+-p net.minecraft.client.renderer.DimensionSpecialEffects
+-p com.mojang.blaze3d.vertex.VertexConsumer
+-p com.mojang.blaze3d.vertex.VertexFormatElement
+-p com.mojang.blaze3d.vertex.VertexFormat
+-p com.mojang.blaze3d.vertex.BufferBuilder
+-p com.mojang.blaze3d.vertex.BufferUploader
+-p com.mojang.blaze3d.platform.InputConstants
+-p com.mojang.blaze3d.platform.NativeImage
+-p com.mojang.blaze3d.systems.RenderSystem
+-p com.mojang.authlib.minecraft.MinecraftSessionService
+-p com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService
+-p net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents
+-p net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents$BlockOutline
+-p net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext
+-p net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext$BlockOutlineContext
+-p net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback
+-p net.minecraft.world.level.LevelSettings
+-p net.minecraft.world.level.levelgen.WorldOptions
+-p net.minecraft.world.level.levelgen.presets.WorldPresets
+-p net.minecraft.world.level.levelgen.WorldDimensions
+-p net.minecraft.world.item.ItemCooldowns
+-p net.minecraft.client.gui.screens.options.OptionsScreen
+-p net.minecraft.client.resources.PlayerSkin
+-p net.minecraft.client.renderer.CompiledShaderProgram
+-p net.minecraft.client.renderer.ShaderProgram
+-p net.minecraft.client.renderer.CoreShaders
+-p net.minecraft.client.renderer.ShaderManager
+-p net.minecraft.client.renderer.PostChainConfig
+-p net.minecraft.client.renderer.PostChainConfig$Uniform
+-p net.minecraft.client.renderer.PostChainConfig$Pass
+-p net.minecraft.client.renderer.PostChainConfig$InternalTarget
+-p net.minecraft.client.renderer.WeatherEffectRenderer
+-p net.minecraft.client.renderer.entity.state.PlayerRenderState
+-p net.minecraft.client.renderer.entity.state.ArmedEntityRenderState
+-p net.minecraft.client.renderer.item.ItemStackRenderState
+-p net.minecraft.client.gui.components.PlayerFaceRenderer
+-p net.minecraft.client.gui.components.ChatComponent
+-p net.minecraft.world.entity.player.Inventory
+-p com.mojang.blaze3d.vertex.Tesselator
+-p com.mojang.blaze3d.pipeline.RenderTarget
+-p com.mojang.blaze3d.pipeline.TextureTarget
+-p com.mojang.blaze3d.shaders.Uniform
+-p com.mojang.authlib.GameProfile
+-p net.minecraft.client.DeltaTracker
+-p -c net.minecraft.client.renderer.PostPass
+-p -c net.minecraft.client.renderer.PostChain
+-p -c net.minecraft.client.renderer.SkyRenderer
+-p -c net.minecraft.client.renderer.WeatherEffectRenderer
+-p -c net.minecraft.client.renderer.entity.layers.ItemInHandLayer
+-p -c net.minecraft.client.renderer.ItemInHandRenderer
+-p -c net.minecraft.client.renderer.ScreenEffectRenderer
+-p -c net.minecraft.client.renderer.GameRenderer
+-p -c net.minecraft.client.renderer.LevelRenderer
+-p -c net.minecraft.client.renderer.ItemBlockRenderTypes
+-p -c net.minecraft.client.gui.GuiGraphics
+-p -c net.minecraft.client.gui.Gui
+-p -c net.minecraft.client.gui.screens.Screen
+-p -c net.minecraft.client.renderer.entity.EntityRenderer
+-p -c net.minecraft.client.renderer.RenderType
+-p -c net.minecraft.client.renderer.texture.DynamicTexture
+-p net.minecraft.client.renderer.RenderPipelines
+-p net.minecraft.client.renderer.RenderStateShard
+-p net.minecraft.client.renderer.RenderType$CompositeState
+-p net.minecraft.client.renderer.RenderType$CompositeState$CompositeStateBuilder
+-p com.mojang.blaze3d.pipeline.RenderPipeline
+-p com.mojang.blaze3d.pipeline.RenderPipeline$Builder
+-p com.mojang.blaze3d.systems.RenderPass
+-p com.mojang.blaze3d.systems.CommandEncoder
+-p com.mojang.blaze3d.systems.GpuDevice
+-p com.mojang.blaze3d.textures.GpuTexture
+-p com.mojang.blaze3d.textures.GpuTextureView
+-p com.mojang.blaze3d.buffers.GpuBuffer
+-p com.mojang.blaze3d.buffers.Std140Builder
+-p net.minecraft.client.renderer.UniformValue
+-p net.minecraft.client.renderer.PostChainConfig$TargetInput
+-p net.minecraft.client.renderer.CachedOrthoProjectionMatrixBuffer
+-p net.minecraft.client.renderer.fog.FogRenderer
+-p net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry
+-p net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement
+-p net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements
+-p net.minecraft.client.player.LocalPlayer
+-p net.minecraft.world.entity.Entity
+-p net.minecraft.client.Options
+-p -c net.minecraft.client.Camera
+-p -c net.minecraft.client.MouseHandler

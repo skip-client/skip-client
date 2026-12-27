@@ -1,0 +1,11 @@
+assets/minecraft/post_effect/invert.json
+assets/minecraft/post_effect/blur.json
+assets/minecraft/shaders/post/blit.json
+assets/minecraft/shaders/post/blit.vsh
+assets/minecraft/shaders/post/blit.fsh
+assets/minecraft/shaders/post/invert.json
+assets/minecraft/shaders/post/sobel.vsh
+assets/minecraft/shaders/core/blit_screen.json
+assets/minecraft/shaders/core/blit_screen.vsh
+assets/minecraft/shaders/post/invert.fsh
+assets/minecraft/shaders/post/box_blur.fsh

@@ -15,7 +15,7 @@ jobs:
       - id: x
         env: { OPIS: '${{ github.event.head_commit.message }}' }
         run: |
-          wszystkie='[{"mc":"26.4.1","gradle":"9.9.4","proba":"gametest","mody":"iris sodium lithium ferrite-core entityculling immediatelyfast viafabricplus modmenu simple-voice-chat"},{"mc":"1.21.4","gradle":"9.9.4","proba":"gametest","mody":"iris sodium lithium ferrite-core entityculling immediatelyfast viafabricplus modmenu simple-voice-chat"},{"mc":"1.20.1","gradle":"9.9.4","proba":"wlasna","mody":"iris sodium lithium ferrite-core entityculling immediatelyfast viafabricplus modmenu simple-voice-chat"},{"mc":"1.8.9","gradle":"9.4.0","proba":"odpal","mody":"phosphor-legacy"},{"mc":"1.8.9-forge","gradle":"9.4.0","proba":"odpal","mody":"patcher vanillahud hytils chatting polysprint skyhanni crashpatch"}]'
+          wszystkie='[{"mc":"26.4.1","gradle":"9.9.4","proba":"gametest","mody":"iris sodium lithium ferrite-core entityculling immediatelyfast viafabricplus modmenu simple-voice-chat"},{"mc":"1.21.8","gradle":"9.9.4","proba":"gametest","mody":"iris sodium lithium ferrite-core entityculling immediatelyfast viafabricplus modmenu simple-voice-chat"},{"mc":"1.21.11","gradle":"9.9.4","proba":"gametest","mody":"iris sodium lithium ferrite-core entityculling immediatelyfast viafabricplus modmenu simple-voice-chat"},{"mc":"1.21.4","gradle":"9.9.4","proba":"gametest","mody":"iris sodium lithium ferrite-core entityculling immediatelyfast viafabricplus modmenu simple-voice-chat"},{"mc":"1.20.1","gradle":"9.9.4","proba":"wlasna","mody":"iris sodium lithium ferrite-core entityculling immediatelyfast viafabricplus modmenu simple-voice-chat"},{"mc":"1.8.9","gradle":"9.4.0","proba":"odpal","mody":"phosphor-legacy"},{"mc":"1.8.9-forge","gradle":"9.4.0","proba":"odpal","mody":"patcher vanillahud hytils chatting polysprint skyhanni crashpatch"}]'
           echo "lista=$(jq -c --arg o "$OPIS" '[.[] | select(.mc as $m | ($o | if $m == "1.8.9" then gsub("1\\.8\\.9-forge"; "") else . end) | contains($m))] as $w | if $w == [] then . else $w end | {include: .}' <<< "$wszystkie")" >> "$GITHUB_OUTPUT"
 
   wersja:
@@ -38,6 +38,9 @@ jobs:
         run: |
           mkdir -p ../../wyniki
           set -o pipefail
+          if [ "${{ matrix.mc }}" = 1.21.8 ]; then f=$(curl -s https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/maven-metadata.xml | grep -F '+1.21.8<' | tail -1 | sed 's/.*<version>//; s/<.*//'); echo "$f" > ../../wyniki/fabric.txt; sed -i "s/^fabric_api_version=.*/fabric_api_version=$f/" gradle.properties; fi
+          gradle wypiszSciezki --no-configuration-cache > ../../wyniki/sciezki.log 2>&1 || true
+          [ -f build/cp.txt ] && bash ../api.sh ../../wyniki || true
           bash ../zbuduj.sh gradle build --no-configuration-cache 2>&1 | tee ../../wyniki/build.log
       - name: run the game
         if: matrix.proba && !contains(github.event.head_commit.message, 'bez gry')

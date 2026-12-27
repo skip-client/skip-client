@@ -1,0 +1,4 @@
+-p -c net.minecraft.client.Camera
+-p -c net.minecraft.client.MouseHandler
+-p net.minecraft.client.player.LocalPlayer
+-p net.minecraft.world.entity.Entity

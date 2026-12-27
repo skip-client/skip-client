@@ -96,3 +96,7 @@ if (providers.gradleProperty('proba').isPresent()) {
 		}
 	}
 }
+tasks.register('wypiszSciezki') {
+	def cp = configurations.compileClasspath
+	doLast { file('build').mkdirs(); file('build/cp.txt').text = cp.files.join(File.pathSeparator) }
+}
