@@ -22,7 +22,7 @@ jobs:
     timeout-minutes: 25
     strategy:
       fail-fast: false
-      matrix: { scena: [b] }
+      matrix: { scena: [a, b, c] }
     env: { FILM: "${{ matrix.scena }}" }
     steps:
       - uses: actions/checkout@v6

@@ -16,7 +16,6 @@ import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.TestInput;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
-import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.server.level.ServerLevel;
@@ -78,11 +77,35 @@ public class Proba implements FabricClientGameTest {
             Zegar.film += 33_333_333L;
             float reszta = (float) (t - Math.floor(t));
             c.runOnClient(mc -> { dt = reszta; co.run(k); });
-            c.takeScreenshot(TestScreenshotOptions.of(String.format("%s-%04d", nazwa, f)).disableCounterPrefix().withTickDelta(reszta));
+            zdjecie(String.format("%s-%04d", nazwa, f), reszta);
             if (f % 30 == 0) System.out.println("[proba] " + nazwa + " " + f + " po " + (System.currentTimeMillis() - t0) / 1000 + " s");
         }
         System.out.println("[proba] scena " + nazwa + ": " + klatek + " klatek w " + (System.currentTimeMillis() - t0) / 1000 + " s");
         przed = po = null;
+    }
+
+    /** Zwykle takeScreenshot czeka na obraz caly tik, przez co gra na filmie bylaby 2,5 raza za szybka. To czeka w miejscu. */
+    private void zdjecie(String nazwa, float reszta) {
+        c.runOnClient(mc -> {
+            mc.gameRenderer.render(net.fabricmc.fabric.mixin.client.gametest.screenshot.DeltaTrackerDefaultValueAccessor.create(reszta), true);
+            boolean[] jest = {false};
+            net.minecraft.client.Screenshot.takeScreenshot(mc.getMainRenderTarget(), obraz -> {
+                try (obraz) {
+                    java.nio.file.Path d = net.fabricmc.loader.api.FabricLoader.getInstance().getGameDir().resolve("screenshots");
+                    java.nio.file.Files.createDirectories(d);
+                    obraz.writeToFile(d.resolve(nazwa + ".png"));
+                } catch (java.io.IOException e) {
+                    throw new java.io.UncheckedIOException(e);
+                }
+                jest[0] = true;
+            });
+            long koniec = System.nanoTime() + 20_000_000_000L;
+            while (!jest[0]) {
+                org.lwjgl.opengl.GL11.glFinish();
+                com.mojang.blaze3d.systems.RenderSystem.executePendingTasks();
+                if (System.nanoTime() > koniec) throw new IllegalStateException("zdjecie " + nazwa + " nie przyszlo");
+            }
+        });
     }
 
     @Override
@@ -374,7 +397,7 @@ public class Proba implements FabricClientGameTest {
             if (umarl >= 0 && (n - umarl) % 7 == 3 && n - umarl < 40) rakieta(n);
             String o = c.computeOnClient(mc -> {
                 Mannequin b = bot(mc);
-                return String.format(java.util.Locale.ROOT, "hp %.1f dyst %.2f poz %.1f %.1f yaw %.0f free %s mach %.2f hurtB %d hurtP %d", mc.player.getHealth(), b == null ? -1 : mc.player.distanceTo(b), mc.player.getX(), mc.player.getZ(), mc.player.getYRot(), FreelookModule.active(), b == null ? 0 : b.attackAnim, b == null ? 0 : b.hurtTime, mc.player.hurtTime);
+                return String.format(java.util.Locale.ROOT, "gt %d hp %.1f dyst %.2f poz %.1f %.1f yaw %.0f free %s mach %.2f hurtB %d hurtP %d", mc.level.getGameTime(), mc.player.getHealth(), b == null ? -1 : mc.player.distanceTo(b), mc.player.getX(), mc.player.getZ(), mc.player.getYRot(), FreelookModule.active(), b == null ? 0 : b.attackAnim, b == null ? 0 : b.hurtTime, mc.player.hurtTime);
             });
             System.out.println("[os] " + n + " " + o);
         };
