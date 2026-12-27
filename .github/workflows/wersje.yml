@@ -15,8 +15,8 @@ jobs:
       - id: x
         env: { OPIS: '${{ github.event.head_commit.message }}' }
         run: |
-          wszystkie='[{"mc":"26.4.1","gradle":"9.9.4","proba":"gametest","mody":"iris sodium lithium ferrite-core entityculling immediatelyfast viafabricplus modmenu simple-voice-chat"},{"mc":"1.21.4","gradle":"9.9.4","proba":"gametest","mody":"iris sodium lithium ferrite-core entityculling immediatelyfast viafabricplus modmenu simple-voice-chat"},{"mc":"1.20.1","gradle":"9.9.4","proba":"wlasna","mody":"iris sodium lithium ferrite-core entityculling immediatelyfast viafabricplus modmenu simple-voice-chat"},{"mc":"1.8.9","gradle":"9.4.0","proba":"odpal","mody":"phosphor-legacy"}]'
-          echo "lista=$(jq -c --arg o "$OPIS" '[.[] | select(.mc as $m | $o | contains($m))] as $w | if $w == [] then . else $w end | {include: .}' <<< "$wszystkie")" >> "$GITHUB_OUTPUT"
+          wszystkie='[{"mc":"26.4.1","gradle":"9.9.4","proba":"gametest","mody":"iris sodium lithium ferrite-core entityculling immediatelyfast viafabricplus modmenu simple-voice-chat"},{"mc":"1.21.4","gradle":"9.9.4","proba":"gametest","mody":"iris sodium lithium ferrite-core entityculling immediatelyfast viafabricplus modmenu simple-voice-chat"},{"mc":"1.20.1","gradle":"9.9.4","proba":"wlasna","mody":"iris sodium lithium ferrite-core entityculling immediatelyfast viafabricplus modmenu simple-voice-chat"},{"mc":"1.8.9","gradle":"9.4.0","proba":"odpal","mody":"phosphor-legacy"},{"mc":"1.8.9-forge","gradle":"9.4.0","proba":"odpal","mody":"patcher vanillahud hytils chatting polysprint skyhanni crashpatch"}]'
+          echo "lista=$(jq -c --arg o "$OPIS" '[.[] | select(.mc as $m | ($o | if $m == "1.8.9" then gsub("1\\.8\\.9-forge"; "") else . end) | contains($m))] as $w | if $w == [] then . else $w end | {include: .}' <<< "$wszystkie")" >> "$GITHUB_OUTPUT"
 
   wersja:
     needs: ktore
@@ -50,7 +50,7 @@ jobs:
           if [ "${{ matrix.proba }}" = odpal ]; then
             sudo apt-get install -yq x11-xserver-utils libopenal1 xdotool > /dev/null
             bash ../zbuduj.sh gradle -Pproba jaryProby --stacktrace --no-configuration-cache 2>&1 | tee ../../wyniki/proba-build.log
-            python3 ../odpal.py ${{ matrix.mc }} "$(sed -n 's/^loader_version=//p' gradle.properties)" "$JAVA_HOME_8_X64/bin/java" build/run/proba build/libs/*.jar build/proba/*-proba.jar $(ls build/mody/*.jar 2>/dev/null) 2>&1 | tee ../../wyniki/proba.log
+            python3 ../odpal.py $(sed -n 's/^minecraft_version=//p' gradle.properties) "$(sed -n 's/^forge_version=/forge-/p; t; s/^loader_version=//p' gradle.properties | tail -1)" "$JAVA_HOME_8_X64/bin/java" build/run/proba build/libs/*.jar build/proba/*-proba.jar $(ls build/mody/*.jar 2>/dev/null) 2>&1 | tee ../../wyniki/proba.log
           else
             bash ../zbuduj.sh gradle -Pproba runProba --stacktrace --no-configuration-cache 2>&1 | tee ../../wyniki/proba.log
           fi

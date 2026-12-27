@@ -1,0 +1,4 @@
+import net\.fabricmc\.loader\.api\.FabricLoader; => import com.skipclient.client.forge.Loader;
+FabricLoader\.getInstance\(\)\.getModContainer\("skip-client"\).*$ => Loader.VERSION;
+FabricLoader\.getInstance\(\)\. => Loader.
+net\.fabricmc\.api\.ClientModInitializer => com.skipclient.client.forge.ClientModInitializer

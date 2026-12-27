@@ -217,6 +217,7 @@ public class Proba implements FabricClientGameTest {
                 }
                 c.runOnClient(mc -> mc.player.setYRot(mc.player.getYRot() + 18)); // obrot takze w klatce ze zrzutu
                 c.takeScreenshot(String.format("%02d-motion-blur", nr++));
+                pisz("efekt motion blur: " + c.computeOnClient(mc -> com.skipclient.client.mc.BlurFx.on() + ", FPS " + Game.fps()));
                 ustaw(false, "Motion Blur");
             });
 

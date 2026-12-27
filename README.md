@@ -1,4 +1,4 @@
-# Skip Client (Fabric: 1.21.11, 26.4.1, 1.21.4, 1.20.1 i 1.8.9)
+# Skip Client (Fabric: 1.21.11, 26.4.1, 1.21.4, 1.20.1 i 1.8.9, Forge: 1.8.9)
 
 Pobieranie: **https://skip-client.vercel.app**
 
@@ -32,12 +32,15 @@ Gotowy jar: `gradlew build`, plik laduje w `build/libs/`.
 ## Instalacja jara
 Fabric Loader dla Twojej wersji gry, a do folderu `mods` dwa pliki: Fabric API i jar Skip Client na te wersje. Na 1.8.9 zamiast Fabrica jest [Legacy Fabric](https://legacyfabric.net), bez zadnego API.
 
+Na Forge 1.8.9 (11.15.1.2318) wrzucasz do `mods` jeden jar: `skip-client-forge-mc1.8.9-...`. To ten sam klient, wiec nie dawaj ich razem.
+
 ## Inne wersje Minecrafta
 Kod jest jeden, w `src`. Folder `wersje` ma dla kazdej innej wersji gry tylko roznice:
 
 - `zamiany.txt` - nazwy, ktore gra zmienila, `java` i `zasoby` - pliki, ktore musza byc inne, `pomin.txt` - te, ktorych tam nie ma,
 - caly kontakt z gra idzie przez paczke `com.skipclient.client.mc`, wiec modul napisany raz dziala wszedzie,
 - 1.8.9 to Legacy Fabric i Java 8. Kod jest pisany w Javie 21, a na koncu JvmDowngrader przerabia jara na Jave 8.
+- `1.8.9-forge` stoi na `1.8.9` i ma tylko to, co na Forge jest inne: mixiny do klas, ktore Forge zmienia, i wejscie `@Mod`. Po zbudowaniu jar dostaje nazwy SRG, a w srodku ma Mixin 0.7.11, JOML i JLayer.
 
 Budowanie: `gradle build` w folderze wersji (1.8.9 potrzebuje Gradle 9.4). Probe w prawdziwej grze robi `wersje.yml`: wypchnij galaz `proba-wersje`, zrzuty laduja w `proba-wersja-...`. Gotowe jary doklada do wydania `build.yml`.
 

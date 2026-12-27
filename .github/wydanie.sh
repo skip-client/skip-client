@@ -21,6 +21,7 @@ TXT
 cp "$jar" _wydanie/
 inne="26.4.1 1.21.4 1.20.1 1.8.9"
 for w in $inne; do cp "build/inne/skip-client-mc$w-$wersja.jar" _wydanie/; done
+cp "build/inne/skip-client-forge-mc1.8.9-$wersja.jar" _wydanie/
 
 online=false; grep -qE '^[[:space:]]*https?://' src/main/resources/assets/skip-client/online.txt && online=true
 microsoft=false; grep -qiE '^[[:space:]]*[0-9a-f]{8}-[0-9a-f-]{27}' src/main/resources/assets/skip-client/microsoft.txt && microsoft=true
@@ -32,7 +33,7 @@ $zmiany
 
 Windows: najprościej przez launcher ze strony https://skip-client.vercel.app, sam dobierze pliki do wersji gry.
 
-Ręcznie na Minecraft 1.21.11: pobierz \`$zip\`, rozpakuj i wrzuć pliki do folderu \`mods\`. Na inne wersje jest osobny jar z numerem gry w nazwie, np. \`skip-client-mc1.20.1-$wersja.jar\`. Na 26.4.1, 1.21.4 i 1.20.1 potrzebny jest do niego Fabric i Fabric API, a na 1.8.9 sam Legacy Fabric.
+Ręcznie na Minecraft 1.21.11: pobierz \`$zip\`, rozpakuj i wrzuć pliki do folderu \`mods\`. Na inne wersje jest osobny jar z numerem gry w nazwie, np. \`skip-client-mc1.20.1-$wersja.jar\`. Na 26.4.1, 1.21.4 i 1.20.1 potrzebny jest do niego Fabric i Fabric API, a na 1.8.9 sam Legacy Fabric. Na Forge 1.8.9 jest \`skip-client-forge-mc1.8.9-$wersja.jar\`.
 
 <!--skip $dane -->
 TXT

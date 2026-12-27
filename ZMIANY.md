@@ -2,6 +2,13 @@
 
 Kazda wersja ma tu swoj kawalek. Trafia do opisu wydania na GitHubie, a stamtad do okna "Co nowego" w Skip Launcherze.
 
+## 2.9.0
+### Co nowego
+- Skip Client działa też na Forge 1.8.9, więc możesz grać na nim razem z modami z Forge. Osobny jar jest na stronie, w ręcznej instalacji
+
+### What's new
+- Skip Client runs on Forge 1.8.9 too, together with your other Forge mods. The separate jar is on the site, under manual install
+
 ## 2.8.0
 ### Co nowego
 - Skip Client jest teraz także na Minecraft 1.21.4, z całym menu, HUD-em, kosmetykami, skyboxem, motion blurem i muzyką

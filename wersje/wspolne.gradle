@@ -2,29 +2,39 @@
 //  1. zamiany.txt: proste zmiany nazw, "regex => zamiana", linia po linii. Pod "[mc/Game.java]" sa zmiany tylko w tym pliku
 //  2. java/ i zasoby/: pliki, ktore w tej wersji sa inne w calosci. Maja pierwszenstwo przed wspolnymi
 //  3. pomin.txt: wspolne pliki, ktorych tu nie ma
+// ext.podstawa = '../1.8.9' bierze najpierw to wszystko z innej wersji, a wlasne pliki sa dopiero na niej
 def korzen = projectDir.parentFile.parentFile
 def linie = { n -> file(n).exists() ? file(n).readLines('UTF-8').findAll { it.trim() && !it.startsWith('#') } : [] }
-def zamiany = [], gdzie = null
-linie('zamiany.txt').each {
-	if (it ==~ /\[.*\]/) { gdzie = it[1..-2]; return }
-	def p = it.split(' => ', -1)
-	zamiany << [java.util.regex.Pattern.compile(p[0]), p.length > 1 ? p[1] : '', gdzie]
+def podstawa = project.ext.has('podstawa') ? project.ext.podstawa : null
+def czytaj = { n ->
+	def gdzie = null, l = []
+	linie(n).each {
+		if (it ==~ /\[.*\]/) { gdzie = it[1..-2]; return }
+		def p = it.split(' => ', -1)
+		l << [java.util.regex.Pattern.compile(p[0]), p.length > 1 ? p[1] : '', gdzie]
+	}
+	l
 }
-def pomin = linie('pomin.txt')
+def wlasne = czytaj('zamiany.txt'), zamiany = (podstawa ? czytaj("$podstawa/zamiany.txt") : []) + wlasne
+def pominWlasne = linie('pomin.txt'), pomin = (podstawa ? linie("$podstawa/pomin.txt") : []) + pominWlasne
+def sciezki = { n -> fileTree(n).files.collect { file(n).toPath().relativize(it.toPath()).toString().replace('\\', '/') } as Set }
 
 def zloz = { String nazwa, List<String> skad, String nakladka, boolean kod = nakladka == 'java' ->
 	tasks.register(nazwa, Sync) {
 		inputs.files(fileTree('.') { include 'zamiany.txt', 'pomin.txt' })
-		def swoje = fileTree(nakladka).matching { include '**/*' }.files.collect { file(nakladka).toPath().relativize(it.toPath()).toString().replace('\\', '/') } as Set
-		skad.each { z ->
-			from("$korzen/$z") {
-				exclude { e -> !e.directory && (e.path in swoje || pomin.any { e.path == it || e.path.startsWith(it + '/') }) }
+		if (podstawa) inputs.files(fileTree(podstawa) { include 'zamiany.txt', 'pomin.txt' })
+		def swoje = sciezki(nakladka), spod = podstawa ? sciezki("$podstawa/$nakladka") : [] as Set
+		def wez = { z, zajete, bez, zmiany ->
+			from(z) {
+				exclude { e -> !e.directory && (e.path in zajete || bez.any { e.path == it || e.path.startsWith(it + '/') }) }
 				if (kod) eachFile { f ->
-					def r = zamiany.findAll { it[2] == null || f.path.endsWith('/' + it[2]) }
+					def r = zmiany.findAll { it[2] == null || f.path.endsWith('/' + it[2]) }
 					f.filter { l -> r.each { x -> l = x[0].matcher(l).replaceAll(x[1]) }; l }
 				}
 			}
 		}
+		skad.each { wez("$korzen/$it", swoje + spod, pomin, zamiany) }
+		if (podstawa) wez("$podstawa/$nakladka", swoje, pominWlasne, wlasne)
 		from(nakladka)
 		into layout.buildDirectory.dir(nazwa)
 	}
@@ -48,7 +58,7 @@ tasks.withType(JavaCompile).configureEach {
 // Proba w prawdziwej grze, ta sama co dla wersji glownej: gradle -Pproba runProba. proba/ to nakladka na src/gametest/java.
 // Starsze gry nie maja Client GameTest API, wiec w nakladce lezy wlasne, z tymi samymi nazwami. 1.8.9 odpala wersje/odpal.py, tu powstaje tylko jar.
 if (providers.gradleProperty('proba').isPresent()) {
-	def kodProby = zloz('zlozProbe', ['src/gametest/java'], 'proba', true), gametestApi = !file('proba-zasoby').exists()
+	def kodProby = zloz('zlozProbe', ['src/gametest/java'], 'proba', true), gametestApi = !file('proba-zasoby').exists() && !podstawa
 	if (gametestApi) fabricApi.configureTests {
 		createSourceSet = true
 		modId = 'skip-client-proba'
@@ -58,7 +68,7 @@ if (providers.gradleProperty('proba').isPresent()) {
 		compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
 	}
 	sourceSets.gametest.java.srcDirs = [kodProby]
-	sourceSets.gametest.resources.srcDirs = [gametestApi ? "$korzen/src/gametest/resources" : 'proba-zasoby']
+	sourceSets.gametest.resources.srcDirs = podstawa ? [] : [gametestApi ? "$korzen/src/gametest/resources" : 'proba-zasoby']
 	def probaJar = tasks.register('probaJar', Jar) {
 		from sourceSets.gametest.output
 		archiveClassifier = 'proba-dev'

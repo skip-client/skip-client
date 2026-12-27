@@ -168,7 +168,7 @@ kbd{display:inline-block;min-width:44px;text-align:center;padding:9px 14px 14px;
 		<li><span class="nr" aria-hidden="true">2</span><h3 data-en="Drop the files into mods">Wrzuć pliki do folderu mods</h3>
 			<div><p data-en="Unzip the pack and move the files inside to this folder. Create the folder if it is missing.">Rozpakuj paczkę i przenieś pliki ze środka do tego folderu. Jak go nie ma, utwórz go.</p>
 			<a class="guzik" data-plik="zip" href="#gora" data-en="Download the pack">Pobierz paczkę</a>
-			<div id="inne" hidden style="margin-top:22px"><p data-en="The pack is for 1.21.11. For another version take only this jar. 26.4.1, 1.21.4 and 1.20.1 also need Fabric API, and 1.8.9 needs Legacy Fabric instead of Fabric.">Paczka jest na 1.21.11. Na inną wersję weź sam ten jar. Na 26.4.1, 1.21.4 i 1.20.1 dołóż Fabric API, a na 1.8.9 zamiast Fabrica zainstaluj Legacy Fabric.</p><div class="rzad" id="inneJary" style="gap:8px;margin-top:12px"></div></div>
+			<div id="inne" hidden style="margin-top:22px"><p data-en="The pack is for 1.21.11. For another version take only this jar. 26.4.1, 1.21.4 and 1.20.1 also need Fabric API, and on 1.8.9 install Legacy Fabric or Forge, each has its own jar.">Paczka jest na 1.21.11. Na inną wersję weź sam ten jar. Na 26.4.1, 1.21.4 i 1.20.1 dołóż Fabric API, a na 1.8.9 zainstaluj Legacy Fabric albo Forge, każde ma swój jar.</p><div class="rzad" id="inneJary" style="gap:8px;margin-top:12px"></div></div>
 			<div class="sciezka"><div class="rzad" id="systemy" style="gap:8px"></div><code id="sciezka"></code><button class="chip" id="kopiuj" style="justify-self:start" data-en="Copy the path">Kopiuj ścieżkę</button></div></div></li>
 		<li><span class="nr" aria-hidden="true">3</span><h3 data-en="Play">Graj</h3>
 			<div><p data-en="Choose the Fabric 1.21.11 profile in the launcher and press Play. In game, press this key:">W launcherze wybierz profil Fabric 1.21.11 i kliknij Graj. W grze wciśnij ten klawisz:</p>
@@ -362,7 +362,7 @@ function stan(){
 	if(!wersja){if(zapas)document.querySelectorAll('[data-plik]').forEach(a=>a.href=zapas);return}
 	document.querySelectorAll('[data-plik]').forEach(a=>a.href=wersja[a.dataset.plik]||wersja.jar);
 	$('suma').hidden=!wersja.sha256;$('suma').replaceChildren('SHA-256, jar: ',el('code',{textContent:wersja.sha256}),...(wersja.exeS?[el('br'),'SHA-256, launcher: ',el('code',{textContent:wersja.exeS})]:[]));
-	$('inne').hidden=!wersja.inne.length;$('inneJary').replaceChildren(...wersja.inne.map(a=>el('a',{className:'chip',href:a.browser_download_url,textContent:a.name.match(/-mc([\d.]+)-/)[1]})));
+	$('inne').hidden=!wersja.inne.length;$('inneJary').replaceChildren(...wersja.inne.map(a=>el('a',{className:'chip',href:a.browser_download_url,textContent:a.name.match(/-mc([\d.]+)-/)[1]+(/forge/.test(a.name)?' Forge':'')})));
 	if(wersja.online)$('online').textContent=T('Tak, ci, którzy też grają na Skip Client. Wyłączysz to modułem Skip Online.','Yes, those who also play on Skip Client. The Skip Online module turns it off.');
 	if(wersja.microsoft)$('konta').textContent=T('Tak, na stronie Konta w menu. Dodasz tam konto Microsoft, logując się w przeglądarce, albo konto offline, które działa w trybie jednoosobowym i na serwerach w trybie offline.','Yes, on the Accounts page in the menu. Add a Microsoft account by signing in through your browser, or an offline one, which works in singleplayer and on servers in offline mode.')}
 const mb=b=>(b/1048576).toLocaleString(en?'en-US':'pl-PL',{maximumFractionDigits:1})+' MB';
@@ -378,7 +378,7 @@ document.querySelectorAll('[data-plik]').forEach(a=>a.addEventListener('click',e
 			j=naj(/^v\d/,/^skip-client-\d[\d.]*\.jar$/),l=naj(/^launcher-v\d/,/^Skip-Launcher\.exe$/);
 			if(j){const jar=plik(j,/^skip-client-\d[\d.]*\.jar$/),zip=plik(j,/-mods\.zip$/),exe=l&&plik(l,/\.exe$/);let d={};
 				try{d=JSON.parse(j.body.match(/<!--skip (\{.*\}) -->/)[1])}catch{}
-				wersja={wersja:j.tag_name.slice(1),jar:jar.browser_download_url,jarB:jar.size,zip:zip?zip.browser_download_url:'',exe:exe?exe.browser_download_url:'',exeB:exe?exe.size:0,exeS:exe&&exe.digest?exe.digest.replace('sha256:',''):'',data:jar.updated_at,sha256:d.sha256||'',online:!!d.online,microsoft:!!d.microsoft,inne:j.assets.filter(a=>/^skip-client-mc[\d.]+-[\d.]+\.jar$/.test(a.name)&&a.browser_download_url.startsWith('https://github.com/')).sort((a,b)=>nowsze(nr(a.name.match(/-mc([\d.]+)-/)[1]),nr(b.name.match(/-mc([\d.]+)-/)[1])))}}}
+				wersja={wersja:j.tag_name.slice(1),jar:jar.browser_download_url,jarB:jar.size,zip:zip?zip.browser_download_url:'',exe:exe?exe.browser_download_url:'',exeB:exe?exe.size:0,exeS:exe&&exe.digest?exe.digest.replace('sha256:',''):'',data:jar.updated_at,sha256:d.sha256||'',online:!!d.online,microsoft:!!d.microsoft,inne:j.assets.filter(a=>/^skip-client-(forge-)?mc[\d.]+-[\d.]+\.jar$/.test(a.name)&&a.browser_download_url.startsWith('https://github.com/')).sort((a,b)=>nowsze(nr(a.name.match(/-mc([\d.]+)-/)[1]),nr(b.name.match(/-mc([\d.]+)-/)[1])))}}}
 		else if(w.status!==404)zapas=`https://github.com/${repo}/releases`}
 	catch{zapas=`https://github.com/${repo}/releases`}
 	stan()})().catch(()=>{});

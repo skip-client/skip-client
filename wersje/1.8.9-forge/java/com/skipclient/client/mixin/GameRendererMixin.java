@@ -1,0 +1,38 @@
+package com.skipclient.client.mixin;
+
+import com.skipclient.client.mc.Opts;
+import com.skipclient.client.module.impl.Effects;
+import com.skipclient.client.module.impl.ZoomModule;
+import net.minecraft.client.render.GameRenderer;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+@Mixin(GameRenderer.class)
+public class GameRendererMixin {
+    @Shadow private float movementFovMultiplier;
+
+    @Inject(method = "getFov(FZ)F", at = @At("RETURN"), cancellable = true)
+    private void skip$zoom(float partial, boolean useSetting, CallbackInfoReturnable<Float> cir) {
+        float z = ZoomModule.factor();
+        if (useSetting) cir.setReturnValue(Effects.lastFov = Effects.fov(cir.getReturnValue()) / z);
+    }
+
+    @Inject(method = "updateMovementFovMultiplier", at = @At("RETURN"))
+    private void skip$speedFov(CallbackInfo ci) { movementFovMultiplier = 1 + (movementFovMultiplier - 1) * (float) Opts.fovEffects; }
+
+    @Inject(method = "bobViewWhenHurt", at = @At("HEAD"), cancellable = true)
+    private void skip$hurt(float partial, CallbackInfo ci) { if (Opts.hurtTilt == 0) ci.cancel(); }
+
+    /** Falowanie obrazu w portalu i przy nudnosciach, zmienna 4 w setupCamera. */
+    @ModifyVariable(method = "setupCamera", at = @At("STORE"), index = 4)
+    private float skip$nausea(float v) { return v * (float) Opts.screenEffects; }
+
+    /** Zmienna 18 w renderWeather (w grze bez Forge 17) to promien deszczu: 5 albo 10 przy ladnej grafice. */
+    @ModifyVariable(method = "renderWeather", at = @At("STORE"), index = 18)
+    private int skip$rain(int radius) { return Math.min(radius, Opts.weatherRadius); }
+}

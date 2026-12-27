@@ -1,0 +1,185 @@
+import net.fabricmc.tinyremapper.IMappingProvider
+import net.fabricmc.tinyremapper.OutputConsumerPath
+import net.fabricmc.tinyremapper.TinyRemapper
+import net.fabricmc.tinyremapper.extension.mixin.MixinExtension
+import java.util.jar.JarFile
+import java.util.jar.JarOutputStream
+import java.util.jar.Manifest
+import java.util.zip.ZipEntry
+
+// Skip Client na Forge 1.8.9. Kod jest ten sam co na Legacy Fabric (../1.8.9), tu leza tylko roznice.
+// Na koncu gotowy jar dostaje nazwy, pod ktorymi zna gre Forge (SRG), i wszystko, co Fabric ma u siebie, a Forge nie: Mixin i biblioteki.
+plugins {
+	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+	id 'legacy-looming' version "${loom_version}"
+	id 'xyz.wagyourtail.jvmdowngrader' version "${jvmdg_version}"
+}
+
+repositories {
+	mavenCentral()
+	exclusiveContent {
+		forRepository { maven { url = 'https://repo.spongepowered.org/repository/maven-public/' } }
+		filter { includeGroup 'org.spongepowered' }
+	}
+	exclusiveContent {
+		forRepository { maven { url = 'https://maven.minecraftforge.net/'; metadataSources { artifact() } } }
+		filter { includeGroup 'de.oceanlabs.mcp' }
+	}
+}
+configurations {
+	wJarze { transitive = false }
+	srg { transitive = false }
+}
+sourceSets { atrapy } // puste klasy Forge, tylko zeby kod sie skompilowal
+dependencies {
+	minecraft "com.mojang:minecraft:${minecraft_version}"
+	mappings(legacy.yarn(project.minecraft_version, project.yarn_build))
+	modImplementation "net.fabricmc:fabric-loader:${loader_version}" // stad sa tylko adnotacje Mixina do kompilacji
+	implementation 'com.googlecode.soundlibs:jlayer:1.0.1.4'
+	implementation 'org.joml:joml:1.10.8'
+	compileOnly sourceSets.atrapy.output
+	wJarze 'com.googlecode.soundlibs:jlayer:1.0.1.4', 'org.joml:joml:1.10.8', 'org.spongepowered:mixin:0.7.11-SNAPSHOT'
+	srg "de.oceanlabs.mcp:mcp:${minecraft_version}:srg@zip"
+}
+tasks.withType(JavaCompile).configureEach { options.release = 21 }
+loom { accessWidenerPath = file('../1.8.9/zasoby/skip-client.accesswidener') }
+ext.podstawa = '../1.8.9'
+apply from: '../wspolne.gradle'
+base { archivesName = 'skip-client-forge-mc1.8.9' }
+tasks.named('zlozJave') {
+	inputs.property 'wersja', project.version
+	filesMatching('**/forge/Loader.java') { f -> f.filter { it.replace('@WERSJA@', project.version.toString()) } }
+}
+processResources {
+	inputs.property 'version', project.version
+	filesMatching('mcmod.info') { expand 'version': project.version }
+}
+
+jvmdg.downgradeTo = JavaVersion.VERSION_1_8
+def naJave8 = { String nazwa, skad ->
+	def d = tasks.register("${nazwa}Java8", xyz.wagyourtail.jvmdg.gradle.task.DowngradeJar) {
+		inputFile = skad.flatMap { it.archiveFile }
+		classpath = sourceSets.main.compileClasspath + sourceSets.main.output
+		archiveClassifier = "${nazwa}-java8"
+		destinationDirectory = layout.buildDirectory.dir('java8')
+	}
+	tasks.register("${nazwa}Gotowy", xyz.wagyourtail.jvmdg.gradle.task.ShadeJar) {
+		inputFile = d.flatMap { it.archiveFile }
+		archiveClassifier = "${nazwa}-gotowy"
+		destinationDirectory = layout.buildDirectory.dir('java8')
+	}
+}
+
+/** Nazwy z kodu => nazwy z Forge. Jedne i drugie opisuja te same, zaszyfrowane nazwy z gry. */
+def nazwy = { File tiny, File srgZip ->
+	def m = [klasy: [:], metody: [:], pola: [:]], klasySrg = [:], metodySrg = [:], polaSrg = [:]
+	new java.util.zip.ZipFile(srgZip).withCloseable { z ->
+		z.getInputStream(z.getEntry('joined.srg')).eachLine('UTF-8') { l ->
+			def p = l.split(' ')
+			if (p[0] == 'CL:') klasySrg[p[1]] = p[2]
+			if (p[0] == 'FD:') polaSrg[p[1]] = p[2].substring(p[2].lastIndexOf('/') + 1)
+			if (p[0] == 'MD:') metodySrg[p[1] + p[2]] = p[3].substring(p[3].lastIndexOf('/') + 1)
+		}
+	}
+	def linie = tiny.readLines('UTF-8'), h = linie[0].split('\t').drop(3) as List
+	int o = h.indexOf('official'), i = h.indexOf('intermediary'), n = h.indexOf('named')
+	if (linie[0].split('\t')[0] != 'tiny' || o < 0 || i < 0 || n < 0) throw new GradleException("nieznane nazwy: ${linie[0]}")
+	def nazwa = { p, od -> (p.length > od + n && p[od + n]) ? p[od + n] : p[od + i] }
+	def kod = [:]
+	linie.each { l -> if (l.startsWith('c\t')) { def p = l.split('\t', -1); kod[p[1 + o]] = nazwa(p, 1) } }
+	def opis = { String d -> d.replaceAll(/L([^;]+);/) { cale, k -> 'L' + (kod[k] ?: k) + ';' } }
+	String kl = null, klKod = null
+	int brak = 0
+	linie.each { l ->
+		def p = l.split('\t', -1)
+		if (l.startsWith('c\t')) {
+			kl = p[1 + o]
+			klKod = nazwa(p, 1)
+			if (klasySrg[kl]) m.klasy[klKod] = klasySrg[kl]
+		} else if (l.startsWith('\tf\t') || l.startsWith('\tm\t')) {
+			boolean pole = p[1] == 'f'
+			def cel = pole ? polaSrg["$kl/${p[3 + o]}".toString()] : metodySrg["$kl/${p[3 + o]}${p[2]}".toString()]
+			if (cel) (pole ? m.pola : m.metody)[[klKod, nazwa(p, 3), opis(p[2])]] = cel else brak++
+		}
+	}
+	println "nazwy Forge: ${m.klasy.size()} klas, ${m.metody.size()} metod, ${m.pola.size()} pol, bez pary: $brak"
+	m
+}
+
+def naForge = { String nazwa, skad, String plik, List<Object> obok, Closure reszta ->
+	tasks.register(nazwa) {
+		def wy = layout.buildDirectory.file(plik), tmp = layout.buildDirectory.file("srg/${nazwa}.jar"), libki = configurations.wJarze, srg = configurations.srg
+		def cp = sourceSets.main.compileClasspath + files(obok)
+		inputs.files(skad.flatMap { it.archiveFile }, cp, libki, srg)
+		outputs.file wy
+		doLast {
+			def tiny = net.fabricmc.loom.LoomGradleExtension.get(project).mappingConfiguration.tinyMappings.toFile()
+			def m = nazwy(tiny, srg.singleFile), we = skad.get().archiveFile.get().asFile, po = tmp.get().asFile
+			po.parentFile.mkdirs()
+			po.delete()
+			def tr = TinyRemapper.newRemapper().withMappings({ a ->
+				m.klasy.each { k, v -> a.acceptClass(k, v) }
+				m.metody.each { k, v -> a.acceptMethod(new IMappingProvider.Member(k[0], k[1], k[2]), v) }
+				m.pola.each { k, v -> a.acceptField(new IMappingProvider.Member(k[0], k[1], k[2]), v) }
+			} as IMappingProvider).extension(new MixinExtension()).ignoreConflicts(true).build()
+			try {
+				tr.readClassPath(cp.files.findAll { it.exists() }.collect { it.toPath() } as java.nio.file.Path[])
+				tr.readInputs(we.toPath())
+				new OutputConsumerPath.Builder(po.toPath()).build().withCloseable { tr.apply(it) }
+			} finally {
+				tr.finish()
+			}
+			def cel = wy.get().asFile
+			cel.parentFile.mkdirs()
+			def mf = new Manifest()
+			mf.mainAttributes.putValue('Manifest-Version', '1.0')
+			def dopisz = [:], jary = reszta(m, mf.mainAttributes, dopisz, libki) ?: []
+			new JarOutputStream(cel.newOutputStream(), mf).withCloseable { z ->
+				def bylo = [] as Set
+				def daj = { String n, byte[] b -> if (bylo.add(n)) { z.putNextEntry(new ZipEntry(n)); z.write(b); z.closeEntry() } }
+				dopisz.each { n, t -> daj(n, t.getBytes('UTF-8')) }
+				def zJara = { File f, Closure chce ->
+					new JarFile(f).withCloseable { j -> j.entries().findAll { !it.directory }.each { e -> def n = chce(e.name); if (n) daj(n, j.getInputStream(e).bytes) } }
+				}
+				zJara(po) { it.endsWith('.class') ? it : null }
+				zJara(we) { it.endsWith('.class') || it in ['META-INF/MANIFEST.MF', 'fabric.mod.json'] || it.endsWith('.accesswidener') ? null : it }
+				jary.each { File f ->
+					zJara(f) { n ->
+						if (n ==~ /(?i)(META-INF\/)?(LICENSE|NOTICE|COPYING)[^\/]*/) return "META-INF/licencje/${f.name - '.jar'}/${n.tokenize('/').last()}".toString()
+						n.startsWith('META-INF/') && !n.startsWith('META-INF/services/') || n.endsWith('module-info.class') || n.startsWith('META-INF/versions/') ? null : n
+					}
+				}
+			}
+			println "$cel.name: ${cel.length() >> 10} KB"
+		}
+	}
+}
+
+def forgeJar = naForge('forgeJar', naJave8('mod', tasks.named('jar')), "libs/skip-client-forge-mc1.8.9-${version}.jar", []) { m, mf, dopisz, libki ->
+	mf.putValue('TweakClass', 'org.spongepowered.asm.launch.MixinTweaker')
+	mf.putValue('TweakOrder', '0')
+	mf.putValue('MixinConfigs', 'skip-client.client.mixins.json')
+	mf.putValue('ForceLoadAsMod', 'true')
+	mf.putValue('FMLCorePluginContainsFMLMod', 'true')
+	mf.putValue('ModSide', 'CLIENT')
+	mf.putValue('FMLAT', 'skip-client_at.cfg')
+	// to samo, co na Fabricu otwiera skip-client.accesswidener
+	def bezFinal = [] as Set, reguly = []
+	def aw = file('../1.8.9/zasoby/skip-client.accesswidener').readLines().drop(1).findAll { it.trim() }.collect { it.split(/\s+/) }
+	aw.findAll { it[0] == 'mutable' }.each { bezFinal << it[3] }
+	def opis = { String d -> d.replaceAll(/L([^;]+);/) { cale, k -> 'L' + (m.klasy[k] ?: k) + ';' } }
+	aw.findAll { it[0] == 'accessible' }.each { p ->
+		def cel = (p[1] == 'field' ? m.pola : m.metody)[[p[2], p[3], p[4]]]
+		if (!cel) throw new GradleException("brak nazwy Forge dla ${p[2]}.${p[3]}")
+		reguly << "public${p[3] in bezFinal ? '-f' : ''} ${m.klasy[p[2]].replace('/', '.')} $cel${p[1] == 'field' ? '' : opis(p[4])}"
+	}
+	dopisz['META-INF/skip-client_at.cfg'] = reguly.join('\n') + '\n'
+	libki.files
+}
+tasks.named('remapJar') { enabled = false }
+tasks.named('assemble') { dependsOn forgeJar }
+
+if (tasks.names.contains('probaJar')) {
+	def proba = naForge('probaForge', naJave8('proba', tasks.named('probaJar')), 'proba/skip-client-forge-proba.jar', [sourceSets.main.output]) { m, mf, dopisz, libki -> [] }
+	tasks.register('jaryProby') { dependsOn forgeJar, proba }
+}

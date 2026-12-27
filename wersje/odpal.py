@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Odpala stara gre dokladnie tak, jak zrobilby to launcher: pliki od Mojang, profil Legacy Fabric i mody z folderu mods.
+"""Odpala stara gre dokladnie tak, jak zrobilby to launcher: pliki od Mojang, profil Legacy Fabric albo Forge (forge-<wersja>) i mody z folderu mods.
 odpal.py <wersja gry> <wersja loadera> <java> <folder gry> <mod.jar>..."""
 import concurrent.futures as cf, hashlib, json, os, shutil, subprocess, sys, urllib.request, zipfile
 
@@ -21,8 +21,14 @@ def spis(url, nazwa): return json.load(open(pobierz(url, f'{KESZ}/{nazwa}')))
 
 wersje = spis('https://piston-meta.mojang.com/mc/game/version_manifest_v2.json', 'wersje.json')['versions']
 w = spis(next(x['url'] for x in wersje if x['id'] == mc), f'{mc}.json')
-f = spis(f'https://meta.legacyfabric.net/v2/versions/loader/{mc}/{loader}/profile/json', f'{mc}-fabric-{loader}.json')
-cp, natywne = [], f'{KESZ}/natywne-{mc}'
+if loader.startswith('forge-'):
+    n = f'{mc}-{loader[6:]}-{mc}'
+    forge = pobierz(f'https://maven.minecraftforge.net/net/minecraftforge/forge/{n}/forge-{n}-universal.jar', f'{KESZ}/forge-{n}.jar')
+    f = json.loads(zipfile.ZipFile(forge).read('version.json'))
+    f['libraries'] = [l for l in f['libraries'] if l.get('clientreq', True) and not l['name'].startswith('net.minecraftforge:forge:')]
+    for l in f['libraries']: l['url'] = 'https://maven.minecraftforge.net/' if 'minecraftforge' in l.get('url', '') else 'https://libraries.minecraft.net/'
+else: forge, f = None, spis(f'https://meta.legacyfabric.net/v2/versions/loader/{mc}/{loader}/profile/json', f'{mc}-fabric-{loader}.json')
+cp, natywne = [forge] if forge else [], f'{KESZ}/natywne-{mc}'
 os.makedirs(natywne, exist_ok=True)
 moje = {tuple(l['name'].split(':')[:2]) for l in f['libraries']}
 
@@ -54,6 +60,7 @@ with cf.ThreadPoolExecutor(24) as p:
     list(p.map(lambda o: pobierz(f"https://resources.download.minecraft.net/{o['hash'][:2]}/{o['hash']}", f"{zas}/objects/{o['hash'][:2]}/{o['hash']}"), obiekty.values()))
 
 shutil.rmtree(gra, ignore_errors=True); os.makedirs(f'{gra}/mods')
+opcje = ['-Dmixin.debug.countInjections=true'] if forge and len(mody) < 3 else [] # w wydaniu brak miejsca na wstrzykniecie nie wywala gry, a w probie ma byc bledem. Cudzych modow to nie dotyczy
 for m in mody: shutil.copy(m, f'{gra}/mods')
 # maly serwer obok, zeby sprawdzic tez zwykle wejscie do gry wieloosobowej
 k = w['downloads']['server']
@@ -63,8 +70,8 @@ open(f'{srv}/eula.txt', 'w').write('eula=true\n')
 open(f'{srv}/server.properties', 'w').write('online-mode=false\nlevel-type=FLAT\nspawn-monsters=false\nmotd=Proba\nview-distance=4\n')
 serwer = subprocess.Popen([java, '-Xmx1G', '-jar', f'{KESZ}/{mc}-serwer.jar', 'nogui'], cwd=srv, stdin=subprocess.PIPE, stdout=open(f'{srv}/serwer.log', 'w'), stderr=subprocess.STDOUT)
 
-cmd = [java, '-Xmx2G', f'-Djava.library.path={natywne}', '-cp', ':'.join(cp), f['mainClass'], '--username', 'Player0', '--version', mc, '--gameDir', os.path.abspath(gra), '--assetsDir', zas,
-       '--assetIndex', i['id'], '--uuid', '0' * 32, '--accessToken', '0', '--userProperties', '{}', '--userType', 'legacy', '--width', '1280', '--height', '720']
+cmd = [java, '-Xmx2G', *opcje, f'-Djava.library.path={natywne}', '-cp', ':'.join(cp), f['mainClass'], '--username', 'Player0', '--version', mc, '--gameDir', os.path.abspath(gra), '--assetsDir', zas,
+       '--assetIndex', i['id'], '--uuid', '0' * 32, '--accessToken', '0', '--userProperties', '{}', '--userType', 'legacy', '--width', '1280', '--height', '720'] + (['--tweakClass', 'net.minecraftforge.fml.common.launcher.FMLTweaker'] if forge else [])
 print('odpalam', mc, f['mainClass'], len(cp), 'bibliotek', flush=True)
 kod = subprocess.run(['xvfb-run', '-a', '-s', '-screen 0 1280x720x24 +extension RANDR'] + cmd, cwd=gra, env={**os.environ, 'ALSOFT_DRIVERS': 'null'}).returncode
 serwer.kill()

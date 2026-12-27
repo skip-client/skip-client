@@ -1,0 +1,12 @@
+[
+	{
+		"modid": "skip-client",
+		"name": "Skip Client",
+		"description": "Klient PvP: menu pod prawym Shiftem, HUD, FPS boost, muzyka, skybox i kosmetyki widoczne dla innych.",
+		"version": "${version}",
+		"mcversion": "1.8.9",
+		"url": "https://skip-client.vercel.app",
+		"authorList": ["Skip"],
+		"logoFile": "assets/skip-client/icon.png"
+	}
+]
