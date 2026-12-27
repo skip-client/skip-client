@@ -1,0 +1,57 @@
+SUCCESS: The process "explorer.exe" with PID 852 has been terminated.
+bylo 1024 768
+tryby [(640, 480), (800, 600), (1024, 768), (1152, 864), (1280, 720), (1280, 800), (1280, 1024), (1366, 768), (1440, 900), (1600, 900), (1600, 1200), (1680, 1050), (1920, 1080)]
+zmiana 0
+bufory 0 1 2
+konfig 0
+odczyt 0 (-3, 32, 23779, 0, 0, 0, 0, 3)
+ustaw 3 0
+ekran (1920, 1080)
+fabric-api-0.141.7+1.21.11.jar {'url': 'https://maven.fabricmc.net/net/fabricmc/fabric-installer/2.0.1/fabric-installer-2.0.1.jar', 'maven': 'net.fabricmc:fabric-installer:2.0.1', 'version': '2.0.1', 'stable': True}
+[(327794, 'C:\\ProgramData\\GitHub\\HostedComputeAgent\\hosted-compute-agent', 'CASCADIA_HOSTING_WINDOW_CLASS'), (262484, 'C:\\Program Files\\Git\\bin\\bash.EXE', 'CASCADIA_HOSTING_WINDOW_CLASS'), (131492, 'Program Manager', 'Progman')]
+zdjecie pulpit {'okno': None}
+Loading Fabric Installer: 2.0.1
+null
+Exception in thread "main" java.lang.NullPointerException: Cannot invoke "java.awt.Container.getComponents()" because "<parameter1>" is null
+	at Okno.znajdz(Okno.java:4)
+	at Okno.main(Okno.java:9)
+Traceback (most recent call last):
+  File "D:\a\skip-client\skip-client\film\win.py", line 22, in krok
+    try: f()
+         ^^^
+  File "D:\a\skip-client\skip-client\film\win.py", line 45, in instalator
+    if time.time()-t>90 or p.poll() is not None: raise Exception(f'instalator stoi na {k}')
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Exception: instalator stoi na 0
+PADLO instalator
+[(328022, 'Run', '#32770')]
+zdjecie run00 {'okno': [22, 534, 731, 982], 'ok': [210, 894, 360, 947], 'pole': [137, 730, 646, 762]}
+zdjecie run01 {'okno': [22, 534, 731, 982], 'ok': [210, 894, 360, 947], 'pole': [137, 730, 646, 762]}
+zdjecie run02 {'okno': [22, 534, 731, 982], 'ok': [210, 894, 360, 947], 'pole': [137, 730, 646, 762]}
+zdjecie run03 {'okno': [22, 534, 731, 982], 'ok': [210, 894, 360, 947], 'pole': [137, 730, 646, 762]}
+zdjecie run04 {'okno': [22, 534, 731, 982], 'ok': [210, 894, 360, 947], 'pole': [137, 730, 646, 762]}
+zdjecie run05 {'okno': [22, 534, 731, 982], 'ok': [210, 894, 360, 947], 'pole': [137, 730, 646, 762]}
+zdjecie run06 {'okno': [22, 534, 731, 982], 'ok': [210, 894, 360, 947], 'pole': [137, 730, 646, 762]}
+zdjecie run07 {'okno': [22, 534, 731, 982], 'ok': [210, 894, 360, 947], 'pole': [137, 730, 646, 762]}
+zdjecie run08 {'okno': [22, 534, 731, 982], 'ok': [210, 894, 360, 947], 'pole': [137, 730, 646, 762]}
+zdjecie run09 {'okno': [22, 534, 731, 982], 'ok': [210, 894, 360, 947], 'pole': [137, 730, 646, 762]}
+zdjecie run10 {'okno': [22, 534, 731, 982], 'ok': [210, 894, 360, 947], 'pole': [137, 730, 646, 762]}
+zdjecie run11 {'okno': [22, 534, 731, 982], 'ok': [210, 894, 360, 947], 'pole': [137, 730, 646, 762]}
+zdjecie run12 {'okno': [22, 534, 731, 982], 'ok': [210, 894, 360, 947], 'pole': [137, 730, 646, 762]}
+zdjecie run13 {'okno': [22, 534, 731, 982], 'ok': [210, 894, 360, 947], 'pole': [137, 730, 646, 762]}
+zdjecie run14 {'okno': [22, 534, 731, 982], 'ok': [210, 894, 360, 947], 'pole': [137, 730, 646, 762]}
+zdjecie run15 {'okno': [22, 534, 731, 982], 'ok': [210, 894, 360, 947], 'pole': [137, 730, 646, 762]}
+zdjecie run16 {'okno': [22, 534, 731, 982], 'ok': [210, 894, 360, 947], 'pole': [137, 730, 646, 762]}
+zdjecie run17 {'okno': [22, 534, 731, 982], 'ok': [210, 894, 360, 947], 'pole': [137, 730, 646, 762]}
+zdjecie run18 {'okno': [22, 534, 731, 982], 'ok': [210, 894, 360, 947], 'pole': [137, 730, 646, 762]}
+zdjecie run19 {'okno': [22, 534, 731, 982], 'ok': [210, 894, 360, 947], 'pole': [137, 730, 646, 762]}
+zdjecie run20 {'okno': [22, 534, 731, 982], 'ok': [210, 894, 360, 947], 'pole': [137, 730, 646, 762]}
+['fabric-api-0.141.7+1.21.11.jar', 'skip-client-2.10.0.jar']
+zdjecie mc {'okno': [70, 60, 1180, 1010], 'poz': {'assets': [97, 309, 281, 517], 'config': [307, 309, 491, 517], 'libraries': [517, 309, 701, 517], 'logs': [727, 309, 911, 517], 'mods': [937, 309, 1121, 517], 'resourcepacks': [97, 519, 281, 727], 'saves': [307, 519, 491, 727], 'screenshots': [517, 519, 701, 727], 'versions': [727, 519, 911, 727], 'launcher_profiles.json': [937, 519, 1121, 757], 'options.txt': [97, 759, 281, 967]}}
+zdjecie mc-mods {'okno': [70, 60, 1180, 1010]}
+zdjecie mods0 {'okno': [70, 60, 1180, 750], 'poz': {}}
+zdjecie pob0 {'okno': [70, 60, 1180, 750], 'poz': {'fabric-api-0.141.7+1.21.11.jar': [97, 309, 281, 547], 'skip-client-2.10.0.jar': [313, 309, 497, 547]}}
+zdjecie pob1 {'okno': [70, 60, 1180, 750], 'poz': {'fabric-api-0.141.7+1.21.11.jar': [97, 309, 281, 547], 'skip-client-2.10.0.jar': [313, 309, 497, 547]}}
+zdjecie pob2 {'okno': [70, 60, 1180, 750]}
+zdjecie mods1 {'okno': [70, 60, 1180, 750], 'poz': {'fabric-api-0.141.7+1.21.11.jar': [97, 309, 281, 547], 'skip-client-2.10.0.jar': [313, 309, 497, 547]}}
+zdjecie mods2 {'okno': [70, 60, 1180, 750]}
