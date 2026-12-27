@@ -25,7 +25,7 @@ const WersjaStara = "1.8.9"
 var (
 	wersjaTeraz atomic.Value
 	dobraWersja = regexp.MustCompile(`^\d{1,2}(\.\d{1,2}){1,2}$`)
-	polecaneGry = []string{WersjaSkipa, "26.4.1", "1.20.1", WersjaStara}
+	polecaneGry = []string{WersjaSkipa, "26.4.1", "1.21.4", "1.20.1", WersjaStara}
 )
 
 func Gra() string {
