@@ -10,7 +10,7 @@ public final class Keys {
     /** Skad numery klawiszy, zeby config z innej wersji gry ich nie pomylil. */
     public static final String KIND = "sdl";
     public static final int ESCAPE = InputConstants.KEY_ESCAPE, BACKSPACE = InputConstants.KEY_BACKSPACE, ENTER = InputConstants.KEY_RETURN, V = InputConstants.KEY_V, C = InputConstants.KEY_C,
-            RIGHT_SHIFT = InputConstants.KEY_RSHIFT, RIGHT_CONTROL = InputConstants.KEY_RCONTROL,
+            RIGHT_SHIFT = InputConstants.KEY_RSHIFT, RIGHT_CONTROL = InputConstants.KEY_RCONTROL, LEFT_ALT = InputConstants.KEY_LALT,
             LEFT_BRACKET = InputConstants.KEY_LBRACKET, RIGHT_BRACKET = InputConstants.KEY_RBRACKET, BACKSLASH = InputConstants.KEY_BACKSLASH;
 
     private static KeyMapping.Category group;

@@ -1,8 +1,8 @@
-# Skip Client (Fabric: 1.21.11, 26.4.1, 1.21.4, 1.20.1 i 1.8.9, Forge: 1.8.9)
+# Skip Client (Fabric: 1.21.11, 26.4.1, 1.21.8, 1.21.4, 1.20.1 i 1.8.9, Forge: 1.8.9)
 
 Pobieranie: **https://skip-client.vercel.app**
 
-- **Windows 10 i 11**: Skip Launcher. Wybierasz wersje (1.21.11, 26.4.1, 1.21.4, 1.20.1 albo 1.8.9), klikasz Graj, a on pobiera gre, Fabrica, moda i dodatki i otwiera zwykly launcher Minecrafta z gotowym profilem. Ma mody, paczki i shadery z Modrinth, serwery na zywo, screeny, motywy, kopie ustawien i pomoc po crashu. Kod i opis sa w folderze `launcher`.
+- **Windows 10 i 11**: Skip Launcher. Wybierasz wersje (1.21.11, 26.4.1, 1.21.8, 1.21.4, 1.20.1 albo 1.8.9), klikasz Graj, a on pobiera gre, Fabrica, moda i dodatki i otwiera zwykly launcher Minecrafta z gotowym profilem. Ma mody, paczki i shadery z Modrinth, serwery na zywo, screeny, motywy, kopie ustawien i pomoc po crashu. Kod i opis sa w folderze `launcher`.
 - **Linux, macOS albo recznie**: paczka `skip-client-...-mods.zip` z [Releases](../../releases), trzy jary do folderu `mods`. To zestaw na 1.21.11, na inne wersje gry jest osobny jar `skip-client-mc<wersja>-...`.
 
 ## Strona z pobieraniem
@@ -50,6 +50,7 @@ Budowanie: `gradle build` w folderze wersji (1.8.9 potrzebuje Gradle 9.4). Probe
 | Right Shift | menu |
 | Right Ctrl | przesuwanie HUD-u (kolko = rozmiar) |
 | C | zoom |
+| Left Alt | freelook, na Hypixelu wylaczony, bo regulamin go zabrania |
 | [ ] \ | poprzedni, nastepny utwor, pauza |
 
 Klawisze muzyki dzialaja na to, co akurat gra: MP3 albo Spotify.

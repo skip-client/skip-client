@@ -14,6 +14,7 @@ import com.skipclient.client.module.impl.Alerts;
 import com.skipclient.client.module.impl.Effects;
 import com.skipclient.client.module.impl.Extras;
 import com.skipclient.client.module.impl.FpsModules;
+import com.skipclient.client.module.impl.FreelookModule;
 import com.skipclient.client.module.impl.HudWidgets;
 import com.skipclient.client.module.impl.MoreHud;
 import com.skipclient.client.module.impl.MusicHud;
@@ -34,7 +35,7 @@ import java.util.Set;
 public class SkipClientClient implements ClientModInitializer {
     public static final String VERSION = FabricLoader.getInstance().getModContainer("skip-client").map(m -> m.getMetadata().getVersion().getFriendlyString()).orElse("?");
     public static final ModuleManager MODULES = new ModuleManager();
-    private static final Set<String> ON_BY_DEFAULT = Set.of("FPS", "Coordinates", "Keystrokes", "Active Modules", "Notifications", "Zoom", "Now Playing", "UI Sounds", "Main Menu", "Skip Online",
+    private static final Set<String> ON_BY_DEFAULT = Set.of("FPS", "Coordinates", "Keystrokes", "Active Modules", "Notifications", "Zoom", "Freelook", "Now Playing", "UI Sounds", "Main Menu", "Skip Online",
             "Quick Chat 1", "Quick Chat 2", "Quick Chat 3", "Copy Coords", "Next Config");
 
     @Override
@@ -46,6 +47,7 @@ public class SkipClientClient implements ClientModInitializer {
         FpsModules.create().forEach(MODULES::register);
         MODULES.register(new Visuals.ToggleSprint());
         MODULES.register(new ZoomModule());
+        MODULES.register(new FreelookModule());
         Extras.create().forEach(MODULES::register);
         Visuals.create().forEach(MODULES::register);
         Effects.create().forEach(MODULES::register);
@@ -60,7 +62,7 @@ public class SkipClientClient implements ClientModInitializer {
         Config.dir();
         for (String s : new String[]{"cape", "sounds", "totems", "weapons", "images", "waypoints"}) Files2.dir(s);
 
-        Keys.Bind gui = Keys.bind("open_gui", Keys.RIGHT_SHIFT), edit = Keys.bind("edit_hud", Keys.RIGHT_CONTROL), zoom = Keys.bind("zoom", Keys.C);
+        Keys.Bind gui = Keys.bind("open_gui", Keys.RIGHT_SHIFT), edit = Keys.bind("edit_hud", Keys.RIGHT_CONTROL), zoom = Keys.bind("zoom", Keys.C), look = Keys.bind("freelook", Keys.LEFT_ALT);
         Keys.Bind prev = Keys.bind("music_prev", Keys.LEFT_BRACKET), next = Keys.bind("music_next", Keys.RIGHT_BRACKET), pause = Keys.bind("music_pause", Keys.BACKSLASH);
 
         Hooks.game(() -> {
@@ -81,6 +83,9 @@ public class SkipClientClient implements ClientModInitializer {
             while (next.pressed()) Media.next();
             while (pause.pressed()) Media.toggle();
             ZoomModule.held = zoom.held() && Game.screen() == null;
+            boolean clicked = false;
+            while (look.pressed()) clicked = true;
+            FreelookModule.key(look.held() && Game.screen() == null, clicked && Game.screen() == null);
             MusicPlayer.INSTANCE.tick();
             Media.tick();
             HudWidgets.tick();

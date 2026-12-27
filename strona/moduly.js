@@ -101,6 +101,7 @@ window.MODULY = [
 	[3, "No Lightning Flash", "Bez błysku piorunów", "No lightning flashes"],
 	[2, "Toggle Sprint", "Sprint bez trzymania klawisza", "Sprint without holding the key"],
 	[2, "Zoom", "Przytrzymaj C", "Hold C"],
+	[2, "Freelook", "Przytrzymaj lewy Alt i rozglądaj się bez obracania postaci", "Hold Left Alt to look around without turning"],
 	[2, "Toggle Sneak", "Kucanie bez trzymania, ustaw klawisz", "Sneak without holding, set a key"],
 	[2, "Quick Chat 1", "Wysyła wiadomość albo komendę, ustaw klawisz", "Sends a message or command, set a key"],
 	[2, "Quick Chat 2", "Wysyła wiadomość albo komendę, ustaw klawisz", "Sends a message or command, set a key"],

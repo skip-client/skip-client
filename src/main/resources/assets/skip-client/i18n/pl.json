@@ -1,5 +1,9 @@
 {
 	"text": {
+		"Toggle On Click": "Kliknięcie zamiast trzymania",
+		"Invert Up And Down": "Odwróć górę i dół",
+		"Sensitivity": "Czułość",
+		"Freelook is not allowed on this server": "Ten serwer nie pozwala na freelooka",
 		"All": "Wszystko",
 		"Gameplay": "Rozgrywka",
 		"Visuals": "Wygląd",

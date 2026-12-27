@@ -3,11 +3,13 @@
 	"package": "com.skipclient.client.mixin",
 	"compatibilityLevel": "JAVA_8",
 	"client": [
+		"CameraMixin",
 		"ChatHudMixin",
 		"ClientPlayNetworkHandlerMixin",
 		"ClientPlayerInteractionManagerMixin",
 		"DefaultResourcePackMixin",
 		"EntityMixin",
+		"EntityRenderDispatcherMixin",
 		"GameOptionsMixin",
 		"GameRendererMixin",
 		"HeldItemRendererMixin",

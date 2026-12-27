@@ -4,9 +4,11 @@
 	"compatibilityLevel": "JAVA_17",
 	"client": [
 		"BossHealthOverlayMixin",
+		"CameraMixin",
 		"ChatComponentMixin",
 		"ClientLevelDataMixin",
 		"ClientPacketListenerMixin",
+		"EntityMixin",
 		"EntityRendererMixin",
 		"GameRendererMixin",
 		"GuiMixin",

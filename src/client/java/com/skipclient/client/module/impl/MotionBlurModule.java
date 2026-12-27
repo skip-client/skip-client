@@ -73,7 +73,7 @@ public class MotionBlurModule extends Module {
     public void onRender(GuiGraphics g) {
         Minecraft mc = Minecraft.getInstance();
         if (failed || mc.player == null || !BlurFx.on()) return;
-        float yaw = mc.player.getYRot(), pitch = mc.player.getXRot();
+        float yaw = FreelookModule.yaw(mc.player.getYRot()), pitch = FreelookModule.pitch(mc.player.getXRot());
         long now = System.nanoTime();
         float dt = (now - last) / 1e9f;
         boolean fresh = last == 0 || dt > 0.25f;

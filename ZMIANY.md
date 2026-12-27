@@ -2,6 +2,15 @@
 
 Kazda wersja ma tu swoj kawalek. Trafia do opisu wydania na GitHubie, a stamtad do okna "Co nowego" w Skip Launcherze.
 
+## 2.10.0
+### Co nowego
+- Skip Client jest teraz także na Minecraft 1.21.8. W Skip Launcherze od wersji 2.5.0 wybierzesz ją z listy
+- Freelook: przytrzymaj lewy Alt i rozglądaj się bez obracania postaci. Na Hypixelu jest wyłączony, bo regulamin go tam zabrania
+
+### What's new
+- Skip Client is now on Minecraft 1.21.8 too. Skip Launcher 2.5.0 and newer has it on the version list
+- Freelook: hold Left Alt to look around without turning your character. It is off on Hypixel, where the rules do not allow it
+
 ## 2.9.0
 ### Co nowego
 - Skip Client działa też na Forge 1.8.9, więc możesz grać na nim razem z modami z Forge. Osobny jar jest na stronie, w ręcznej instalacji
