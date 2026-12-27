@@ -270,6 +270,7 @@ public class Proba implements FabricClientGameTest {
                 set("Hand Animations", "Scale", "1");
                 set("Hit Particles", "Type", "Magic");
                 set("Hit Particles", "Amount", "6");
+                set("Low Health", "Strength", "0.35");
                 Setting pogoda = mod("Weather Changer").getSettings().get(0);
                 pogoda.load(((Setting.Mode) pogoda).options[1]);
                 String[] co = {"CPS", "Potions", "Armor", "Keystrokes", "Combo", "Health"};
@@ -373,7 +374,7 @@ public class Proba implements FabricClientGameTest {
                 if (b.hurtTime > hurtBota && n > ZJADL) trafien++;
                 hurtBota = b.hurtTime;
                 if (n > ZJADL && trafien >= 2) b.setHealth(1);
-                double sila = n < UCIEKA ? 0.125 : n < JE ? (g > 6 ? 0.23 : g > 4.6 ? 0.18 : g > 3.8 ? 0.13 : 0.08) : n < JE + 16 ? 0.02 : n < ZJADL + 4 ? 0.07 : 0.12;
+                double sila = n < UCIEKA ? 0.125 : n < JE ? (g > 4.7 ? 0.23 : g > 3.9 ? 0.18 : g > 3.3 ? 0.14 : 0.08) : n < JE + 16 ? 0.02 : n < ZJADL + 4 ? 0.07 : 0.12;
                 botIdzie(b, p, n >= JE ? 2.6 : 2.3, sila, n);
                 if (b.onGround() && (n == 11 || n == 58 || n == UCIEKA + 48)) { var v = b.getDeltaMovement(); b.setDeltaMovement(v.x, 0.42, v.z); }
                 boolean trafia = cios < CIOSY.length && n >= CIOSY[cios] && n < UCIEKA && g < 3.3 && b.hurtTime < 7;
@@ -435,7 +436,7 @@ public class Proba implements FabricClientGameTest {
             if (FreelookModule.active()) {
                 // kamera ma byc z przodu i troche z boku, wtedy widac i postac, i bota za nia
                 float u = lagodnie((float) ((t - FREE - 2) / 14)) * (1 - lagodnie((float) ((t - WRACA + 12) / 12)));
-                float cel = yaw + u * 157;
+                float cel = yaw - u * 148;
                 kreci(wrap(cel - FreelookModule.yaw(0)), (float) (4 + 12 * u) - FreelookModule.pitch(0));
             }
         });
