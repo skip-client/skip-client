@@ -1,0 +1,1177 @@
+Fetching distribution.
+Downloading https://services.gradle.org/distributions/gradle-9.9.4-bin.zip
+............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%............90%.............100%
+
+Welcome to Gradle 9.9.4!
+
+Here are the highlights of this release:
+ - Performance improvements for Kotlin DSL compilation
+ - Test filtering for non-method JUnit Platform tests
+ - Wrapper settings preserved on upgrade
+ - Predefined groups in the Problems API
+
+For more details see https://docs.gradle.org/9.9.4/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Configure project :
+Fabric Loom: 1.20.2
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Using of the official minecraft mappings is at your own risk!
+Please make sure to read and understand the following license:
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# (c) 2020 Microsoft Corporation. These mappings are provided "as-is" and you bear the risk of using them. You may copy and use the mappings for development purposes, but you may not redistribute the mappings complete and unmodified. Microsoft makes no warranties, express or implied, with respect to the mappings provided here.  Use and modification of this document or the source code (in any form) of Minecraft: Java Edition is governed by the Minecraft End User License Agreement available at https://account.mojang.com/documents/minecraft_eula.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Cannot remap modifiers because it does not exist in any of the targets [] or their parents.
+
+> Task :downloadAssets
+> Task :compileJava NO-SOURCE
+> Task :processResources
+> Task :classes
+
+> Task :compileClientJava
+Note: /home/runner/work/skip-client/skip-client/src/client/java/com/skipclient/client/mc/Hooks.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :processClientResources
+> Task :jar
+
+> Task :processIncludeJars
+(1.0.1.4) is not valid semver for dependency com.googlecode.soundlibs:jlayer:1.0.1.4
+
+> Task :clientClasses
+> Task :compileGametestJava
+> Task :processGametestResources
+> Task :gametestClasses
+> Task :probaJar
+> Task :remapProbaJar
+> Task :remapJar
+
+> Task :runProba
+[18:48:40] [main/INFO]: Loading Minecraft 1.21.11 with Fabric Loader 0.20.1
+[18:48:40] [main/INFO]: Fabric is preparing JARs on first launch, this may take a few seconds...
+[18:48:41] [main/INFO]: Loading 53 mods:
+	- fabric-api 0.141.7+1.21.11
+	- fabric-api-base 1.0.5+4ebb5c083e
+	- fabric-api-lookup-api-v1 1.6.114+20dc27073e
+	- fabric-biome-api-v1 17.1.1+4fc5413f3e
+	- fabric-block-api-v1 1.1.10+4ebb5c083e
+	- fabric-block-view-api-v2 1.0.39+4ebb5c083e
+	- fabric-client-gametest-api-v1 4.3.5+bfe9fcf43e
+	- fabric-command-api-v2 2.4.7+6b42a6003e
+	- fabric-content-registries-v0 10.2.15+4fc5413f3e
+	- fabric-convention-tags-v1 2.1.55+7f945d5b3e
+	- fabric-convention-tags-v2 2.17.3+8ef948ba3e
+	- fabric-crash-report-info-v1 0.3.23+4ebb5c083e
+	- fabric-data-attachment-api-v1 1.8.49+eed0806f3e
+	- fabric-data-generation-api-v1 23.5.1+88d7da613e
+	- fabric-dimensions-v1 4.0.28+4fc5413f3e
+	- fabric-entity-events-v1 3.1.1+1d0ab4303e
+	- fabric-events-interaction-v0 4.1.1+3b89ecf63e
+	- fabric-game-rule-api-v1 2.0.3+4fc5413f3e
+	- fabric-gametest-api-v1 3.1.28+4fc5413f3e
+	- fabric-item-api-v1 11.6.1+67f17bb43e
+	- fabric-item-group-api-v1 4.2.37+4fc5413f3e
+	- fabric-key-binding-api-v1 1.1.7+4fc5413f3e
+	- fabric-lifecycle-events-v1 2.6.15+4ebb5c083e
+	- fabric-loot-api-v2 3.0.74+3f89f5a53e
+	- fabric-loot-api-v3 2.0.21+78c8b4663e
+	- fabric-message-api-v1 6.1.12+4ebb5c083e
+	- fabric-model-loading-api-v1 6.0.15+4fc5413f3e
+	- fabric-networking-api-v1 5.1.6+6b6d71a53e
+	- fabric-object-builder-api-v1 21.1.41+4fc5413f3e
+	- fabric-particles-v1 4.2.12+4fc5413f3e
+	- fabric-recipe-api-v1 8.2.4+4ebb5c083e
+	- fabric-registry-sync-v0 6.2.6+1718722b3e
+	- fabric-renderer-api-v1 8.0.3+f4ffd2e53e
+	- fabric-renderer-indigo 5.0.3+f4ffd2e53e
+	- fabric-rendering-fluids-v1 3.1.43+4ebb5c083e
+	- fabric-rendering-v1 16.2.10+0290ad933e
+	- fabric-resource-conditions-api-v1 5.0.35+4fc5413f3e
+	- fabric-resource-loader-v0 3.3.5+4fc5413f3e
+	- fabric-resource-loader-v1 1.0.11+41ac47f03e
+	- fabric-screen-api-v1 3.1.7+4ebb5c083e
+	- fabric-screen-handler-api-v1 1.3.162+4fc5413f3e
+	- fabric-serialization-api-v1 1.0.5+4ebb5c083e
+	- fabric-sound-api-v1 1.0.51+4fc5413f3e
+	- fabric-tag-api-v1 1.3.1+88d7da613e
+	- fabric-transfer-api-v1 6.0.25+4fc5413f3e
+	- fabric-transitive-access-wideners-v1 7.1.0+014c8cec3e
+	- fabricloader 0.20.1
+	   \-- mixinextras 0.5.5
+	- java 25
+	- minecraft 1.21.11
+	- skip-client 2.10.0
+	   \-- com_googlecode_soundlibs_jlayer 1.0.1.4
+	- skip-client-proba 1.0.0
+[18:48:41] [main/INFO]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/cef8519a91129d0c21fa03bb9378f0e8ca810e5/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=Knot/Fabric Env=CLIENT
+[18:48:42] [main/INFO]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.sun.jna.Native in an unnamed module (file:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna/5.17.0/33d12735bef894440780fce64f9758d420c7bae2/jna-5.17.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+[18:48:43] [Datafixer Bootstrap/INFO]: 287 Datafixer optimizations took 357 milliseconds
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.joml.MemUtil$MemUtilUnsafe (file:/home/runner/.gradle/caches/modules-2/files-2.1/org.joml/joml/1.10.8/fc0a71dad90a2cf41d82a76156a0e700af8e4f8d/joml-1.10.8.jar)
+WARNING: Please consider reporting this to the maintainers of class org.joml.MemUtil$MemUtilUnsafe
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[18:48:47] [Render thread/INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[18:48:47] [Render thread/INFO]: Setting user: Player834
+[18:48:47] [Download-2/ERROR]: Failed to fetch user properties
+com.mojang.authlib.exceptions.InvalidCredentialsException: Status: 401
+	at knot//com.mojang.authlib.exceptions.MinecraftClientHttpException.toAuthenticationException(MinecraftClientHttpException.java:59)
+	at knot//com.mojang.authlib.yggdrasil.YggdrasilUserApiService.fetchProperties(YggdrasilUserApiService.java:150)
+	at knot//net.minecraft.class_310.method_55608(class_310.java:457)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Caused by: com.mojang.authlib.exceptions.MinecraftClientHttpException: Status: 401
+	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.readInputStream(MinecraftClient.java:103)
+	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.get(MinecraftClient.java:56)
+	at knot//com.mojang.authlib.yggdrasil.YggdrasilUserApiService.fetchProperties(YggdrasilUserApiService.java:121)
+	... 5 more
+[18:48:47] [Render thread/INFO]: [Indigo] Registering Indigo renderer!
+[18:48:48] [Render thread/ERROR]: Illegal option value 0 for Anisotropic Filtering
+[18:48:48] [Render thread/INFO]: Backend library: LWJGL version 3.3.3-snapshot
+[18:48:49] [Render thread/INFO]: [STDERR]: [LWJGL] [ThreadLocalUtil] Unsupported JNI version detected, this may result in a crash. Please inform LWJGL developers.
+[18:48:49] [Render thread/INFO]: Using optional rendering extensions: GL_ARB_buffer_storage, GL_KHR_debug, GL_ARB_vertex_attrib_binding, GL_ARB_direct_state_access, GL_EXT_texture_filter_anisotropic
+[18:48:50] [Download-2/INFO]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
+[18:48:50] [Download-2/ERROR]: Failed to fetch Realms feature flags
+net.minecraft.class_4355: Realms authentication error with message 'java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC'
+	at knot//net.minecraft.class_4341.method_20998(class_4341.java:526)
+	at knot//net.minecraft.class_4341.method_68466(class_4341.java:186)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[18:48:50] [Render thread/INFO]: Reloading ResourceManager: vanilla, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-view-api-v2, fabric-client-gametest-api-v1, fabric-command-api-v2, fabric-content-registries-v0, fabric-convention-tags-v1, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-game-rule-api-v1, fabric-gametest-api-v1, fabric-item-api-v1, fabric-item-group-api-v1, fabric-key-binding-api-v1, fabric-lifecycle-events-v1, fabric-loot-api-v2, fabric-loot-api-v3, fabric-message-api-v1, fabric-model-loading-api-v1, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-rendering-fluids-v1, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-resource-loader-v1, fabric-screen-api-v1, fabric-screen-handler-api-v1, fabric-serialization-api-v1, fabric-sound-api-v1, fabric-tag-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader, skip-client
+[18:48:50] [Worker-Main-1/INFO]: Found unifont_all_no_pua-17.0.01.hex, loading
+[18:48:50] [Worker-Main-3/INFO]: Found unifont_pua-17.0.01.hex, loading
+[18:48:50] [Worker-Main-1/INFO]: Found unifont_jp_patch-17.0.01.hex, loading
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+[18:48:52] [Render thread/ERROR]: Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at knot//net.minecraft.class_4225.method_38501(class_4225.java:292)
+	at knot//net.minecraft.class_4225.method_19661(class_4225.java:150)
+	at knot//net.minecraft.class_1140.method_4846(class_1140.java:119)
+	at knot//net.minecraft.class_1140.method_4837(class_1140.java:109)
+	at knot//net.minecraft.class_1144.method_18182(class_1144.java:122)
+	at knot//net.minecraft.class_1144.method_18788(class_1144.java:41)
+	at knot//net.minecraft.class_4080.method_18790(class_4080.java:15)
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:739)
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:503)
+	at knot//net.minecraft.class_4014.method_67574(class_4014.java:59)
+	at knot//net.minecraft.class_1255.method_18859(class_1255.java:169)
+	at knot//net.minecraft.class_4093.method_18859(class_4093.java:23)
+	at knot//net.minecraft.class_1255.method_16075(class_1255.java:143)
+	at knot//net.minecraft.class_1255.method_5383(class_1255.java:124)
+	at knot//net.minecraft.class_310.method_1523(class_310.java:1339)
+	at knot//net.minecraft.class_310.method_1514$mixinextras$wrapped$290(class_310.java:966)
+	at knot//net.minecraft.class_310.mixinextras$bridge$method_1514$mixinextras$wrapped$290$291(class_310.java)
+	at knot//net.minecraft.class_310.wrapMethod$zbf000$fabric-client-gametest-api-v1$onRun(class_310.java:4164)
+	at knot//net.minecraft.class_310.method_1514(class_310.java)
+	at knot//net.minecraft.client.main.Main.main(Main.java:250)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
+[18:48:52] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[18:48:52] [Render thread/INFO]: Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[18:48:52] [Render thread/INFO]: Created: 2048x1024x0 minecraft:textures/atlas/armor_trims.png-atlas
+[18:48:52] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[18:48:52] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[18:48:52] [Render thread/INFO]: Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[18:48:52] [Render thread/INFO]: Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[18:48:52] [Render thread/INFO]: Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[18:48:52] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[18:48:52] [Render thread/INFO]: Created: 512x512x0 minecraft:textures/atlas/beds.png-atlas
+[18:48:52] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[18:48:52] [Render thread/INFO]: Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[18:48:52] [Render thread/INFO]: Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[18:48:52] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/signs.png-atlas
+[18:48:52] [Render thread/INFO]: Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[18:48:53] [IO-Worker-1/INFO]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
+[18:48:53] [IO-Worker-1/ERROR]: Couldn't connect to realms
+net.minecraft.class_4355: Realms authentication error with message 'java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC'
+	at knot//net.minecraft.class_4341.method_20998(class_4341.java:526)
+	at knot//net.minecraft.class_4341.method_21027(class_4341.java:307)
+	at knot//net.minecraft.class_8647.method_52627(class_8647.java:48)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[18:48:56] [Render thread/INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[18:48:58] [Render thread/INFO]: Loaded 1470 recipes
+[18:48:59] [Render thread/INFO]: Loaded 1584 advancements
+[18:48:59] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_424@f32cbb3
+[18:48:59] [Render thread/INFO]: Applied 0 biome modifications to 0 of 65 new biomes in 1.224 ms
+[18:48:59] [Server thread/INFO]: Starting integrated minecraft server version 1.21.11
+[18:48:59] [Server thread/INFO]: Generating keypair
+[18:48:59] [Server thread/INFO]: Selecting global world spawn...
+[18:49:03] [Server thread/INFO]: Loading 0 persistent chunks...
+[18:49:03] [Server thread/INFO]: Preparing spawn area: 16%
+[18:49:03] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@1a2e6fa5
+[18:49:03] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@1a2e6fa5
+[18:49:04] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@1a2e6fa5
+[18:49:04] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@1a2e6fa5
+[18:49:04] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@1a2e6fa5
+[18:49:05] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@1a2e6fa5
+[18:49:05] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@1a2e6fa5
+[18:49:05] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@1a2e6fa5
+[18:49:05] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@1a2e6fa5
+[18:49:05] [Server thread/INFO]: Loading 47 chunks for player spawn...
+[18:49:05] [Server thread/INFO]: Preparing spawn area: 16%
+[18:49:06] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@1a2e6fa5
+[18:49:06] [Server thread/INFO]: Preparing spawn area: 16%
+[18:49:06] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@1a2e6fa5
+[18:49:06] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2260ms or 45 ticks behind
+[18:49:06] [Server thread/INFO]: Preparing spawn area: 16%
+[18:49:06] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@1a2e6fa5
+[18:49:06] [Server thread/INFO]: Preparing spawn area: 16%
+[18:49:07] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@1a2e6fa5
+[18:49:07] [Server thread/INFO]: Preparing spawn area: 16%
+[18:49:07] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@1a2e6fa5
+[18:49:07] [Server thread/INFO]: Preparing spawn area: 20%
+[18:49:07] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@1a2e6fa5
+[18:49:07] [Server thread/INFO]: Preparing spawn area: 29%
+[18:49:08] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@1a2e6fa5
+[18:49:08] [Server thread/INFO]: Preparing spawn area: 29%
+[18:49:08] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@1a2e6fa5
+[18:49:08] [Server thread/INFO]: Preparing spawn area: 29%
+[18:49:09] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@1a2e6fa5
+[18:49:09] [Server thread/INFO]: Preparing spawn area: 45%
+[18:49:09] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@1a2e6fa5
+[18:49:09] [Server thread/INFO]: Preparing spawn area: 57%
+[18:49:09] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@1a2e6fa5
+[18:49:09] [Server thread/INFO]: Preparing spawn area: 57%
+[18:49:10] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@1a2e6fa5
+[18:49:10] [Server thread/INFO]: Preparing spawn area: 57%
+[18:49:10] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@1a2e6fa5
+[18:49:10] [Server thread/INFO]: Preparing spawn area: 57%
+[18:49:10] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@1a2e6fa5
+[18:49:10] [Server thread/INFO]: Preparing spawn area: 62%
+[18:49:10] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@1a2e6fa5
+[18:49:10] [Server thread/INFO]: Preparing spawn area: 100%
+[18:49:10] [Server thread/INFO]: Time elapsed: 10789 ms
+[18:49:11] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@1a2e6fa5
+[18:49:11] [Server thread/INFO]: Salweqx_[local:E:b5a17f40] logged in with entity id 1 at (26.5, 77.0, -56.5)
+[18:49:11] [Server thread/INFO]: Salweqx_ joined the game
+[18:49:11] [Server thread/INFO]: Changing view distance to 5, from 10
+[18:49:11] [Server thread/INFO]: Changing simulation distance to 12, from 0
+[18:49:11] [Render thread/INFO]: World loading finished: null screen: net.minecraft.class_3928@1a2e6fa5
+[18:49:12] [Render thread/INFO]: Loaded 2 advancements
+[18:49:12] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.class_3928@1a2e6fa5
+[18:49:12] [Render thread/INFO]: Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[18:49:12] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.class_3928@1a2e6fa5
+[18:49:12] [Render thread/INFO]: Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[18:49:13] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.class_3928@1a2e6fa5
+[18:49:13] [Render thread/INFO]: Resizing Chunk Sections UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[18:49:13] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.class_3928@1a2e6fa5
+[18:49:13] [Render thread/INFO]: Resizing Chunk Sections UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[18:49:14] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.class_3928@1a2e6fa5
+[18:49:14] [Render thread/INFO]: World loading finished: ClientLevel screen: net.minecraft.class_3928@1a2e6fa5
+[18:49:14] [Render thread/INFO]: World loading finished: ClientLevel screen: null
+[18:49:14] [Render thread/INFO]: Resizing Chunk Sections UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[18:49:15] [Render thread/INFO]: Resizing Chunk Sections UBO, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[18:49:16] [Render thread/INFO]: Resizing Chunk Sections UBO, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[18:49:21] [Render thread/INFO]: Resizing Chunk Sections UBO, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[18:49:22] [Server thread/INFO]: Gamerule advance_time is now set to: false
+[18:49:22] [Server thread/INFO]: Gamerule advance_weather is now set to: false
+[18:49:22] [Server thread/INFO]: Gamerule send_command_feedback is now set to: false
+[18:49:22] [Server thread/INFO]: Gamerule spawn_mobs is now set to: false
+[18:49:22] [Server thread/INFO]: Gamerule show_advancement_messages is now set to: false
+[18:49:22] [Server thread/INFO]: Gamerule show_death_messages is now set to: false
+[18:49:22] [Server thread/INFO]: Gamerule immediate_respawn is now set to: true
+[18:49:22] [Server thread/INFO]: Gamerule random_tick_speed is now set to: 0
+[18:49:22] [Server thread/INFO]: Set the weather to clear
+[18:49:22] [Server thread/INFO]: Set the time to 3000
+[18:49:23] [Server thread/INFO]: Killed 36 entities
+[18:49:24] [Server thread/INFO]: Marked chunk [20, -18] in minecraft:overworld to be force loaded
+[18:49:24] [Server thread/INFO]: Teleported Salweqx_ to 320.500000, 87.000000, -288.500000
+[18:49:24] [Server thread/INFO]: Changing view distance to 10, from 5
+[18:49:24] [Render thread/INFO]: [System] [CHAT] [Server: Gamerule advance_time is now set to: false]
+[18:49:24] [Render thread/INFO]: [System] [CHAT] [Server: Gamerule advance_weather is now set to: false]
+[18:49:26] [Server thread/INFO]: Successfully filled 225 block(s)
+[18:49:26] [Server thread/INFO]: Teleported Salweqx_ to 320.500000, 86.000000, -288.500000
+[18:49:36] [Render thread/INFO]: Resizing Chunk Sections UBO, capacity limit of 128 reached during a single frame. New capacity will be 256.
+[18:49:44] [Render thread/INFO]: Resizing Chunk Sections UBO, capacity limit of 256 reached during a single frame. New capacity will be 512.
+[18:49:46] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 25364ms or 507 ticks behind
+[18:50:19] [Server thread/INFO]: No items were found on player Salweqx_
+[18:50:19] [Server thread/INFO]: Target has no effects to remove
+[18:50:19] [Server thread/INFO]: Set Salweqx_'s game mode to Survival Mode
+[18:50:19] [Server thread/INFO]: Gamerule natural_health_regeneration is now set to: true
+[18:50:19] [Server thread/INFO]: Replaced a slot on Salweqx_ with [Diamond Sword]
+[18:50:19] [Server thread/INFO]: Replaced a slot on Salweqx_ with [Golden Apple]
+[18:50:19] [Server thread/INFO]: Replaced a slot on Salweqx_ with [Ender Pearl]
+[18:50:19] [Server thread/INFO]: Replaced a slot on Salweqx_ with [Netherite Axe]
+[18:50:19] [Server thread/INFO]: Replaced a slot on Salweqx_ with [Bow]
+[18:50:19] [Server thread/INFO]: Replaced a slot on Salweqx_ with [Arrow]
+[18:50:19] [Server thread/INFO]: Replaced a slot on Salweqx_ with [Steak]
+[18:50:19] [Server thread/INFO]: Replaced a slot on Salweqx_ with [Netherite Helmet]
+[18:50:19] [Server thread/INFO]: Replaced a slot on Salweqx_ with [Netherite Chestplate]
+[18:50:19] [Server thread/INFO]: Replaced a slot on Salweqx_ with [Netherite Leggings]
+[18:50:19] [Server thread/INFO]: Replaced a slot on Salweqx_ with [Netherite Boots]
+[18:50:19] [Server thread/INFO]: Replaced a slot on Salweqx_ with [Netherite Chestplate]
+[18:50:19] [Server thread/INFO]: Replaced a slot on Salweqx_ with [Netherite Boots]
+[18:50:19] [Server thread/INFO]: Replaced a slot on Salweqx_ with [Totem of Undying]
+[18:50:19] [Server thread/INFO]: Replaced a slot on Salweqx_ with [Totem of Undying]
+[18:50:19] [Server thread/INFO]: Replaced a slot on Salweqx_ with [Totem of Undying]
+[18:50:19] [Server thread/INFO]: Replaced a slot on Salweqx_ with [Obsidian]
+[18:50:19] [Server thread/INFO]: Replaced a slot on Salweqx_ with [Bottle o' Enchanting]
+[18:50:19] [Server thread/INFO]: Replaced a slot on Salweqx_ with [Golden Carrot]
+[18:50:19] [Server thread/INFO]: Replaced a slot on Salweqx_ with [Splash Uncraftable Potion]
+[18:50:19] [Server thread/INFO]: Replaced a slot on Salweqx_ with [Splash Uncraftable Potion]
+[18:50:19] [Server thread/INFO]: Replaced a slot on Salweqx_ with [Diamond]
+[18:50:19] [Server thread/INFO]: Replaced a slot on Salweqx_ with [Netherite Ingot]
+[18:50:19] [Server thread/INFO]: Replaced a slot on Salweqx_ with [Arrow]
+[18:50:19] [Server thread/INFO]: Replaced a slot on Salweqx_ with [Oak Planks]
+[18:50:19] [Server thread/INFO]: Replaced a slot on Salweqx_ with [Cobblestone]
+[18:50:19] [Server thread/INFO]: Replaced a slot on Salweqx_ with [Water Bucket]
+[18:50:19] [Server thread/INFO]: Replaced a slot on Salweqx_ with [Lava Bucket]
+[18:50:19] [Server thread/INFO]: Replaced a slot on Salweqx_ with [Enchanted Golden Apple]
+[18:50:19] [Server thread/INFO]: Replaced a slot on Salweqx_ with [Ender Chest]
+[18:50:19] [Server thread/INFO]: Replaced a slot on Salweqx_ with [TNT]
+[18:50:19] [Server thread/INFO]: Replaced a slot on Salweqx_ with [Flint and Steel]
+[18:50:19] [Server thread/INFO]: Applied effect Speed to Salweqx_
+[18:50:19] [Server thread/INFO]: Applied effect Strength to Salweqx_
+[18:50:19] [Render thread/INFO]: Loaded 75 advancements
+[18:50:31] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 30036ms or 600 ticks behind
+[18:50:42] [Test thread/INFO]: [STDOUT]: [proba] hud 0/1957 po 0 s
+[18:50:42] [Render thread/INFO]: Resizing Dynamic Transforms UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[18:50:42] [Render thread/INFO]: Resizing Chunk Sections UBO, capacity limit of 512 reached during a single frame. New capacity will be 1024.
+[18:50:43] [Render thread/INFO]: Resizing Dynamic Transforms UBO, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[18:50:43] [Render thread/INFO]: Resizing Chunk Sections UBO, capacity limit of 1024 reached during a single frame. New capacity will be 2048.
+[18:51:27] [Test thread/INFO]: [STDOUT]: [proba] hud 150/1957 po 45 s
+[kur] 172 320.0 190.0 0
+[kur] 173 320.0 190.0 0
+[kur] 174 320.0 190.0 0
+[kur] 175 320.0 190.0 0
+[kur] 176 320.0 190.0 0
+[kur] 177 320.0 190.0 0
+[kur] 178 286.3 172.6 0
+[kur] 179 255.9 156.8 0
+[kur] 180 228.6 142.7 0
+[kur] 181 204.2 130.1 0
+[kur] 182 182.8 119.0 0
+[kur] 183 164.1 109.3 0
+[kur] 184 147.9 100.9 0
+[kur] 185 134.2 93.8 0
+[kur] 186 122.8 87.9 0
+[kur] 187 113.5 83.1 0
+[kur] 188 106.1 79.3 0
+[kur] 189 100.6 76.4 0
+[kur] 190 96.6 74.4 0
+[kur] 191 94.0 73.0 0
+[kur] 192 92.6 72.3 0
+[kur] 193 92.0 72.0 0
+[kur] 194 92.0 72.0 1
+[kur] 195 92.0 72.0 1
+[kur] 196 92.0 72.0 0
+[kur] 197 92.0 72.0 0
+[kur] 198 92.0 72.0 0
+[kur] 199 92.0 72.0 0
+[kur] 200 92.0 72.0 0
+[kur] 201 92.0 72.0 0
+[kur] 202 92.0 72.0 0
+[kur] 203 92.0 72.0 0
+[kur] 204 92.0 72.0 0
+[kur] 205 92.0 72.0 0
+[kur] 206 92.0 72.0 0
+[kur] 207 92.0 72.0 0
+[kur] 208 92.0 72.0 0
+[kur] 209 92.0 72.0 0
+[kur] 210 92.0 72.0 0
+[kur] 211 92.0 72.0 0
+[kur] 212 92.0 72.0 0
+[kur] 213 92.0 72.0 0
+[kur] 214 92.0 72.0 0
+[kur] 215 92.0 72.0 0
+[kur] 216 92.0 72.0 0
+[kur] 217 92.0 72.0 0
+[kur] 218 92.0 72.0 0
+[kur] 219 92.0 72.0 0
+[kur] 220 92.0 72.0 0
+[kur] 221 92.0 72.0 0
+[kur] 222 92.0 72.0 0
+[kur] 223 92.0 72.0 0
+[kur] 224 92.0 72.0 0
+[kur] 225 92.0 72.0 0
+[kur] 226 92.0 72.0 0
+[kur] 227 92.0 72.0 0
+[kur] 228 92.0 72.0 0
+[kur] 229 92.0 72.0 0
+[kur] 230 92.0 72.0 0
+[kur] 231 92.0 72.0 0
+[kur] 232 92.0 72.0 0
+[kur] 233 92.0 72.0 0
+[kur] 234 92.0 72.0 0
+[kur] 235 92.0 72.0 0
+[kur] 236 92.0 72.0 0
+[kur] 237 92.0 72.0 0
+[kur] 238 92.0 72.0 0
+[kur] 239 92.0 72.0 0
+[kur] 240 92.0 72.0 0
+[kur] 241 92.0 72.0 0
+[kur] 242 92.0 72.0 0
+[kur] 243 92.0 72.0 0
+[kur] 244 92.0 72.0 0
+[kur] 245 92.0 72.0 0
+[kur] 246 92.0 72.0 0
+[kur] 247 92.0 72.0 0
+[kur] 248 92.0 72.0 0
+[kur] 249 92.0 72.0 0
+[kur] 250 92.0 72.0 0
+[kur] 251 92.0 72.0 0
+[kur] 252 92.0 72.0 0
+[kur] 253 92.0 72.0 0
+[kur] 254 92.0 72.0 0
+[kur] 255 92.0 72.0 0
+[kur] 256 92.0 72.0 0
+[kur] 257 92.0 72.0 0
+[kur] 258 92.0 72.0 0
+[kur] 259 92.0 72.0 0
+[kur] 260 92.0 72.0 0
+[kur] 261 92.0 72.0 0
+[kur] 262 92.0 72.0 0
+[kur] 263 92.0 72.0 0
+[kur] 264 92.0 72.0 0
+[kur] 265 92.0 72.0 0
+[kur] 266 92.0 72.0 0
+[kur] 267 92.0 72.0 0
+[kur] 268 92.0 72.0 0
+[kur] 269 92.0 72.0 0
+[kur] 270 92.0 72.0 0
+[kur] 271 92.0 72.0 0
+[kur] 272 92.0 72.0 0
+[kur] 273 92.0 72.0 0
+[kur] 274 92.0 72.0 0
+[kur] 275 92.0 72.0 0
+[kur] 276 92.0 72.0 0
+[kur] 277 92.0 72.0 0
+[kur] 278 92.0 72.0 0
+[kur] 279 92.0 72.0 0
+[18:52:42] [Test thread/INFO]: [STDOUT]: [proba] hud 300/1957 po 120 s
+[18:52:55] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 128687ms or 2573 ticks behind
+[18:53:31] [Test thread/INFO]: [STDOUT]: [proba] hud 450/1957 po 168 s
+[18:54:19] [Test thread/INFO]: [STDOUT]: [proba] hud 600/1957 po 216 s
+[18:55:08] [Test thread/INFO]: [STDOUT]: [proba] hud 750/1957 po 265 s
+[kur] 770 320.0 190.0 0
+[kur] 771 320.0 190.0 0
+[kur] 772 320.0 190.0 0
+[kur] 773 320.0 190.0 0
+[kur] 774 320.0 190.0 0
+[kur] 775 320.0 190.0 0
+[kur] 776 320.0 190.0 0
+[kur] 777 320.0 190.0 0
+[kur] 778 320.0 190.0 0
+[kur] 779 320.0 190.0 0
+[kur] 780 320.0 190.0 0
+[kur] 781 320.0 190.0 0
+[kur] 782 320.0 190.0 0
+[kur] 783 320.0 190.0 0
+[kur] 784 280.4 193.0 0
+[kur] 785 244.6 195.8 0
+[kur] 786 212.5 198.2 0
+[kur] 787 183.9 200.4 0
+[18:55:20] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 129811ms or 2596 ticks behind
+[kur] 788 158.7 202.3 0
+[kur] 789 136.7 204.0 0
+[kur] 790 117.7 205.5 0
+[kur] 791 101.6 206.7 0
+[kur] 792 88.2 207.7 0
+[kur] 793 77.2 208.6 0
+[kur] 794 68.6 209.2 0
+[kur] 795 62.1 209.7 0
+[kur] 796 57.4 210.1 0
+[kur] 797 54.3 210.3 0
+[kur] 798 52.7 210.5 0
+[kur] 799 52.0 210.5 0
+[kur] 800 52.0 210.5 1
+[kur] 801 52.2 210.6 1
+[kur] 802 52.9 210.9 1
+[kur] 803 54.9 211.3 1
+[kur] 804 58.3 212.8 1
+[kur] 805 60.0 213.5 1
+[kur] 806 66.7 216.2 1
+[kur] 807 75.2 219.8 1
+[kur] 808 77.5 220.7 1
+[kur] 809 88.4 225.1 1
+[kur] 810 99.7 230.1 1
+[kur] 811 101.8 231.0 1
+[kur] 812 114.4 235.6 1
+[kur] 813 124.7 239.8 1
+[kur] 814 126.1 240.4 1
+[kur] 815 135.0 244.1 1
+[kur] 816 141.3 246.8 1
+[kur] 817 141.9 247.0 1
+[kur] 818 146.0 248.8 1
+[kur] 819 148.2 249.3 1
+[kur] 820 148.3 249.4 1
+[kur] 821 149.2 249.8 1
+[kur] 822 149.7 249.8 1
+[kur] 823 149.7 249.9 1
+[kur] 824 150.0 249.9 1
+[kur] 825 150.0 249.9 1
+[kur] 826 150.0 249.9 1
+[kur] 827 150.0 249.9 1
+[kur] 828 150.0 249.9 1
+[kur] 829 150.0 250.0 1
+[kur] 830 150.0 250.0 1
+[kur] 831 150.0 250.0 1
+[kur] 832 150.0 250.0 1
+[kur] 833 150.0 250.0 1
+[kur] 834 150.0 250.0 1
+[kur] 835 150.0 250.0 1
+[kur] 836 150.0 250.0 1
+[kur] 837 221.6 241.2 0
+[kur] 838 285.8 233.2 0
+[kur] 839 343.0 226.1 0
+[kur] 840 393.5 219.9 0
+[kur] 841 437.5 214.5 0
+[kur] 842 475.5 209.8 0
+[kur] 843 507.8 205.8 0
+[kur] 844 534.6 202.4 0
+[kur] 845 556.5 199.7 0
+[kur] 846 573.8 197.6 0
+[kur] 847 586.9 196.0 0
+[kur] 848 596.2 194.8 0
+[kur] 849 602.3 194.1 0
+[kur] 850 605.7 193.7 0
+[kur] 851 607.0 193.5 0
+[kur] 852 607.0 193.5 1
+[kur] 853 606.8 193.3 1
+[kur] 854 606.3 192.9 1
+[kur] 855 604.5 191.2 1
+[kur] 856 603.3 190.3 1
+[kur] 857 599.1 187.2 1
+[kur] 858 593.7 183.0 1
+[kur] 859 591.9 181.5 1
+[kur] 860 583.8 173.6 1
+[kur] 861 574.9 165.9 1
+[kur] 862 573.0 164.3 1
+[kur] 863 562.2 155.5 1
+[kur] 864 552.1 147.1 1
+[kur] 865 550.6 145.9 1
+[kur] 866 541.5 137.7 1
+[kur] 867 533.8 131.5 1
+[kur] 868 533.0 130.8 1
+[kur] 869 527.5 126.1 1
+[kur] 870 524.3 123.5 1
+[kur] 871 524.0 123.3 1
+[kur] 872 521.8 121.6 1
+[kur] 873 520.8 120.6 1
+[kur] 874 520.8 120.6 1
+[kur] 875 520.3 120.2 1
+[kur] 876 520.0 120.2 1
+[kur] 877 520.0 120.1 1
+[kur] 878 520.0 120.1 1
+[kur] 879 520.0 120.1 1
+[kur] 880 520.0 120.1 1
+[kur] 881 520.0 120.1 1
+[kur] 882 520.0 120.1 1
+[kur] 883 520.0 120.0 1
+[kur] 884 520.0 120.0 1
+[kur] 885 520.0 120.0 1
+[kur] 886 520.0 120.0 1
+[kur] 887 520.0 120.0 1
+[kur] 888 520.0 120.0 1
+[kur] 889 520.0 120.0 1
+[kur] 890 520.0 120.0 1
+[kur] 891 520.0 120.0 0
+[kur] 892 520.0 120.0 0
+[kur] 893 520.0 120.0 0
+[kur] 894 520.0 120.0 0
+[kur] 895 520.0 120.0 0
+[kur] 896 520.0 120.0 0
+[kur] 897 520.0 120.0 0
+[kur] 898 520.0 120.0 0
+[kur] 899 520.0 120.0 0
+[kur] 900 520.0 120.0 0
+[18:55:56] [Test thread/INFO]: [STDOUT]: [proba] hud 900/1957 po 314 s
+[kur] 901 520.0 120.0 0
+[kur] 902 520.0 120.0 0
+[kur] 903 520.0 120.0 0
+[kur] 904 520.0 120.0 0
+[kur] 905 520.0 120.0 0
+[kur] 906 520.0 120.0 0
+[kur] 907 520.0 120.0 0
+[kur] 908 520.0 120.0 0
+[kur] 909 520.0 120.0 0
+[kur] 910 520.0 120.0 0
+[kur] 911 520.0 120.0 0
+[kur] 912 520.0 120.0 0
+[kur] 913 520.0 120.0 0
+[kur] 914 520.0 120.0 0
+[kur] 915 520.0 120.0 0
+[kur] 916 520.0 120.0 0
+[kur] 917 520.0 120.0 0
+[kur] 918 520.0 120.0 0
+[kur] 919 520.0 120.0 0
+[kur] 920 520.0 120.0 0
+[kur] 921 520.0 120.0 0
+[kur] 922 520.0 120.0 0
+[kur] 923 520.0 120.0 0
+[kur] 924 520.0 120.0 0
+[kur] 925 520.0 120.0 0
+[kur] 926 520.0 120.0 0
+[kur] 927 520.0 120.0 0
+[kur] 928 520.0 120.0 0
+[kur] 929 520.0 120.0 0
+[kur] 930 520.0 120.0 0
+[kur] 931 520.0 120.0 0
+[kur] 932 520.0 120.0 0
+[kur] 933 520.0 120.0 0
+[kur] 934 520.0 120.0 0
+[kur] 935 520.0 120.0 0
+[kur] 936 520.0 120.0 0
+[kur] 937 520.0 120.0 0
+[kur] 938 520.0 120.0 0
+[kur] 939 520.0 120.0 0
+[kur] 940 520.0 120.0 0
+[kur] 941 520.0 120.0 0
+[kur] 942 520.0 120.0 0
+[kur] 943 520.0 120.0 0
+[kur] 944 520.0 120.0 0
+[kur] 945 520.0 120.0 0
+[kur] 946 520.0 120.0 0
+[kur] 947 520.0 120.0 0
+[kur] 948 520.0 120.0 0
+[kur] 949 520.0 120.0 0
+[kur] 950 520.0 120.0 0
+[kur] 951 530.5 119.0 0
+[kur] 952 540.0 118.2 0
+[kur] 953 548.5 117.4 0
+[kur] 954 556.0 116.7 0
+[kur] 955 562.7 116.1 0
+[kur] 956 568.6 115.6 0
+[kur] 957 573.6 115.1 0
+[kur] 958 577.9 114.7 0
+[kur] 959 581.4 114.4 0
+[kur] 960 584.3 114.1 0
+[kur] 961 586.6 113.9 0
+[kur] 962 588.3 113.7 0
+[kur] 963 589.6 113.6 0
+[kur] 964 590.4 113.6 0
+[kur] 965 590.8 113.5 0
+[kur] 966 591.0 113.5 0
+[kur] 967 591.0 113.5 1
+[kur] 968 590.6 113.4 1
+[kur] 969 589.4 113.3 1
+[kur] 970 587.4 113.0 1
+[kur] 971 579.8 111.6 1
+[kur] 972 569.7 110.2 1
+[kur] 973 565.9 109.6 1
+[kur] 974 548.4 107.1 1
+[kur] 975 527.2 104.6 1
+[kur] 976 522.4 103.9 1
+[kur] 977 494.6 99.6 1
+[kur] 978 466.8 95.5 1
+[kur] 979 462.2 94.8 1
+[kur] 980 431.3 90.2 1
+[kur] 981 403.7 86.6 1
+[kur] 982 400.4 86.1 1
+[kur] 983 375.3 82.7 1
+[kur] 984 356.0 79.7 1
+[kur] 985 354.3 79.4 1
+[kur] 986 339.9 77.3 1
+[kur] 987 330.8 76.0 1
+[kur] 988 330.1 75.9 1
+[kur] 989 324.5 74.8 1
+[kur] 990 320.0 74.2 1
+[kur] 991 320.0 74.2 1
+[kur] 992 320.0 74.2 1
+[kur] 993 320.0 74.2 1
+[kur] 994 320.0 74.2 1
+[kur] 995 320.0 74.2 1
+[kur] 996 320.0 74.1 1
+[kur] 997 320.0 74.1 1
+[kur] 998 320.0 74.1 1
+[kur] 999 320.0 74.1 1
+[kur] 1000 320.0 74.1 1
+[kur] 1001 320.1 74.1 1
+[kur] 1002 320.1 74.1 1
+[kur] 1003 320.0 74.0 1
+[kur] 1004 320.0 74.0 1
+[kur] 1005 320.0 74.0 1
+[kur] 1006 320.0 74.0 1
+[kur] 1007 320.0 74.0 1
+[kur] 1008 320.0 74.0 1
+[kur] 1009 320.0 74.0 1
+[kur] 1010 320.0 74.0 1
+[kur] 1011 320.0 74.0 1
+[kur] 1012 355.6 82.3 0
+[kur] 1013 387.0 89.6 0
+[kur] 1014 414.5 96.0 0
+[kur] 1015 438.1 101.5 0
+[kur] 1016 458.2 106.1 0
+[kur] 1017 474.9 110.0 0
+[kur] 1018 488.6 113.2 0
+[kur] 1019 499.3 115.7 0
+[kur] 1020 507.5 117.6 0
+[kur] 1021 513.3 118.9 0
+[kur] 1022 517.1 119.8 0
+[kur] 1023 519.2 120.3 0
+[kur] 1024 520.0 120.5 0
+[kur] 1025 520.0 120.5 1
+[kur] 1026 520.2 120.7 1
+[kur] 1027 520.9 121.3 1
+[kur] 1028 522.9 123.2 1
+[kur] 1029 526.2 126.4 1
+[kur] 1030 527.9 128.0 1
+[kur] 1031 534.4 133.5 1
+[kur] 1032 541.9 140.8 1
+[kur] 1033 544.1 142.8 1
+[kur] 1034 554.7 152.5 1
+[kur] 1035 565.6 162.4 1
+[kur] 1036 567.6 164.2 1
+[kur] 1037 578.9 174.6 1
+[kur] 1038 587.8 182.8 1
+[kur] 1039 589.0 183.9 1
+[kur] 1040 596.0 188.5 1
+[kur] 1041 600.6 193.7 1
+[kur] 1042 601.0 194.3 1
+[kur] 1043 603.7 197.5 1
+[kur] 1044 605.2 199.0 1
+[kur] 1045 605.3 199.1 1
+[kur] 1046 605.7 199.8 1
+[kur] 1047 606.0 199.9 1
+[kur] 1048 606.0 199.9 1
+[kur] 1049 606.0 199.9 1
+[kur] 1050 606.0 199.9 1
+[18:56:45] [Test thread/INFO]: [STDOUT]: [proba] hud 1050/1957 po 363 s
+[kur] 1051 606.0 199.9 1
+[kur] 1052 606.0 199.9 1
+[kur] 1053 606.0 200.0 1
+[kur] 1054 606.0 200.0 1
+[kur] 1055 606.0 200.0 1
+[kur] 1056 606.0 200.0 1
+[kur] 1057 606.0 200.0 1
+[kur] 1058 606.0 200.0 1
+[kur] 1059 606.0 200.0 1
+[kur] 1060 606.0 200.0 0
+[kur] 1061 606.0 200.0 0
+[kur] 1062 606.0 200.0 0
+[kur] 1063 606.0 200.0 0
+[kur] 1064 606.0 200.0 0
+[kur] 1065 606.0 200.0 0
+[kur] 1066 606.0 200.0 0
+[kur] 1067 606.0 200.0 0
+[kur] 1068 606.0 200.0 0
+[kur] 1069 606.0 200.0 0
+[kur] 1070 606.0 200.0 0
+[kur] 1071 606.0 200.0 0
+[kur] 1072 606.0 200.0 0
+[kur] 1073 606.0 200.0 0
+[kur] 1074 606.0 200.0 0
+[kur] 1075 606.0 200.0 0
+[kur] 1076 606.0 200.0 0
+[kur] 1077 606.0 200.0 0
+[kur] 1078 606.0 200.0 0
+[kur] 1079 606.0 200.0 0
+[kur] 1080 606.0 200.0 0
+[kur] 1081 606.0 200.0 0
+[kur] 1082 606.0 200.0 0
+[kur] 1083 606.0 200.0 0
+[kur] 1084 606.0 200.0 0
+[kur] 1085 606.0 200.0 0
+[kur] 1086 606.0 200.0 0
+[kur] 1087 606.0 200.0 0
+[kur] 1088 606.0 200.0 0
+[kur] 1089 606.0 200.0 0
+[kur] 1090 606.0 200.0 0
+[kur] 1091 606.0 200.0 0
+[kur] 1092 606.0 200.0 0
+[kur] 1093 606.0 200.0 0
+[kur] 1094 606.0 200.0 0
+[kur] 1095 606.0 200.0 0
+[kur] 1096 606.0 200.0 0
+[kur] 1097 606.0 200.0 0
+[kur] 1098 606.0 200.0 0
+[kur] 1099 606.0 200.0 0
+[kur] 1100 606.0 200.0 0
+[kur] 1101 606.0 200.0 0
+[kur] 1102 606.0 200.0 0
+[kur] 1103 606.0 200.0 0
+[kur] 1104 606.0 200.0 0
+[kur] 1105 606.0 200.0 0
+[kur] 1106 606.0 200.0 0
+[kur] 1107 538.6 207.5 0
+[kur] 1108 477.8 214.2 0
+[kur] 1109 423.1 220.3 0
+[kur] 1110 374.5 225.6 0
+[kur] 1111 331.6 230.4 0
+[kur] 1112 294.1 234.5 0
+[kur] 1113 261.8 238.1 0
+[kur] 1114 234.4 241.2 0
+[kur] 1115 211.5 243.7 0
+[kur] 1116 192.9 245.7 0
+[kur] 1117 178.2 247.4 0
+[kur] 1118 167.1 248.6 0
+[kur] 1119 159.2 249.5 0
+[kur] 1120 154.0 250.1 0
+[kur] 1121 151.1 250.4 0
+[kur] 1122 150.0 250.5 0
+[kur] 1123 150.0 250.5 0
+[kur] 1124 150.0 250.5 0
+[kur] 1125 150.0 250.5 0
+[kur] 1126 150.0 250.5 0
+[kur] 1127 150.0 250.5 0
+[kur] 1128 150.0 250.5 0
+[kur] 1129 150.0 250.5 0
+[kur] 1130 150.0 250.5 0
+[kur] 1131 150.0 250.5 0
+[kur] 1132 150.0 250.5 0
+[kur] 1133 150.0 250.5 0
+[kur] 1134 150.0 250.5 0
+[kur] 1135 150.0 250.5 0
+[kur] 1136 150.0 250.5 0
+[kur] 1137 150.0 250.5 0
+[kur] 1138 150.0 250.5 0
+[kur] 1139 150.0 250.5 0
+[kur] 1140 150.0 250.5 0
+[kur] 1141 150.0 250.5 0
+[kur] 1142 150.0 250.5 0
+[kur] 1143 150.0 250.5 0
+[kur] 1144 150.0 250.5 0
+[kur] 1145 150.0 250.5 0
+[kur] 1146 150.0 250.5 0
+[kur] 1147 150.0 250.5 0
+[kur] 1148 150.0 250.5 0
+[kur] 1149 150.0 250.5 0
+[kur] 1150 150.0 250.5 0
+[kur] 1151 150.0 250.5 0
+[kur] 1152 150.0 250.5 0
+[kur] 1153 150.0 250.5 0
+[kur] 1154 150.0 250.5 0
+[kur] 1155 150.0 250.5 0
+[kur] 1156 150.0 250.5 0
+[kur] 1157 150.0 250.5 0
+[kur] 1158 150.0 250.5 0
+[kur] 1159 150.0 250.5 0
+[kur] 1160 150.0 250.5 0
+[kur] 1161 150.0 250.5 0
+[kur] 1162 150.0 250.5 0
+[kur] 1163 150.0 250.5 0
+[kur] 1164 150.0 250.5 0
+[kur] 1165 150.0 250.5 0
+[kur] 1166 150.0 250.5 0
+[kur] 1167 150.0 250.5 0
+[kur] 1168 150.0 250.5 0
+[kur] 1169 150.0 250.5 0
+[kur] 1170 150.0 250.5 0
+[kur] 1171 150.0 250.5 0
+[kur] 1172 150.0 250.5 0
+[kur] 1173 150.0 250.5 0
+[kur] 1174 150.0 250.5 0
+[kur] 1175 150.0 250.5 0
+[kur] 1176 150.0 250.5 0
+[kur] 1177 150.0 250.5 0
+[kur] 1178 150.0 250.5 0
+[kur] 1179 150.0 250.5 0
+[kur] 1180 150.0 250.5 0
+[kur] 1181 150.0 250.5 0
+[kur] 1182 150.0 250.5 0
+[kur] 1183 150.0 250.5 0
+[kur] 1184 150.0 250.5 0
+[kur] 1185 150.0 250.5 0
+[kur] 1186 150.0 250.5 0
+[kur] 1187 150.0 250.5 0
+[kur] 1188 150.0 250.5 0
+[kur] 1189 150.0 250.5 0
+[kur] 1190 150.0 250.5 0
+[kur] 1191 150.0 250.5 0
+[kur] 1192 150.0 250.5 0
+[kur] 1193 150.0 250.5 0
+[kur] 1194 150.0 250.5 0
+[kur] 1195 150.0 250.5 0
+[kur] 1196 150.0 250.5 0
+[kur] 1197 150.0 250.5 0
+[kur] 1198 150.0 250.5 0
+[kur] 1199 150.0 250.5 0
+[kur] 1200 150.0 250.5 0
+[18:57:34] [Test thread/INFO]: [STDOUT]: [proba] hud 1200/1957 po 411 s
+[kur] 1201 150.0 250.5 0
+[kur] 1202 150.0 250.5 0
+[kur] 1203 150.0 250.5 0
+[kur] 1204 150.0 250.5 0
+[kur] 1205 150.0 250.5 0
+[kur] 1206 150.0 250.5 0
+[kur] 1207 150.0 250.5 0
+[kur] 1208 150.0 250.5 0
+[kur] 1209 150.0 250.5 0
+[kur] 1210 150.0 250.5 0
+[kur] 1211 150.0 250.5 0
+[kur] 1212 150.0 250.5 0
+[kur] 1213 150.0 250.5 0
+[kur] 1214 150.0 250.5 0
+[kur] 1215 150.0 250.5 0
+[kur] 1216 150.0 250.5 0
+[kur] 1217 150.0 250.5 0
+[kur] 1218 150.0 250.5 0
+[kur] 1219 150.0 250.5 0
+[kur] 1220 150.0 250.5 0
+[kur] 1221 150.0 250.5 0
+[kur] 1222 150.0 250.5 0
+[kur] 1223 150.0 250.5 0
+[kur] 1224 150.0 250.5 0
+[kur] 1225 150.0 250.5 0
+[kur] 1226 150.0 250.5 0
+[kur] 1227 150.0 250.5 0
+[kur] 1228 150.0 250.5 0
+[kur] 1229 150.0 250.5 0
+[kur] 1230 150.0 250.5 0
+[kur] 1231 150.0 250.5 0
+[kur] 1232 150.0 250.5 0
+[kur] 1233 150.0 250.5 0
+[kur] 1234 150.0 250.5 0
+[kur] 1235 150.0 250.5 0
+[kur] 1236 150.0 250.5 0
+[kur] 1237 150.0 250.5 0
+[18:57:45] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 130820ms or 2616 ticks behind
+[kur] 1246 320.0 190.0 0
+[kur] 1247 320.0 190.0 0
+[kur] 1248 320.0 190.0 0
+[kur] 1249 320.0 190.0 0
+[kur] 1250 320.0 190.0 0
+[kur] 1251 320.0 190.0 0
+[kur] 1252 286.3 172.6 0
+[kur] 1253 255.9 156.8 0
+[kur] 1254 228.6 142.7 0
+[kur] 1255 204.2 130.1 0
+[kur] 1256 182.8 119.0 0
+[kur] 1257 164.1 109.3 0
+[kur] 1258 147.9 100.9 0
+[kur] 1259 134.2 93.8 0
+[kur] 1260 122.8 87.9 0
+[kur] 1261 113.5 83.1 0
+[kur] 1262 106.1 79.3 0
+[kur] 1263 100.6 76.4 0
+[kur] 1264 96.6 74.4 0
+[kur] 1265 94.0 73.0 0
+[kur] 1266 92.6 72.3 0
+[kur] 1267 92.0 72.0 0
+[kur] 1268 92.0 72.0 1
+[kur] 1269 92.0 72.0 1
+[kur] 1270 92.0 72.0 0
+[kur] 1271 92.0 72.0 0
+[kur] 1272 92.0 72.0 0
+[kur] 1273 92.0 72.0 0
+[kur] 1274 119.8 74.8 0
+[kur] 1275 144.9 77.3 0
+[kur] 1276 167.4 79.6 0
+[kur] 1277 187.4 81.6 0
+[kur] 1278 205.1 83.4 0
+[kur] 1279 220.6 85.0 0
+[kur] 1280 233.9 86.3 0
+[kur] 1281 245.2 87.5 0
+[kur] 1282 254.6 88.4 0
+[kur] 1283 262.3 89.2 0
+[kur] 1284 268.4 89.8 0
+[kur] 1285 272.9 90.3 0
+[kur] 1286 276.2 90.6 0
+[kur] 1287 278.4 90.8 0
+[kur] 1288 279.5 91.0 0
+[kur] 1289 280.0 91.0 0
+[kur] 1290 280.0 91.0 1
+[kur] 1291 280.0 91.0 1
+[kur] 1292 323.3 83.6 0
+[kur] 1293 362.4 76.9 0
+[kur] 1294 397.5 70.9 0
+[kur] 1295 428.8 65.6 0
+[kur] 1296 456.3 60.9 0
+[kur] 1297 480.4 56.8 0
+[kur] 1298 501.2 53.3 0
+[kur] 1299 518.8 50.3 0
+[kur] 1300 533.5 47.7 0
+[kur] 1301 545.4 45.7 0
+[kur] 1302 554.9 44.1 0
+[kur] 1303 562.0 42.9 0
+[kur] 1304 567.1 42.0 0
+[kur] 1305 570.4 41.4 0
+[kur] 1306 572.3 41.1 0
+[kur] 1307 573.0 41.0 0
+[kur] 1308 573.0 41.0 1
+[kur] 1309 573.0 41.0 1
+[kur] 1310 573.0 45.9 0
+[kur] 1311 573.0 50.3 0
+[kur] 1312 573.0 54.2 0
+[kur] 1313 573.0 57.8 0
+[kur] 1314 573.0 60.9 0
+[kur] 1315 573.0 63.6 0
+[kur] 1316 573.0 65.9 0
+[kur] 1317 573.0 67.9 0
+[kur] 1318 573.0 69.5 0
+[kur] 1319 573.0 70.9 0
+[kur] 1320 573.0 72.0 0
+[kur] 1321 573.0 72.8 0
+[kur] 1322 573.0 73.3 0
+[kur] 1323 573.0 73.7 0
+[kur] 1324 573.0 73.9 0
+[kur] 1325 573.0 74.0 0
+[kur] 1326 573.0 74.0 1
+[kur] 1327 573.0 74.0 1
+[kur] 1328 573.0 74.0 0
+[kur] 1329 573.0 74.0 0
+[kur] 1330 573.0 74.0 0
+[kur] 1331 573.0 74.0 0
+[kur] 1332 573.0 74.0 0
+[kur] 1333 573.0 74.0 0
+[kur] 1334 573.0 74.0 0
+[kur] 1335 573.0 74.0 0
+[kur] 1336 573.0 74.0 0
+[kur] 1337 573.0 74.0 0
+[kur] 1338 573.0 74.0 0
+[kur] 1339 573.0 74.0 0
+[kur] 1340 573.0 74.0 0
+[kur] 1341 573.0 74.0 0
+[kur] 1342 573.0 74.0 0
+[kur] 1343 573.0 74.0 0
+[kur] 1344 573.0 74.0 1
+[kur] 1345 573.0 74.0 1
+[kur] 1346 546.3 85.5 0
+[kur] 1347 522.2 95.9 0
+[kur] 1348 500.6 105.3 0
+[kur] 1349 481.3 113.6 0
+[kur] 1350 464.3 120.9 0
+[18:58:50] [Test thread/INFO]: [STDOUT]: [proba] hud 1350/1957 po 488 s
+[kur] 1351 449.5 127.3 0
+[kur] 1352 436.7 132.9 0
+[kur] 1353 425.8 137.6 0
+[kur] 1354 416.8 141.5 0
+[kur] 1355 409.4 144.7 0
+[kur] 1356 403.6 147.2 0
+[kur] 1357 399.2 149.1 0
+[kur] 1358 396.0 150.4 0
+[kur] 1359 394.0 151.3 0
+[kur] 1360 392.8 151.8 0
+[kur] 1361 392.4 152.0 0
+[kur] 1362 392.4 152.0 1
+[kur] 1363 394.0 152.0 1
+[kur] 1364 398.5 152.0 1
+[kur] 1365 405.6 152.0 1
+[kur] 1366 414.7 152.0 1
+[kur] 1367 425.5 152.0 1
+[kur] 1368 437.6 152.0 1
+[kur] 1369 450.5 152.0 1
+[kur] 1370 463.8 152.0 1
+[kur] 1371 477.1 152.0 1
+[kur] 1372 490.0 152.0 1
+[kur] 1373 502.1 152.0 1
+[kur] 1374 512.9 152.0 1
+[kur] 1375 522.0 152.0 1
+[kur] 1376 529.1 152.0 1
+[kur] 1377 533.6 152.0 1
+[kur] 1378 535.2 152.0 1
+[kur] 1379 506.1 158.4 0
+[kur] 1380 480.5 164.1 0
+[kur] 1381 458.1 169.0 0
+[kur] 1382 438.8 173.3 0
+[kur] 1383 422.4 176.9 0
+[kur] 1384 408.8 179.9 0
+[kur] 1385 397.6 182.3 0
+[kur] 1386 388.9 184.3 0
+[kur] 1387 382.2 185.7 0
+[kur] 1388 377.5 186.8 0
+[kur] 1389 374.4 187.5 0
+[kur] 1390 372.7 187.9 0
+[kur] 1391 372.0 188.0 0
+[kur] 1392 372.0 188.0 1
+[kur] 1393 374.7 188.0 1
+[kur] 1394 382.2 188.0 1
+[kur] 1395 393.7 188.0 1
+[kur] 1396 408.4 188.0 1
+[kur] 1397 425.5 188.0 1
+[kur] 1398 444.3 188.0 1
+[kur] 1399 463.8 188.0 1
+[kur] 1400 483.3 188.0 1
+[kur] 1401 502.1 188.0 1
+[kur] 1402 519.2 188.0 1
+[kur] 1403 533.9 188.0 1
+[kur] 1404 545.4 188.0 1
+[kur] 1405 552.9 188.0 1
+[kur] 1406 555.6 188.0 1
+[kur] 1407 557.5 192.7 0
+[kur] 1408 559.3 196.9 0
+[kur] 1409 560.8 200.7 0
+[kur] 1410 562.2 204.0 0
+[kur] 1411 563.4 206.9 0
+[kur] 1412 564.4 209.4 0
+[kur] 1413 565.3 211.5 0
+[kur] 1414 566.0 213.3 0
+[kur] 1415 566.6 214.7 0
+[kur] 1416 567.1 215.8 0
+[kur] 1417 567.5 216.7 0
+[kur] 1418 567.7 217.3 0
+[kur] 1419 567.9 217.7 0
+[kur] 1420 568.0 217.9 0
+[kur] 1421 568.0 218.0 0
+[kur] 1422 568.0 218.0 1
+[kur] 1423 568.0 218.0 1
+[kur] 1424 568.0 218.0 0
+[kur] 1425 568.0 218.0 0
+[kur] 1426 568.0 218.0 0
+[kur] 1427 568.0 218.0 0
+[kur] 1428 568.0 218.0 0
+[kur] 1429 568.0 218.0 0
+[kur] 1430 568.0 218.0 0
+[kur] 1431 568.0 218.0 0
+[kur] 1432 568.0 218.0 0
+[kur] 1433 568.0 218.0 0
+[kur] 1434 568.0 218.0 0
+[kur] 1435 568.0 218.0 0
+[kur] 1436 568.0 218.0 0
+[kur] 1437 568.0 218.0 0
+[kur] 1438 568.0 218.0 0
+[kur] 1439 568.0 218.0 0
+[kur] 1440 568.0 218.0 0
+[kur] 1441 568.0 218.0 0
+[19:00:02] [Test thread/INFO]: [STDOUT]: [proba] hud 1500/1957 po 560 s
+[19:00:24] [Server thread/INFO]: Applied effect Resistance to Salweqx_
+[19:00:24] [Server thread/INFO]: The base value for attribute Knockback Resistance for entity Salweqx_ set to 1.0
+[19:00:27] [Server thread/INFO]: Gamerule tnt_explodes is now set to: false
+[19:00:28] [Server thread/INFO]: Summoned new Primed TNT
+[19:00:50] [Test thread/INFO]: [STDOUT]: [proba] hud 1650/1957 po 607 s
+[19:00:59] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 178855ms or 3577 ticks behind
+[19:01:36] [Test thread/INFO]: [STDOUT]: [proba] hud 1800/1957 po 654 s
+[19:02:21] [Test thread/INFO]: [STDOUT]: [proba] hud 1950/1957 po 698 s
+[19:02:23] [Test thread/INFO]: [STDOUT]: [proba] scena hud: 700 s
+[19:02:23] [Server thread/INFO]: Salweqx_ lost connection: Disconnected
+[19:02:23] [Server thread/INFO]: Salweqx_ left the game
+[19:02:23] [Server thread/INFO]: Stopping singleplayer server as player logged out
+[19:02:23] [Server thread/INFO]: Stopping server
+[19:02:23] [Server thread/INFO]: Saving players
+[19:02:23] [Server thread/INFO]: Saving worlds
+[19:02:23] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[19:02:25] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[19:02:25] [Server thread/INFO]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[19:02:25] [Server thread/INFO]: ThreadedAnvilChunkStorage (New World): All chunks are saved
+[19:02:25] [Server thread/INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[19:02:25] [Server thread/INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[19:02:25] [Server thread/INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
+[19:02:25] [Test thread/INFO]: [STDOUT]: [proba] KONIEC
+[19:02:25] [Render thread/ERROR]: ########## GL ERROR ##########
+[19:02:25] [Render thread/ERROR]: @ Render
+[19:02:25] [Render thread/ERROR]: 65547: X11: Standard cursor shape unavailable
+[19:02:25] [Render thread/INFO]: Stopping!
+
+[Incubating] Problems report is available at: file:///home/runner/work/skip-client/skip-client/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 15m 9s
+12 actionable tasks: 12 executed
